@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carbon Club · HL Organic Chemistry Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --hex:rgba(23,35,59,.06);
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2388a0c0' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 18s linear infinite;transform-origin:75px 75px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* study path */
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+/* syllabus grid */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+/* panels */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+/* notes */
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:22px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol line,.mol path.b,.mol polygon,.mol circle.ring{stroke:var(--ink);stroke-width:2.2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .arrow{stroke:var(--oxygen);stroke-width:2.4;fill:none}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .lp{fill:var(--ink)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.formula{font-size:clamp(1.5rem,4vw,2.3rem);font-family:var(--display);font-weight:600;letter-spacing:.02em;margin:8px 0 18px}
+.formula mark{background:var(--sulfur);color:#17233B;border-radius:6px;padding:0 4px}
+.spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.spec svg{min-width:520px;width:100%;display:block}
+.spec text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.spec .trace{stroke:var(--nitrogen);stroke-width:2;fill:none}
+.spec .axis{stroke:var(--muted);stroke-width:1}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+/* test */
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+/* exam */
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:760px;width:100%;display:block}
+.mapsvg .node rect{fill:var(--paper2);stroke:var(--ink);stroke-width:2;rx:12}
+.mapsvg .node text{fill:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapsvg .node{cursor:pointer}
+.mapsvg .node:hover rect,.mapsvg .node.sel rect{fill:var(--sulfur);}
+.mapsvg .node.sel text,.mapsvg .node:hover text{fill:#17233B}
+.mapsvg .edge path{stroke:var(--muted);stroke-width:2.2;fill:none}
+.mapsvg .edge.sel path{stroke:var(--oxygen);stroke-width:3.5}
+.mapsvg .edge circle{fill:var(--paper);stroke:var(--ink);stroke-width:2;cursor:pointer}
+.mapsvg .edge.sel circle,.mapsvg .edge:hover circle{fill:var(--oxygen);stroke:var(--oxygen)}
+.mapsvg .edge text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--body)}
+.mapsvg .edge.sel text,.mapsvg .edge:hover text{fill:#fff}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="mapah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+  <marker id="mapahsel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Carbon Club home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="7.5" fill="none" stroke="#E5383B" stroke-width="3"/></svg>
+      Carbon Club
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#map">Reaction map</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>HL Organic Chemistry, one bond at a time.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#E5383B" stroke-width="4" stroke-linejoin="round"/></svg>
+      </h1>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025): functional groups, stereoisomers, spectroscopy and the HL mechanisms. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Benzo, a cartoon benzene ring">
+        <g class="ring"><polygon points="75,12 129.6,43.5 129.6,106.5 75,138 20.4,106.5 20.4,43.5" fill="#FFD34D" stroke="#17233B" stroke-width="5" stroke-linejoin="round"/></g>
+        <circle cx="75" cy="75" r="36" fill="#fff" stroke="#E5383B" stroke-width="5"/>
+        <circle cx="62" cy="68" r="5" fill="#17233B"/><path d="M82,68 q6,-6 12,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M60,84 q15,14 30,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. HL marks additional higher level content; everything else is shared SL and HL content that HL students still need.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-map">
+  <h2>Reaction map</h2>
+  <p class="lead">Every conversion you need, on one page. Select a numbered arrow for the reagents, conditions and reaction type, or a compound to see what it can turn into.</p>
+  <div class="mapwrap">
+    <div class="mapsvg" id="mapSvg"></div>
+    <div class="panel mapinfo" id="mapInfo"></div>
+  </div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Twenty-four multiple-choice questions in the style of Paper 1A. No calculator, data booklet allowed. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Carbon Club is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025). It is not produced or endorsed by the IBO. Data values are typical ranges; always check against your own data booklet.</div>
+</footer>
+<script>
+/* ===================== helpers for drawings ===================== */
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
+const LP = (x, y) => `<circle class="lp" cx="${x}" cy="${y}" r="2.3"/><circle class="lp" cx="${x + 8}" cy="${y}" r="2.3"/>`;
+const WEDGE = (x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len * 5, ny = dx / len * 5; return `<polygon points="${x1},${y1} ${x2 + nx},${y2 + ny} ${x2 - nx},${y2 - ny}" style="fill:var(--ink);stroke:none"/>`; };
+const HASH = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--ink);stroke-width:7;stroke-dasharray:2 3"/>`;
+const HEX = (cx, cy, R) => { let p = []; for (let k = 0; k < 6; k++) { const a = (-90 + 60 * k) * Math.PI / 180; p.push((cx + R * Math.cos(a)).toFixed(1) + ',' + (cy + R * Math.sin(a)).toFixed(1)); } return `<polygon points="${p.join(' ')}"/>`; };
+
+function alkeneSVG(tl, bl, tr, br, label) {
+  return `<div style="max-width:300px">` + SV(260, 150,
+    T(100, 85, 'C', '', 'middle') + T(160, 85, 'C', '', 'middle') +
+    L(112, 70, 148, 70) + L(112, 79, 148, 79) +
+    L(92, 64, 72, 42) + L(92, 88, 72, 110) + L(168, 64, 188, 42) + L(168, 88, 188, 110) +
+    T(62, 34, tl, 'small', 'middle') + T(62, 132, bl, 'small', 'middle') + T(198, 34, tr, 'small', 'middle') + T(198, 132, br, 'small', 'middle'), label) + `</div>`;
+}
+
+/* ===================== mechanisms ===================== */
+const MECH = {
+  sn2: { title: 'SN2: hydroxide ion + bromomethane', frames: [
+    { svg: SV(560, 220, T(30, 125, 'HO') + T(64, 106, '−', 'small') + LP(34, 100) +
+      T(244, 92, 'δ+', 'small red') + T(262, 126, 'C', '', 'middle') +
+      L(256, 110, 238, 80) + T(228, 72, 'H', 'small') + L(256, 134, 236, 166) + T(222, 186, 'H', 'small') + HASH(268, 136, 284, 176) + T(282, 198, 'H', 'small') +
+      L(278, 118, 340, 118) + T(346, 126, 'Br') + T(380, 100, 'δ−', 'small red') +
+      ARR('M46,96 C110,26 214,36 252,104') + ARR('M312,112 C322,80 356,76 368,98'), 'SN2 step with curly arrows'),
+      cap: 'One step. A lone pair on the oxygen of OH⁻ attacks the δ+ carbon from the side opposite bromine (backside attack, 180°). At the same time the C–Br bond breaks heterolytically and both electrons go to Br.' },
+    { svg: SV(560, 220, `<path class="b" d="M138,36 h-12 v164 h12 M452,36 h12 v164 h-12"/>` + T(472, 46, '‡', 'small') + T(488, 46, '−', 'small') +
+      T(150, 126, 'HO') + L(196, 118, 248, 118, 'dash') + T(262, 126, 'C', '', 'middle') + L(276, 118, 340, 118, 'dash') + T(346, 126, 'Br') +
+      L(262, 106, 262, 64) + T(254, 56, 'H', 'small') + L(254, 132, 232, 168) + T(218, 188, 'H', 'small') + L(270, 132, 292, 168) + T(290, 188, 'H', 'small'), 'SN2 transition state'),
+      cap: 'Transition state, shown in square brackets with an overall negative charge. Carbon has five groups: partial bonds (dotted) to OH and Br, and three H atoms in one plane. This is not an intermediate: it cannot be isolated.' },
+    { svg: SV(560, 220, T(150, 126, 'HO') + L(196, 118, 250, 118) + T(262, 126, 'C', '', 'middle') +
+      L(270, 110, 290, 80) + T(290, 72, 'H', 'small') + L(270, 134, 292, 166) + T(292, 186, 'H', 'small') + HASH(258, 136, 244, 176) + T(232, 198, 'H', 'small') +
+      T(400, 126, 'Br') + T(434, 108, '−', 'small') + T(330, 40, 'H atoms have flipped like an umbrella in the wind', 'tiny'), 'SN2 product'),
+      cap: 'Products: methanol and Br⁻. The three groups have flipped to the other side, so the configuration is inverted. Rate = k[CH₃Br][OH⁻]. With a chiral substrate, one enantiomer gives a single inverted product: SN2 is stereospecific.' }
+  ] },
+  sn1: { title: 'SN1: 2-bromo-2-methylpropane + hydroxide ion', frames: [
+    { svg: SV(560, 220, T(280, 126, 'C', '', 'middle') + L(280, 110, 280, 70) + T(264, 60, 'CH₃', 'small') + L(272, 134, 244, 166) + T(206, 190, 'H₃C', 'small') + HASH(288, 136, 312, 172) + T(304, 196, 'CH₃', 'small') +
+      L(296, 118, 356, 118) + T(362, 126, 'Br') + ARR('M326,112 C336,80 376,76 390,98'), 'SN1 step 1'),
+      cap: 'Step 1 (slow, rate-determining): the C–Br bond breaks heterolytically. Bromine leaves with both bonding electrons as Br⁻. This needs no nucleophile at all.' },
+    { svg: SV(560, 220, T(280, 126, 'C', '', 'middle') + T(298, 106, '+', 'red') + L(280, 110, 280, 70) + T(264, 60, 'CH₃', 'small') + L(272, 134, 244, 166) + T(206, 190, 'H₃C', 'small') + L(288, 134, 316, 166) + T(308, 190, 'CH₃', 'small') +
+      T(60, 126, 'HO') + T(94, 108, '−', 'small') + LP(64, 100) + ARR('M76,96 C130,40 228,50 266,104') + T(440, 126, 'Br') + T(474, 108, '−', 'small') +
+      T(330, 52, 'planar carbocation: attack from either face', 'tiny'), 'SN1 carbocation'),
+      cap: 'Intermediate: a tertiary carbocation. It is planar (sp², 120°) and is stabilised by the positive inductive effect of three methyl groups. Step 2 (fast): a lone pair on OH⁻ bonds to C⁺.' },
+    { svg: SV(560, 220, T(150, 126, 'HO') + L(196, 118, 256, 118) + T(268, 126, 'C', '', 'middle') + L(276, 110, 304, 78) + T(302, 70, 'CH₃', 'small') + L(278, 134, 306, 166) + T(304, 190, 'CH₃', 'small') + HASH(262, 136, 252, 176) + T(232, 198, 'CH₃', 'small') +
+      T(440, 126, 'Br') + T(474, 108, '−', 'small'), 'SN1 product'),
+      cap: 'Product: 2-methylpropan-2-ol. Rate = k[(CH₃)₃CBr], so only the halogenoalkane is in the rate equation. If the carbon were chiral, attack from both faces would give a racemic mixture.' }
+  ] },
+  hbr: { title: 'Electrophilic addition: HBr + propene (unsymmetrical)', frames: [
+    { svg: SV(560, 220, T(76, 140, 'H₂C') + L(128, 128, 176, 128) + L(128, 137, 176, 137) + T(180, 140, 'CH') + L(214, 132, 250, 132) + T(254, 140, 'CH₃') +
+      T(132, 62, 'H') + T(118, 42, 'δ+', 'small red') + L(152, 55, 196, 55) + T(200, 62, 'Br') + T(226, 42, 'δ−', 'small red') +
+      ARR('M150,124 C138,104 136,90 140,72') + ARR('M172,50 C182,24 210,22 218,38'), 'HBr adds to propene, step 1'),
+      cap: 'Step 1: the electron-rich π bond attacks the δ+ hydrogen of H–Br. The H–Br bond breaks heterolytically and both electrons go to bromine.' },
+    { svg: SV(560, 220, T(64, 140, 'H₃C') + L(116, 132, 156, 132) + T(160, 140, 'CH') + T(186, 118, '+', 'red') + L(196, 132, 232, 132) + T(236, 140, 'CH₃') +
+      T(150, 210, 'Br') + T(182, 196, '−', 'small') + LP(154, 182) + ARR('M166,178 C168,166 170,158 172,148') +
+      T(320, 84, 'Secondary carbocation (major route):', 'tiny') + T(320, 104, 'two alkyl groups push electron density', 'tiny') + T(320, 124, 'towards C⁺, so it is more stable', 'tiny') + T(320, 144, 'than the primary carbocation.', 'tiny'), 'HBr adds to propene, step 2'),
+      cap: 'The H went to the end carbon, the one that already had more hydrogens. That leaves the + on the middle carbon, giving the more stable secondary carbocation. Step 2: Br⁻ donates a lone pair to C⁺.' },
+    { svg: SV(560, 220, T(64, 140, 'H₃C') + L(116, 132, 156, 132) + T(160, 140, 'CH') + L(196, 132, 232, 132) + T(236, 140, 'CH₃') + L(174, 148, 174, 180) + T(160, 204, 'Br') +
+      T(320, 110, 'Major: 2-bromopropane', 'tiny') + T(320, 130, 'Minor: 1-bromopropane (via 1° carbocation)', 'tiny'), 'Product 2-bromopropane'),
+      cap: 'Markovnikov’s rule: “the rich get richer, and hydrogen is the currency.” H adds to the carbon that already has more H atoms, so 2-bromopropane is the major product.' }
+  ] },
+  br2: { title: 'Electrophilic addition: bromine + ethene (symmetrical)', frames: [
+    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(130, 98, 178, 98) + L(130, 107, 178, 107) + T(182, 110, 'CH₂') +
+      T(122, 186, 'Br') + L(154, 178, 202, 178) + T(206, 186, 'Br') + T(100, 206, 'δ+', 'small red') + T(240, 206, 'δ−', 'small red') +
+      ARR('M150,112 C128,128 128,148 136,162') + ARR('M180,172 C190,150 220,150 226,164') +
+      T(310, 70, 'Br₂ is non-polar, but the π electron cloud', 'tiny') + T(310, 90, 'repels the Br–Br bonding pair, inducing', 'tiny') + T(310, 110, 'a temporary dipole as Br₂ approaches.', 'tiny'), 'Bromine adds to ethene step 1'),
+      cap: 'As Br₂ approaches the C=C, the π electrons induce a dipole in it. The π bond attacks the nearer, now δ+, bromine, and the Br–Br bond breaks heterolytically.' },
+    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(102, 118, 102, 150) + T(88, 174, 'Br') + L(130, 102, 172, 102) + T(176, 110, 'CH₂') + T(208, 92, '+', 'red') +
+      T(250, 196, 'Br') + T(282, 182, '−', 'small') + LP(256, 168) + ARR('M262,162 C250,140 232,120 214,112'), 'Bromine adds to ethene step 2'),
+      cap: 'A carbocation intermediate and a bromide ion form. (This is the IB carbocation model; you may see a cyclic bromonium ion in university textbooks.) The bromide ion then donates a lone pair to C⁺.' },
+    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(102, 118, 102, 150) + T(88, 174, 'Br') + L(130, 102, 172, 102) + T(176, 110, 'CH₂') + L(198, 118, 198, 150) + T(184, 174, 'Br') +
+      T(300, 100, '1,2-dibromoethane', 'tiny') + T(300, 122, 'This is why bromine water goes', 'tiny') + T(300, 142, 'from orange/brown to colourless.', 'tiny'), 'Product 1,2-dibromoethane'),
+      cap: 'Product: 1,2-dibromoethane. Cl₂ reacts the same way to give 1,2-dichloroethane.' }
+  ] },
+  water: { title: 'Electrophilic addition: water + ethene (acid catalysed)', frames: [
+    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(130, 98, 178, 98) + L(130, 107, 178, 107) + T(182, 110, 'CH₂') + T(140, 190, 'H') + T(158, 176, '+', 'small red') +
+      ARR('M152,114 C140,134 140,152 146,168') + T(310, 90, 'H⁺ comes from the acid catalyst', 'tiny') + T(310, 110, '(H₃PO₄ or conc. H₂SO₄).', 'tiny') + T(310, 130, 'Conditions: steam, about 300 °C, high pressure.', 'tiny'), 'Hydration step 1'),
+      cap: 'Step 1: the π bond attacks H⁺ (the electrophile), forming a carbocation.' },
+    { svg: SV(560, 220, T(80, 110, 'H₃C') + L(130, 102, 172, 102) + T(176, 110, 'CH₂') + T(208, 92, '+', 'red') + T(240, 196, 'H₂O') + LP(258, 168) + ARR('M262,162 C252,140 234,120 214,112'), 'Hydration step 2'),
+      cap: 'Step 2: a lone pair on the oxygen of a water molecule bonds to C⁺, giving a protonated alcohol (an oxonium ion, CH₃CH₂OH₂⁺).' },
+    { svg: SV(560, 220, T(60, 110, 'H₃C') + L(110, 102, 150, 102) + T(154, 110, 'CH₂') + L(196, 102, 232, 102) + T(236, 110, 'OH') + T(320, 110, '+  H⁺') +
+      T(60, 170, 'Ethanol. Losing H⁺ regenerates the catalyst.', 'tiny'), 'Hydration product'),
+      cap: 'Step 3: the oxonium ion loses H⁺, so the acid is regenerated: it is a catalyst. Overall: CH₂=CH₂ + H₂O → CH₃CH₂OH. With propene, Markovnikov’s rule makes propan-2-ol the major product.' }
+  ] },
+  nitration: { title: 'Electrophilic substitution: nitration of benzene', frames: [
+    { svg: SV(560, 220, T(30, 70, 'HNO₃ + H₂SO₄ ⇌ H₂NO₃⁺ + HSO₄⁻', 'small') + T(30, 104, 'H₂NO₃⁺ ⇌ NO₂⁺ + H₂O', 'small') + T(30, 150, 'Overall:  HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O', 'small') +
+      T(30, 190, 'Conditions: conc. HNO₃ and conc. H₂SO₄, about 50 °C', 'tiny'), 'Forming the nitronium ion'),
+      cap: 'Making the electrophile. Sulfuric acid is the stronger acid, so it protonates nitric acid, which then loses water. The result is the nitronium ion, NO₂⁺.' },
+    { svg: SV(560, 220, HEX(200, 120, 55) + `<circle class="ring" cx="200" cy="120" r="32"/>` + T(300, 70, 'NO₂') + T(342, 54, '+', 'small red') + ARR('M210,90 C228,48 262,42 294,58'), 'Benzene attacks NO2+'),
+      cap: 'Step 1 (slow): electrons from the delocalised π ring attack NO₂⁺, forming a new C–N bond.' },
+    { svg: SV(560, 220, HEX(200, 120, 55) + `<path class="b" d="M220.6,95.5 A32,32 0 1 1 179.4,95.5"/>` + T(200, 132, '+', 'red', 'middle') +
+      L(194, 62, 178, 40) + T(160, 34, 'H', 'small') + L(206, 62, 222, 40) + T(222, 34, 'NO₂', 'small') + ARR('M184,46 C160,58 168,86 186,96') +
+      T(300, 110, 'Intermediate: the horseshoe covers', 'tiny') + T(300, 130, '5 carbons and holds the + charge;', 'tiny') + T(300, 150, 'the top carbon is now sp³.', 'tiny'), 'Arenium intermediate'),
+      cap: 'Intermediate: the delocalisation is broken over one carbon. Draw a horseshoe over five carbons with + inside, and leave out the sp³ carbon. Step 2 (fast): the C–H bond breaks and its electrons return to the ring.' },
+    { svg: SV(560, 220, HEX(200, 120, 55) + `<circle class="ring" cx="200" cy="120" r="32"/>` + L(200, 65, 200, 42) + T(184, 34, 'NO₂', 'small') + T(300, 128, '+  H⁺') +
+      T(300, 170, 'H⁺ + HSO₄⁻ → H₂SO₄ (catalyst regenerated)', 'tiny'), 'Nitrobenzene'),
+      cap: 'Product: nitrobenzene. Losing H⁺ restores the full delocalised π system, which is why benzene substitutes rather than adds. Overall: C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O.' }
+  ] }
+};
+
+/* ===================== visuals ===================== */
+const polarimeterSVG = SV(600, 170,
+  `<circle cx="40" cy="80" r="16" style="fill:var(--sulfur);stroke:var(--ink);stroke-width:2"/>` + L(60, 80, 120, 80) +
+  L(90, 58, 90, 102) + L(76, 66, 104, 94) + L(76, 94, 104, 66) +
+  `<ellipse cx="140" cy="80" rx="10" ry="38" style="fill:var(--nitrogen);opacity:.35;stroke:var(--ink);stroke-width:2"/>` + L(150, 80, 220, 80) + L(185, 60, 185, 100) +
+  `<rect x="220" y="58" width="140" height="44" rx="10" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>` + L(360, 80, 430, 80) + L(380, 100, 410, 60) +
+  `<ellipse cx="450" cy="80" rx="10" ry="38" style="fill:var(--nitrogen);opacity:.35;stroke:var(--ink);stroke-width:2"/>` + L(460, 80, 520, 80) +
+  `<path class="b" d="M532,68 q20,12 0,24 M532,68 l-8,12 l8,12"/>` +
+  T(40, 136, 'light', 'tiny', 'middle') + T(140, 136, 'polariser', 'tiny', 'middle') + T(290, 50, 'sample tube', 'tiny', 'middle') + T(395, 44, 'rotated by θ', 'tiny', 'middle') + T(450, 136, 'analyser', 'tiny', 'middle') + T(536, 136, 'observer', 'tiny', 'middle'),
+  'Polarimeter diagram');
+
+const enantSVG = SV(500, 190,
+  T(110, 106, 'C', '', 'middle') + L(110, 88, 110, 50) + T(110, 42, 'H', 'small', 'middle') + L(98, 104, 66, 122) + T(44, 134, 'H₃C', 'small', 'middle') + HASH(122, 104, 160, 118) + T(190, 126, 'COOH', 'small', 'middle') + WEDGE(110, 112, 110, 152) + T(110, 174, 'NH₂', 'small', 'middle') +
+  `<line x1="250" y1="20" x2="250" y2="180" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>` + T(250, 14, 'mirror', 'tiny', 'middle') +
+  T(390, 106, 'C', '', 'middle') + L(390, 88, 390, 50) + T(390, 42, 'H', 'small', 'middle') + L(402, 104, 434, 122) + T(456, 134, 'CH₃', 'small', 'middle') + HASH(378, 104, 340, 118) + T(310, 126, 'HOOC', 'small', 'middle') + WEDGE(390, 112, 390, 152) + T(390, 174, 'NH₂', 'small', 'middle'),
+  'Enantiomers of alanine as mirror images');
+
+const cycloSVG = SV(500, 170,
+  `<rect x="60" y="50" width="60" height="60" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>` + WEDGE(120, 50, 146, 26) + T(156, 24, 'Br', 'small') + WEDGE(120, 110, 146, 134) + T(156, 148, 'Br', 'small') + T(90, 166, 'cis-1,2-dibromocyclobutane', 'tiny', 'middle') +
+  `<rect x="310" y="50" width="60" height="60" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>` + HASH(370, 50, 396, 26) + T(406, 24, 'Br', 'small') + WEDGE(370, 110, 396, 134) + T(406, 148, 'Br', 'small') + T(340, 166, 'trans-1,2-dibromocyclobutane', 'tiny', 'middle'),
+  'cis and trans dibromocyclobutane');
+
+function irChart() {
+  const x = w => 30 + (4000 - w) / 3500 * 540;
+  const bands = [['O–H acids', 2500, 3000, 'var(--oxygen)'], ['O–H alcohols', 3200, 3600, 'var(--oxygen)'], ['N–H', 3300, 3500, 'var(--nitrogen)'], ['C–H', 2850, 3090, 'var(--carbon)'], ['C≡C', 2100, 2260, 'var(--carbon)'], ['C=O', 1700, 1750, 'var(--oxygen)'], ['C=C', 1620, 1680, 'var(--carbon)'], ['C–O', 1050, 1410, 'var(--oxygen)']];
+  let b = '';
+  bands.forEach((d, i) => { const y = 20 + i * 24; b += `<rect x="${x(d[2])}" y="${y}" width="${x(d[1]) - x(d[2])}" height="16" rx="4" style="fill:${d[3]};opacity:.8"/>` + T(Math.min(x(d[1]) + 6, 500), y + 13, `${d[0]} ${d[1]}–${d[2]}`, 'tiny'); });
+  b += L(30, 220, 570, 220) + [4000, 3000, 2000, 1500, 1000, 500].map(w => T(x(w), 238, w, 'tiny', 'middle')).join('') + T(300, 256, 'wavenumber / cm⁻¹ (fingerprint region below 1500)', 'tiny', 'middle');
+  return SV(600, 262, b, 'Infrared absorption ranges');
+}
+function nmrRuler() {
+  const x = d => 20 + (13 - d) / 13 * 560;
+  const bands = [['TMS', 0, 0.15], ['–CH₃ (alkyl)', 0.9, 1.0], ['–CH₂– / R₃CH', 1.3, 1.5], ['CH₃CO–', 2.0, 2.5], ['C₆H₅–CH₃', 2.5, 3.5], ['–CH₂–Hal / –O–CH₂–', 3.3, 4.4], ['–COO–CH₂–', 3.7, 4.8], ['ring H on benzene', 6.9, 9.0], ['–CHO', 9.4, 10.0], ['–COOH', 9.0, 13.0]];
+  let b = '';
+  bands.forEach((d, i) => { const y = 16 + i * 20; b += `<rect x="${x(d[2])}" y="${y}" width="${Math.max(4, x(d[1]) - x(d[2]))}" height="13" rx="3" style="fill:var(--nitrogen);opacity:.75"/>` + T(x(d[2]) - 6, y + 11, d[0], 'tiny', 'end'); });
+  b += L(20, 222, 580, 222) + [13, 12, 10, 8, 6, 4, 2, 0].map(d => T(x(d), 240, d, 'tiny', 'middle')).join('') + T(300, 256, 'chemical shift δ / ppm (deshielded, left → shielded, right)', 'tiny', 'middle');
+  return SV(600, 262, b, 'Typical 1H NMR chemical shifts');
+}
+const pascal = SV(520, 170, ['singlet 1', 'doublet 1 : 1', 'triplet 1 : 2 : 1', 'quartet 1 : 3 : 3 : 1'].map((s, i) => {
+  const peaks = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]][i]; let g = '';
+  peaks.forEach((h, j) => { const xx = 40 + i * 120 + (j - (peaks.length - 1) / 2) * 14 + 30; g += L(xx, 120, xx, 120 - h * 26); });
+  return g + T(70 + i * 120, 146, `${i} neighbour${i === 1 ? '' : 's'}`, 'tiny', 'middle') + T(70 + i * 120, 164, s, 'tiny', 'middle');
+}).join(''), 'Splitting patterns');
+
+const carbocationSVG = SV(560, 150,
+  [['primary 1°', 'one alkyl group', 'R–CH₂⁺'], ['secondary 2°', 'two alkyl groups', 'R₂CH⁺'], ['tertiary 3°', 'three alkyl groups', 'R₃C⁺']].map((d, i) =>
+    `<rect x="${20 + i * 180}" y="20" width="160" height="80" rx="12" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>` + T(100 + i * 180, 48, d[2], 'small', 'middle') + T(100 + i * 180, 70, d[0], 'tiny', 'middle') + T(100 + i * 180, 88, d[1], 'tiny', 'middle')).join('') +
+  `<path d="M30,124 H530" style="stroke:var(--chlorine);stroke-width:3" marker-end="url(#ah)"/>` + T(280, 144, 'increasing stability (positive inductive effect of alkyl groups)', 'tiny', 'middle'), 'Carbocation stability');
+
+const bondLenSVG = SV(560, 150, [['C–C single', 154, 'var(--muted)'], ['benzene C–C', 140, 'var(--sulfur)'], ['C=C double', 134, 'var(--muted)']].map((d, i) =>
+  `<rect x="150" y="${20 + i * 40}" width="${(d[1] - 100) * 6}" height="24" rx="6" style="fill:${d[2]}"/>` + T(140, 37 + i * 40, d[0], 'tiny', 'end') + T(160 + (d[1] - 100) * 6, 37 + i * 40, d[1] + ' pm', 'tiny')).join(''), 'Bond lengths');
+
+const oxLadder = `<div class="tablewrap"><table><tr><th>Alcohol</th><th>Acidified K₂Cr₂O₇, heat</th><th>Product</th><th>Colour change</th></tr>
+<tr><td>Primary</td><td>Distil off as it forms</td><td>Aldehyde</td><td>orange → green</td></tr>
+<tr><td>Primary</td><td>Excess oxidant, reflux</td><td>Carboxylic acid</td><td>orange → green</td></tr>
+<tr><td>Secondary</td><td>Reflux</td><td>Ketone</td><td>orange → green</td></tr>
+<tr><td>Tertiary</td><td>—</td><td>No reaction (no H on the C–OH carbon)</td><td>stays orange</td></tr></table></div>`;
+
+const polymerHTML = `
+<div class="figure"><b>Polyester: PET</b><br>
+n HOOC–C₆H₄–COOH + n HO–CH₂CH₂–OH → <span style="white-space:nowrap">–[ OC–C₆H₄–<mark>CO–O</mark>–CH₂CH₂–O ]ₙ–</span> + 2n H₂O
+<figcaption>Benzene-1,4-dicarboxylic acid + ethane-1,2-diol. The ester link (highlighted) forms from –COOH + HO–, and water is lost each time.</figcaption></div>
+<div class="figure"><b>Polyamide: nylon-6,6</b><br>
+n H₂N–(CH₂)₆–NH₂ + n HOOC–(CH₂)₄–COOH → <span style="white-space:nowrap">–[ NH–(CH₂)₆–<mark>NH–CO</mark>–(CH₂)₄–CO ]ₙ–</span> + 2n H₂O
+<figcaption>Hexane-1,6-diamine + hexanedioic acid. The amide link (highlighted) is –CONH–. Strictly, (2n − 1) water molecules are lost; 2n is accepted.</figcaption></div>
+<div class="figure"><b>One-monomer condensation polymers</b><br>
+A hydroxy acid (HO–R–COOH) gives a polyester; an amino acid (H₂N–CHR–COOH) gives a polypeptide (a polyamide). Each monomer needs two reactive ends.</div>
+<div class="tablewrap"><table><tr><th>Biological polymer</th><th>Monomer</th><th>Link formed</th><th>Small molecule lost</th></tr>
+<tr><td>Polypeptide (protein)</td><td>2-amino acids</td><td>Amide (peptide) –CONH–</td><td>H₂O</td></tr>
+<tr><td>Polysaccharide</td><td>Monosaccharides, e.g. glucose</td><td>Glycosidic –O–</td><td>H₂O</td></tr>
+<tr><td>Polynucleotide (DNA, RNA)</td><td>Nucleotides</td><td>Phosphodiester (sugar–phosphate backbone)</td><td>H₂O</td></tr></table></div>`;
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'fg', code: 'S3.2', level: 'SL+HL', color: 'var(--carbon)', title: 'Functional groups and naming', blurb: 'Homologous series, IUPAC names, structural isomers, 1°/2°/3°.',
+  quick: `<ul>
+<li>A <b>homologous series</b> has the same functional group and general formula. Successive members differ by CH₂, show a gradual trend in physical properties and have similar chemical properties.</li>
+<li>Boiling point rises with chain length (more electrons, stronger London dispersion forces) and falls with branching (less surface contact between molecules).</li>
+<li><b>Primary, secondary, tertiary</b>: count the carbons bonded to the carbon carrying the –OH or halogen: one (1°), two (2°) or three (3°).</li>
+<li><b>Structural isomers</b> have the same molecular formula but different connectivity: chain, position or functional group isomers.</li>
+<li>IUPAC: take the longest chain containing the functional group, number it so the group gets the lowest locant, then list substituents alphabetically.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Class</th><th>Functional group</th><th>Name ending or prefix</th><th>Example</th></tr>
+<tr><td>Alkene</td><td>alkenyl C=C</td><td>-ene</td><td>but-2-ene</td></tr><tr><td>Alkyne</td><td>alkynyl C≡C</td><td>-yne</td><td>ethyne</td></tr>
+<tr><td>Alcohol</td><td>hydroxyl –OH</td><td>-ol</td><td>propan-2-ol</td></tr><tr><td>Halogenoalkane</td><td>halogeno –X</td><td>chloro-, bromo-, iodo-</td><td>2-chlorobutane</td></tr>
+<tr><td>Aldehyde</td><td>carbonyl –CHO</td><td>-al</td><td>ethanal</td></tr><tr><td>Ketone</td><td>carbonyl C=O</td><td>-one</td><td>propanone</td></tr>
+<tr><td>Carboxylic acid</td><td>carboxyl –COOH</td><td>-oic acid</td><td>ethanoic acid</td></tr><tr><td>Ester</td><td>ester –COO–</td><td>alkyl …-oate</td><td>ethyl ethanoate</td></tr>
+<tr><td>Ether</td><td>ether –O–</td><td>alkoxy-</td><td>methoxyethane</td></tr><tr><td>Amine</td><td>amino –NH₂</td><td>-amine</td><td>ethanamine</td></tr>
+<tr><td>Amide</td><td>amido –CONH₂</td><td>-amide</td><td>ethanamide</td></tr><tr><td>Nitrile</td><td>–C≡N</td><td>-nitrile</td><td>propanenitrile</td></tr>
+<tr><td>Arene</td><td>phenyl C₆H₅–</td><td>-benzene, phenyl-</td><td>methylbenzene</td></tr></table></div>`,
+  simple: `Think of the carbon chain as a coat hanger and the functional group as the coat. The coat decides what happens in the rain (the reactions). The length of the hanger decides how heavy the whole thing is (the boiling point). Swap the coat and you have a new homologous series. Add another hanger section and you have the next member.`,
+  hooks: ['<b>Meth, eth, prop, but</b> (1–4 carbons): “Monkeys Eat Peeled Bananas.”', 'Aldehydes sit at the <b>end</b> of a chain, so the “-al” goes on the end, like the “al” in “final”.', 'Joke: organic chemistry is hard. People who study it have <b>alkynes</b> of trouble.'],
+  traps: ['There is no “ethanone”: a ketone needs at least three carbons.', 'Count the carbon of –COOH or –CHO in the chain: CH₃COOH is <b>ethanoic</b> acid, not methanoic acid.', 'A tertiary alcohol has three <b>carbons</b> on the C–OH carbon, not three –OH groups.', 'Ester names: the alcohol part comes first. CH₃COOCH₂CH₃ is ethyl ethanoate.'],
+  practice: [['Name CH₃CH(OH)CH₃ and classify it.', 'Propan-2-ol, a secondary alcohol: the C–OH carbon is bonded to two other carbons.'], ['Give the three structural isomers of C₅H₁₂.', 'Pentane, 2-methylbutane and 2,2-dimethylpropane. The boiling point falls in that order as branching increases.'], ['Name CH₃CH₂COOCH₃.', 'Methyl propanoate. The acid part has three carbons (propanoate) and the alcohol part has one (methyl).']],
+  summary: 'The functional group decides the chemistry and the chain length decides the size effects. Name from the longest chain containing the functional group, using the lowest locants.' },
+
+{ id: 'st', code: 'S3.2', level: 'HL', t20: true, color: 'var(--hl)', title: 'Stereoisomerism', blurb: 'Cis-trans in alkenes and C₃/C₄ rings, chiral carbons, enantiomers, polarimetry.',
+  quick: `<ul>
+<li><b>Stereoisomers</b> have the same structural formula (same connectivity) but a different arrangement of atoms in space. In this topic there are two types: <b>cis-trans</b> and <b>optical</b>.</li>
+<li><b>Conformational</b> isomers interconvert by rotation about a σ bond. <b>Configurational</b> isomers (cis-trans and optical) can only interconvert by breaking a bond.</li>
+<li><b>Cis-trans in alkenes</b>: there is no free rotation about C=C, because rotating would break the π bond. <i>Both</i> carbons of the double bond must carry two different groups. cis = same side, trans = opposite sides.</li>
+<li>An <b>alk-1-ene</b> (propene, but-1-ene) can never be cis-trans: C1 carries two identical H atoms.</li>
+<li><b>Cis-trans in cycloalkanes (C₃ and C₄)</b>: the ring itself stops rotation about the C–C single bonds. Substituents on the same face of the ring are cis; opposite faces are trans.</li>
+<li>Cis-trans isomers have different physical properties. cis-1,2-dichloroethene is polar and boils higher than the non-polar trans isomer.</li>
+<li>A <b>chiral carbon</b> (asymmetric carbon, stereocentre) has four <i>different</i> atoms or groups attached tetrahedrally. It gives <b>enantiomers</b> (optical isomers): non-superimposable mirror images.</li>
+<li>Draw them in 3D with a wedge (towards you) and a dash (away from you). Swapping any two groups gives the other enantiomer.</li>
+<li>Enantiomers have identical physical and chemical properties with two exceptions. (1) They rotate plane-polarised light by equal amounts in opposite directions: dextrorotatory (+, to the right) or laevorotatory (−, to the left). (2) They react differently with other chiral molecules, such as enzymes and receptors.</li>
+<li>A <b>racemic mixture</b> is an equimolar mixture of the two enantiomers. It is optically inactive because the rotations cancel.</li>
+<li><b>Why it matters</b>: one enantiomer of limonene smells of oranges and the other of lemons; carvone smells of spearmint or caraway. One enantiomer of methorphan is a cough suppressant and the other an addictive opioid. Thalidomide’s enantiomers had very different effects, made worse because they interconvert in the body.</li></ul>`,
+  visual: `<div class="figure">${alkeneSVG('H₃C', 'H', 'CH₃', 'H', 'cis-but-2-ene')}<figcaption>cis-but-2-ene: both CH₃ groups on the same side.</figcaption></div>
+<div class="figure">${alkeneSVG('H', 'H₃C', 'CH₃', 'H', 'trans-but-2-ene')}<figcaption>trans-but-2-ene: CH₃ groups on opposite sides.</figcaption></div>
+<div class="figure">${cycloSVG}<figcaption>In a small ring, the ring stops rotation, so substituents stay above (wedge) or below (dash) the plane.</figcaption></div>
+<div class="figure">${enantSVG}<figcaption>The enantiomers of alanine (2-aminopropanoic acid). Swap any two groups and you get the mirror image.</figcaption></div>
+<div class="figure">${polarimeterSVG}<figcaption>Polarimeter: the polariser lets through light vibrating in one plane. An optically active sample rotates that plane, and the analyser is turned until the light is brightest, which gives the angle θ.</figcaption></div>`,
+  simple: `Your hands are the classic enantiomers. They are mirror images, but a left glove never fits a right hand however you turn it. Cis-trans isomers are like two people on a see-saw that has been welded in place. They are either on the same side or on opposite sides, and nobody can swap without cutting the weld, which here is the π bond or the ring.`,
+  hooks: ['<b>cis</b> = same Side; <b>trans</b> = across, as in <i>trans</i>atlantic.', '<b>Chiral = four different friends</b>: no two alike, so there is no mirror symmetry.', '<b>Racemic</b>: a 50 : 50 race that ends in a draw, so there is no net rotation.', 'Joke: one enantiomer asks the other, “Shall we get together?” The reply: “Never. We’re just not superimposable.”'],
+  traps: ['Enantiomers do <b>not</b> have different boiling points or solubilities. Only optical activity and reactions with other chiral molecules differ.', 'A carbon in a C=C cannot be chiral: it has only three groups.', 'CH₂ and CH₃ carbons can never be chiral: they carry identical H atoms.', 'Show both enantiomers in 3D as true mirror images with wedge and dash. Two flat drawings score nothing.', 'A racemic mixture contains chiral molecules but is optically <b>inactive</b>.'],
+  practice: [['Can 2-methylbut-2-ene exist as cis-trans isomers?', 'No. C2 carries two identical CH₃ groups, so swapping sides gives the same molecule.'], ['Can 3-methylpent-2-ene exist as cis-trans isomers?', 'Yes. C2 has CH₃ and H; C3 has CH₃ and CH₂CH₃. Each carbon has two different groups.'], ['Which are chiral: 2-chlorobutane, 2-methylpropanoic acid, 3-methylpentanal, 2-aminobutanoic acid?', '2-chlorobutane (C2), 3-methylpentanal (C3: H, CH₃, C₂H₅, CH₂CHO) and 2-aminobutanoic acid (C2) are chiral. 2-methylpropanoic acid is not: C2 has two CH₃ groups.'], ['Name: a C=C with Br on the top left, H on the bottom left, H on the top right and Br on the bottom right.', 'trans-1,2-dibromoethene: the two Br atoms are on opposite sides.'], ['How could you tell two samples of enantiomers apart?', 'Use a polarimeter. They rotate plane-polarised light by the same angle in opposite directions.']],
+  summary: 'Restricted rotation (a C=C bond or a small ring) plus two different groups on each carbon gives cis-trans isomers. A carbon with four different groups gives a pair of enantiomers, which differ only in how they rotate plane-polarised light and how they react with other chiral species.' },
+
+{ id: 'sp', code: 'S3.2', level: 'HL', color: 'var(--nitrogen)', title: 'IHD, mass spec and IR', blurb: 'Index of hydrogen deficiency, fragmentation and infrared absorptions.',
+  quick: `<ul>
+<li><b>IHD</b> = (2C + 2 + N − H − X) ÷ 2. Ignore oxygen. Each ring or π bond counts 1: C=O = 1, C≡C = 2, a benzene ring = 4.</li>
+<li><b>Mass spectrometry</b>: the molecular ion M⁺ (highest m/z, apart from the tiny ¹³C peak) gives Mᵣ. The fragments tell you which pieces broke off.</li>
+<li>Common losses: 15 (CH₃), 17 (OH), 29 (C₂H₅ or CHO), 31 (CH₃O), 45 (COOH).</li>
+<li>Common fragment peaks: 15 CH₃⁺, 29 C₂H₅⁺ or CHO⁺, 31 CH₂OH⁺, 43 C₃H₇⁺ or CH₃CO⁺, 45 COOH⁺, 77 C₆H₅⁺.</li>
+<li><b>Infrared</b>: a bond absorbs IR when its vibration changes the dipole moment. Absorptions identify bonds and functional groups. Below about 1500 cm⁻¹ is the fingerprint region, unique to each compound.</li></ul>`,
+  visual: `<div class="figure">${irChart()}<figcaption>Typical IR ranges. Check the exact values in your data booklet.</figcaption></div>`,
+  simple: `Mass spectrometry smashes a molecule and weighs the pieces. Infrared finds which bonds are present, because each bond vibrates like a guitar string at its own note. IHD counts how many H₂ molecules the structure is “missing” compared with the saturated, open-chain compound.`,
+  hooks: ['A broad, rounded dip near 3300 cm⁻¹ = alcohol O–H, smeared out by hydrogen bonding.', 'A huge “beard” from 2500–3000 cm⁻¹ hanging over the C–H peaks = carboxylic acid O–H.', 'A sharp, strong dip near 1700 cm⁻¹ = C=O. That one shows up in nearly every exam.'],
+  traps: ['Do not count O atoms in the IHD formula.', 'Write fragments with a positive charge: CH₃⁺, not CH₃.', 'The O–H of an acid (2500–3000) and of an alcohol (3200–3600) appear in different ranges. Say which one you mean.'],
+  practice: [['Calculate the IHD of C₄H₆.', '(2×4 + 2 − 6) ÷ 2 = 2, for example two C=C, one C≡C, or a ring plus a C=C.'], ['A spectrum shows M⁺ at 46 and a big peak at 31. Suggest the compound.', 'Ethanol, CH₃CH₂OH (Mᵣ 46). The peak at 31 is CH₂OH⁺, from loss of CH₃.'], ['IR: strong peak at 1715 cm⁻¹, no peak from 2500–3600 cm⁻¹. Which classes are possible?', 'A ketone, aldehyde or ester (C=O present). It cannot be an alcohol or a carboxylic acid (no O–H).']],
+  summary: 'IHD tells you about rings and π bonds, MS gives Mᵣ and the pieces, and IR tells you which bonds are present.' },
+
+{ id: 'nmr', code: 'S3.2', level: 'HL', color: 'var(--nitrogen)', title: '¹H NMR and combined analysis', blurb: 'Chemical shift, integration, n+1 splitting, TMS, solving structures.',
+  quick: `<ul>
+<li>Number of signals = number of different H environments. The <b>integration</b> (area under each signal) gives the <b>ratio</b> of H atoms in each environment.</li>
+<li><b>Chemical shift</b> δ (ppm) is measured relative to <b>TMS</b>, Si(CH₃)₄. TMS has 12 equivalent H atoms, giving one strong signal set at δ = 0. It is inert, volatile and absorbs upfield of almost all organic H.</li>
+<li>Electronegative atoms and π systems <b>deshield</b> nearby protons and move their signals to higher δ.</li>
+<li><b>Splitting (n + 1 rule)</b>: n H atoms on <i>adjacent</i> carbons split a signal into n + 1 peaks. Equivalent H atoms do not split each other, and O–H usually appears as a singlet.</li>
+<li>Peak ratios follow Pascal’s triangle: doublet 1:1, triplet 1:2:1, quartet 1:3:3:1.</li>
+<li><b>Combined analysis</b>: MS (Mᵣ) → IHD (rings and π bonds) → IR (functional groups) → NMR (environments, ratios, neighbours). Then check your structure against every piece of data.</li></ul>`,
+  visual: `<div class="figure">${nmrRuler()}<figcaption>Typical shift ranges. Check exact values against your data booklet.</figcaption></div><div class="figure">${pascal}<figcaption>Splitting patterns and their peak ratios.</figcaption></div>`,
+  simple: `Each set of H atoms “listens” to the H atoms on the carbons next door. If it hears n neighbours, its signal splits into n + 1 peaks. Chemical shift tells you what kind of street the H lives on: next to an oxygen is a busy, deshielded street, so it appears further to the left.`,
+  hooks: ['<b>Triplet (3H) + quartet (2H) = an ethyl group</b>, every time.', 'A singlet near 2.1 ppm? That’s usually a CH₃ next to C=O.', 'Over 9.4 ppm: an aldehyde H or a carboxylic acid H. Those are the attention-seekers.', 'Joke: TMS is the zero of the NMR world, and proud of it.'],
+  traps: ['Count neighbours on <b>adjacent</b> carbons only, never H atoms on the same carbon.', 'Integration gives a ratio, not the actual number of H atoms. Use the molecular formula to scale it.', 'O–H is usually a singlet and does not split neighbouring signals.'],
+  practice: [['Predict the ¹H NMR spectrum of ethanal, CH₃CHO.', 'Two signals in a 3:1 ratio: CH₃ as a doublet (about 2.2 ppm) and CHO as a quartet (about 9.8 ppm).'], ['How many signals does propan-2-ol give, and in what ratio?', 'Three signals: 6 : 1 : 1 (two equivalent CH₃ groups, the CH and the OH).'], ['C₃H₆O₂: very broad IR 2500–3000 cm⁻¹, 1715 cm⁻¹; NMR triplet (3H), quartet (2H), singlet at 11.7 ppm (1H). Identify it.', 'Propanoic acid, CH₃CH₂COOH. IHD = 1 (the C=O), the IR shows the acid O–H and the C=O, and the NMR shows an ethyl group plus COOH.']],
+  summary: 'Number of signals = environments; area = ratio; splitting = n + 1 neighbours; shift = type of environment. Combine with MS, IHD and IR to fix a structure.' },
+
+{ id: 'bd', code: 'S2.2', level: 'HL', color: 'var(--sulfur)', title: 'σ and π bonds, hybridisation, benzene', blurb: 'Orbital overlap, sp/sp²/sp³, delocalisation and the evidence for benzene.',
+  quick: `<ul>
+<li><b>σ bond</b>: end-on (axial) overlap of orbitals, with electron density along the line between the nuclei. <b>π bond</b>: sideways overlap of p orbitals, with density above and below that line. The π bond is weaker and stops rotation.</li>
+<li>A single bond is 1σ, a double bond is 1σ + 1π, and a triple bond is 1σ + 2π.</li>
+<li><b>Hybridisation</b>: sp³ (4 electron domains, 109.5°, alkane carbons), sp² (3 domains, 120°, C=C and C=O carbons, benzene carbons), sp (2 domains, 180°, C≡C carbons).</li>
+<li><b>Benzene</b>: six sp² carbons in a flat ring at 120°. Each carbon has one unhybridised p orbital, and they overlap all the way round to form a delocalised π system of six electrons above and below the ring.</li>
+<li><b>Evidence for delocalisation</b> (A–D in your Topic 20 notes): (A) all C–C bonds are equal at 140 pm, between single (154) and double (134); (B) the enthalpy of hydrogenation is much less exothermic than expected for three C=C bonds, so benzene is extra stable; (C) benzene undergoes substitution, not addition; (D) there is only one isomer of each 1,2-disubstituted benzene.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Carbon in…</th><th>Electron domains</th><th>Hybridisation</th><th>Bond angle</th><th>Shape</th></tr>
+<tr><td>Alkane, –CH₂–</td><td>4</td><td>sp³</td><td>109.5°</td><td>tetrahedral</td></tr><tr><td>Alkene, C=O, benzene</td><td>3</td><td>sp²</td><td>120°</td><td>trigonal planar</td></tr><tr><td>Alkyne C≡C</td><td>2</td><td>sp</td><td>180°</td><td>linear</td></tr></table></div>
+<div class="figure">${bondLenSVG}<figcaption>Benzene’s C–C bonds are all identical and sit between single and double bonds.</figcaption></div>`,
+  simple: `In a σ bond, two orbitals shake hands head-on. In a π bond, two p orbitals high-five side by side, which is why you can’t twist a double bond without breaking the high-five. In benzene, six p orbitals all high-five at once, round the ring, so the electrons belong to the whole ring.`,
+  hooks: ['<b>Count the domains, get the hybrid</b>: 4 → sp³, 3 → sp², 2 → sp. The number of letters after “s” plus one equals the domains.', 'Joke: benzene doesn’t do addition. It isn’t antisocial; it’s just very attached to its delocalised electrons.'],
+  traps: ['Benzene is not cyclohexatriene. Don’t describe alternating single and double bonds.', 'The π bond in an alkene comes from the unhybridised p orbital left over after sp² hybridisation.'],
+  practice: [['How many σ and π bonds are in propene, CH₂=CHCH₃?', '8 σ (6 C–H + 2 C–C) and 1 π.'], ['State the hybridisation of each carbon in CH₃CHO.', 'The CH₃ carbon is sp³; the CHO carbon is sp².']],
+  summary: 'σ = head-on overlap; π = sideways overlap of p orbitals. Domains decide hybridisation. Benzene’s six p orbitals form a delocalised π ring: equal bonds, extra stability, substitution not addition.' },
+
+{ id: 'rx', code: 'R3.2 · R3.3', level: 'SL+HL', color: 'var(--chlorine)', title: 'Radicals and organic redox', blurb: 'Free-radical substitution, oxidising alcohols, reducing carbonyls.',
+  quick: `<ul>
+<li><b>Homolytic fission</b>: each atom keeps one electron, forming radicals. <b>Heterolytic fission</b>: one atom takes both electrons, forming ions.</li>
+<li><b>Free-radical substitution</b> (alkane + Cl₂ or Br₂, UV light). Initiation: Cl₂ → 2Cl•. Propagation: CH₄ + Cl• → CH₃• + HCl, then CH₃• + Cl₂ → CH₃Cl + Cl•. Termination: any two radicals combine, e.g. CH₃• + Cl• → CH₃Cl.</li>
+<li><b>Oxidising alcohols</b> with acidified potassium dichromate(VI): 1° → aldehyde (distil it off) → carboxylic acid (reflux); 2° → ketone; 3° does not react. The colour changes from orange to green.</li>
+<li><b>Reduction</b>: NaBH₄ reduces aldehydes to 1° alcohols and ketones to 2° alcohols. LiAlH₄ (dry ether) also reduces carboxylic acids to 1° alcohols, via an aldehyde that cannot be isolated.</li>
+<li><b>Hydrogenation</b>: alkene + H₂ over a Ni catalyst at about 150 °C gives an alkane.</li>
+<li>Complete combustion gives CO₂ + H₂O; limited oxygen gives CO and/or C (soot) as well.</li></ul>`,
+  visual: oxLadder,
+  simple: `Radicals are atoms with a lonely, unpaired electron, desperate to pair it. They pass that lonely electron along in a chain reaction (propagation) until two radicals finally pair up and the chain stops (termination). Oxidising an alcohol is like a ladder: a primary alcohol can climb two rungs, a secondary alcohol one, and a tertiary alcohol has no foothold.`,
+  hooks: ['Radical steps: <b>I-P-T</b>, “I Prefer Tea”: Initiation, Propagation, Termination.', 'Distil for aldehyde, reflux for acid: “<b>D</b>istil = <b>D</b>on’t go all the way.”', 'Joke: why do radicals make terrible friends? They’re always looking to steal an electron.'],
+  traps: ['Propagation steps must regenerate a radical; termination steps consume them.', 'NaBH₄ will not reduce carboxylic acids. You need LiAlH₄.', 'Tertiary alcohols resist oxidation because there is no H on the carbon bearing the –OH.'],
+  practice: [['Write the two propagation steps for bromine + ethane.', 'C₂H₆ + Br• → C₂H₅• + HBr, then C₂H₅• + Br₂ → C₂H₅Br + Br•.'], ['How would you make propanal from propan-1-ol?', 'Heat with acidified K₂Cr₂O₇ and distil off the aldehyde as it forms, so it isn’t oxidised further.']],
+  summary: 'Homolytic fission makes radicals, which react in initiation, propagation and termination steps. Alcohol oxidation depends on 1°/2°/3°; NaBH₄ and LiAlH₄ reduce carbonyls back to alcohols.' },
+
+{ id: 'sn', code: 'R3.4', level: 'HL', t20: true, color: 'var(--oxygen)', title: 'Nucleophilic substitution: SN1 and SN2', blurb: 'Mechanisms, rates, stereospecific SN2, leaving groups and nucleophiles.',
+  quick: `<ul>
+<li>A <b>nucleophile</b> has a lone pair, often with a negative charge, and donates it to an electron-deficient (δ+) carbon. It is a Lewis base. Strength: <b>CN⁻ > OH⁻ > NH₃ > H₂O</b>; anions are stronger than neutral molecules.</li>
+<li>Halogenoalkane reactions: R–X + OH⁻ → R–OH + X⁻ (NaOH(aq), warm); R–X + NH₃ → R–NH₂ + HX (excess ammonia in ethanol); R–X + CN⁻ → R–CN + X⁻ (KCN in ethanol; the chain gains one carbon).</li>
+<li><b>SN2</b> (substitution, nucleophilic, bimolecular): one concerted step. Rate = k[RX][Nu⁻]. Favoured by <b>primary</b> halogenoalkanes, where there is little steric hindrance. The nucleophile attacks at 180° to the leaving group (backside attack) through a transition state. It is <b>stereospecific</b>: the configuration is inverted, like an umbrella in the wind, and one enantiomer gives a single product.</li>
+<li><b>SN1</b> (unimolecular): two steps. The C–X bond breaks heterolytically to form a carbocation (slow, rate-determining step), then the nucleophile attacks quickly. Rate = k[RX]. Favoured by <b>tertiary</b> halogenoalkanes, because the 3° carbocation is stabilised by three alkyl groups and steric crowding blocks SN2. The planar carbocation is attacked from either face, so a chiral substrate gives a <b>racemic mixture</b>.</li>
+<li>Secondary halogenoalkanes can react by either mechanism.</li>
+<li><b>Solvents</b>: polar <b>protic</b> solvents (with O–H or N–H, e.g. water and ethanol) stabilise the ions in SN1. Polar <b>aprotic</b> solvents (no O–H or N–H, e.g. propanone) favour SN2, because they don’t surround the nucleophile with hydrogen bonds.</li>
+<li><b>Leaving group</b>: rate is RI > RBr > RCl. C–I is the weakest bond (about 228 vs 285 vs 324 kJ mol⁻¹), so it breaks most easily. Bond strength matters more than bond polarity here.</li></ul>`,
+  visual: `<div data-mech="sn2"></div><div data-mech="sn1"></div>
+<div class="tablewrap"><table><tr><th></th><th>SN1</th><th>SN2</th></tr>
+<tr><td>Steps</td><td>2 (carbocation intermediate)</td><td>1 (transition state)</td></tr>
+<tr><td>Rate equation</td><td>k[RX]</td><td>k[RX][Nu⁻]</td></tr>
+<tr><td>Substrate</td><td>3° (and some 2°)</td><td>1° (and some 2°)</td></tr>
+<tr><td>Stereochemistry</td><td>racemic mixture (attack from either face)</td><td>inversion of configuration</td></tr>
+<tr><td>Solvent</td><td>polar protic</td><td>polar aprotic</td></tr></table></div>`,
+  simple: `SN2 is a revolving door: one person walks in as the other walks out, at the same moment and from opposite sides. SN1 is musical chairs: the leaving group gets up first, the carbocation chair sits empty and flat, and then the nucleophile can sit down from either side.`,
+  hooks: ['<b>SN1: “1, 2, 3, BOOM”</b> (from your notes): 1 species in the rate equation, 2 steps, 3° halogenoalkanes, and boom, it’s fast once the carbocation forms.', '<b>SN2: “2 in the rate equation, 1 step, 1° substrates.”</b>', 'Joke: SN2 is the ultimate backstabber. It always attacks from behind.'],
+  traps: ['The curly arrow starts from a <b>lone pair</b> on the O of OH⁻ and ends at the carbon, not halfway along a bond.', 'Show the SN2 transition state in square brackets, with partial (dotted) bonds and the overall negative charge.', 'Never draw a carbocation in SN2; always draw one in SN1, with the + on carbon.', 'Don’t say C–Cl reacts fastest because it is the most polar. Bond strength wins: C–I is fastest.', 'Inversion of configuration does not guarantee that the product rotates light the opposite way. The sign of rotation has to be measured.'],
+  practice: [['Which mechanism does 1-bromobutane follow with NaOH(aq), and why?', 'SN2. A primary carbocation would be very unstable, and the carbon is not sterically hindered, so backside attack is easy.'], ['Write the rate equation for 2-chloro-2-methylpropane + OH⁻.', 'Rate = k[(CH₃)₃CCl]. It is SN1, so [OH⁻] does not appear.'], ['Put in order of rate with NaOH(aq): 1-chlorobutane, 1-iodobutane, 1-bromobutane.', '1-iodobutane > 1-bromobutane > 1-chlorobutane, because the C–X bond enthalpy decreases from C–Cl to C–I.'], ['A single enantiomer of 2-bromobutane reacts by SN2. Describe the product.', 'A single enantiomer of butan-2-ol with inverted configuration. The product is still optically active.']],
+  summary: 'SN2: one step, two species in the rate equation, primary substrates, backside attack, inversion. SN1: two steps via a carbocation, one species in the rate equation, tertiary substrates, racemic product. Rate: RI > RBr > RCl.' },
+
+{ id: 'ea', code: 'R3.4', level: 'HL', t20: true, color: 'var(--bromine)', title: 'Electrophilic addition and substitution', blurb: 'Alkenes + halogens, water and HX; Markovnikov; nitration of benzene.',
+  quick: `<ul>
+<li>An <b>electrophile</b> is an electron-deficient species that <b>accepts</b> an electron pair: a Lewis acid. The electron-rich π bond of an alkene attracts electrophiles.</li>
+<li><b>HX + alkene</b>: HX is polar (H is δ+). The π bond attacks H and H–X breaks heterolytically, giving a carbocation and X⁻. Then X⁻ bonds to C⁺.</li>
+<li><b>X₂ + alkene</b>: Br₂ is non-polar, but the π electrons induce a dipole as it approaches. The mechanism follows the same two steps and gives a 1,2-dihalogenoalkane. This is why bromine water goes from orange/brown to colourless.</li>
+<li><b>H₂O + alkene</b> (steam with an acid catalyst, H₃PO₄ or conc. H₂SO₄): H⁺ adds to form a carbocation, water attacks, then H⁺ is lost and the catalyst regenerated.</li>
+<li><b>Markovnikov’s rule</b>: in an unsymmetrical alkene, H adds to the carbon that already has more H atoms. “The rich get richer, and hydrogen is the currency.” The reason: this forms the more stable carbocation, and stability is <b>3° > 2° > 1°</b> because alkyl groups push electron density towards C⁺ (positive inductive effect). The other route gives the minor product.</li>
+<li><b>Benzene</b> is highly unsaturated but resists addition: addition would destroy the stable delocalised π system. Instead it undergoes <b>electrophilic substitution</b>. E⁺ attacks, forming an intermediate with the + spread over five carbons, then H⁺ is lost and the delocalised ring is restored.</li>
+<li><b>Nitration</b>: conc. HNO₃ + conc. H₂SO₄ at about 50 °C. Overall HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O, then C₆H₆ + NO₂⁺ → C₆H₅NO₂ + H⁺.</li></ul>`,
+  visual: `<div data-mech="hbr"></div><div data-mech="br2"></div><div data-mech="water"></div><div class="figure">${carbocationSVG}<figcaption>Alkyl groups act like little “electron pumps” towards the positive carbon.</figcaption></div><div data-mech="nitration"></div>`,
+  simple: `The π bond is electron-rich bait sitting above and below the C=C, so anything electron-hungry bites. Benzene has bait too, but its electrons are shared round the whole ring like a sealed loop. It won’t give them away permanently, so it swaps an H for the electrophile and keeps the loop intact.`,
+  hooks: ['<b>Markovnikov</b>: “the rich get richer, and hydrogen is the currency.”', '<b>Carbocation stability</b>: the more alkyl friends supporting the + charge, the happier it is: 3° > 2° > 1°.', 'Bromine water decolourised = <b>alkene alert</b>.', 'Joke: why did the alkene go to therapy? It had too many open π issues.'],
+  traps: ['Electrophiles are electron-pair <b>acceptors</b> (Lewis acids), not donors.', 'In the benzene intermediate, draw the horseshoe over five carbons with + inside, and keep it clear of the sp³ carbon.', 'Draw the first arrow from the C=C bond <b>to</b> the electrophile, and a second arrow for the bond in the electrophile breaking.', 'Markovnikov only matters when both the alkene and the reagent are unsymmetrical (e.g. propene + HBr or H₂O).', 'Always include H⁺ as a product of benzene substitution.'],
+  practice: [['Predict the major product of propene + HBr and explain.', '2-bromopropane. H adds to C1, giving a secondary carbocation, which is more stabilised by the positive inductive effect of two alkyl groups than the primary alternative.'], ['What is the major product of hydrating 2-methylpropene?', '2-methylpropan-2-ol, via the tertiary carbocation.'], ['Give the equation for forming the electrophile in nitration.', 'HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O (via H₂NO₃⁺).'], ['Why does benzene not decolourise bromine water?', 'Addition would destroy the delocalised π system and its extra stability, so benzene does not react with bromine water under these conditions.']],
+  summary: 'Alkenes undergo electrophilic addition via a carbocation; Markovnikov’s rule follows from carbocation stability (3° > 2° > 1°). Benzene undergoes electrophilic substitution (e.g. nitration via NO₂⁺) to keep its delocalised ring.' },
+
+{ id: 'po', code: 'S2.4', level: 'SL+HL', t20: true, color: 'var(--sulfur)', title: 'Condensation polymers', blurb: 'Polyesters, polyamides, repeating units and biological polymers.',
+  quick: `<ul>
+<li>A <b>condensation polymer</b> forms when monomers, each with two functional groups, join and release a small molecule (usually water) at every link.</li>
+<li><b>Polyester</b>: a diol + a dicarboxylic acid, or one hydroxy-acid monomer, joined by <b>ester links –COO–</b>. PET is used for bottles and quick-drying, water-repelling sports fabrics.</li>
+<li><b>Polyamide</b>: a diamine + a dicarboxylic acid, or one amino-acid monomer, joined by <b>amide links –CONH–</b>. Examples are nylons and proteins. Hydrogen bonds between N–H and C=O on neighbouring chains make strong fibres for ropes, seatbelts, carpets and dental floss.</li>
+<li><b>Drawing the repeating unit</b>: include one residue of each monomer, the new link, square brackets with the continuation bonds crossing them, and n.</li>
+<li><b>Finding the monomers</b>: cut through each ester or amide link (between C=O and O, or between C=O and N). Add –OH to the C=O end and –H to the O or N end.</li>
+<li><b>Biological condensation polymers</b>: polypeptides (from amino acids), polysaccharides (from monosaccharides) and polynucleotides (from nucleotides). Hydrolysis reverses the condensation.</li></ul>`,
+  visual: polymerHTML,
+  simple: `A condensation polymer is like a conga line where every dancer must hold hands at both ends, and each time two dancers link hands they have to drop a water bottle. Lose one hand (one functional group) and the line stops growing.`,
+  hooks: ['<b>Ester needs O–H, amide needs N–H</b>: alcohol + acid → polyester; amine + acid → polyamide.', '<b>Two-hands rule</b>: every monomer needs two reactive ends.', 'Joke: why are nylon ropes so strong? They have very good hydrogen-bonding relationships.'],
+  traps: ['For an A–B polymer, the repeating unit must contain one residue of <b>each</b> monomer.', 'Don’t forget the small molecule: about 2n H₂O for n repeating units.', 'Continuation bonds must cross the brackets, and n goes outside.', 'The amide link N still carries an H: –CO–NH–.'],
+  practice: [['Draw the repeating unit from HOOC–(CH₂)₂–COOH and HO–(CH₂)₂–OH.', '–[ OC–(CH₂)₂–COO–(CH₂)₂–O ]ₙ–, a polyester, with water eliminated.'], ['Deduce the monomers of –[ NH–(CH₂)₆–NH–CO–(CH₂)₈–CO ]ₙ–.', 'Hexane-1,6-diamine, H₂N(CH₂)₆NH₂, and decanedioic acid, HOOC(CH₂)₈COOH.'], ['What polymer does a single amino acid monomer form?', 'A polypeptide, which is a polyamide joined by amide (peptide) links.']],
+  summary: 'Monomers with two functional groups condense, losing water, to form ester links (polyesters) or amide links (polyamides). The repeating unit contains one residue of each monomer; cut the link and add H/OH to find the monomers.' }
+];
+
+/* Topic 20 checklist (learning statements from the uploaded notes) */
+const T20 = [
+  ['S3.2', 'Describe and explain features of cis-trans isomerism in non-cyclic alkenes and C₃ and C₄ cycloalkanes.', 'st'],
+  ['S3.2', 'Draw stereochemical formulas showing the tetrahedral arrangement around a chiral carbon.', 'st'],
+  ['S3.2', 'Describe and explain a chiral carbon atom causing stereoisomers (optical isomers).', 'st'],
+  ['R3.4', 'Describe and explain the mechanisms of the reactions of primary and tertiary halogenoalkanes with nucleophiles.', 'sn'],
+  ['R3.4', 'Explain the stereospecific nature of SN2.', 'sn'],
+  ['R3.4', 'Predict and explain the relative rates of substitution for different halogenoalkanes (RCl, RBr, RI).', 'sn'],
+  ['R3.4', 'Describe and explain the mechanisms of symmetrical alkenes reacting with halogens, water and hydrogen halides.', 'ea'],
+  ['R3.4', 'Predict and explain the major product of an unsymmetrical alkene with a hydrogen halide or water.', 'ea'],
+  ['R3.4', 'Describe and explain the mechanism of benzene reacting with a charged electrophile, E⁺.', 'ea'],
+  ['R3.4', 'Describe the features of benzene that make it resist addition despite being highly unsaturated.', 'bd'],
+  ['S2.4', 'Represent the repeating unit of polyamides and polyesters from given monomer structures.', 'po']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['fg', 'What is a homologous series?', 'A family of compounds with the same functional group and general formula. Successive members differ by CH₂, show a gradual trend in physical properties and have similar chemical properties.'],
+ ['fg', 'Why does boiling point increase along a homologous series?', 'Longer chains have more electrons and more surface contact, so London dispersion forces are stronger.'],
+ ['fg', 'How do you tell 1°, 2° and 3° alcohols apart?', 'Count the carbons bonded to the carbon carrying the –OH: one, two or three.'],
+ ['fg', 'Define structural isomers.', 'Compounds with the same molecular formula but different structural formulas (different connectivity).'],
+ ['fg', 'Name CH₃COOCH₂CH₃.', 'Ethyl ethanoate.'],
+ ['st', 'Define stereoisomers.', 'Same structural formula (connectivity) but a different arrangement of atoms in space.'],
+ ['st', 'Conformational vs configurational isomers?', 'Conformational isomers interconvert by rotation about a σ bond. Configurational isomers (cis-trans and optical) need a bond to break to interconvert.'],
+ ['st', 'Two conditions for cis-trans isomerism?', '(1) Restricted rotation, from a C=C bond or a small ring. (2) Each carbon involved carries two different groups.'],
+ ['st', 'Why can’t but-1-ene show cis-trans isomerism?', 'C1 has two identical H atoms.'],
+ ['st', 'Why do C₃ and C₄ cycloalkanes show cis-trans isomerism?', 'The ring prevents rotation about the C–C bonds, so substituents stay on the same face (cis) or opposite faces (trans).'],
+ ['st', 'What is a chiral carbon?', 'A carbon bonded to four different atoms or groups (an asymmetric carbon, or stereocentre).'],
+ ['st', 'What are enantiomers?', 'Non-superimposable mirror images: a pair of optical isomers.'],
+ ['st', 'How do enantiomers differ in properties?', 'They rotate plane-polarised light by equal amounts in opposite directions, and they react differently with other chiral molecules. All other properties are identical.'],
+ ['st', 'What is a racemic mixture?', 'An equimolar mixture of two enantiomers. It is optically inactive because the rotations cancel.'],
+ ['st', 'Name the instrument used to measure optical activity.', 'A polarimeter.'],
+ ['st', 'Dextrorotatory vs laevorotatory?', 'Dextrorotatory (+) rotates plane-polarised light to the right (clockwise, as seen by the observer). Laevorotatory (−) rotates it to the left.'],
+ ['sp', 'Formula for the index of hydrogen deficiency?', 'IHD = (2C + 2 + N − H − X) ÷ 2. Ignore O. Each ring or π bond = 1.'],
+ ['sp', 'IHD of benzene?', '4: three π bonds and one ring.'],
+ ['sp', 'Which fragments give m/z 15, 29, 31, 45?', 'CH₃⁺; C₂H₅⁺ or CHO⁺; CH₂OH⁺; COOH⁺.'],
+ ['sp', 'IR range for C=O?', '1700–1750 cm⁻¹ (strong, sharp).'],
+ ['sp', 'IR evidence for a carboxylic acid?', 'A very broad O–H absorption at 2500–3000 cm⁻¹ plus C=O at 1700–1750 cm⁻¹.'],
+ ['sp', 'Why must a bond change dipole to absorb IR?', 'Only vibrations that change the dipole moment interact with infrared radiation.'],
+ ['nmr', 'What does integration show in ¹H NMR?', 'The ratio of H atoms in each environment.'],
+ ['nmr', 'Why is TMS used as the reference?', 'Its 12 equivalent H atoms give one strong signal at δ = 0, upfield of most organic H. It is also inert and volatile.'],
+ ['nmr', 'State the n + 1 rule.', 'A signal is split into n + 1 peaks by n H atoms on adjacent carbons.'],
+ ['nmr', 'Splitting pattern of an ethyl group?', 'A triplet (CH₃, 3H) and a quartet (CH₂, 2H).'],
+ ['nmr', 'Where do aldehyde and carboxylic acid protons appear?', '–CHO at about 9.4–10.0 ppm; –COOH at about 9.0–13.0 ppm.'],
+ ['bd', 'σ vs π bond?', 'σ: end-on overlap, with density along the internuclear axis. π: sideways overlap of p orbitals, with density above and below the axis.'],
+ ['bd', 'Hybridisation and angle of an alkene carbon?', 'sp², 120°, trigonal planar.'],
+ ['bd', 'Give four pieces of evidence for benzene’s delocalised structure.', 'Equal C–C bond lengths (140 pm); a less exothermic enthalpy of hydrogenation than predicted; substitution rather than addition; only one 1,2-disubstituted isomer.'],
+ ['rx', 'Homolytic vs heterolytic fission?', 'Homolytic: each atom gets one electron, forming radicals. Heterolytic: one atom gets both electrons, forming ions.'],
+ ['rx', 'Initiation step for chlorine + methane?', 'Cl₂ → 2Cl•, in UV light.'],
+ ['rx', 'Conditions to oxidise a 1° alcohol to a carboxylic acid?', 'Excess acidified K₂Cr₂O₇, heated under reflux.'],
+ ['rx', 'Which reducing agent reduces carboxylic acids to 1° alcohols?', 'LiAlH₄ in dry ether. NaBH₄ is too weak.'],
+ ['sn', 'Define nucleophile.', 'An electron-pair donor (Lewis base) attracted to an electron-deficient carbon.'],
+ ['sn', 'Order of nucleophile strength from your Topic 20 notes?', 'CN⁻ > OH⁻ > NH₃ > H₂O.'],
+ ['sn', 'Rate equation for SN2?', 'Rate = k[halogenoalkane][nucleophile]. It is bimolecular.'],
+ ['sn', 'Rate equation for SN1?', 'Rate = k[halogenoalkane]. It is unimolecular.'],
+ ['sn', 'Why do tertiary halogenoalkanes react by SN1?', 'The tertiary carbocation is stabilised by the positive inductive effect of three alkyl groups, and steric hindrance blocks backside attack.'],
+ ['sn', 'What does “stereospecific” mean for SN2?', 'Backside attack inverts the configuration, so one enantiomer gives one specific product enantiomer.'],
+ ['sn', 'Order of rate: RCl, RBr, RI? Why?', 'RI > RBr > RCl. The C–X bond enthalpy decreases down the group, so C–I breaks most easily.'],
+ ['sn', 'Which solvent favours SN1, and which SN2?', 'SN1: polar protic (e.g. water), which stabilises the ions. SN2: polar aprotic (e.g. propanone), which leaves the nucleophile free.'],
+ ['ea', 'Define electrophile.', 'An electron-deficient species that accepts an electron pair (a Lewis acid).'],
+ ['ea', 'State Markovnikov’s rule.', 'In adding HX or H₂O to an unsymmetrical alkene, H adds to the carbon that already has more H atoms.'],
+ ['ea', 'Why does Markovnikov’s rule work?', 'It goes via the more stable carbocation: 3° > 2° > 1°, because alkyl groups have a positive inductive effect.'],
+ ['ea', 'How does non-polar Br₂ act as an electrophile?', 'The alkene’s π electrons repel the Br–Br electrons, inducing a temporary dipole. The δ+ Br is attacked.'],
+ ['ea', 'Electrophile and conditions for nitrating benzene?', 'NO₂⁺, from conc. HNO₃ + conc. H₂SO₄ at about 50 °C.'],
+ ['ea', 'Why does benzene undergo substitution, not addition?', 'Substitution keeps the stable delocalised π ring; addition would destroy it.'],
+ ['po', 'What is a condensation polymer?', 'A polymer formed when monomers with two functional groups join, releasing a small molecule such as H₂O at each link.'],
+ ['po', 'Monomers needed for a polyester?', 'A diol + a dicarboxylic acid, or a single hydroxy-carboxylic acid.'],
+ ['po', 'Monomers needed for a polyamide?', 'A diamine + a dicarboxylic acid, or a single amino acid.'],
+ ['po', 'How do you find the monomers from a polymer?', 'Break each ester or amide link; add –OH to the C=O side and –H to the O or N side.'],
+ ['po', 'Why are polyamide fibres strong?', 'Hydrogen bonds form between N–H and C=O groups on neighbouring chains.'],
+ ['po', 'Name three biological condensation polymers.', 'Polypeptides (proteins), polysaccharides and polynucleotides (DNA/RNA).']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'I’d tell you a chemistry joke, but I know I wouldn’t get a <b>reaction</b>.',
+ 'SN2 is the ultimate backstabber. It always attacks from behind.',
+ 'Alkenes: always open to <b>addition</b>.',
+ 'Benzene doesn’t do addition. It’s not antisocial, it’s just very attached to its delocalised electrons.',
+ 'Tertiary carbocations are so stable because they have three supportive alkyl friends pushing electrons their way.',
+ 'One enantiomer to the other: “We should get together.” Reply: “Never. We’re non-superimposable.”',
+ 'Organic chemistry is hard. People who study it have <b>alkynes</b> of trouble.',
+ 'TMS: the zero of the NMR world, and proud of it.',
+ 'Markovnikov’s rule: the rich get richer, and hydrogen is the currency.',
+ 'Why did the carbocation go to the party? It was feeling a bit <b>positive</b>.',
+ 'Never trust an atom. They make up everything.',
+ 'SN1 is a commitment-phobe: it waits for the leaving group to leave before anyone new moves in.',
+ 'Why are nylon ropes so strong? Excellent hydrogen-bonding relationships.'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'fg', q: 'Which compound is a tertiary alcohol?', o: ['Butan-1-ol', 'Butan-2-ol', '2-methylpropan-2-ol', '2-methylpropan-1-ol'], a: 2, e: 'In 2-methylpropan-2-ol, the C–OH carbon is bonded to three other carbons.' },
+ { t: 'fg', q: 'How many structural isomers have the formula C₅H₁₂?', o: ['2', '3', '4', '5'], a: 1, e: 'Pentane, 2-methylbutane and 2,2-dimethylpropane.' },
+ { t: 'st', q: 'Which compound shows cis-trans isomerism?', o: ['But-1-ene', 'But-2-ene', '2-methylpropene', '1,1-dichloroethene'], a: 1, e: 'Each carbon of the C=C in but-2-ene carries H and CH₃. The others have two identical groups on one carbon.' },
+ { t: 'st', q: 'Which compound does <b>not</b> show cis-trans isomerism?', o: ['1,2-dichlorocyclopropane', '3-methylpent-2-ene', '2-methylbut-2-ene', '1,2-dibromocyclobutane'], a: 2, e: 'In 2-methylbut-2-ene, C2 carries two CH₃ groups. Small rings with substituents on two different carbons do show cis-trans isomerism.' },
+ { t: 'st', q: 'Which molecule contains a chiral carbon?', o: ['2-chloropropane', '1-chlorobutane', '2-chlorobutane', '2-chloro-2-methylpropane'], a: 2, e: 'C2 of 2-chlorobutane carries H, Cl, CH₃ and C₂H₅: four different groups.' },
+ { t: 'st', q: 'Which statement about a racemic mixture is correct?', o: ['It contains only one enantiomer.', 'It rotates plane-polarised light clockwise.', 'It is an equimolar mixture of enantiomers and is optically inactive.', 'Its components have different boiling points.'], a: 2, e: 'The equal and opposite rotations cancel, so there is no net rotation.' },
+ { t: 'st', q: 'In which property do two enantiomers differ?', o: ['Melting point', 'Density', 'Solubility in water', 'Direction of rotation of plane-polarised light'], a: 3, e: 'Enantiomers have identical physical properties except their effect on plane-polarised light.' },
+ { t: 'sp', q: 'What is the index of hydrogen deficiency (IHD) of C₄H₆?', o: ['1', '2', '3', '4'], a: 1, e: '(2×4 + 2 − 6) ÷ 2 = 2.' },
+ { t: 'sp', q: 'An IR spectrum shows a very broad absorption at 2500–3000 cm⁻¹ and a strong one at 1710 cm⁻¹. Which class of compound is it?', o: ['Alcohol', 'Ketone', 'Carboxylic acid', 'Ester'], a: 2, e: 'The very broad O–H (2500–3000) together with C=O identifies a carboxylic acid.' },
+ { t: 'nmr', q: 'What is the ¹H NMR spectrum of ethanal, CH₃CHO?', o: ['Two singlets, ratio 3:1', 'A doublet (3H) and a quartet (1H)', 'A triplet (3H) and a quartet (1H)', 'A doublet (1H) and a quartet (3H)'], a: 1, e: 'CH₃ has 1 neighbouring H (doublet); CHO has 3 neighbouring H (quartet).' },
+ { t: 'nmr', q: 'How many signals appear in the ¹H NMR spectrum of propan-2-ol, (CH₃)₂CHOH?', o: ['2', '3', '4', '8'], a: 1, e: 'The two equivalent CH₃ groups, the CH and the OH: three environments.' },
+ { t: 'bd', q: 'How many σ and π bonds are there in propene, CH₂=CHCH₃?', o: ['8 σ, 1 π', '7 σ, 2 π', '9 σ, 0 π', '6 σ, 1 π'], a: 0, e: '6 C–H + 2 C–C = 8 σ; the C=C contains 1 π.' },
+ { t: 'bd', q: 'Which feature of benzene is evidence for delocalisation?', o: ['It decolourises bromine water quickly.', 'All C–C bond lengths are equal.', 'It has two 1,2-dibromo isomers.', 'Its enthalpy of hydrogenation is three times that of cyclohexene.'], a: 1, e: 'Equal bonds of 140 pm sit between single (154 pm) and double (134 pm) bond lengths.' },
+ { t: 'sn', q: 'What is the rate equation for the reaction of 1-bromopropane with OH⁻?', o: ['rate = k[C₃H₇Br]', 'rate = k[OH⁻]', 'rate = k[C₃H₇Br][OH⁻]', 'rate = k[C₃H₇Br]²'], a: 2, e: 'A primary halogenoalkane reacts by SN2, which is bimolecular.' },
+ { t: 'sn', q: 'Which reacts fastest with NaOH(aq)?', o: ['1-chlorobutane', '1-bromobutane', '1-iodobutane', '1-fluorobutane'], a: 2, e: 'C–I has the lowest bond enthalpy, so it breaks most easily.' },
+ { t: 'sn', q: 'Which is the strongest nucleophile?', o: ['H₂O', 'NH₃', 'OH⁻', 'CN⁻'], a: 3, e: 'From your notes: CN⁻ > OH⁻ > NH₃ > H₂O.' },
+ { t: 'sn', q: 'A single enantiomer of a chiral tertiary halogenoalkane is hydrolysed by SN1. What is the product?', o: ['A single enantiomer with the same configuration', 'A single enantiomer with inverted configuration', 'A racemic mixture', 'A cis-trans mixture'], a: 2, e: 'The planar carbocation is attacked equally from either face.' },
+ { t: 'sn', q: 'Which solvent favours the SN2 mechanism?', o: ['Water', 'Ethanol', 'Propanone', 'Methanol'], a: 2, e: 'Propanone is polar aprotic, so it does not hydrogen bond to the nucleophile. The other three are protic.' },
+ { t: 'ea', q: 'What is the major product when HBr reacts with propene?', o: ['1-bromopropane', '2-bromopropane', '1,2-dibromopropane', 'Propan-2-ol'], a: 1, e: 'Markovnikov: the reaction goes via the more stable secondary carbocation.' },
+ { t: 'ea', q: 'What is the major product of the acid-catalysed hydration of propene?', o: ['Propan-1-ol', 'Propan-2-ol', 'Propanal', 'Propanone'], a: 1, e: 'H⁺ adds to C1, giving the secondary carbocation, which water then attacks.' },
+ { t: 'ea', q: 'Which is the electrophile in the nitration of benzene?', o: ['HNO₃', 'NO₂⁻', 'NO₂⁺', 'HSO₄⁻'], a: 2, e: 'The nitronium ion, formed from HNO₃ and H₂SO₄.' },
+ { t: 'ea', q: 'Which carbocation is the most stable?', o: ['CH₃⁺', 'CH₃CH₂⁺', '(CH₃)₂CH⁺', '(CH₃)₃C⁺'], a: 3, e: 'Tertiary: three alkyl groups, each with a positive inductive effect.' },
+ { t: 'po', q: 'Which pair of monomers could form a polyamide?', o: ['Ethane-1,2-diol and hexanedioic acid', 'Hexane-1,6-diamine and hexanedioic acid', 'Ethene and propene', 'Ethanol and ethanoic acid'], a: 1, e: 'Diamine + dicarboxylic acid → amide links, with water lost.' },
+ { t: 'po', q: 'Which link is present in a polyester?', o: ['–CONH–', '–COO–', '–O–', '–C=C–'], a: 1, e: 'Ester link, formed from –COOH + HO–.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'Spectroscopic detective', stem: 'Compound X has the molecular formula C₃H₆O₂. Its IR spectrum shows a very broad absorption at 2500–3000 cm⁻¹ and a strong absorption at 1715 cm⁻¹. Its ¹H NMR spectrum has three signals: δ 1.1 (triplet, 3H), δ 2.4 (quartet, 2H) and δ 11.7 (singlet, 1H). Its mass spectrum has peaks at m/z 74, 45 and 29.',
+   parts: [
+    { q: 'Calculate the index of hydrogen deficiency of X.', m: 1, ms: ['IHD = (2×3 + 2 − 6) ÷ 2 = 1'] },
+    { q: 'Identify the functional group shown by the IR data. Refer to both absorptions.', m: 2, ms: ['Very broad 2500–3000 cm⁻¹ = O–H of a carboxylic acid', '1715 cm⁻¹ = C=O, so the group is carboxyl (–COOH)'] },
+    { q: 'Explain the splitting of the signal at δ 1.1.', m: 2, ms: ['It is a triplet', 'because there are 2 H on the adjacent carbon (n + 1 = 3)'] },
+    { q: 'Deduce the structure and name of X.', m: 2, ms: ['CH₃CH₂COOH', 'propanoic acid'] },
+    { q: 'Identify the species responsible for the peak at m/z 45.', m: 1, ms: ['COOH⁺ (the positive charge is required)'] }
+   ] },
+ { title: 'Halogenoalkanes and mechanisms', stem: '2-bromo-2-methylpropane and 1-bromobutane both react with aqueous sodium hydroxide.',
+   parts: [
+    { q: 'Name the mechanism by which 2-bromo-2-methylpropane reacts.', m: 1, ms: ['SN1 (unimolecular nucleophilic substitution)'] },
+    { q: 'Draw the mechanism for this reaction, using curly arrows.', m: 3, ms: ['Curly arrow from the C–Br bond to Br, forming Br⁻', 'Tertiary carbocation drawn with + on the central carbon', 'Curly arrow from a lone pair on the O of OH⁻ to C⁺, giving (CH₃)₃COH'] },
+    { q: 'State the rate equation for this reaction.', m: 1, ms: ['Rate = k[(CH₃)₃CBr]'] },
+    { q: 'Explain why 1-bromobutane reacts by a different mechanism.', m: 2, ms: ['A primary carbocation would be too unstable (only one alkyl group to stabilise it)', 'There is little steric hindrance, so backside attack is possible (SN2)'] },
+    { q: 'Predict and explain whether 1-iodobutane reacts faster or slower than 1-bromobutane.', m: 2, ms: ['Faster', 'The C–I bond is weaker (lower bond enthalpy) than C–Br, so it breaks more easily'] }
+   ] },
+ { title: 'Stereoisomers', stem: 'Butan-2-ol, but-2-ene and 1,2-dimethylcyclopropane all show stereoisomerism.',
+   parts: [
+    { q: 'Identify the chiral carbon in butan-2-ol and explain why it is chiral.', m: 1, ms: ['C2: bonded to four different groups (H, OH, CH₃, C₂H₅)'] },
+    { q: 'Draw three-dimensional structures of the two enantiomers of butan-2-ol.', m: 2, ms: ['Tetrahedral 3D drawing with wedge and dash bonds', 'The second structure is a correct mirror image of the first'] },
+    { q: 'Describe how the two enantiomers could be distinguished.', m: 2, ms: ['Pass plane-polarised light through each (polarimeter)', 'They rotate the plane by equal angles in opposite directions'] },
+    { q: 'Explain why but-2-ene shows cis-trans isomerism but but-1-ene does not.', m: 2, ms: ['There is restricted rotation about C=C (rotation would break the π bond)', 'In but-1-ene, C1 has two identical H atoms; in but-2-ene each carbon has two different groups'] },
+    { q: 'Explain why 1,2-dimethylcyclopropane has cis and trans isomers.', m: 2, ms: ['The ring prevents rotation about the C–C bonds', 'The CH₃ groups can be on the same face (cis) or opposite faces (trans)'] }
+   ] },
+ { title: 'Electrophilic addition', stem: 'Propene reacts with hydrogen bromide at room temperature.',
+   parts: [
+    { q: 'Draw the mechanism for the formation of the major product.', m: 3, ms: ['Curly arrow from the C=C to the H of H–Br, plus an arrow from the H–Br bond to Br', 'Secondary carbocation CH₃C⁺HCH₃ shown correctly', 'Curly arrow from a lone pair or negative charge on Br⁻ to C⁺'] },
+    { q: 'Explain why 2-bromopropane is the major product.', m: 2, ms: ['It forms via a secondary carbocation, which is more stable than the primary one', 'Alkyl groups stabilise C⁺ by their positive inductive effect (electron-releasing)'] },
+    { q: 'Describe a chemical test to show that propene is unsaturated.', m: 2, ms: ['Add bromine water', 'It changes from orange/brown to colourless'] },
+    { q: 'Predict the major product of propene reacting with steam and an acid catalyst.', m: 1, ms: ['Propan-2-ol'] }
+   ] },
+ { title: 'Benzene', stem: 'Benzene reacts with a mixture of concentrated nitric and sulfuric acids at 50 °C.',
+   parts: [
+    { q: 'Describe the bonding in benzene in terms of hybridisation and delocalisation.', m: 3, ms: ['Each carbon is sp² hybridised, giving a planar ring with 120° angles', 'Unhybridised p orbitals overlap sideways', 'forming a delocalised π system of six electrons above and below the ring'] },
+    { q: 'Write an equation for the formation of the electrophile.', m: 1, ms: ['HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O (accept the two-step version via H₂NO₃⁺)'] },
+    { q: 'Draw the mechanism for the nitration of benzene.', m: 3, ms: ['Curly arrow from the delocalised ring to N of NO₂⁺', 'Intermediate with a horseshoe over five carbons, + inside, and H and NO₂ on the sp³ carbon', 'Curly arrow from the C–H bond into the ring, with H⁺ shown as a product'] },
+    { q: 'Explain why benzene undergoes substitution rather than addition.', m: 1, ms: ['Substitution keeps the stable delocalised π system; addition would destroy it'] }
+   ] },
+ { title: 'Condensation polymers', stem: 'Nylon-6,6 is made from hexane-1,6-diamine, H₂N(CH₂)₆NH₂, and hexanedioic acid, HOOC(CH₂)₄COOH.',
+   parts: [
+    { q: 'State the type of polymerisation.', m: 1, ms: ['Condensation polymerisation'] },
+    { q: 'Draw the repeating unit of nylon-6,6.', m: 2, ms: ['–NH(CH₂)₆NH–CO(CH₂)₄CO– with a correct amide link', 'Square brackets, continuation bonds crossing them, and n'] },
+    { q: 'Identify the other product of the reaction.', m: 1, ms: ['Water (H₂O)'] },
+    { q: 'Explain why polyamides form strong fibres.', m: 2, ms: ['Hydrogen bonds form between chains', 'between N–H on one chain and C=O on a neighbouring chain'] },
+    { q: 'Deduce the monomers of the polyester –[O–CH₂CH₂–O–CO–C₆H₄–CO]ₙ–.', m: 2, ms: ['Ethane-1,2-diol, HOCH₂CH₂OH', 'Benzene-1,4-dicarboxylic acid, HOOC–C₆H₄–COOH'] }
+   ] },
+ { title: 'Synthesis', stem: 'Propan-1-ol can be converted into several other compounds.',
+   parts: [
+    { q: 'State the reagents and conditions to make propanal from propan-1-ol.', m: 2, ms: ['Acidified potassium dichromate(VI)', 'Heat and distil off the aldehyde as it forms'] },
+    { q: 'State the reagents and conditions to make propanoic acid from propan-1-ol.', m: 2, ms: ['Excess acidified potassium dichromate(VI)', 'Heat under reflux'] },
+    { q: 'Identify a reagent that reduces propanoic acid back to propan-1-ol.', m: 1, ms: ['LiAlH₄ (lithium aluminium hydride), in dry ether'] },
+    { q: 'Name the ester formed from propanoic acid and ethanol and state the catalyst.', m: 2, ms: ['Ethyl propanoate', 'Concentrated sulfuric acid (heat)'] }
+   ] }
+];
+
+/* ===================== games data ===================== */
+const PAIRS = [['R–OH', 'Alcohol'], ['R–CHO', 'Aldehyde'], ['R–CO–R′', 'Ketone'], ['R–COOH', 'Carboxylic acid'], ['R–COO–R′', 'Ester'], ['R–O–R′', 'Ether'], ['R–NH₂', 'Amine'], ['R–CONH₂', 'Amide'], ['R–X', 'Halogenoalkane'], ['C=C', 'Alkene'], ['C≡C', 'Alkyne'], ['C₆H₅–', 'Phenyl'], ['R–C≡N', 'Nitrile']];
+
+const SNSORT = [
+ ['Rate = k[halogenoalkane]', 0], ['One concerted step through a transition state', 1], ['Goes via a planar carbocation intermediate', 0], ['Favoured by tertiary halogenoalkanes', 0],
+ ['Favoured by primary halogenoalkanes', 1], ['Inversion of configuration', 1], ['Can turn one enantiomer into a racemic mixture', 0], ['Nucleophile attacks at 180° to the leaving group', 1],
+ ['Faster with C–I than with C–Cl', 2], ['Favoured by polar aprotic solvents such as propanone', 1], ['Favoured by polar protic solvents such as water', 0], ['Involves heterolytic fission of the C–X bond', 2],
+ ['Rate depends on the concentration of the nucleophile', 1], ['Steric hindrance slows it dramatically', 1], ['Rate-determining step forms a carbocation', 0], ['“1, 2, 3, BOOM”', 0]
+].map(([q, a]) => ({ q, o: ['SN1', 'SN2', 'Both'], a, e: ['That’s SN1, the carbocation route.', 'That’s SN2, the one-step backside attack.', 'True for both mechanisms.'][a] }));
+
+const SPLIT = [
+ ['<mark>CH₃</mark>CH₂OH', 2, 'CH₃ has 2 neighbouring H (on CH₂), so it is a triplet.'], ['CH₃<mark>CH₂</mark>OH', 3, 'CH₂ has 3 neighbouring H (on CH₃); OH doesn’t split it, so it is a quartet.'], ['CH₃CH₂<mark>OH</mark>', 0, 'O–H is usually a singlet.'],
+ ['<mark>CH₃</mark>CHO', 1, 'One H on the neighbouring carbon gives a doublet.'], ['CH₃<mark>CHO</mark>', 3, 'Three H on the neighbouring CH₃ give a quartet.'], ['<mark>CH₃</mark>COCH₃', 0, 'The C=O carbon has no H, so it is a singlet.'],
+ ['<mark>CH₃</mark>COOCH₂CH₃', 0, 'Next to C=O with no H, so it is a singlet.'], ['CH₃COO<mark>CH₂</mark>CH₃', 3, 'Next to a CH₃, so it is a quartet.'], ['CH₃COOCH₂<mark>CH₃</mark>', 2, 'Next to a CH₂, so it is a triplet.'],
+ ['(<mark>CH₃</mark>)₂CHOH', 1, 'Each CH₃ has 1 neighbouring H (the CH), so it is a doublet.'], ['<mark>CH₃</mark>CH₂CH₂Br', 2, 'Two neighbouring H give a triplet.'], ['CH₃<mark>CH₂</mark>CH₂Br', 4, '3 + 2 = 5 neighbours, so 6 peaks: a multiplet.'],
+ ['CH₃CH₂<mark>CH₂Br</mark>', 2, 'Two neighbouring H give a triplet.'], ['Cl<mark>CH₂CH₂</mark>Cl', 0, 'All four H are equivalent, so they don’t split each other: a singlet.'], ['(<mark>CH₃</mark>)₃COH', 0, 'The central carbon has no H, so it is a singlet.'], ['CH₃<mark>CH₂</mark>COOH', 3, 'Three neighbouring H give a quartet.']
+].map(([f, a, e]) => ({ q: `<div class="formula">${f}</div>What is the splitting of the highlighted protons?`, o: ['singlet', 'doublet', 'triplet', 'quartet', 'multiplet'], a, e }));
+
+const STEREO = [
+ { q: 'Does <b>but-2-ene</b> show cis-trans isomerism?', o: ['Yes', 'No'], a: 0, e: 'Each C of the C=C has H and CH₃.' },
+ { q: 'Does <b>propene</b> show cis-trans isomerism?', o: ['Yes', 'No'], a: 1, e: 'C1 carries two H atoms.' },
+ { q: 'Does <b>2-methylbut-2-ene</b> show cis-trans isomerism?', o: ['Yes', 'No'], a: 1, e: 'C2 carries two CH₃ groups.' },
+ { q: 'Does <b>3-methylpent-2-ene</b> show cis-trans isomerism?', o: ['Yes', 'No'], a: 0, e: 'C2 has CH₃ and H; C3 has CH₃ and C₂H₅.' },
+ { q: 'Does <b>1,1-dichloroethene</b> show cis-trans isomerism?', o: ['Yes', 'No'], a: 1, e: 'Both Cl atoms are on the same carbon.' },
+ { q: `Cis or trans?${alkeneSVG('H', 'Br', 'Br', 'H', 'alkene')}`, o: ['cis', 'trans'], a: 1, e: 'The Br atoms are on opposite sides: trans-1,2-dibromoethene.' },
+ { q: `Cis or trans?${alkeneSVG('Br', 'H', 'Br', 'H', 'alkene')}`, o: ['cis', 'trans'], a: 0, e: 'Both Br atoms are on the same side: cis-1,2-dibromoethene.' },
+ { q: `Cis or trans?${alkeneSVG('H₃C', 'H', 'H', 'CH₂CH₂CH₃', 'alkene')}`, o: ['cis', 'trans'], a: 1, e: 'The chain continues on opposite sides: trans-hex-2-ene.' },
+ { q: 'Is <b>2-chlorobutane</b> chiral?', o: ['Chiral', 'Not chiral'], a: 0, e: 'C2: H, Cl, CH₃, C₂H₅.' },
+ { q: 'Is <b>2-methylpropanoic acid</b> chiral?', o: ['Chiral', 'Not chiral'], a: 1, e: 'C2 carries two CH₃ groups.' },
+ { q: 'Is <b>3-methylpentanal</b> chiral?', o: ['Chiral', 'Not chiral'], a: 0, e: 'C3: H, CH₃, C₂H₅, CH₂CHO.' },
+ { q: 'Is <b>2-aminobutanoic acid</b> chiral?', o: ['Chiral', 'Not chiral'], a: 0, e: 'C2: H, NH₂, COOH, C₂H₅.' },
+ { q: 'Is <b>propan-2-ol</b> chiral?', o: ['Chiral', 'Not chiral'], a: 1, e: 'C2 carries two CH₃ groups.' },
+ { q: 'Is <b>glycine</b>, H₂NCH₂COOH, chiral?', o: ['Chiral', 'Not chiral'], a: 1, e: 'Its central carbon has two H atoms: the only common amino acid that isn’t chiral.' },
+ { q: 'Is <b>2-bromo-2-methylbutane</b> chiral?', o: ['Chiral', 'Not chiral'], a: 1, e: 'C2 carries two CH₃ groups.' },
+ { q: 'Is <b>3-methylhexane</b> chiral?', o: ['Chiral', 'Not chiral'], a: 0, e: 'C3: H, CH₃, C₂H₅, C₃H₇.' }
+];
+
+const POLY = [
+ { q: 'Ethane-1,2-diol + benzene-1,4-dicarboxylic acid make a…', o: ['polyester', 'polyamide', 'addition polymer', 'polypeptide'], a: 0, e: 'A diol + a diacid gives ester links.' },
+ { q: 'Hexane-1,6-diamine + hexanedioic acid make a…', o: ['polyester', 'polyamide', 'addition polymer', 'polysaccharide'], a: 1, e: 'Amine + acid gives amide links (nylon-6,6).' },
+ { q: 'Which small molecule is released when a polyester forms from a diol and a diacid?', o: ['H₂O', 'HCl', 'CO₂', 'NH₃'], a: 0, e: '–COOH + HO– → –COO– + H₂O.' },
+ { q: 'Which is the correct repeating unit from HOOC–CH₂–COOH + H₂N–CH₂–NH₂?', o: ['–[CO–CH₂–CO–NH–CH₂–NH]–', '–[CO–CH₂–CO–O–CH₂–O]–', '–[CH₂–CH₂]–', '–[COOH–CH₂–NH₂]–'], a: 0, e: 'One residue of each monomer, joined by amide links.' },
+ { q: 'The monomers of –[O–(CH₂)₄–O–CO–(CH₂)₄–CO]– are…', o: ['butane-1,4-diol + hexanedioic acid', 'butanol + hexanoic acid', 'butane-1,4-diamine + hexanedioic acid', 'hexane-1,6-diol + butanedioic acid'], a: 0, e: 'Cut each ester link; add OH to the C=O side and H to the O side.' },
+ { q: 'A single monomer, H₂N–CH(CH₃)–COOH, polymerises to give a…', o: ['polypeptide', 'polyester', 'polysaccharide', 'addition polymer'], a: 0, e: 'An amino acid has both ends needed for amide links.' },
+ { q: 'Which link joins monomers in a protein?', o: ['Amide (peptide) –CONH–', 'Ester –COO–', 'Glycosidic –O–', 'Phosphodiester'], a: 0, e: 'Peptide bonds are amide links.' },
+ { q: 'Why are nylon fibres strong?', o: ['Hydrogen bonds between N–H and C=O on adjacent chains', 'Covalent cross-links between every chain', 'Ionic bonds between chains', 'Delocalised electrons along the chain'], a: 0, e: 'Strong intermolecular hydrogen bonding.' },
+ { q: 'What do you need to make a polyester from one monomer?', o: ['A hydroxy-carboxylic acid', 'A diol', 'A dicarboxylic acid', 'An alkene'], a: 0, e: 'One monomer must carry both –OH and –COOH.' }
+];
+
+const IRSPEC = [
+ { name: 'Ethanol', peaks: [[3350, 160, .65], [2970, 40, .55], [1050, 30, .6], [1380, 25, .25]] },
+ { name: 'Ethanoic acid', peaks: [[3000, 320, .55], [1715, 25, .85], [1250, 30, .55], [2950, 30, .3]] },
+ { name: 'Propanone', peaks: [[1715, 25, .85], [2970, 30, .4], [1360, 25, .5], [1220, 25, .45]] },
+ { name: 'Ethyl ethanoate', peaks: [[1740, 25, .85], [1240, 35, .75], [2980, 30, .35], [1050, 25, .45]] },
+ { name: 'Hex-1-ene', peaks: [[2930, 40, .7], [3080, 15, .3], [1640, 20, .45], [910, 20, .5]] }
+];
+
+const SYNTH = [
+ { start: 'Ethene', target: 'Ethanoic acid', steps: [
+   { product: 'Ethanol', o: ['Steam, H₃PO₄ catalyst, heat', 'H₂, Ni catalyst, 150 °C', 'HBr, room temperature', 'NaBH₄'], a: 0, e: 'Acid-catalysed hydration.' },
+   { product: 'Ethanoic acid', o: ['Excess acidified K₂Cr₂O₇, reflux', 'Acidified K₂Cr₂O₇, distil immediately', 'LiAlH₄ in dry ether', 'Cl₂, UV light'], a: 0, e: 'Reflux to oxidise fully past the aldehyde.' } ] },
+ { start: 'Propene', target: 'Propanone', steps: [
+   { product: 'Propan-2-ol (major)', o: ['Steam, H₃PO₄ catalyst, heat', 'NaOH(aq), warm', 'Br₂ in the dark', 'H₂, Ni'], a: 0, e: 'Markovnikov hydration gives mainly the 2° alcohol.' },
+   { product: 'Propanone', o: ['Acidified K₂Cr₂O₇, reflux', 'NaBH₄', 'Conc. HNO₃ + conc. H₂SO₄', 'KCN in ethanol'], a: 0, e: 'A secondary alcohol oxidises to a ketone.' } ] },
+ { start: 'Ethane', target: 'Ethanol', steps: [
+   { product: 'Chloroethane', o: ['Cl₂, UV light', 'HCl, room temperature', 'NaCl(aq)', 'Cl₂ in the dark'], a: 0, e: 'Free-radical substitution needs UV light.' },
+   { product: 'Ethanol', o: ['NaOH(aq), warm', 'Conc. H₂SO₄, 170 °C', 'Acidified K₂Cr₂O₇', 'H₂, Ni'], a: 0, e: 'Nucleophilic substitution by OH⁻ (SN2 for a primary halogenoalkane).' } ] },
+ { start: '1-bromopropane', target: 'Propanal', steps: [
+   { product: 'Propan-1-ol', o: ['NaOH(aq), warm', 'NH₃ in ethanol', 'KCN in ethanol', 'Br₂ water'], a: 0, e: 'OH⁻ replaces Br.' },
+   { product: 'Propanal', o: ['Acidified K₂Cr₂O₇, heat, distil off as formed', 'Excess acidified K₂Cr₂O₇, reflux', 'NaBH₄', 'LiAlH₄'], a: 0, e: 'Distilling stops further oxidation to the acid.' } ] },
+ { start: 'Butanoic acid', target: 'Butyl butanoate', steps: [
+   { product: 'Butan-1-ol', o: ['LiAlH₄ in dry ether', 'NaBH₄ in water', 'Acidified K₂Cr₂O₇', 'Steam, H₃PO₄'], a: 0, e: 'Only LiAlH₄ reduces carboxylic acids.' },
+   { product: 'Butyl butanoate', o: ['Butanoic acid + conc. H₂SO₄, heat', 'NaOH(aq), warm', 'HBr', 'UV light'], a: 0, e: 'Esterification is a condensation reaction.' } ] },
+ { start: 'Benzene', target: 'Nitrobenzene', steps: [
+   { product: 'Nitrobenzene', o: ['Conc. HNO₃ + conc. H₂SO₄, 50 °C', 'Dilute HNO₃, room temperature', 'NO₂ gas, UV light', 'NaNO₃(aq)'], a: 0, e: 'Forms NO₂⁺ for electrophilic substitution.' } ] },
+ { start: '1-chloropropane', target: 'Butanenitrile', steps: [
+   { product: 'Butanenitrile', o: ['KCN in ethanol, reflux', 'HCN gas', 'NaOH(aq)', 'NH₃(aq)'], a: 0, e: 'CN⁻ substitutes Cl, adding one carbon to the chain (from your Topic 20 notes).' } ] }
+];
+
+/* ===================== reaction map ===================== */
+const MAPNODES = {
+ alkane: [100, 80, 'Alkane'], halo: [380, 80, 'Halogenoalkane'], amine: [650, 40, 'Amine'], nitrile: [650, 130, 'Nitrile'],
+ alkene: [100, 290, 'Alkene'], alc1: [380, 250, '1° alcohol'], ald: [630, 250, 'Aldehyde'], acid: [860, 250, 'Carboxylic acid'],
+ alc2: [380, 410, '2° alcohol'], ket: [630, 410, 'Ketone'], ester: [860, 410, 'Ester'], benz: [100, 500, 'Benzene'], nitro: [380, 500, 'Nitrobenzene']
+};
+const MAPEDGES = [
+ ['alkane', 'halo', 0, 'X₂ (Cl₂ or Br₂), UV light', 'Free-radical substitution', 'R3.3', 'Homolytic fission of X₂; initiation, propagation and termination steps.'],
+ ['alkene', 'alkane', 0, 'H₂, Ni catalyst, about 150 °C', 'Hydrogenation (reduction)', 'R3.2', 'Adds H₂ across the C=C.'],
+ ['alkene', 'halo', 0, 'HX or X₂, room temperature', 'Electrophilic addition', 'R3.4', 'Via a carbocation. Unsymmetrical alkenes follow Markovnikov’s rule.'],
+ ['alkene', 'alc1', 0, 'Steam, H₃PO₄ (or conc. H₂SO₄) catalyst, heat', 'Electrophilic addition (hydration)', 'R3.4', 'Ethene gives ethanol, a primary alcohol.'],
+ ['alkene', 'alc2', 0, 'Steam, H₃PO₄ catalyst, heat', 'Electrophilic addition (hydration)', 'R3.4', 'Unsymmetrical alkenes such as propene give mainly the 2° (or 3°) alcohol, via the more stable carbocation.'],
+ ['halo', 'alc1', 0, 'NaOH(aq), warm', 'Nucleophilic substitution', 'R3.4', 'SN2 for primary, SN1 for tertiary halogenoalkanes. Rate: RI > RBr > RCl.'],
+ ['halo', 'amine', 0, 'Excess NH₃ in ethanol, heat (sealed)', 'Nucleophilic substitution', 'Topic 20 notes', 'NH₃ is the nucleophile: R–X + NH₃ → R–NH₂ + HX.'],
+ ['halo', 'nitrile', 0, 'KCN in ethanol, reflux', 'Nucleophilic substitution', 'Topic 20 notes', 'CN⁻ is a strong nucleophile and adds one carbon to the chain.'],
+ ['alc1', 'ald', -30, 'Acidified K₂Cr₂O₇, heat, distil as formed', 'Oxidation', 'R3.2', 'Orange to green. Distil so the aldehyde escapes before it is oxidised further.'],
+ ['ald', 'alc1', -30, 'NaBH₄ (or LiAlH₄)', 'Reduction', 'R3.2', 'Aldehyde → primary alcohol.'],
+ ['ald', 'acid', 0, 'Excess acidified K₂Cr₂O₇, reflux', 'Oxidation', 'R3.2', 'Reflux keeps the aldehyde in the flask until it is fully oxidised.'],
+ ['acid', 'alc1', 70, 'LiAlH₄ in dry ether, then dilute acid', 'Reduction', 'R3.2', 'Goes via an aldehyde that cannot be isolated. NaBH₄ is too weak.'],
+ ['alc2', 'ket', -30, 'Acidified K₂Cr₂O₇, reflux', 'Oxidation', 'R3.2', 'Secondary alcohols oxidise only as far as ketones.'],
+ ['ket', 'alc2', -30, 'NaBH₄ (or LiAlH₄)', 'Reduction', 'R3.2', 'Ketone → secondary alcohol.'],
+ ['acid', 'ester', 0, 'Alcohol + conc. H₂SO₄, heat', 'Condensation (esterification)', 'S2.4 link', 'Water is eliminated. With a diol and a diacid this becomes a polyester.'],
+ ['benz', 'nitro', 0, 'Conc. HNO₃ + conc. H₂SO₄, about 50 °C', 'Electrophilic substitution', 'R3.4', 'The electrophile is NO₂⁺. The ring’s delocalisation is restored when H⁺ is lost.']
+];
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('cc_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('cc_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s).replace(/SN([12])/g, 'S<sub>N</sub>$1');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'map', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, map: renderMap, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Benzo says: revise a little every day. Your future self will thank you.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>Topic 20 statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">Topic 20</span>' : ''}
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Topic 20 checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The learning statements from your Topic 20 notes. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- notes ---------- */
+let curTopic = 'fg', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">In your Topic 20 notes</span>' : ''}</div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3200);
+  };
+  draw();
+}
+
+/* ---------- reaction map ---------- */
+function renderMap() {
+  const W = 960, H = 560, hw = 74, hh = 22;
+  const edgeEnd = (c, toward) => { const dx = toward[0] - c[0], dy = toward[1] - c[1]; const t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6)); return [c[0] + dx * t, c[1] + dy * t]; };
+  let edges = '', nodes = '';
+  MAPEDGES.forEach((e, i) => {
+    const a = MAPNODES[e[0]], b = MAPNODES[e[1]], off = e[2];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = mx - dy / len * off, cy = my + dx / len * off;
+    const s = edgeEnd(a, [cx, cy]), t = edgeEnd(b, [cx, cy]);
+    const bx = .25 * s[0] + .5 * cx + .25 * t[0], by = .25 * s[1] + .5 * cy + .25 * t[1];
+    edges += `<g class="edge" data-e="${i}" tabindex="0" role="button" aria-label="Reaction ${i + 1}"><path d="M${s[0]},${s[1]} Q${cx},${cy} ${t[0]},${t[1]}" marker-end="url(#mapah)"/><circle cx="${bx}" cy="${by}" r="13"/><text x="${bx}" y="${by + 1}">${i + 1}</text></g>`;
+  });
+  Object.entries(MAPNODES).forEach(([k, n]) => { nodes += `<g class="node" data-n="${k}" tabindex="0" role="button" aria-label="${n[2]}"><rect x="${n[0] - hw}" y="${n[1] - hh}" width="${hw * 2}" height="${hh * 2}"/><text x="${n[0]}" y="${n[1] + 1}">${n[2]}</text></g>`; });
+  $('#mapSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Organic reaction map">${edges}${nodes}</svg>`;
+  const info = $('#mapInfo');
+  const selEdge = i => {
+    const e = MAPEDGES[i];
+    $$('#mapSvg .edge').forEach(g => { const on = +g.dataset.e === i; g.classList.toggle('sel', on); $('path', g).setAttribute('marker-end', on ? 'url(#mapahsel)' : 'url(#mapah)'); });
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === e[0] || g.dataset.n === e[1]));
+    info.innerHTML = `<span class="badge">${e[5]}</span><h3 style="margin-top:8px">${i + 1}. ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]}</h3>
+      <p><b>Reagents and conditions</b><br>${e[3]}</p><p><b>Reaction type</b><br>${e[4]}</p><p>${e[6]}</p>`;
+  };
+  const selNode = k => {
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === k));
+    $$('#mapSvg .edge').forEach(g => { g.classList.remove('sel'); $('path', g).setAttribute('marker-end', 'url(#mapah)'); });
+    const out = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[0] === k), inn = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[1] === k);
+    const li = arr => arr.length ? '<ul>' + arr.map(([e, i]) => `<li><a href="#map" data-go="${i}">${i + 1}</a>: ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]} (${e[3]})</li>`).join('') + '</ul>' : '<p>None on this map.</p>';
+    info.innerHTML = `<h3>${MAPNODES[k][2]}</h3><p><b>Can be turned into</b></p>${li(out)}<p><b>Can be made from</b></p>${li(inn)}`;
+    $$('[data-go]', info).forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); selEdge(+a.dataset.go); }));
+  };
+  $$('#mapSvg .edge').forEach(g => { const f = () => selEdge(+g.dataset.e); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#mapSvg .node').forEach(g => { const f = () => selNode(g.dataset.n); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  info.innerHTML = `<h3>How to use the map</h3><p>Select a numbered circle to see the reagents, conditions and reaction type for that arrow.</p><p>Select a compound to list everything it can turn into and everything that makes it.</p><p>Challenge: cover this panel and say the conditions for each number aloud.</p>`;
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Superb work!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Group Therapy', desc: 'Memory match: pair each functional group with its class.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'sn', name: 'SN1 or SN2?', desc: 'Sort the clues into the right mechanism.', icon: ICON('<circle cx="14" cy="22" r="11" fill="#E5383B"/><circle cx="30" cy="22" r="11" fill="#2F6FED" opacity=".85"/>'), run: () => roundGame({ key: 'sn', title: 'SN1 or SN2?', intro: 'Is each statement true of SN1, SN2 or both?', items: SNSORT }) },
+ { id: 'split', name: 'Split Decision', desc: '60-second NMR splitting speedrun.', icon: ICON('<path d="M6,38 V24 M14,38 V10 M22,38 V10 M30,38 V24" stroke="#169C5B" stroke-width="4"/><path d="M4,40 H40" stroke="currentColor" stroke-width="2"/>'), run: () => roundGame({ key: 'split', title: 'Split Decision', intro: 'Choose the splitting of the highlighted protons. You have 60 seconds: go!', items: SPLIT, timed: 60 }) },
+ { id: 'stereo', name: 'Stereo Spotter', desc: 'Cis, trans or chiral? Spot the stereoisomers.', icon: ICON('<path d="M6,22 h12 M26,22 h12" stroke="currentColor" stroke-width="3"/><path d="M22,4 V40" stroke="#7B3FE4" stroke-width="3" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="5" fill="#E5383B"/><circle cx="32" cy="12" r="5" fill="#E5383B"/>'), run: () => roundGame({ key: 'stereo', title: 'Stereo Spotter', intro: 'Questions taken from the exercises in your Topic 20 notes.', items: STEREO }) },
+ { id: 'ir', name: 'IR Detective', desc: 'Read the spectrum, name the suspect.', icon: ICON('<path d="M2,10 H10 Q14,34 18,10 H24 L26,30 L28,10 H42" fill="none" stroke="#2F6FED" stroke-width="3"/>'), run: () => gameIR() },
+ { id: 'synth', name: 'Synthesis Escape Room', desc: 'Pick the right reagent at each step to escape.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() },
+ { id: 'poly', name: 'Polymer Builder', desc: 'Monomers, links and repeating units.', icon: ICON('<circle cx="8" cy="22" r="6" fill="#2F6FED"/><circle cx="22" cy="22" r="6" fill="#169C5B"/><circle cx="36" cy="22" r="6" fill="#2F6FED"/><path d="M14,22 h2 M28,22 h2" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'poly', title: 'Polymer Builder', intro: 'Condensation polymers from your Topic 20 notes.', items: POLY }) }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Nailed it!', 'Covalently correct!', 'You’re on fire (complete combustion)!', 'Bond, James Bond.', 'Stable as a tertiary carbocation!'];
+const groans = ['Not quite.', 'That one went off on a tangent.', 'Close, but no carbocation.', 'Heterolytic heartbreak.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  let items = shuffle(cfg.items), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Group Therapy</h3><p class="lead">Turn over two cards at a time. Match each structure to its class in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">⬡</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Functional groups are like friends: you just have to find their match.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">⬡</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function spectrumSVG(peaks) {
+  const x = w => 40 + (4000 - w) / 3500 * 560;
+  let pts = [];
+  for (let w = 4000; w >= 500; w -= 5) {
+    let T = 0.95;
+    peaks.forEach(([c, wd, d]) => { T -= d * Math.exp(-Math.pow((w - c) / wd, 2)); });
+    pts.push(`${x(w).toFixed(1)},${(20 + (1 - Math.max(T, .03)) * 180).toFixed(1)}`);
+  }
+  const ticks = [4000, 3500, 3000, 2500, 2000, 1500, 1000, 500].map(w => `<line class="axis" x1="${x(w)}" y1="208" x2="${x(w)}" y2="214"/><text x="${x(w)}" y="228" text-anchor="middle">${w}</text>`).join('');
+  return `<div class="spec"><svg viewBox="0 0 620 250" role="img" aria-label="Infrared spectrum"><line class="axis" x1="40" y1="208" x2="600" y2="208"/><line class="axis" x1="40" y1="14" x2="40" y2="208"/>
+    <text x="14" y="110" transform="rotate(-90 14 110)" text-anchor="middle">transmittance</text>${ticks}<text x="320" y="246" text-anchor="middle">wavenumber / cm⁻¹</text>
+    <polyline class="trace" points="${pts.join(' ')}"/></svg></div>`;
+}
+function gameIR() {
+  const items = shuffle(IRSPEC).map(s => {
+    const opts = shuffle([s.name].concat(shuffle(IRSPEC.filter(o => o !== s)).slice(0, 3).map(o => o.name)));
+    const hints = { 'Ethanol': 'Broad O–H near 3350 and C–O near 1050, but no C=O.', 'Ethanoic acid': 'A very broad O–H from 2500–3300 sitting under the C–H, plus C=O at 1715.', 'Propanone': 'Strong C=O at 1715 with no O–H anywhere.', 'Ethyl ethanoate': 'C=O at 1740 plus a strong C–O near 1240, with no O–H.', 'Hex-1-ene': 'C=C near 1640 and =C–H just above 3000; no O–H and no C=O.' };
+    return { q: spectrumSVG(s.peaks) + '<p style="font-size:1rem;margin-top:10px">Which compound produced this spectrum?</p>', o: opts, a: opts.indexOf(s.name), e: hints[s.name] };
+  });
+  roundGame({ key: 'ir', title: 'IR Detective', intro: 'Use the key absorptions: O–H, C=O, C=C, C–O. Your data booklet is your magnifying glass.', items });
+}
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.product : '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Synthesis Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Get from <b>${room.start}</b> to <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> choose the reagents and conditions to make <b>${st.product}</b>.</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right reagent opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That reagent wouldn’t give the product you need. Try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { if (/^\d+$/.test(it.o[0])) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+
+</script>
+</body>
+</html>
