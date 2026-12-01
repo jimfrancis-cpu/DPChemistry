@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Electron Exchange · HL Redox Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --hex:rgba(23,35,59,.06);
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2388a0c0' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 18s linear infinite;transform-origin:75px 75px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* study path */
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+/* syllabus grid */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+/* panels */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+/* notes */
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:22px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol line,.mol path.b,.mol polygon,.mol circle.ring{stroke:var(--ink);stroke-width:2.2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .arrow{stroke:var(--oxygen);stroke-width:2.4;fill:none}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .lp{fill:var(--ink)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.formula{font-size:clamp(1.5rem,4vw,2.3rem);font-family:var(--display);font-weight:600;letter-spacing:.02em;margin:8px 0 18px}
+.formula mark{background:var(--sulfur);color:#17233B;border-radius:6px;padding:0 4px}
+.spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.spec svg{min-width:520px;width:100%;display:block}
+.spec text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.spec .trace{stroke:var(--nitrogen);stroke-width:2;fill:none}
+.spec .axis{stroke:var(--muted);stroke-width:1}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+/* test */
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+/* exam */
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:760px;width:100%;display:block}
+.mapsvg .node rect{fill:var(--paper2);stroke:var(--ink);stroke-width:2;rx:12}
+.mapsvg .node text{fill:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapsvg .node{cursor:pointer}
+.mapsvg .node:hover rect,.mapsvg .node.sel rect{fill:var(--sulfur);}
+.mapsvg .node.sel text,.mapsvg .node:hover text{fill:#17233B}
+.mapsvg .edge path{stroke:var(--muted);stroke-width:2.2;fill:none}
+.mapsvg .edge.sel path{stroke:var(--oxygen);stroke-width:3.5}
+.mapsvg .edge circle{fill:var(--paper);stroke:var(--ink);stroke-width:2;cursor:pointer}
+.mapsvg .edge.sel circle,.mapsvg .edge:hover circle{fill:var(--oxygen);stroke:var(--oxygen)}
+.mapsvg .edge text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--body)}
+.mapsvg .edge.sel text,.mapsvg .edge:hover text{fill:#fff}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="mapah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+  <marker id="mapahsel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Electron Exchange home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23,7 L12,22 H19.5 L16.5,33 L28,17 H20.5 Z" fill="#F2B705" stroke="#E5383B" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      Electron Exchange
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#map">Reaction map</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>HL Redox, one electron at a time.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#E5383B" stroke-width="4" stroke-linejoin="round"/></svg>
+      </h1>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025), Reactivity 3.2 additional higher level: the standard hydrogen electrode, E⦵ data, E⦵<sub>cell</sub> and spontaneity, ΔG⦵ = −nFE⦵, electrolysis of aqueous solutions and electroplating. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Sparky, a cartoon electron">
+        <g class="ring"><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#2F6FED" stroke-width="4"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#E5383B" stroke-width="4" transform="rotate(60 75 75)"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#169C5B" stroke-width="4" transform="rotate(120 75 75)"/><circle cx="143" cy="75" r="6" fill="#17233B"/></g>
+        <circle cx="75" cy="75" r="36" fill="#FFD34D" stroke="#17233B" stroke-width="5"/>
+        <circle cx="62" cy="68" r="5" fill="#17233B"/><path d="M82,68 q6,-6 12,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M60,84 q15,14 30,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="75" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#17233B" font-family="Bricolage Grotesque, sans-serif">e⁻</text>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. HL marks additional higher level content; everything else is shared SL and HL content that HL students still need.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-map">
+  <h2>Reaction map</h2>
+  <p class="lead">Every electrolysis you need, on one page. Electrolytes sit in the middle, cathode products on the left and anode products on the right. Select a numbered circle for the half-equation and the reason it wins, or a box to see everything connected to it.</p>
+  <div class="mapwrap">
+    <div class="mapsvg" id="mapSvg"></div>
+    <div class="panel mapinfo" id="mapInfo"></div>
+  </div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Twenty-four multiple-choice questions in the style of Paper 1A. No calculator, data booklet allowed. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Electron Exchange is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025), built from the HL Redox notes. It is not produced or endorsed by the IBO. E⦵ values are typical data-booklet values; always check against your own data booklet.</div>
+</footer>
+<script>
+
+/* ===================== helpers for drawings ===================== */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mixOpts = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
+const R = (x, y, w, h, style) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="${style}"/>`;
+const ZN = 'fill:#9AA5B5;stroke:var(--ink);stroke-width:2', CU = 'fill:#C77B4A;stroke:var(--ink);stroke-width:2', GR = 'fill:#3A3F47;stroke:var(--ink);stroke-width:2', AG = 'fill:#D9DEE6;stroke:var(--ink);stroke-width:2', PT = 'fill:#B8BEC8;stroke:var(--ink);stroke-width:2';
+const BLUE = 'fill:#2F6FED;opacity:.22', CLEAR = 'fill:#88A0C0;opacity:.14', GREENISH = 'fill:#169C5B;opacity:.12';
+
+/* Zn | Cu voltaic cell, revealed in steps (0 = bare, 4 = everything) */
+function voltaicSVG(step) {
+  let b = `<path class="b" d="M50,120 V270 H230 V120 M370,120 V270 H550 V120"/>` +
+    R(52, 150, 176, 118, CLEAR) + R(372, 150, 176, 118, BLUE) +
+    `<path d="M190,250 V100 H410 V250" style="fill:none;stroke:var(--sulfur);stroke-width:16;opacity:.6"/>` +
+    R(110, 80, 22, 160, ZN) + R(468, 80, 22, 160, CU) +
+    `<path class="b" d="M121,80 V40 H280 M320,40 H479 V80"/><circle cx="300" cy="40" r="20" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.2"/>` + T(300, 47, 'V', 'small', 'middle') +
+    T(300, 132, 'salt bridge, KNO₃(aq)', 'tiny', 'middle') + T(60, 260, 'Zn²⁺(aq)', 'tiny') + T(420, 260, 'Cu²⁺(aq)', 'tiny') +
+    T(140, 292, 'Zn: anode (−)', 'small', 'middle') + T(140, 312, 'oxidation', 'tiny', 'middle') + T(460, 292, 'Cu: cathode (+)', 'small', 'middle') + T(460, 312, 'reduction', 'tiny', 'middle');
+  if (step >= 1) b += T(140, 332, 'Zn → Zn²⁺ + 2e⁻', 'tiny red', 'middle');
+  if (step >= 2) b += ARR('M150,24 H268') + ARR('M334,24 H452') + T(205, 18, 'e⁻', 'small red', 'middle') + T(395, 18, 'e⁻', 'small red', 'middle');
+  if (step >= 3) b += T(460, 332, 'Cu²⁺ + 2e⁻ → Cu', 'tiny red', 'middle');
+  if (step >= 4) b += T(250, 175, '← NO₃⁻', 'tiny', 'middle') + T(350, 175, 'K⁺ →', 'tiny', 'middle');
+  return SV(600, 342, b, 'Zinc and copper voltaic cell');
+}
+
+/* one-beaker electrolysis cell. o = {L:{el,style,name,prod,gas,deposit,dissolve}, R:{...}, sol, solLabel, e, ions} */
+function electroSVG(o) {
+  const side = (s, x) => {
+    let g = R(x - 11, 70, 22, 170, s.style);
+    if (s.deposit) g += R(x - 17, 150, 34, 92, CU.replace('#C77B4A', s.deposit));
+    if (s.dissolve) g += `<path d="M${x - 11},170 q-8,20 0,40" style="fill:none;stroke:var(--oxygen);stroke-width:2;stroke-dasharray:4 3"/>`;
+    if (s.gas) [[-20, 205], [-24, 175], [-18, 145], [22, 195], [20, 160], [-22, 120]].forEach(([dx, y]) => g += `<circle cx="${x + dx}" cy="${y}" r="4" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`);
+    g += T(x, 300, s.name, 'small', 'middle') + T(x, 318, s.prod, 'tiny', 'middle');
+    return g;
+  };
+  let b = `<path class="b" d="M120,110 V270 H480 V110"/>` + R(122, 140, 356, 128, o.sol || CLEAR) +
+    `<path class="b" d="M201,70 V36 H290 M315,36 H399 V70"/>` +
+    `<line x1="290" y1="26" x2="290" y2="46" style="stroke:var(--ink);stroke-width:6"/><line x1="315" y1="16" x2="315" y2="56" style="stroke:var(--ink);stroke-width:2.2"/>` +
+    T(278, 18, '−', 'small', 'middle') + T(328, 14, '+', 'small', 'middle') + side(o.L, 201) + side(o.R, 399) + T(300, 258, o.solLabel, 'tiny', 'middle');
+  if (o.e) b += ARR('M278,22 H218') + ARR('M388,22 H330') + T(248, 14, 'e⁻', 'tiny red', 'middle') + T(360, 14, 'e⁻', 'tiny red', 'middle');
+  (o.ions || []).forEach(i => b += T(i[1], i[2], i[0], 'tiny red', 'middle'));
+  return SV(600, 330, b, o.label || 'Electrolysis cell');
+}
+
+/* "who reacts?" showdown between two candidate half-equations */
+function compSVG(title, A, B, win, foot) {
+  const box = (c, i) => { const x = 25 + i * 280, w = i === win; return `<rect x="${x}" y="48" width="230" height="112" rx="12" style="fill:${w ? 'var(--okbg)' : 'var(--paper)'};stroke:${w ? 'var(--ok)' : 'var(--line)'};stroke-width:${w ? 3 : 2}"/>` +
+    T(x + 115, 74, c[0], 'tiny', 'middle') + T(x + 115, 100, c[1], 'small', 'middle') + T(x + 115, 124, c[2], 'tiny', 'middle') + T(x + 115, 148, w ? '✓ this one reacts' : '✗ stays put', w ? 'small green' : 'tiny', 'middle'); };
+  return SV(560, 200, T(280, 28, title, 'small', 'middle') + box(A, 0) + box(B, 1) + T(280, 186, foot, 'tiny', 'middle'), title);
+}
+
+/* vertical E⦵ number line. pts = [[label, E, colourClass]] */
+function eLineSVG(pts, lo, hi, gap) {
+  const y = e => 270 - (e - lo) / (hi - lo) * 240;
+  let b = L(200, y(hi), 200, y(lo)) + T(200, 18, 'E⦵ / V', 'tiny', 'middle');
+  for (let e = Math.ceil(lo * 2) / 2; e <= hi + 1e-9; e += 0.5) b += L(194, y(e), 206, y(e)) + T(186, y(e) + 5, (e > 0 ? '+' : '') + e.toFixed(1), 'tiny', 'end');
+  pts.forEach(p => b += `<circle cx="200" cy="${y(p[1])}" r="7" class="${p[2] || 'blue'}"/>` + T(218, y(p[1]) + 5, p[0], 'small'));
+  if (gap) b += `<path d="M150,${y(gap[0]) - 4} V${y(gap[1]) + 10}" style="stroke:var(--chlorine);stroke-width:3;fill:none" marker-end="url(#ah)"/>` + T(140, (y(gap[0]) + y(gap[1])) / 2 + 5, gap[2], 'tiny green', 'end');
+  return SV(560, 290, b, 'Electrode potential number line');
+}
+
+/* the electrochemical series, ordered as in the IB data booklet: most negative at the top */
+const SERIES = [
+  ['F₂(g) + 2e⁻ ⇌ 2F⁻(aq)', '+2.87'], ['MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O', '+1.51'], ['Cl₂(g) + 2e⁻ ⇌ 2Cl⁻(aq)', '+1.36'], ['½O₂(g) + 2H⁺ + 2e⁻ ⇌ H₂O(l)', '+1.23'],
+  ['Br₂(l) + 2e⁻ ⇌ 2Br⁻(aq)', '+1.09'], ['Ag⁺(aq) + e⁻ ⇌ Ag(s)', '+0.80'], ['Fe³⁺(aq) + e⁻ ⇌ Fe²⁺(aq)', '+0.77'], ['I₂(s) + 2e⁻ ⇌ 2I⁻(aq)', '+0.54'],
+  ['Cu²⁺(aq) + 2e⁻ ⇌ Cu(s)', '+0.34'], ['2H⁺(aq) + 2e⁻ ⇌ H₂(g)', '0.00'], ['Pb²⁺(aq) + 2e⁻ ⇌ Pb(s)', '−0.13'], ['Ni²⁺(aq) + 2e⁻ ⇌ Ni(s)', '−0.26'],
+  ['Fe²⁺(aq) + 2e⁻ ⇌ Fe(s)', '−0.45'], ['Zn²⁺(aq) + 2e⁻ ⇌ Zn(s)', '−0.76'], ['2H₂O(l) + 2e⁻ ⇌ H₂(g) + 2OH⁻(aq)', '−0.83'], ['Al³⁺(aq) + 3e⁻ ⇌ Al(s)', '−1.66'],
+  ['Mg²⁺(aq) + 2e⁻ ⇌ Mg(s)', '−2.37'], ['Na⁺(aq) + e⁻ ⇌ Na(s)', '−2.71'], ['K⁺(aq) + e⁻ ⇌ K(s)', '−2.93'], ['Li⁺(aq) + e⁻ ⇌ Li(s)', '−3.04']];
+const seriesSVG = (() => {
+  const h = SERIES.length * 22 + 60;
+  let b = T(90, 24, 'oxidised form + e⁻ ⇌ reduced form', 'tiny') + T(470, 24, 'E⦵ / V', 'tiny', 'middle');
+  SERIES.slice().reverse().forEach((s, i) => {
+    const y = 48 + i * 22, she = s[1] === '0.00', water = s[1] === '−0.83';
+    if (she || water) b += `<rect x="80" y="${y - 15}" width="420" height="20" rx="5" style="fill:${she ? 'var(--sulfur)' : 'var(--nitrogen)'};opacity:.18"/>`;
+    b += T(90, y, s[0], 'tiny') + T(470, y, s[1], 'tiny', 'middle');
+  });
+  b += `<path d="M40,40 V${h - 30}" style="stroke:var(--oxygen);stroke-width:3;fill:none" marker-end="url(#ah)"/>` + `<text x="26" y="${h / 2}" class="tiny" text-anchor="middle" transform="rotate(-90 26 ${h / 2})">stronger oxidising agents (left side)</text>` +
+    `<path d="M548,${h - 30} V40" style="stroke:var(--oxygen);stroke-width:3;fill:none" marker-end="url(#ah)"/>` + `<text x="572" y="${h / 2}" class="tiny" text-anchor="middle" transform="rotate(90 572 ${h / 2})">stronger reducing agents (right side)</text>`;
+  return SV(600, h, b, 'Electrochemical series');
+})();
+
+const sheSVG = SV(600, 300,
+  `<path class="b" d="M180,120 V270 H420 V120"/>` + R(182, 150, 236, 118, CLEAR) +
+  `<path class="b" d="M270,40 V200 M330,40 V200"/>` + `<path class="b" d="M270,200 Q270,212 280,212 M330,200 Q330,212 320,212"/>` +
+  `<path class="b" d="M330,70 H400"/>` + ARR('M470,70 H408') + T(478, 64, 'H₂(g) in at', 'tiny') + T(478, 82, '100 kPa', 'tiny') +
+  `<path class="b" d="M300,20 V140"/>` + R(286, 140, 28, 46, 'fill:#2B2F36;stroke:var(--ink);stroke-width:2') +
+  [[290, 230], [304, 220], [312, 240], [296, 250]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`).join('') +
+  T(172, 150, 'platinum', 'tiny', 'end') + T(172, 168, 'electrode', 'tiny', 'end') + T(172, 186, '(Pt black)', 'tiny', 'end') + L(176, 164, 282, 164) +
+  T(200, 290, '1.00 mol dm⁻³ H⁺(aq), e.g. HCl(aq), at 298 K', 'tiny') + T(300, 14, 'to the other half-cell', 'tiny', 'middle') + T(520, 230, 'E⦵ = 0.00 V', 'small', 'middle') +
+  T(520, 252, '(by definition)', 'tiny', 'middle'), 'Standard hydrogen electrode');
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  cell: { title: 'Inside a voltaic cell: Zn | Zn²⁺ || Cu²⁺ | Cu', frames: [
+    { svg: voltaicSVG(0), cap: 'Two half-cells: zinc in Zn²⁺(aq) and copper in Cu²⁺(aq), joined by a wire through a voltmeter and by a salt bridge. Nothing happens until the circuit is complete.' },
+    { svg: voltaicSVG(1), cap: 'Zinc has the less positive E⦵ (−0.76 V), so it is the better reducing agent. Zinc atoms are oxidised and lose electrons: <b>Zn(s) → Zn²⁺(aq) + 2e⁻</b>. This electrode is the anode, and it is negative because electrons pile up there.' },
+    { svg: voltaicSVG(2), cap: 'Electrons flow through the external wire from the anode (Zn) to the cathode (Cu). Only electrons travel through the wire. Ions never do.' },
+    { svg: voltaicSVG(3), cap: 'At the copper cathode, Cu²⁺ ions (E⦵ = +0.34 V, the more positive value) gain electrons and are reduced: <b>Cu²⁺(aq) + 2e⁻ → Cu(s)</b>. Copper is deposited and the blue colour slowly fades.' },
+    { svg: voltaicSVG(4), cap: 'The salt bridge keeps both solutions electrically neutral. Anions (NO₃⁻) drift towards the anode, where Zn²⁺ is building up; cations (K⁺) drift towards the cathode, where Cu²⁺ is being used up. E⦵<sub>cell</sub> = +0.34 − (−0.76) = <b>+1.10 V</b>.' }
+  ] },
+  ecell: { title: 'Calculating E⦵cell: Zn²⁺/Zn with Cu²⁺/Cu', frames: [
+    { svg: eLineSVG([['Zn²⁺/Zn  −0.76 V', -0.76], ['Cu²⁺/Cu  +0.34 V', 0.34]], -1, 1), cap: 'Step 1: find both half-equations in the data booklet and place their E⦵ values on a number line. Do not change any signs.' },
+    { svg: eLineSVG([['Zn²⁺/Zn  −0.76 V: oxidised', -0.76, 'red'], ['Cu²⁺/Cu  +0.34 V: reduced', 0.34, 'green']], -1, 1), cap: 'Step 2: the more positive E⦵ is reduced (it runs left to right as written). The less positive one is oxidised (it runs right to left). So Cu²⁺ is reduced and Zn is oxidised.' },
+    { svg: eLineSVG([['Cu²⁺/Cu  +0.34 V (cathode)', 0.34, 'green'], ['Zn²⁺/Zn  −0.76 V (anode)', -0.76, 'red']], -1, 1, [-0.76, 0.34, '1.10 V']), cap: 'Step 3: E⦵<sub>cell</sub> = E⦵(reduction) − E⦵(oxidation) = +0.34 − (−0.76) = <b>+1.10 V</b>. It is positive, so Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s) is spontaneous. On the number line, E⦵<sub>cell</sub> is simply the gap between the two points.' }
+  ] },
+  brine: { title: 'Electrolysis of concentrated NaCl(aq) (brine)', frames: [
+    { svg: electroSVG({ L: { style: GR, name: 'cathode (−)', prod: '?' }, R: { style: GR, name: 'anode (+)', prod: '?' }, solLabel: 'Na⁺(aq), Cl⁻(aq), H₂O(l)', ions: [['Na⁺ →', 250, 200], ['← Cl⁻', 350, 200]] }), cap: 'List what is present: Na⁺, Cl⁻ and lots of H₂O. (H⁺ and OH⁻ from water are at tiny concentrations, so your notes ignore them.) Cations drift to the negative cathode, anions to the positive anode, and water is everywhere.' },
+    { svg: compSVG('At the cathode: who is reduced?', ['Na⁺ + e⁻ → Na', '−2.71 V', 'very negative'], ['2H₂O + 2e⁻ → H₂ + 2OH⁻', '−0.83 V', 'less negative'], 1, 'The less negative (more positive) E⦵ is reduced, so water wins.'), cap: 'Cathode: compare Na⁺ (−2.71 V) with H₂O (−0.83 V). Water has the less negative E⦵, so it is the stronger oxidising agent and is reduced. Hydrogen gas bubbles off; sodium is never formed from an aqueous solution.' },
+    { svg: compSVG('At the anode: who is oxidised?', ['2Cl⁻ → Cl₂ + 2e⁻', '+1.36 V', 'but very concentrated'], ['H₂O → ½O₂ + 2H⁺ + 2e⁻', '+1.23 V', 'slightly easier on paper'], 0, 'Concentration tips the balance: high [Cl⁻] means Cl₂ is produced.'), cap: 'Anode: on E⦵ alone, water (+1.23 V) should be oxidised before Cl⁻ (+1.36 V). The values are close, so concentration decides. In <b>concentrated</b> brine, chloride ions are oxidised and chlorine gas forms. In <b>dilute</b> NaCl(aq), water is oxidised and oxygen forms instead.' },
+    { svg: electroSVG({ L: { style: GR, name: 'cathode (−)', prod: 'H₂(g)', gas: 1 }, R: { style: GR, name: 'anode (+)', prod: 'Cl₂(g)', gas: 1 }, sol: GREENISH, solLabel: 'Na⁺(aq) + OH⁻(aq) left behind', e: 1 }), cap: 'Products: H₂ at the cathode, Cl₂ at the anode and NaOH(aq) left in solution. Overall: 2H₂O + 2Cl⁻ → H₂ + Cl₂ + 2OH⁻. The chlor-alkali industry sells all three products.' }
+  ] },
+  plating: { title: 'Electroplating a key with copper', frames: [
+    { svg: electroSVG({ L: { style: ZN, name: 'key = cathode (−)', prod: 'object to be plated' }, R: { style: CU, name: 'copper = anode (+)', prod: 'plating metal' }, sol: BLUE, solLabel: 'CuSO₄(aq) electrolyte', label: 'Electroplating set-up' }), cap: 'Set-up: the object to be plated is the cathode (negative). The anode is made of the plating metal, copper. The electrolyte contains ions of the plating metal, Cu²⁺(aq).' },
+    { svg: electroSVG({ L: { style: ZN, name: 'key = cathode (−)', prod: '' }, R: { style: CU, name: 'copper anode (+)', prod: 'Cu → Cu²⁺ + 2e⁻', dissolve: 1 }, sol: BLUE, solLabel: 'CuSO₄(aq)', e: 1, label: 'Anode dissolves' }), cap: 'Anode: copper atoms are oxidised and dissolve: <b>Cu(s) → Cu²⁺(aq) + 2e⁻</b>. Copper (E⦵ = +0.34 V) is oxidised far more easily than water (+1.23 V) or sulfate ions, so the anode itself is the reducing agent.' },
+    { svg: electroSVG({ L: { style: ZN, name: 'key = cathode (−)', prod: '' }, R: { style: CU, name: 'copper anode (+)', prod: '' }, sol: BLUE, solLabel: 'CuSO₄(aq)', e: 1, ions: [['← Cu²⁺', 300, 190], ['← Cu²⁺', 300, 220]], label: 'Ions migrate' }), cap: 'The Cu²⁺ ions migrate towards the negative cathode. For every Cu²⁺ ion made at the anode, one is removed at the cathode.' },
+    { svg: electroSVG({ L: { style: ZN, name: 'key = cathode (−)', prod: 'Cu²⁺ + 2e⁻ → Cu', deposit: '#C77B4A' }, R: { style: CU, name: 'copper anode (+)', prod: 'gets thinner', dissolve: 1 }, sol: BLUE, solLabel: 'colour stays blue: [Cu²⁺] constant', e: 1, label: 'Copper plated' }), cap: 'Cathode: <b>Cu²⁺(aq) + 2e⁻ → Cu(s)</b>, a thin even coat of copper on the key. The anode loses the same mass the cathode gains, and the blue colour does not fade because [Cu²⁺] stays constant.' }
+  ] }
+};
+
+/* ===================== visuals ===================== */
+const cellRules = `<div class="tablewrap"><table><tr><th></th><th>Voltaic (galvanic) cell</th><th>Electrolytic cell</th></tr>
+<tr><td>Energy change</td><td>Chemical → electrical</td><td>Electrical → chemical</td></tr>
+<tr><td>Spontaneous?</td><td>Yes: E⦵<sub>cell</sub> &gt; 0, ΔG⦵ &lt; 0</td><td>No: forced by a power supply</td></tr>
+<tr><td>Anode</td><td>Oxidation, <b>negative</b></td><td>Oxidation, <b>positive</b></td></tr>
+<tr><td>Cathode</td><td>Reduction, <b>positive</b></td><td>Reduction, <b>negative</b></td></tr>
+<tr><td>Electrons flow</td><td>Anode → cathode through the wire</td><td>Anode → cathode, pushed by the supply</td></tr></table></div>`;
+
+const signTable = `<div class="tablewrap"><table><tr><th>E⦵<sub>cell</sub></th><th>ΔG⦵ = −nFE⦵</th><th>Forward reaction</th><th>K (HL link to R2.3)</th></tr>
+<tr><td>Positive</td><td>Negative</td><td>Spontaneous (a voltaic cell)</td><td>&gt; 1, products favoured</td></tr>
+<tr><td>Zero</td><td>Zero</td><td>At equilibrium (a “flat” battery)</td><td>= 1</td></tr>
+<tr><td>Negative</td><td>Positive</td><td>Non-spontaneous; needs electrolysis</td><td>&lt; 1, reactants favoured</td></tr></table></div>`;
+
+const flowHTML = `<div class="figure"><b>Electrolysis of an aqueous solution in four moves</b><ol style="margin:.5em 0 0;padding-left:1.3em">
+<li>List every species present: the cation, the anion <b>and H₂O</b>.</li>
+<li><b>Cathode (−)</b>: write the reduction half-equations for the cation and for water (2H₂O + 2e⁻ → H₂ + 2OH⁻, −0.83 V). The more positive (less negative) E⦵ is reduced.</li>
+<li><b>Anode (+)</b>: write the oxidation options for the anion and for water (½O₂ + 2H⁺ + 2e⁻ ⇌ H₂O, +1.23 V). The species with the <b>less positive</b> E⦵ is oxidised, because it is the better reducing agent.</li>
+<li>Check the two tie-breakers: a <b>concentrated halide</b> gives the halogen at the anode, and an <b>active anode</b> (e.g. copper) is oxidised itself.</li></ol></div>`;
+
+const aqTable = `<div class="tablewrap"><table><tr><th>Electrolyte</th><th>Electrodes</th><th>Cathode (−)</th><th>Anode (+)</th><th>Left in solution</th></tr>
+<tr><td>Molten NaCl (SL)</td><td>Inert</td><td>Na(l)</td><td>Cl₂(g)</td><td>—</td></tr>
+<tr><td>Concentrated NaCl(aq)</td><td>Inert</td><td>H₂(g)</td><td>Cl₂(g)</td><td>NaOH(aq)</td></tr>
+<tr><td>Dilute NaCl(aq)</td><td>Inert</td><td>H₂(g)</td><td>O₂(g)</td><td>NaCl(aq), more concentrated</td></tr>
+<tr><td>Water with dilute H₂SO₄ or NaOH</td><td>Inert</td><td>H₂(g)</td><td>O₂(g)</td><td>Same ions; water used up</td></tr>
+<tr><td>Concentrated CuCl₂(aq)</td><td>Inert</td><td>Cu(s)</td><td>Cl₂(g)</td><td>Fades as Cu²⁺ is used</td></tr>
+<tr><td>CuSO₄(aq)</td><td>Graphite or Pt</td><td>Cu(s)</td><td>O₂(g)</td><td>H₂SO₄(aq); blue fades</td></tr>
+<tr><td>CuSO₄(aq)</td><td>Copper</td><td>Cu(s)</td><td>Cu dissolves to Cu²⁺</td><td>Unchanged; stays blue</td></tr></table></div>`;
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'vc', code: 'R3.2', level: 'SL+HL', color: 'var(--carbon)', title: 'Voltaic cells recap', blurb: 'Anode, cathode, electron flow, salt bridge and half-equations.',
+  quick: `<ul>
+<li><b>Redox</b> is electron transfer. <b>Oxidation</b> is loss of electrons (oxidation state goes up); <b>reduction</b> is gain of electrons (oxidation state goes down).</li>
+<li>The <b>oxidising agent</b> is the species that is reduced. The <b>reducing agent</b> is the species that is oxidised.</li>
+<li>A <b>voltaic (galvanic) cell</b> turns the energy of a spontaneous redox reaction into electrical energy by separating the two half-reactions into two half-cells.</li>
+<li><b>Anode</b> = oxidation, the <b>negative</b> electrode in a voltaic cell. <b>Cathode</b> = reduction, the <b>positive</b> electrode.</li>
+<li><b>Electrons</b> flow through the external wire from anode to cathode. <b>Ions</b> flow through the salt bridge: anions towards the anode, cations towards the cathode.</li>
+<li>The <b>salt bridge</b> (e.g. filter paper soaked in KNO₃(aq)) completes the circuit and keeps each half-cell electrically neutral. Without it the current stops almost immediately.</li>
+<li>Cell notation: anode on the left, cathode on the right: Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s).</li>
+<li>The task in your notes: in each cell, the half-cell containing the species <b>higher up</b> the electrochemical series (more positive E⦵) is where reduction happens.</li></ul>`,
+  visual: `<div data-mech="cell"></div>${cellRules}`,
+  simple: `Picture two people who both want electrons, but one wants them far more. Copper ions are greedy; zinc atoms are happy to give theirs away. Put them in the same beaker and the electrons jump straight across, wasting the energy as heat. Put them in separate rooms joined by a wire, and the electrons have to walk through the wire to get there. That walk is your electric current. The salt bridge is the corridor that lets ions shuffle about so neither room builds up a charge.`,
+  hooks: ['<b>OIL RIG</b>: Oxidation Is Loss, Reduction Is Gain (of electrons).', '<b>An Ox, Red Cat</b>: ANode = OXidation, REDuction = CAThode. True in every type of cell.', '<b>PANIC</b>: Positive Anode, Negative Is Cathode. That is for <i>electrolysis</i> only; a voltaic cell is the opposite.', 'Electrons go <b>A to C</b> through the wire, alphabetical order.'],
+  traps: ['Electrons never travel through the salt bridge or the solution. Only ions move there.', 'The sign of the anode differs: negative in a voltaic cell, positive in an electrolytic cell. Oxidation is at the anode in both.', 'The oxidising agent is <b>reduced</b>. Students mix this up under time pressure.', 'A salt bridge must contain ions that do not react with either half-cell. KCl would precipitate AgCl in a silver half-cell, so KNO₃ is used.'],
+  practice: [['In a Ni | Ni²⁺ || Ag⁺ | Ag cell, which electrode is the anode?', 'Nickel. Ni²⁺/Ni (−0.26 V) has the less positive E⦵, so nickel is oxidised. The anode is where oxidation happens.'], ['Write the half-equations for that cell.', 'Anode: Ni(s) → Ni²⁺(aq) + 2e⁻. Cathode: Ag⁺(aq) + e⁻ → Ag(s).'], ['Which way do K⁺ ions in a KNO₃ salt bridge move in that cell?', 'Towards the silver (cathode) half-cell, replacing the positive charge lost as Ag⁺ is reduced.']],
+  summary: 'Oxidation at the anode, reduction at the cathode. In a voltaic cell the anode is negative, electrons flow anode to cathode through the wire and ions flow through the salt bridge.' },
+
+{ id: 'she', code: 'R3.2', level: 'HL', t20: true, color: 'var(--hl)', title: 'The standard hydrogen electrode', blurb: 'The zero point every E⦵ is measured against.',
+  quick: `<ul>
+<li>You cannot measure the potential of a single half-cell. You can only measure a <b>difference</b> between two half-cells, so one half-cell is chosen as the reference.</li>
+<li>The reference is the <b>standard hydrogen electrode (SHE)</b>, given E⦵ = <b>0.00 V</b> at all temperatures by definition.</li>
+<li>Set-up: hydrogen gas at <b>100 kPa</b> bubbled over a <b>platinum</b> electrode (coated in platinum black) dipping into <b>1.00 mol dm⁻³ H⁺(aq)</b>, usually HCl(aq). Values are quoted at <b>298 K</b>.</li>
+<li>Reduction half-equation: <b>2H⁺(aq) + 2e⁻ → H₂(g)</b>. Oxidation half-equation: <b>H₂(g) → 2H⁺(aq) + 2e⁻</b>.</li>
+<li><b>Why platinum?</b> It is inert, conducts electricity, and provides a surface where H₂ and H⁺ can reach equilibrium. The platinum black coating gives a large surface area.</li>
+<li>To measure E⦵ for another half-cell, connect it to the SHE with a salt bridge and a high-resistance voltmeter, under standard conditions. The reading, with its sign, is that half-cell’s E⦵.</li></ul>`,
+  visual: `<div class="figure">${sheSVG}<figcaption>The standard hydrogen electrode. Learn the four conditions: Pt electrode, H₂ at 100 kPa, 1.00 mol dm⁻³ H⁺, 298 K.</figcaption></div>
+<div class="figure"><b>Using the SHE to measure E⦵ for Zn²⁺/Zn</b><br>Connect a zinc half-cell (1.00 mol dm⁻³ Zn²⁺) to the SHE. The voltmeter reads 0.76 V and electrons flow <i>from</i> the zinc <i>to</i> the SHE, so zinc is the negative electrode: E⦵(Zn²⁺/Zn) = <b>−0.76 V</b>. With copper, electrons flow <i>from</i> the SHE, so E⦵(Cu²⁺/Cu) = <b>+0.34 V</b>.</div>`,
+  simple: `Sea level is the zero we measure every mountain height against. The SHE is the sea level of electrochemistry. Nobody thinks sea level is special in itself; we just all agreed to measure from it. A half-cell with a positive E⦵ is a mountain above the SHE (better at grabbing electrons). A negative E⦵ is a valley below it (better at giving them away).`,
+  hooks: ['The SHE is the humblest electrode: <b>she</b> always says she’s worth exactly zero.', 'Conditions: <b>“1, 100, 298, Pt”</b>: 1 mol dm⁻³, 100 kPa, 298 K, platinum.', 'Platinum is the bouncer at the party: present, essential, never joins in.'],
+  traps: ['The gas pressure is 100 kPa (1 bar), not 101.3 kPa, in the current IB data booklet.', 'The electrode is platinum, not hydrogen. You can’t make an electrode out of a gas.', 'Concentration is 1.00 mol dm⁻³ of <b>H⁺</b>. 1.00 mol dm⁻³ H₂SO₄ would give about 2 mol dm⁻³ H⁺.', 'E⦵ values depend on concentration and temperature. Non-standard conditions give a different cell potential.'],
+  practice: [['State the four standard conditions of the SHE.', 'Platinum electrode; H₂(g) at 100 kPa; [H⁺] = 1.00 mol dm⁻³; 298 K.'], ['Why is a reference electrode needed at all?', 'Only a potential difference between two electrodes can be measured, so every half-cell is measured against an agreed zero.'], ['An Fe²⁺/Fe half-cell is connected to the SHE. Electrons flow from the iron. What is the sign of E⦵(Fe²⁺/Fe)?', 'Negative (−0.45 V). Iron is the negative electrode, so it is oxidised more easily than H₂.']],
+  summary: 'The SHE (Pt, H₂ at 100 kPa, 1.00 mol dm⁻³ H⁺, 298 K) is the agreed zero, E⦵ = 0.00 V. Every other E⦵ is the potential of that half-cell measured against it.' },
+
+{ id: 'ep', code: 'R3.2', level: 'HL', t20: true, color: 'var(--nitrogen)', title: 'Standard electrode potentials', blurb: 'Reading the electrochemical series: who is the strongest oxidant?',
+  quick: `<ul>
+<li>A <b>standard electrode potential, E⦵</b>, measures how easily a species is reduced compared with H⁺ in the SHE, under standard conditions (1.00 mol dm⁻³, 100 kPa, 298 K).</li>
+<li>Half-equations are always written as <b>reductions</b>, but each can run either way.</li>
+<li><b>Positive E⦵</b>: the oxidised form is a <b>stronger oxidising agent</b> than H⁺. It is reduced more easily than H⁺.</li>
+<li><b>Negative E⦵</b>: the reduced form is a <b>stronger reducing agent</b> than H₂. It is oxidised more easily, and the SHE contains the stronger oxidising agent.</li>
+<li>The <b>more positive</b> the E⦵, the stronger the oxidising agent on the left (F₂ is the strongest). The <b>more negative</b> the E⦵, the stronger the reducing agent on the right (Li is the strongest).</li>
+<li>The IB data booklet lists the half-equations with the <b>most negative E⦵ at the top</b> (Li⁺/Li, −3.04 V) and the most positive at the bottom (F₂/F⁻, +2.87 V). So <b>strongest oxidising agent = bottom left; strongest reducing agent = top right.</b></li>
+<li>Note: some textbooks (and the series in your class notes) print the table the other way up. The rule that never changes is <b>most positive E⦵ = strongest oxidising agent</b>.</li>
+<li>E⦵ is an intensive property: doubling a half-equation does <b>not</b> double E⦵.</li></ul>`,
+  visual: `<div class="figure">${seriesSVG}<figcaption>Selected E⦵ values (V), in the same order as the IB data booklet (most negative at the top). The SHE is highlighted yellow and water’s reduction blue. Check every value against your own data booklet.</figcaption></div>`,
+  simple: `E⦵ is an “electron hunger” score. A big positive number means that species is desperate for electrons and will rip them off almost anything above it in the data booklet table. A big negative number means the species on the right is desperate to get rid of electrons. Any species on the left will take electrons from any species on the right that sits <i>above</i> it in the data booklet table.`,
+  hooks: ['<b>Bottom left takes, top right gives</b> (in the IB data booklet table).', 'F₂ is the bully at the bottom of the booklet table (+2.87 V): it steals electrons from everyone. Li is the pushover at the top (−3.04 V): it gives them to anyone.', '<b>Positive = Pinches electrons.</b> Negative = Neglects them.', 'In the booklet table, any left-hand species will take electrons from any right-hand species <b>above</b> it. Electrons always move towards the more positive E⦵.'],
+  traps: ['The IB data booklet lists E⦵ with the <b>most negative first</b>, so the strongest oxidising agent is <b>bottom left</b>. Some textbooks print it the other way up. Learn “most positive E⦵ = strongest oxidising agent”, not a corner.', 'Never multiply E⦵ by the coefficients when you balance an equation.', 'Ag⁺ is a strong oxidising agent; Ag (the metal) is a weak reducing agent. Make sure you name the right species from the couple.', 'A negative E⦵ does not mean the species “can’t be reduced”. It just means it is reduced less easily than H⁺.'],
+  practice: [['Which is the strongest oxidising agent: Fe³⁺, Cu²⁺, I₂ or Ag⁺?', 'Ag⁺ (+0.80 V), the most positive E⦵ of the four.'], ['Which is the strongest reducing agent: Zn, Fe, Pb or Cu?', 'Zn (−0.76 V), the most negative E⦵ of the four.'], ['Will Br₂ oxidise I⁻? Will I₂ oxidise Br⁻?', 'Br₂ (+1.09 V) is a stronger oxidant than I₂ (+0.54 V), so Br₂ oxidises I⁻ to I₂. I₂ cannot oxidise Br⁻.']],
+  summary: 'E⦵ ranks how easily a species is reduced compared with the SHE. Most positive E⦵ = strongest oxidising agent (left side); most negative E⦵ = strongest reducing agent (right side).' },
+
+{ id: 'ec', code: 'R3.2', level: 'HL', t20: true, color: 'var(--chlorine)', title: 'E⦵cell and spontaneity', blurb: 'E⦵cell = E⦵(reduction) − E⦵(oxidation). Positive means go.',
+  quick: `<ul>
+<li>The <b>standard cell potential</b> (emf, potential difference) of a voltaic cell: <b>E⦵<sub>cell</sub> = E⦵(reduction) − E⦵(oxidation)</b>, also written E⦵(cathode) − E⦵(anode).</li>
+<li>Use the E⦵ values <b>exactly as printed</b>. The minus sign in the equation does the reversing for you.</li>
+<li>Of two half-cells, <b>the more positive E⦵ is reduced</b> (runs left to right as written) and <b>the less positive E⦵ is oxidised</b> (runs right to left).</li>
+<li>If E⦵<sub>cell</sub> is <b>positive</b>, the reaction is <b>spontaneous</b> in the forward direction. If it is negative, the <b>reverse</b> reaction is spontaneous.</li>
+<li>Worked example (from your notes): Zn²⁺/Zn (−0.76 V) and Cu²⁺/Cu (+0.34 V). Cu²⁺ is reduced, Zn is oxidised. E⦵<sub>cell</sub> = +0.34 − (−0.76) = <b>+1.10 V</b>. Overall: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s).</li>
+<li>To predict whether a reaction “will go”: identify what is reduced and what is oxidised <i>in the reaction as written</i>, then calculate E⦵<sub>cell</sub>. A spontaneous reaction may still be too slow to see: E⦵ tells you nothing about rate.</li></ul>`,
+  visual: `<div data-mech="ecell"></div>
+<div class="figure"><b>Will Cu(s) dissolve in 1 mol dm⁻³ HCl(aq)?</b><br>As written, H⁺ is reduced (0.00 V) and Cu is oxidised (+0.34 V). E⦵<sub>cell</sub> = 0.00 − (+0.34) = <b>−0.34 V</b>. Negative, so no: copper does not react with dilute non-oxidising acids. Magnesium does: 0.00 − (−2.37) = +2.37 V.</div>`,
+  simple: `Electrons only roll downhill. On an E⦵ number line, they fall from the species with the lower (more negative) value to the one with the higher (more positive) value. E⦵<sub>cell</sub> is the height of the drop. A positive drop means downhill: it happens on its own. A negative number means you are asking electrons to roll uphill, and they won’t without a push from a power supply.`,
+  hooks: ['<b>“Cathode minus anode”</b> = <b>“reduction minus oxidation”</b>. In cell notation, that is <b>right minus left</b>.', '<b>Most positive gets reduced.</b> Say it until it’s boring.', 'Positive E⦵<sub>cell</sub> = positive vibes = the reaction just goes.'],
+  traps: ['Don’t flip the sign of E⦵ <i>and</i> use the subtraction formula. That reverses it twice. Choose one method; the formula is safer.', 'Don’t multiply E⦵ by 2 or 3 when balancing electrons.', 'E⦵<sub>cell</sub> is always positive for a working voltaic cell. A negative answer means you picked the wrong anode, or the reaction as written is not spontaneous.', '“Spontaneous” does not mean fast. The rate depends on activation energy.'],
+  practice: [['Calculate E⦵cell for a Mg | Mg²⁺ || Ag⁺ | Ag cell.', '+0.80 − (−2.37) = +3.17 V. Overall: Mg + 2Ag⁺ → Mg²⁺ + 2Ag.'], ['Is 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂ spontaneous?', 'Fe³⁺ is reduced (+0.77 V), I⁻ is oxidised (+0.54 V). E⦵cell = 0.77 − 0.54 = +0.23 V, so yes.'], ['Is I₂ + 2Cl⁻ → 2I⁻ + Cl₂ spontaneous?', 'E⦵cell = 0.54 − 1.36 = −0.82 V. No; the reverse reaction, Cl₂ + 2I⁻, is spontaneous.']],
+  summary: 'E⦵cell = E⦵(reduction) − E⦵(oxidation), using the values as printed. The more positive E⦵ is reduced. A positive E⦵cell means the reaction is spontaneous as written.' },
+
+{ id: 'dg', code: 'R3.2', level: 'HL', t20: true, color: 'var(--sulfur)', title: 'ΔG⦵ from E⦵', blurb: 'ΔG⦵ = −nFE⦵: two ways of saying “spontaneous”.',
+  quick: `<ul>
+<li><b>ΔG⦵ = −nFE⦵<sub>cell</sub></b>, in the data booklet.</li>
+<li><b>n</b> = number of moles of electrons transferred in the balanced equation. <b>F</b> = Faraday constant = <b>96 500 C mol⁻¹</b> (the charge on one mole of electrons). <b>E⦵</b> in volts.</li>
+<li>Units: 1 V = 1 J C⁻¹, so C mol⁻¹ × V = <b>J mol⁻¹</b>. Divide by 1000 for kJ mol⁻¹.</li>
+<li>Because of the minus sign, ΔG⦵ and E⦵<sub>cell</sub> always have <b>opposite signs</b>. Spontaneous: E⦵<sub>cell</sub> &gt; 0 and ΔG⦵ &lt; 0.</li>
+<li>Worked example (from your notes): Zn + Cu²⁺ → Zn²⁺ + Cu. n = 2, E⦵<sub>cell</sub> = +1.10 V. ΔG⦵ = −2 × 96 500 × 1.10 = −212 300 J mol⁻¹ = <b>−212 kJ mol⁻¹</b>. Negative, so spontaneous.</li>
+<li>As a cell discharges it approaches equilibrium: ΔG and E<sub>cell</sub> both fall towards <b>zero</b>. A flat battery is a cell at equilibrium.</li>
+<li>Link to equilibrium (R2.3 HL): ΔG⦵ = −RT ln K. A positive E⦵<sub>cell</sub> means ΔG⦵ &lt; 0 and K &gt; 1.</li></ul>`,
+  visual: `${signTable}<div class="figure"><b>Finding n</b><br>Balance the electrons first. 2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu: each Al loses 3e⁻ and each Cu²⁺ gains 2e⁻, so the lowest common multiple is <b>n = 6</b>. E⦵<sub>cell</sub> = 0.34 − (−1.66) = 2.00 V, so ΔG⦵ = −6 × 96 500 × 2.00 = −1 158 000 J mol⁻¹ = <b>−1160 kJ mol⁻¹</b>.</div>`,
+  simple: `E⦵<sub>cell</sub> is the “push” per electron; ΔG⦵ is the total useful energy for the whole reaction. To get from one to the other, multiply the push by how much charge flows: n moles of electrons, each mole carrying 96 500 coulombs. Then stick a minus sign on the front, because chemists like spontaneous things to have negative ΔG.`,
+  hooks: ['<b>“Minus nifty”</b>: ΔG = −nFE.', 'ΔG and E⦵ are the couple who always disagree: when one is positive, the other is negative.', 'F = 96 500: “<b>nine-six-five, keeps the cell alive</b>”.'],
+  traps: ['The answer comes out in <b>J mol⁻¹</b>. Forgetting to convert to kJ is the most common lost mark.', 'n is the electrons in the <b>balanced overall equation</b>, not the charge on one ion.', 'Keep the sign. ΔG⦵ = −212 kJ mol⁻¹, not 212 kJ mol⁻¹.', 'Use E⦵<sub>cell</sub>, not a single electrode potential.'],
+  practice: [['Calculate ΔG⦵ for Cu + 2Ag⁺ → Cu²⁺ + 2Ag (E⦵cell = +0.46 V).', 'n = 2. ΔG⦵ = −2 × 96 500 × 0.46 = −88 780 J mol⁻¹ ≈ −88.8 kJ mol⁻¹.'], ['Calculate ΔG⦵ for 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂.', 'E⦵cell = +0.23 V, n = 2. ΔG⦵ = −2 × 96 500 × 0.23 = −44 390 J mol⁻¹ ≈ −44.4 kJ mol⁻¹.'], ['A reaction has ΔG⦵ = +65.6 kJ mol⁻¹ with n = 2. Find E⦵cell.', 'E⦵ = −ΔG⦵ ÷ nF = −65 600 ÷ (2 × 96 500) = −0.34 V. Not spontaneous (this is Cu + 2H⁺).']],
+  summary: 'ΔG⦵ = −nFE⦵cell, with F = 96 500 C mol⁻¹ and the answer in J mol⁻¹. Positive E⦵cell ↔ negative ΔG⦵ ↔ spontaneous ↔ K > 1.' },
+
+{ id: 'el', code: 'R3.2', level: 'HL', t20: true, color: 'var(--oxygen)', title: 'Electrolysis of aqueous solutions', blurb: 'Water joins the fight at both electrodes.',
+  quick: `<ul>
+<li>Electrolysis uses electrical energy to drive a <b>non-spontaneous</b> reaction (E⦵<sub>cell</sub> negative, ΔG⦵ positive). The supply must provide more than the size of that negative E⦵<sub>cell</sub>.</li>
+<li>In an electrolytic cell the <b>cathode is negative</b> (reduction) and the <b>anode is positive</b> (oxidation).</li>
+<li>At SL you met <b>molten</b> salts: only one cation and one anion, so the products are fixed (molten NaCl → Na + Cl₂).</li>
+<li>In <b>aqueous</b> solution, <b>water</b> is present too and can be oxidised or reduced. H⁺ and OH⁻ from water are at very low concentration, so your notes treat water itself as the species that reacts.</li>
+<li>Water at the <b>cathode</b>: 2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq), E⦵ = −0.83 V. Water at the <b>anode</b>: 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻, linked to E⦵ = +1.23 V.</li>
+<li>Three factors decide what is discharged: <b>(1) position in the electrochemical series</b> (E⦵), <b>(2) concentration</b>, and <b>(3) the nature of the electrode</b>.</li>
+<li><b>Cathode rule</b>: the species with the more positive (least negative) E⦵ is reduced. Metal ions with a more positive E⦵ than water (Cu²⁺, Ag⁺) are deposited; reactive metal ions with a more negative E⦵ (Na⁺, K⁺, Mg²⁺, Al³⁺) are not, and H₂ forms instead.</li>
+<li><b>Anode rule</b>: the species with the least positive E⦵ (the best reducing agent) is oxidised. Sulfate and nitrate are never oxidised, so O₂ forms. Concentrated halides give the halogen.</li>
+<li><b>Electrolysis of water</b> (with a little H₂SO₄ or NaOH added to conduct): 2H₂O → 2H₂ + O₂, giving hydrogen and oxygen in a 2 : 1 volume ratio. It needs more than 1.23 V in theory.</li></ul>`,
+  visual: `${flowHTML}${electroSVG({ L: { style: PT, name: 'cathode (−)', prod: 'H₂(g)', gas: 1 }, R: { style: PT, name: 'anode (+)', prod: 'O₂(g)', gas: 1 }, solLabel: 'water + a little H₂SO₄ or NaOH', e: 1, label: 'Electrolysis of water' })}<p style="font-size:.9rem;color:var(--muted)">Electrolysis of water: twice the volume of hydrogen as oxygen.</p>${aqTable}`,
+  simple: `Molten electrolysis is a two-horse race: one cation, one anion, no choice. Add water and every electrode becomes a talent show with water as the extra contestant who never goes home. At the cathode, whichever species is better at accepting electrons wins. At the anode, whichever is better at giving them up wins. The judges use E⦵, but they can be swayed by a big crowd (concentration) or by an electrode that decides to dissolve itself.`,
+  hooks: ['<b>PANIC</b> for electrolysis: Positive Anode, Negative Is Cathode.', 'Cathode: <b>“more negative than water? Stay shy, and H₂ says hi”</b>. Na⁺, K⁺, Mg²⁺, Al³⁺ never deposit from water.', 'Sulfate and nitrate are <b>“too stable to bother”</b>: when they are the anion, the anode makes O₂.', 'Water is the <b>third wheel</b> at every aqueous electrode. Always invite it.'],
+  traps: ['Forgetting water. In an aqueous question, write the water half-equation at <b>both</b> electrodes before deciding.', 'Never write Na or K being formed from an aqueous solution.', 'The anode sign flips between cell types: positive in electrolysis, negative in a voltaic cell.', 'Don’t write H⁺ or OH⁻ as the species discharged unless the question allows it; your notes use H₂O. Either form usually earns the mark if balanced, but check the question.'],
+  practice: [['Predict the products of electrolysing KNO₃(aq) with inert electrodes.', 'Cathode: H₂ (K⁺ at −2.93 V is far more negative than water). Anode: O₂ (nitrate is not oxidised). It is effectively the electrolysis of water.'], ['Predict the products for AgNO₃(aq) with inert electrodes.', 'Cathode: Ag (+0.80 V, more positive than water). Anode: O₂.'], ['What minimum voltage would be needed to electrolyse water, in theory?', '1.23 V. In practice more is needed (overpotential and resistance).']],
+  summary: 'Water can be reduced (to H₂) or oxidised (to O₂), so it competes at both electrodes. Use E⦵, then check concentration and the electrode material.' },
+
+{ id: 'nacl', code: 'R3.2', level: 'HL', t20: true, color: 'var(--chlorine)', title: 'NaCl(aq): the concentration effect', blurb: 'Brine gives Cl₂; dilute salt water gives O₂.',
+  quick: `<ul>
+<li>Species present in NaCl(aq): Na⁺, Cl⁻ and H₂O.</li>
+<li><b>Cathode</b>: Na⁺ (−2.71 V) vs H₂O (−0.83 V). Water has the less negative E⦵, so it is the stronger oxidising agent and is reduced: <b>2H₂O + 2e⁻ → H₂ + 2OH⁻</b>. This is true at any concentration.</li>
+<li><b>Anode</b>: Cl⁻ (Cl₂/Cl⁻, +1.36 V) vs H₂O (O₂/H₂O, +1.23 V). The values are close, so <b>concentration decides</b>.</li>
+<li><b>Concentrated</b> NaCl (brine): Cl⁻ is oxidised: <b>2Cl⁻ → Cl₂ + 2e⁻</b>. Chlorine gas forms.</li>
+<li><b>Dilute</b> NaCl: water is oxidised: <b>2H₂O → O₂ + 4H⁺ + 4e⁻</b>. Oxygen gas forms.</li>
+<li>In between, a mixture of O₂ and Cl₂ is produced, and the proportion of Cl₂ rises with concentration.</li>
+<li>The same pattern holds for every halide: a <b>concentrated</b> solution of Cl⁻, Br⁻ or I⁻ gives the <b>halogen</b> at the anode; a <b>very dilute</b> one gives <b>O₂</b>.</li>
+<li>Brine electrolysis (chlor-alkali industry) makes H₂, Cl₂ and, most valuable of all, <b>NaOH</b>. The NaOH is not formed at either electrode: Na⁺ and the OH⁻ from the cathode are simply left in solution.</li>
+<li>Concentrated CuCl₂(aq): Cu²⁺ (+0.34 V) beats water at the cathode, so copper deposits; the high [Cl⁻] gives Cl₂ at the anode.</li></ul>`,
+  visual: `<div data-mech="brine"></div>
+<div class="tablewrap"><table><tr><th>NaCl(aq)</th><th>Cathode (−)</th><th>Anode (+)</th><th>Solution afterwards</th></tr>
+<tr><td>Concentrated</td><td>2H₂O + 2e⁻ → H₂ + 2OH⁻</td><td>2Cl⁻ → Cl₂ + 2e⁻</td><td>Becomes NaOH(aq), alkaline</td></tr>
+<tr><td>Dilute</td><td>2H₂O + 2e⁻ → H₂ + 2OH⁻</td><td>2H₂O → O₂ + 4H⁺ + 4e⁻</td><td>NaCl, more concentrated (water used up)</td></tr></table></div>`,
+  simple: `Chloride and water are nearly tied for the anode, so it comes down to numbers. In brine there are so many chloride ions crowding the anode that water barely gets a look in, and chlorine bubbles off. Water it down and the chloride ions are outnumbered by water molecules, so oxygen wins instead. At the cathode there is no contest at all: sodium ions are hopeless at taking electrons, so water always wins and makes hydrogen.`,
+  hooks: ['<b>Concentrated = Chlorine</b> (both start with C). Dilute = dioxygen.', 'Brine turns into <b>three products for the price of one</b>: H₂, Cl₂ and NaOH.', 'Salty enough? You get a halogen. Watered down? You get O₂.'],
+  traps: ['NaOH is not a product at an electrode. It is what is left in the solution.', 'Do not say “Na⁺ is reduced to Na” for an aqueous solution, even a concentrated one.', 'On E⦵ alone, water (+1.23 V) should beat Cl⁻ (+1.36 V). If you are asked to explain chlorine formation, the answer is <b>concentration</b>.', 'In dilute NaCl(aq) the anode solution becomes acidic (H⁺ forms) and the cathode solution alkaline (OH⁻ forms).'],
+  practice: [['Give the anode half-equation for concentrated KBr(aq).', '2Br⁻(aq) → Br₂(aq) + 2e⁻. A concentrated halide gives the halogen; the solution turns orange-brown.'], ['Why is hydrogen, not sodium, formed at the cathode in brine?', 'Water (−0.83 V) has a less negative E⦵ than Na⁺ (−2.71 V), so water is more easily reduced.'], ['A student electrolyses very dilute NaCl(aq) and tests the anode gas with a glowing splint. What happens?', 'It relights: the gas is oxygen, because water is oxidised at the anode in dilute solution.']],
+  summary: 'In NaCl(aq) the cathode always gives H₂. At the anode, concentrated chloride gives Cl₂ but dilute solution gives O₂: concentration tips a close E⦵ contest.' },
+
+{ id: 'cu', code: 'R3.2', level: 'HL', t20: true, color: 'var(--bromine)', title: 'CuSO₄(aq): the electrode effect', blurb: 'Inert graphite vs active copper electrodes.',
+  quick: `<ul>
+<li>Species present in CuSO₄(aq): Cu²⁺, SO₄²⁻ and H₂O.</li>
+<li><b>Cathode (any electrode)</b>: Cu²⁺ (+0.34 V) has a more positive E⦵ than water (−0.83 V), so copper is deposited: <b>Cu²⁺ + 2e⁻ → Cu</b>. A pink-brown coating appears.</li>
+<li><b>Inert electrodes</b> (platinum or graphite) carry charge but take no part in the reaction. Sulfate cannot be oxidised, so water is: <b>2H₂O → O₂ + 4H⁺ + 4e⁻</b>. Oxygen bubbles off, the blue colour fades as Cu²⁺ is used up, and the solution becomes acidic (H₂SO₄ forms).</li>
+<li><b>Copper electrodes</b>: the copper anode is itself the best reducing agent present (Cu²⁺/Cu at +0.34 V is less positive than water at +1.23 V), so the anode dissolves: <b>Cu → Cu²⁺ + 2e⁻</b>. No gas forms.</li>
+<li>With copper electrodes, copper simply moves from anode to cathode. The anode loses mass, the cathode gains the same mass, and [Cu²⁺] and the blue colour stay <b>constant</b>. This is how copper is purified.</li>
+<li>A good inert electrode conducts well, has a high melting point and is not preferentially oxidised or reduced. Graphite works because of its delocalised electrons and lack of reactivity.</li></ul>`,
+  visual: `<div class="figure">${electroSVG({ L: { style: GR, name: 'graphite cathode (−)', prod: 'Cu deposited', deposit: '#C77B4A' }, R: { style: GR, name: 'graphite anode (+)', prod: 'O₂(g)', gas: 1 }, sol: BLUE.replace('.22', '.12'), solLabel: 'blue fades; solution turns acidic', e: 1, label: 'CuSO4 with graphite electrodes' })}<figcaption>Inert graphite electrodes: copper at the cathode, oxygen at the anode.</figcaption></div>
+<div class="figure">${electroSVG({ L: { style: CU, name: 'copper cathode (−)', prod: 'gains mass', deposit: '#B0602F' }, R: { style: CU, name: 'copper anode (+)', prod: 'dissolves, loses mass', dissolve: 1 }, sol: BLUE, solLabel: 'stays blue: [Cu²⁺] constant', e: 1, label: 'CuSO4 with copper electrodes' })}<figcaption>Active copper electrodes: the anode dissolves and no gas forms.</figcaption></div>`,
+  simple: `Platinum and graphite are like referees: on the pitch, carrying the action, but never scoring. Copper electrodes are players. When the anode is copper, it volunteers its own atoms as the electron donor because that is easier than oxidising water. So instead of making oxygen, the anode quietly dissolves, and the copper reappears on the cathode. Copper in, copper out: the solution never notices.`,
+  hooks: ['<b>Inert = Invisible</b> in the equations. Active = joins in.', 'Copper anode: <b>the ultimate giver</b>. It literally dissolves itself to make the cathode look good.', 'Blue fades with graphite, <b>blue stays</b> with copper.'],
+  traps: ['Sulfate ions are not oxidised at the anode. Never write SO₄²⁻ → anything.', 'With copper electrodes there are no bubbles at the anode.', 'Saying “the electrode is inert” earns nothing unless you add why: it conducts but does not react.', 'With inert electrodes the solution becomes acidic because H⁺ forms at the anode. That is why it turns into dilute H₂SO₄.'],
+  practice: [['Describe three observations when CuSO₄(aq) is electrolysed with graphite electrodes.', 'Pink-brown solid on the cathode; bubbles of colourless gas (O₂) at the anode; the blue colour fades.'], ['Why does the copper anode dissolve rather than water being oxidised?', 'Cu²⁺/Cu (+0.34 V) has a less positive E⦵ than O₂/H₂O (+1.23 V), so copper is the stronger reducing agent and is oxidised first.'], ['With copper electrodes the cathode gained 0.50 g. What happened to the anode?', 'It lost 0.50 g (in a pure system): every Cu atom lost at the anode is replaced by one deposited at the cathode.']],
+  summary: 'Cu²⁺ is always deposited at the cathode. Inert electrodes give O₂ at the anode and the blue fades; copper electrodes dissolve at the anode, so [Cu²⁺] stays constant.' },
+
+{ id: 'plate', code: 'R3.2', level: 'HL', t20: true, color: 'var(--sulfur)', title: 'Electroplating', blurb: 'Coating an object with a thin layer of metal.',
+  quick: `<ul>
+<li><b>Electroplating</b> uses electrolysis to coat an object with a thin layer of another metal, to protect it from corrosion or to improve its appearance.</li>
+<li>The <b>object to be plated is the cathode</b> (negative electrode).</li>
+<li>The <b>anode is made of the plating metal</b> (positive electrode).</li>
+<li>The <b>electrolyte</b> contains ions of the plating metal, e.g. CuSO₄(aq) for copper, AgNO₃(aq) or a silver complex for silver.</li>
+<li>Anode: the plating metal dissolves: Cu(s) → Cu²⁺(aq) + 2e⁻.</li>
+<li>Cathode: the metal ions are deposited on the object: Cu²⁺(aq) + 2e⁻ → Cu(s).</li>
+<li>The concentration of metal ions in the electrolyte stays constant, so plating can run for a long time.</li>
+<li>Other examples: silver-plated cutlery (Ag⁺ + e⁻ → Ag), chromium-plated taps, zinc coatings (galvanising is usually done by dipping, but zinc can also be electroplated).</li></ul>`,
+  visual: `<div data-mech="plating"></div>`,
+  simple: `Electroplating is a metal makeover. The plain object is the client, so it sits at the cathode waiting to be dressed. A lump of the expensive metal is the wardrobe at the anode. The power supply strips atoms off the wardrobe as ions, they swim across, and they dress the client one atom-thick layer at a time.`,
+  hooks: ['<b>“Cathode = Customer”</b>: the object being plated.', '<b>“Anode = Atoms donor”</b>: made of the plating metal.', 'Electroplating: for when you want to look rich but are only skin-deep.'],
+  traps: ['The object goes on the <b>cathode</b>, not the anode. Put it on the anode and it dissolves.', 'The electrolyte must contain the <b>plating metal’s</b> ions, not the object’s.', 'Write the cathode equation as a reduction (metal ion + electrons → metal), with state symbols.'],
+  practice: [['A student wants to silver-plate a copper spoon. Identify the anode, cathode and electrolyte.', 'Anode: silver. Cathode: the spoon. Electrolyte: a solution of silver ions, e.g. AgNO₃(aq).'], ['Write the electrode equations for silver plating.', 'Anode: Ag(s) → Ag⁺(aq) + e⁻. Cathode: Ag⁺(aq) + e⁻ → Ag(s).'], ['Why does the colour of CuSO₄(aq) stay constant during copper plating?', 'Cu²⁺ is produced at the anode at the same rate it is removed at the cathode.']],
+  summary: 'Object = cathode, plating metal = anode, electrolyte contains the plating metal’s ions. Anode metal dissolves; the same metal deposits on the object.' }
+];
+
+/* Topic 19 checklist (learning statements from the uploaded notes) */
+const T20 = [
+  ['R3.2', 'Interpret standard electrode potential data in terms of ease of oxidation/reduction.', 'ep'],
+  ['R3.2', 'Predict whether a reaction is spontaneous in the forward or reverse direction from E⦵ data.', 'ec'],
+  ['R3.2', 'Determine the value for ΔG⦵ from E⦵ data.', 'dg'],
+  ['R3.2', 'Deduce from standard electrode potentials the products of the electrolysis of aqueous solutions.', 'el'],
+  ['R3.2', 'Demonstrate that electrolytic processes include the electrolysis of water and of aqueous solutions.', 'el'],
+  ['R3.2', 'Describe the effects of concentration and the nature of the electrode for electrolysis of NaCl(aq) and CuSO₄(aq).', 'nacl'],
+  ['R3.2', 'Deduce equations for the electrode reactions during electroplating.', 'plate']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['vc', 'Define oxidation and reduction in terms of electrons.', 'Oxidation is loss of electrons; reduction is gain of electrons (OIL RIG).'],
+ ['vc', 'What is an oxidising agent?', 'A species that oxidises something else by accepting electrons. It is itself reduced.'],
+ ['vc', 'Which electrode is the anode in any cell?', 'The electrode where oxidation happens.'],
+ ['vc', 'Sign of the anode in a voltaic cell?', 'Negative. Electrons are released there.'],
+ ['vc', 'Which way do electrons flow in the external circuit?', 'From the anode to the cathode.'],
+ ['vc', 'Two jobs of the salt bridge?', 'It completes the circuit and lets ions move to keep each half-cell electrically neutral.'],
+ ['vc', 'Why is KNO₃ often used in a salt bridge?', 'Its ions do not react with the half-cell contents or form precipitates (all nitrates are soluble).'],
+ ['she', 'Why is a reference electrode needed?', 'Only a potential difference can be measured, so all half-cells are compared with an agreed zero.'],
+ ['she', 'Standard conditions of the SHE?', 'Platinum electrode, H₂(g) at 100 kPa, 1.00 mol dm⁻³ H⁺(aq), 298 K.'],
+ ['she', 'E⦵ of the SHE?', '0.00 V, by definition.'],
+ ['she', 'Why is platinum used in the SHE?', 'It is inert, conducts electricity and gives a surface on which H₂ and H⁺ reach equilibrium.'],
+ ['she', 'Reduction half-equation at the SHE?', '2H⁺(aq) + 2e⁻ → H₂(g).'],
+ ['ep', 'Define standard electrode potential.', 'The potential of a half-cell measured against the SHE under standard conditions (1.00 mol dm⁻³, 100 kPa, 298 K).'],
+ ['ep', 'What does a positive E⦵ tell you?', 'The oxidised form is a stronger oxidising agent than H⁺: it is reduced more easily than H⁺.'],
+ ['ep', 'What does a negative E⦵ tell you?', 'The reduced form is a stronger reducing agent than H₂: it is oxidised more easily.'],
+ ['ep', 'Strongest oxidising agent in the data table?', 'F₂ (+2.87 V): the left-hand species with the most positive E⦵.'],
+ ['ep', 'Strongest reducing agent in the data table?', 'Li (−3.04 V): the right-hand species with the most negative E⦵.'],
+ ['ep', 'Do you double E⦵ when you double a half-equation?', 'No. E⦵ does not depend on the amount of substance.'],
+ ['ec', 'Formula for E⦵cell?', 'E⦵cell = E⦵(reduction) − E⦵(oxidation), using the values as printed.'],
+ ['ec', 'Which of two half-cells is reduced?', 'The one with the more positive E⦵.'],
+ ['ec', 'What does a positive E⦵cell mean?', 'The reaction is spontaneous in the forward direction.'],
+ ['ec', 'E⦵cell for Zn | Zn²⁺ || Cu²⁺ | Cu?', '+0.34 − (−0.76) = +1.10 V.'],
+ ['ec', 'Does copper react with dilute HCl? Why?', 'No. E⦵cell = 0.00 − 0.34 = −0.34 V, so the reaction is not spontaneous.'],
+ ['ec', 'Does a positive E⦵cell mean the reaction is fast?', 'No. E⦵ says nothing about rate; the activation energy may be high.'],
+ ['dg', 'Equation linking ΔG⦵ and E⦵?', 'ΔG⦵ = −nFE⦵cell.'],
+ ['dg', 'What is F, and its value?', 'The Faraday constant: the charge on one mole of electrons, 96 500 C mol⁻¹.'],
+ ['dg', 'What is n in ΔG⦵ = −nFE⦵?', 'The number of moles of electrons transferred in the balanced equation.'],
+ ['dg', 'Units of ΔG⦵ from −nFE⦵?', 'J mol⁻¹ (because 1 V = 1 J C⁻¹). Divide by 1000 for kJ mol⁻¹.'],
+ ['dg', 'Signs for a spontaneous reaction?', 'E⦵cell positive, ΔG⦵ negative (and K > 1).'],
+ ['dg', 'ΔG⦵ for Zn + Cu²⁺ → Zn²⁺ + Cu?', '−2 × 96 500 × 1.10 = −212 300 J mol⁻¹ ≈ −212 kJ mol⁻¹.'],
+ ['dg', 'What are ΔG and Ecell for a cell at equilibrium?', 'Both are zero: the battery is flat.'],
+ ['el', 'Sign of the cathode in electrolysis?', 'Negative (reduction still happens there).'],
+ ['el', 'Three factors affecting which ions are discharged?', 'Position in the electrochemical series (E⦵), concentration, and the nature of the electrode.'],
+ ['el', 'Half-equation for reducing water at the cathode?', '2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq), E⦵ = −0.83 V.'],
+ ['el', 'Half-equation for oxidising water at the anode?', '2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻ (from E⦵ = +1.23 V).'],
+ ['el', 'Which metal ions are deposited from aqueous solution?', 'Those with a more positive E⦵ than water (−0.83 V), e.g. Cu²⁺ and Ag⁺. Not Na⁺, K⁺, Mg²⁺ or Al³⁺.'],
+ ['el', 'Products of electrolysing water (dilute H₂SO₄)?', 'H₂ at the cathode and O₂ at the anode, in a 2 : 1 volume ratio.'],
+ ['el', 'Why are H⁺ and OH⁻ ignored in your notes?', 'Their concentrations in water are tiny, so H₂O itself is treated as the species that reacts.'],
+ ['nacl', 'Cathode product for NaCl(aq), any concentration?', 'Hydrogen: water (−0.83 V) is reduced in preference to Na⁺ (−2.71 V).'],
+ ['nacl', 'Anode product for concentrated NaCl(aq)?', 'Chlorine: 2Cl⁻ → Cl₂ + 2e⁻.'],
+ ['nacl', 'Anode product for dilute NaCl(aq)?', 'Oxygen: water is oxidised.'],
+ ['nacl', 'Why does concentration matter at the anode?', 'E⦵ for Cl₂/Cl⁻ (+1.36 V) and O₂/H₂O (+1.23 V) are close, so a high [Cl⁻] makes chloride oxidation win.'],
+ ['nacl', 'Three products of brine electrolysis?', 'Hydrogen, chlorine and sodium hydroxide solution.'],
+ ['cu', 'Cathode product for CuSO₄(aq)?', 'Copper: Cu²⁺ + 2e⁻ → Cu (Cu²⁺ has a more positive E⦵ than water).'],
+ ['cu', 'Anode product for CuSO₄(aq) with graphite electrodes?', 'Oxygen (sulfate is not oxidised).'],
+ ['cu', 'Anode reaction for CuSO₄(aq) with copper electrodes?', 'The anode dissolves: Cu → Cu²⁺ + 2e⁻.'],
+ ['cu', 'Why does the blue colour fade with graphite electrodes?', 'Cu²⁺ is removed at the cathode but not replaced.'],
+ ['cu', 'What makes a good inert electrode?', 'Conducts well, high melting point, and is not itself oxidised or reduced. E.g. Pt or graphite.'],
+ ['plate', 'In electroplating, what is the cathode?', 'The object to be plated.'],
+ ['plate', 'In electroplating, what is the anode?', 'A piece of the plating metal.'],
+ ['plate', 'What must the electrolyte contain?', 'Ions of the plating metal.'],
+ ['plate', 'Cathode equation for silver plating?', 'Ag⁺(aq) + e⁻ → Ag(s).']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'Two ions walk into a bar. One says, “I think I lost an electron.” The other asks, “Are you sure?” “Yes, I’m <b>positive</b>.”',
+ 'The SHE is the humblest electrode in chemistry. She always says she’s worth <b>zero</b>.',
+ 'Platinum electrodes go to every party but never <b>react</b>.',
+ 'ΔG and E⦵ are that couple who always disagree: when one is positive, the other is negative.',
+ 'I’d tell you a joke about electrolysis, but it wouldn’t be <b>spontaneous</b>.',
+ 'Copper anodes are the ultimate givers. They literally dissolve themselves to make the cathode look good.',
+ 'Electroplating: for when you want to look rich but are only <b>skin-deep</b>.',
+ 'Why was the voltaic cell so relaxed? It never needed a push. Totally <b>spontaneous</b>.',
+ 'Fluorine at the bottom of the data booklet table doesn’t borrow electrons. It <b>takes</b> them.',
+ 'Brine walks into the electrolysis lab and leaves as H₂, Cl₂ and NaOH. Talk about a <b>glow-up</b>.',
+ 'Why don’t sodium ions get reduced in water? Water always pushes in first. Rude, but <b>more positive</b>.',
+ 'A flat battery isn’t lazy. It’s just reached <b>equilibrium</b>.',
+ 'An Ox and a Red Cat walk into a cell. The Ox goes to the anode, the Cat to the cathode. Nobody is surprised.'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'vc', q: 'In a voltaic cell, which statement is correct?', o: ['Oxidation occurs at the cathode.', 'Electrons flow through the salt bridge.', 'The anode is the negative electrode.', 'Cations in the salt bridge move to the anode.'], a: 2, e: 'In a voltaic cell, oxidation at the anode releases electrons, making it negative.' },
+ { t: 'vc', q: 'What is the function of the salt bridge?', o: ['To carry electrons between the half-cells', 'To allow ions to move and keep both half-cells neutral', 'To provide the reactants for the cell', 'To raise the cell potential'], a: 1, e: 'Only ions move through the salt bridge; electrons go through the wire.' },
+ { t: 'she', q: 'Which is <b>not</b> a condition of the standard hydrogen electrode?', o: ['H₂ at 100 kPa', '[H⁺] = 1.00 mol dm⁻³', 'A platinum electrode', 'A hydrogen electrode made of solid H₂'], a: 3, e: 'The electrode is platinum; hydrogen is bubbled over it as a gas.' },
+ { t: 'she', q: 'What is the standard electrode potential of the SHE?', o: ['−0.83 V', '0.00 V', '+1.23 V', 'It depends on the temperature'], a: 1, e: 'It is defined as 0.00 V.' },
+ { t: 'ep', q: 'Use E⦵ values: Ag⁺/Ag +0.80 V, Cu²⁺/Cu +0.34 V, Zn²⁺/Zn −0.76 V, Mg²⁺/Mg −2.37 V. Which is the strongest oxidising agent?', o: ['Ag⁺', 'Cu²⁺', 'Zn', 'Mg'], a: 0, e: 'The left-hand species with the most positive E⦵.' },
+ { t: 'ep', q: 'Using the same values, which is the strongest reducing agent?', o: ['Ag', 'Cu', 'Zn', 'Mg'], a: 3, e: 'The right-hand species with the most negative E⦵.' },
+ { t: 'ep', q: 'Br₂/Br⁻ = +1.09 V and I₂/I⁻ = +0.54 V. Which statement is correct?', o: ['I₂ oxidises Br⁻.', 'Br₂ oxidises I⁻.', 'Br⁻ reduces I₂.', 'No reaction occurs either way.'], a: 1, e: 'Br₂ is the stronger oxidising agent, so it takes electrons from I⁻.' },
+ { t: 'ep', q: 'What does a negative E⦵ value indicate?', o: ['The species cannot be reduced.', 'The reduced form is oxidised more easily than H₂.', 'The reaction is always non-spontaneous.', 'The half-cell is the cathode.'], a: 1, e: 'Negative E⦵: a stronger reducing agent than H₂, so it is oxidised more easily.' },
+ { t: 'ec', q: 'Ni²⁺/Ni −0.26 V, Ag⁺/Ag +0.80 V. What is E⦵cell?', o: ['+0.54 V', '+1.06 V', '+1.34 V', '+1.86 V'], a: 1, e: '+0.80 − (−0.26) = +1.06 V. Don’t double the silver value.' },
+ { t: 'ec', q: 'Fe³⁺/Fe²⁺ +0.77 V, I₂/I⁻ +0.54 V. Which reaction is spontaneous?', o: ['2Fe²⁺ + I₂ → 2Fe³⁺ + 2I⁻', '2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂', 'Fe²⁺ + I⁻ → Fe³⁺ + I₂', 'Neither'], a: 1, e: 'Fe³⁺ (more positive) is reduced and I⁻ is oxidised: E⦵cell = +0.23 V.' },
+ { t: 'ec', q: 'Which metal will <b>not</b> react with 1 mol dm⁻³ HCl(aq)?', o: ['Mg', 'Zn', 'Fe', 'Cu'], a: 3, e: 'Cu²⁺/Cu is +0.34 V, so E⦵cell = 0.00 − 0.34 = −0.34 V.' },
+ { t: 'ec', q: 'A cell has E⦵cell = −0.40 V for the reaction as written. What can be concluded?', o: ['The forward reaction is spontaneous.', 'The reverse reaction is spontaneous.', 'The reaction is at equilibrium.', 'The reaction is very slow.'], a: 1, e: 'Negative E⦵cell: the reverse reaction has E⦵cell = +0.40 V.' },
+ { t: 'dg', q: 'What is the unit of ΔG⦵ when calculated using −nFE⦵ with F in C mol⁻¹ and E⦵ in V?', o: ['kJ mol⁻¹', 'J mol⁻¹', 'C mol⁻¹', 'V mol⁻¹'], a: 1, e: '1 V = 1 J C⁻¹, so C mol⁻¹ × J C⁻¹ = J mol⁻¹.' },
+ { t: 'dg', q: 'Zn + Cu²⁺ → Zn²⁺ + Cu, E⦵cell = +1.10 V. What is ΔG⦵?', o: ['−106 kJ mol⁻¹', '−212 kJ mol⁻¹', '+212 kJ mol⁻¹', '−212 000 kJ mol⁻¹'], a: 1, e: '−2 × 96 500 × 1.10 = −212 300 J mol⁻¹.' },
+ { t: 'dg', q: 'For a spontaneous redox reaction, which combination is correct?', o: ['E⦵ > 0, ΔG⦵ > 0', 'E⦵ > 0, ΔG⦵ < 0', 'E⦵ < 0, ΔG⦵ < 0', 'E⦵ < 0, ΔG⦵ > 0'], a: 1, e: 'ΔG⦵ = −nFE⦵, so the signs are always opposite.' },
+ { t: 'dg', q: 'What is n for 2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu?', o: ['2', '3', '5', '6'], a: 3, e: '2 Al each lose 3e⁻ (and 3 Cu²⁺ each gain 2e⁻): 6 electrons.' },
+ { t: 'el', q: 'In electrolysis, which statement is correct?', o: ['The cathode is positive.', 'Reduction occurs at the anode.', 'The anode is positive and oxidation occurs there.', 'The reaction is spontaneous.'], a: 2, e: 'PANIC: Positive Anode, Negative Is Cathode. Oxidation at the anode.' },
+ { t: 'el', q: 'Which ion would be discharged at the cathode instead of water?', o: ['Na⁺', 'Mg²⁺', 'Ag⁺', 'K⁺'], a: 2, e: 'Ag⁺/Ag (+0.80 V) is more positive than water (−0.83 V).' },
+ { t: 'el', q: 'What forms at the anode when KNO₃(aq) is electrolysed with inert electrodes?', o: ['N₂', 'NO₂', 'O₂', 'K'], a: 2, e: 'Nitrate is not oxidised, so water is: O₂ forms.' },
+ { t: 'el', q: 'Water is electrolysed (with dilute H₂SO₄). What is the volume ratio of gas at the cathode to gas at the anode?', o: ['1 : 1', '2 : 1', '1 : 2', '4 : 1'], a: 1, e: '2H₂O → 2H₂ + O₂: two volumes of hydrogen to one of oxygen.' },
+ { t: 'nacl', q: 'What are the products when concentrated NaCl(aq) is electrolysed with inert electrodes?', o: ['Na at the cathode, Cl₂ at the anode', 'H₂ at the cathode, Cl₂ at the anode', 'H₂ at the cathode, O₂ at the anode', 'Na at the cathode, O₂ at the anode'], a: 1, e: 'Water is reduced at the cathode; high [Cl⁻] gives Cl₂ at the anode.' },
+ { t: 'nacl', q: 'How does the anode product change when the NaCl(aq) is made very dilute?', o: ['It stays Cl₂.', 'It becomes O₂.', 'It becomes H₂.', 'It becomes Na.'], a: 1, e: 'In dilute solution water is oxidised in preference to Cl⁻.' },
+ { t: 'cu', q: 'CuSO₄(aq) is electrolysed with copper electrodes. What is observed?', o: ['Oxygen at the anode, blue colour fades', 'Anode loses mass, cathode gains mass, blue colour stays', 'Hydrogen at the cathode', 'Sulfur deposits at the anode'], a: 1, e: 'Copper transfers from the anode to the cathode; [Cu²⁺] is constant.' },
+ { t: 'plate', q: 'A nickel object is to be silver-plated. Which set-up is correct?', o: ['Object = anode, silver = cathode, AgNO₃(aq)', 'Object = cathode, silver = anode, AgNO₃(aq)', 'Object = cathode, silver = anode, Ni(NO₃)₂(aq)', 'Object = anode, nickel = cathode, AgNO₃(aq)'], a: 1, e: 'Object at the cathode, plating metal at the anode, electrolyte contains the plating ions.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'A nickel–silver voltaic cell', stem: 'A voltaic cell is made from a Ni(s) | Ni²⁺(aq) half-cell and an Ag(s) | Ag⁺(aq) half-cell, joined by a KNO₃ salt bridge. E⦵(Ni²⁺/Ni) = −0.26 V; E⦵(Ag⁺/Ag) = +0.80 V.',
+   parts: [
+    { q: 'Identify the anode and state the direction of electron flow in the external circuit.', m: 2, ms: ['Nickel is the anode (less positive E⦵, so it is oxidised)', 'Electrons flow from Ni to Ag through the wire'] },
+    { q: 'Write the half-equations for the reactions at each electrode.', m: 2, ms: ['Anode: Ni(s) → Ni²⁺(aq) + 2e⁻', 'Cathode: Ag⁺(aq) + e⁻ → Ag(s)'] },
+    { q: 'Write the overall equation and calculate E⦵cell.', m: 2, ms: ['Ni(s) + 2Ag⁺(aq) → Ni²⁺(aq) + 2Ag(s)', 'E⦵cell = 0.80 − (−0.26) = +1.06 V'] },
+    { q: 'Calculate ΔG⦵ for the cell reaction in kJ mol⁻¹.', m: 2, ms: ['n = 2; ΔG⦵ = −2 × 96 500 × 1.06', '= −204 580 J mol⁻¹ ≈ −205 kJ mol⁻¹ (sign and units needed)'] },
+    { q: 'Explain the role of the salt bridge.', m: 2, ms: ['Completes the circuit', 'Ions move to balance charge: NO₃⁻ towards the Ni half-cell, K⁺ towards the Ag half-cell'] }
+   ] },
+ { title: 'The standard hydrogen electrode', stem: 'Standard electrode potentials are measured relative to the standard hydrogen electrode (SHE).',
+   parts: [
+    { q: 'Draw and label the SHE, including the standard conditions.', m: 3, ms: ['Platinum electrode (platinised) dipping into acid', 'H₂(g) at 100 kPa bubbled over the electrode', '1.00 mol dm⁻³ H⁺(aq) (e.g. HCl) and 298 K'] },
+    { q: 'Explain why a reference electrode is needed.', m: 1, ms: ['Only a potential difference can be measured, not the potential of one half-cell'] },
+    { q: 'A Zn²⁺/Zn half-cell is connected to the SHE. State the voltmeter reading, and which electrode is negative.', m: 2, ms: ['0.76 V (E⦵ = −0.76 V)', 'Zinc is the negative electrode (electrons flow from Zn to the SHE)'] },
+    { q: 'Suggest two reasons why platinum is used.', m: 2, ms: ['Inert / does not react', 'Conducts electricity', 'Provides a surface for H₂/H⁺ equilibrium (platinum black gives large surface area)'] }
+   ] },
+ { title: 'Predicting spontaneity', stem: 'Use these values: Fe³⁺/Fe²⁺ +0.77 V; I₂/I⁻ +0.54 V; Br₂/Br⁻ +1.09 V.',
+   parts: [
+    { q: 'Calculate E⦵cell for 2Fe³⁺(aq) + 2I⁻(aq) → 2Fe²⁺(aq) + I₂(aq).', m: 1, ms: ['0.77 − 0.54 = +0.23 V'] },
+    { q: 'State and explain whether this reaction is spontaneous.', m: 1, ms: ['Spontaneous because E⦵cell is positive (ΔG⦵ negative)'] },
+    { q: 'Calculate ΔG⦵ for this reaction.', m: 2, ms: ['ΔG⦵ = −2 × 96 500 × 0.23', '= −44 390 J mol⁻¹ ≈ −44.4 kJ mol⁻¹'] },
+    { q: 'Predict, with a calculation, whether Fe³⁺(aq) will oxidise Br⁻(aq).', m: 2, ms: ['E⦵cell = 0.77 − 1.09 = −0.32 V', 'Negative, so no: Fe³⁺ is a weaker oxidising agent than Br₂'] },
+    { q: 'State the values of E_cell and ΔG when the cell reaction reaches equilibrium.', m: 1, ms: ['Both are zero'] }
+   ] },
+ { title: 'Electrolysis of sodium chloride solution', stem: 'Aqueous sodium chloride is electrolysed using inert electrodes. E⦵ values: Na⁺/Na −2.71 V; H₂O/H₂ −0.83 V; O₂/H₂O +1.23 V; Cl₂/Cl⁻ +1.36 V.',
+   parts: [
+    { q: 'List the species present that could be discharged.', m: 1, ms: ['Na⁺, Cl⁻ and H₂O'] },
+    { q: 'Write the cathode half-equation and explain why sodium is not formed.', m: 2, ms: ['2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)', 'Water has a less negative E⦵ than Na⁺, so it is more easily reduced'] },
+    { q: 'Write the anode half-equation for concentrated NaCl(aq) and explain your choice.', m: 2, ms: ['2Cl⁻(aq) → Cl₂(g) + 2e⁻', 'The high concentration of Cl⁻ makes it oxidised in preference to water (E⦵ values are close)'] },
+    { q: 'State the anode product when the solution is very dilute, with its half-equation.', m: 2, ms: ['Oxygen', '2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻'] },
+    { q: 'Identify the substance left in solution after electrolysing concentrated NaCl(aq).', m: 1, ms: ['Sodium hydroxide, NaOH(aq)'] }
+   ] },
+ { title: 'Copper(II) sulfate and the electrode effect', stem: 'Copper(II) sulfate solution is electrolysed, first with graphite electrodes and then with copper electrodes.',
+   parts: [
+    { q: 'Write the half-equations at each electrode when graphite electrodes are used.', m: 2, ms: ['Cathode: Cu²⁺(aq) + 2e⁻ → Cu(s)', 'Anode: 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻'] },
+    { q: 'Describe two observations with graphite electrodes.', m: 2, ms: ['Pink-brown solid forms on the cathode', 'Bubbles of gas at the anode', 'Blue colour of the solution fades'] },
+    { q: 'Write the anode half-equation when copper electrodes are used.', m: 1, ms: ['Cu(s) → Cu²⁺(aq) + 2e⁻'] },
+    { q: 'Explain why the colour of the solution does not change with copper electrodes.', m: 2, ms: ['Cu²⁺ is produced at the anode at the same rate', 'as Cu²⁺ is removed at the cathode, so [Cu²⁺] is constant'] },
+    { q: 'Explain why graphite is suitable as an inert electrode.', m: 1, ms: ['Conducts (delocalised electrons), high melting point and unreactive'] }
+   ] },
+ { title: 'Electroplating', stem: 'A jeweller silver-plates a copper ring using electrolysis.',
+   parts: [
+    { q: 'State which electrode the ring should be.', m: 1, ms: ['The cathode (negative electrode)'] },
+    { q: 'Identify the anode material and write its half-equation.', m: 2, ms: ['Silver', 'Ag(s) → Ag⁺(aq) + e⁻'] },
+    { q: 'Suggest a suitable electrolyte.', m: 1, ms: ['A solution containing Ag⁺ ions, e.g. AgNO₃(aq)'] },
+    { q: 'Write the half-equation at the ring.', m: 1, ms: ['Ag⁺(aq) + e⁻ → Ag(s)'] },
+    { q: 'Explain, with reference to ΔG⦵, why a power supply is required for electrolysis.', m: 2, ms: ['The overall electrolysis reaction is non-spontaneous: E⦵cell is negative, so ΔG⦵ is positive', 'Electrical energy must be supplied to drive it'] }
+   ] }
+];
+
+/* ===================== games data ===================== */
+const PAIRS = [['Anode', 'Site of oxidation'], ['Cathode', 'Site of reduction'], ['SHE', 'E⦵ = 0.00 V'], ['F', '96 500 C mol⁻¹'], ['Salt bridge', 'Lets ions balance charge'], ['ΔG⦵', '−nFE⦵'], ['Concentrated NaCl(aq)', 'Cl₂ at the anode'], ['Dilute NaCl(aq)', 'O₂ at the anode'], ['Object being plated', 'Goes on the negative electrode'], ['Most positive E⦵', 'Strongest oxidising agent'], ['Most negative E⦵', 'Strongest reducing agent'], ['1 V', '1 J C⁻¹'], ['Platinum', 'Inert electrode'], ['Copper anode in CuSO₄', 'Dissolves']];
+
+/* Spontaneity speedrun */
+const SPONT = [
+ ['Zn(s) + Cu²⁺(aq)', 1.10], ['Cu(s) + Zn²⁺(aq)', -1.10], ['Cl₂ + 2Br⁻', 0.27], ['I₂ + 2Cl⁻', -0.82], ['2Fe³⁺ + 2I⁻', 0.23], ['2Fe²⁺ + I₂', -0.23],
+ ['Mg(s) + 2H⁺(aq)', 2.37], ['Cu(s) + 2H⁺(aq)', -0.34], ['Br₂ + 2Fe²⁺', 0.32], ['Ni(s) + Pb²⁺(aq)', 0.13], ['Pb(s) + Ni²⁺(aq)', -0.13], ['Zn(s) + Mg²⁺(aq)', -1.61],
+ ['Cu(s) + 2Ag⁺(aq)', 0.46], ['2Ag(s) + Cu²⁺(aq)', -0.46], ['F₂ + 2Cl⁻', 1.51], ['Fe(s) + Cu²⁺(aq)', 0.79], ['Ag⁺ + Fe²⁺', 0.03], ['MnO₄⁻/H⁺ + Cl⁻', 0.15]
+].map(([r, e]) => ({ q: `<div class="formula">${r}</div>Spontaneous under standard conditions?`, o: ['Spontaneous', 'Not spontaneous'], a: e > 0 ? 0 : 1, e: `E⦵cell = ${e > 0 ? '+' : '−'}${Math.abs(e).toFixed(2)} V, so it is ${e > 0 ? 'spontaneous' : 'not spontaneous (the reverse reaction is)'}.` }));
+
+/* E-cell calculations */
+const VOLT = [
+ { q: 'Zn²⁺/Zn (−0.76) and Cu²⁺/Cu (+0.34). E⦵cell?', o: ['+1.10 V', '−0.42 V', '+0.42 V', '−1.10 V'], a: 0, e: '0.34 − (−0.76) = +1.10 V.' },
+ { q: 'Mg²⁺/Mg (−2.37) and Ag⁺/Ag (+0.80). E⦵cell?', o: ['+3.17 V', '+3.97 V', '+1.57 V', '+5.54 V'], a: 0, e: '0.80 − (−2.37) = +3.17 V. Don’t double the silver.' },
+ { q: 'Ni²⁺/Ni (−0.26) and Zn²⁺/Zn (−0.76). E⦵cell?', o: ['+0.50 V', '+1.02 V', '−0.50 V', '−1.02 V'], a: 0, e: 'Ni²⁺ is reduced: −0.26 − (−0.76) = +0.50 V.' },
+ { q: 'Cl₂/Cl⁻ (+1.36) and Br₂/Br⁻ (+1.09). E⦵cell?', o: ['+0.27 V', '+2.45 V', '−0.27 V', '+0.54 V'], a: 0, e: '1.36 − 1.09 = +0.27 V.' },
+ { q: 'Al³⁺/Al (−1.66) and Cu²⁺/Cu (+0.34). E⦵cell?', o: ['+2.00 V', '+1.32 V', '+5.66 V', '+4.30 V'], a: 0, e: '0.34 − (−1.66) = +2.00 V, whatever the coefficients.' },
+ { q: 'Fe³⁺/Fe²⁺ (+0.77) and Ag⁺/Ag (+0.80). E⦵cell?', o: ['+0.03 V', '+1.57 V', '−0.03 V', '+0.83 V'], a: 0, e: '0.80 − 0.77 = +0.03 V: Ag⁺ oxidises Fe²⁺, just.' },
+ { q: 'MnO₄⁻/Mn²⁺ (+1.51) and Fe³⁺/Fe²⁺ (+0.77). E⦵cell?', o: ['+0.74 V', '+2.28 V', '+3.70 V', '−0.74 V'], a: 0, e: '1.51 − 0.77 = +0.74 V. The 5 electrons don’t multiply E⦵.' },
+ { q: 'Pb²⁺/Pb (−0.13) and the SHE. E⦵cell?', o: ['+0.13 V', '−0.13 V', '0.00 V', '+0.26 V'], a: 0, e: 'H⁺ is reduced: 0.00 − (−0.13) = +0.13 V.' },
+ { q: 'Cu²⁺/Cu (+0.34) and Ag⁺/Ag (+0.80). E⦵cell?', o: ['+0.46 V', '+1.14 V', '+1.26 V', '−0.46 V'], a: 0, e: '0.80 − 0.34 = +0.46 V.' },
+ { q: 'Li⁺/Li (−3.04) and F₂/F⁻ (+2.87). E⦵cell?', o: ['+5.91 V', '−0.17 V', '+0.17 V', '+8.78 V'], a: 0, e: '2.87 − (−3.04) = +5.91 V: the biggest gap in the table.' }
+].map(mixOpts);
+
+/* electrolysis predictor */
+const ELEC = [
+ { q: 'Concentrated NaCl(aq), inert electrodes. <b>Cathode</b> product?', o: ['H₂', 'Na', 'Cl₂', 'O₂'], a: 0, e: 'Water (−0.83 V) beats Na⁺ (−2.71 V).' },
+ { q: 'Concentrated NaCl(aq), inert electrodes. <b>Anode</b> product?', o: ['Cl₂', 'O₂', 'H₂', 'Na'], a: 0, e: 'High [Cl⁻] gives chlorine.' },
+ { q: 'Dilute NaCl(aq), inert electrodes. <b>Anode</b> product?', o: ['O₂', 'Cl₂', 'H₂', 'Na'], a: 0, e: 'In dilute solution water is oxidised.' },
+ { q: 'CuSO₄(aq), graphite electrodes. <b>Anode</b> product?', o: ['O₂', 'SO₂', 'S', 'Cu²⁺'], a: 0, e: 'Sulfate is not oxidised, so water is.' },
+ { q: 'CuSO₄(aq), copper electrodes. <b>Anode</b> reaction?', o: ['Cu → Cu²⁺ + 2e⁻', 'O₂ forms', 'H₂ forms', 'SO₄²⁻ is oxidised'], a: 0, e: 'Copper (+0.34 V) is oxidised before water (+1.23 V).' },
+ { q: 'CuSO₄(aq), any electrodes. <b>Cathode</b> product?', o: ['Cu', 'H₂', 'O₂', 'S'], a: 0, e: 'Cu²⁺ (+0.34 V) is more positive than water (−0.83 V).' },
+ { q: 'KI(aq), concentrated, inert electrodes. <b>Anode</b> product?', o: ['I₂', 'O₂', 'K', 'H₂'], a: 0, e: 'A concentrated halide gives the halogen: the solution turns brown.' },
+ { q: 'KI(aq), inert electrodes. <b>Cathode</b> product?', o: ['H₂', 'K', 'I₂', 'O₂'], a: 0, e: 'K⁺ (−2.93 V) is far more negative than water (−0.83 V).' },
+ { q: 'AgNO₃(aq), inert electrodes. <b>Cathode</b> product?', o: ['Ag', 'H₂', 'N₂', 'O₂'], a: 0, e: 'Ag⁺ (+0.80 V) is far more positive than water (−0.83 V).' },
+ { q: 'Water with dilute H₂SO₄. <b>Anode</b> product?', o: ['O₂', 'H₂', 'SO₂', 'S'], a: 0, e: 'Water is oxidised to oxygen.' },
+ { q: 'Molten NaCl. <b>Cathode</b> product?', o: ['Na', 'H₂', 'Cl₂', 'O₂'], a: 0, e: 'No water present, so Na⁺ must be reduced (SL).' },
+ { q: 'Concentrated CuCl₂(aq), inert electrodes. <b>Anode</b> product?', o: ['Cl₂', 'O₂', 'Cu', 'H₂'], a: 0, e: 'High [Cl⁻] gives chlorine.' },
+ { q: 'MgSO₄(aq), inert electrodes. <b>Cathode</b> product?', o: ['H₂', 'Mg', 'O₂', 'S'], a: 0, e: 'Mg²⁺ (−2.37 V) is more negative than water (−0.83 V).' }
+].map(mixOpts);
+
+/* ΔG dash */
+const GIBBS = [
+ { q: 'n = 2, E⦵cell = +1.10 V. ΔG⦵?', o: ['−212 kJ mol⁻¹', '+212 kJ mol⁻¹', '−106 kJ mol⁻¹', '−212 000 kJ mol⁻¹'], a: 0, e: '−2 × 96 500 × 1.10 = −212 300 J mol⁻¹.' },
+ { q: 'n = 2, E⦵cell = +0.46 V. ΔG⦵?', o: ['−88.8 kJ mol⁻¹', '−44.4 kJ mol⁻¹', '+88.8 kJ mol⁻¹', '−88 800 kJ mol⁻¹'], a: 0, e: '−2 × 96 500 × 0.46 = −88 780 J mol⁻¹.' },
+ { q: 'n = 2, E⦵cell = +3.17 V. ΔG⦵?', o: ['−612 kJ mol⁻¹', '−306 kJ mol⁻¹', '+612 kJ mol⁻¹', '−1224 kJ mol⁻¹'], a: 0, e: '−2 × 96 500 × 3.17 = −611 810 J mol⁻¹.' },
+ { q: 'n = 5, E⦵cell = +0.74 V. ΔG⦵?', o: ['−357 kJ mol⁻¹', '−71.4 kJ mol⁻¹', '+357 kJ mol⁻¹', '−143 kJ mol⁻¹'], a: 0, e: '−5 × 96 500 × 0.74 = −357 050 J mol⁻¹.' },
+ { q: 'n = 6, E⦵cell = +2.00 V. ΔG⦵?', o: ['−1160 kJ mol⁻¹', '−193 kJ mol⁻¹', '−386 kJ mol⁻¹', '+1160 kJ mol⁻¹'], a: 0, e: '−6 × 96 500 × 2.00 = −1 158 000 J mol⁻¹.' },
+ { q: 'n = 2, E⦵cell = −0.34 V. ΔG⦵?', o: ['+65.6 kJ mol⁻¹', '−65.6 kJ mol⁻¹', '+32.8 kJ mol⁻¹', '−32.8 kJ mol⁻¹'], a: 0, e: '−2 × 96 500 × (−0.34) = +65 620 J mol⁻¹: non-spontaneous.' },
+ { q: 'n = 2, E⦵cell = +0.23 V. ΔG⦵?', o: ['−44.4 kJ mol⁻¹', '−22.2 kJ mol⁻¹', '+44.4 kJ mol⁻¹', '−88.8 kJ mol⁻¹'], a: 0, e: '−2 × 96 500 × 0.23 = −44 390 J mol⁻¹.' },
+ { q: 'ΔG⦵ = −193 kJ mol⁻¹, n = 2. E⦵cell?', o: ['+1.00 V', '−1.00 V', '+2.00 V', '+0.50 V'], a: 0, e: 'E⦵ = −ΔG⦵ ÷ nF = 193 000 ÷ 193 000 = +1.00 V.' },
+ { q: 'n = 1, E⦵cell = +0.03 V. ΔG⦵?', o: ['−2.90 kJ mol⁻¹', '−29.0 kJ mol⁻¹', '+2.90 kJ mol⁻¹', '−0.29 kJ mol⁻¹'], a: 0, e: '−1 × 96 500 × 0.03 = −2895 J mol⁻¹ (Ag⁺ + Fe²⁺).' },
+ { q: 'E⦵cell is positive. What is the sign of ΔG⦵?', o: ['Negative', 'Positive', 'Zero', 'Depends on n'], a: 0, e: 'n and F are always positive, so the minus sign makes ΔG⦵ negative.' }
+].map(mixOpts);
+
+/* Secret Agents: oxidising and reducing agent strength */
+const AGENTS = [
+ { q: 'Strongest <b>oxidising</b> agent?', o: ['Ag⁺', 'Cu²⁺', 'Fe²⁺', 'Zn²⁺'], a: 0, e: 'Ag⁺/Ag +0.80 V is the most positive.' },
+ { q: 'Strongest <b>reducing</b> agent?', o: ['Mg', 'Zn', 'Fe', 'Cu'], a: 0, e: 'Mg²⁺/Mg −2.37 V is the most negative.' },
+ { q: 'Strongest <b>oxidising</b> agent?', o: ['Cl₂', 'Br₂', 'I₂', 'Fe³⁺'], a: 0, e: 'Cl₂/Cl⁻ +1.36 V.' },
+ { q: 'Strongest <b>reducing</b> agent?', o: ['I⁻', 'Br⁻', 'Cl⁻', 'F⁻'], a: 0, e: 'I₂/I⁻ has the least positive E⦵ (+0.54 V), so I⁻ gives up electrons most easily.' },
+ { q: 'Which species can oxidise Fe²⁺ to Fe³⁺?', o: ['Br₂', 'I₂', 'Cu²⁺', 'Zn²⁺'], a: 0, e: 'Only an oxidant more positive than +0.77 V: Br₂ (+1.09 V).' },
+ { q: 'Which metal can reduce Pb²⁺ to Pb?', o: ['Ni', 'Cu', 'Ag', 'Pt'], a: 0, e: 'Ni²⁺/Ni (−0.26 V) is more negative than Pb²⁺/Pb (−0.13 V), so Ni is the stronger reducing agent.' },
+ { q: 'Which species is the <b>weakest</b> oxidising agent?', o: ['Li⁺', 'Na⁺', 'Zn²⁺', 'H⁺'], a: 0, e: 'Li⁺/Li −3.04 V is the most negative.' },
+ { q: 'Which species is the <b>weakest</b> reducing agent?', o: ['F⁻', 'Cl⁻', 'Ag', 'Cu'], a: 0, e: 'F₂/F⁻ is +2.87 V, so F⁻ almost never gives electrons away.' },
+ { q: 'Which halogen can oxidise Cl⁻?', o: ['F₂', 'Br₂', 'I₂', 'None of them'], a: 0, e: 'Only F₂ (+2.87 V) is more positive than Cl₂/Cl⁻ (+1.36 V).' },
+ { q: 'Which metal would displace copper from CuSO₄(aq)?', o: ['Fe', 'Ag', 'Pt', 'Au'], a: 0, e: 'Fe (−0.45 V) is a stronger reducing agent than Cu.' },
+ { q: 'Which is a stronger oxidising agent than H⁺?', o: ['Cu²⁺', 'Zn²⁺', 'Fe²⁺', 'Pb²⁺'], a: 0, e: 'Positive E⦵: Cu²⁺/Cu is +0.34 V.' },
+ { q: 'Is water a better oxidising agent than Na⁺?', o: ['Yes', 'No'], a: 0, e: '−0.83 V beats −2.71 V. That is why H₂ forms at the cathode in brine.' }
+].map(mixOpts);
+
+/* escape room: each step = { product: step label shown in the chain, ask: question, o, a, e } */
+const SYNTH = [
+ { start: 'Zn + Cu²⁺ cell', target: 'ΔG⦵', steps: [
+   { product: 'anode', ask: 'Which electrode is the anode?', o: ['Zinc', 'Copper', 'The salt bridge', 'Platinum'], a: 0, e: 'Zinc has the less positive E⦵ (−0.76 V), so it is oxidised.' },
+   { product: 'E⦵cell', ask: 'Calculate E⦵cell.', o: ['+1.10 V', '+0.42 V', '−1.10 V', '+2.20 V'], a: 0, e: '+0.34 − (−0.76) = +1.10 V.' },
+   { product: 'ΔG⦵', ask: 'Calculate ΔG⦵.', o: ['−212 kJ mol⁻¹', '−106 kJ mol⁻¹', '+212 kJ mol⁻¹', '−212 J mol⁻¹'], a: 0, e: '−2 × 96 500 × 1.10 = −212 300 J mol⁻¹.' } ] },
+ { start: 'Brine', target: 'three products', steps: [
+   { product: 'cathode', ask: 'What forms at the cathode?', o: ['H₂(g)', 'Na(s)', 'Cl₂(g)', 'O₂(g)'], a: 0, e: 'Water is reduced, not Na⁺.' },
+   { product: 'anode', ask: 'What forms at the anode?', o: ['Cl₂(g)', 'O₂(g)', 'H₂(g)', 'Na(s)'], a: 0, e: 'Concentrated chloride is oxidised.' },
+   { product: 'solution', ask: 'What is left in solution?', o: ['NaOH(aq)', 'HCl(aq)', 'NaCl(aq) only', 'Pure water'], a: 0, e: 'Na⁺ and OH⁻ remain: sodium hydroxide.' } ] },
+ { start: 'Plain spoon', target: 'Silver spoon', steps: [
+   { product: 'cathode', ask: 'What should the cathode be?', o: ['The spoon', 'A silver bar', 'Graphite', 'Platinum'], a: 0, e: 'The object to be plated is always the cathode.' },
+   { product: 'anode', ask: 'What should the anode be?', o: ['A silver bar', 'The spoon', 'Copper', 'Zinc'], a: 0, e: 'The anode is the plating metal.' },
+   { product: 'electrolyte', ask: 'Choose the electrolyte.', o: ['AgNO₃(aq)', 'CuSO₄(aq)', 'NaCl(aq)', 'H₂SO₄(aq)'], a: 0, e: 'It must contain Ag⁺ ions.' },
+   { product: 'equation', ask: 'Which equation happens at the spoon?', o: ['Ag⁺ + e⁻ → Ag', 'Ag → Ag⁺ + e⁻', '2H₂O + 2e⁻ → H₂ + 2OH⁻', 'Cu → Cu²⁺ + 2e⁻'], a: 0, e: 'Reduction at the cathode deposits silver.' } ] },
+ { start: 'CuSO₄(aq) + graphite', target: 'observations', steps: [
+   { product: 'cathode', ask: 'What forms at the cathode?', o: ['Copper', 'Hydrogen', 'Sulfur', 'Oxygen'], a: 0, e: 'Cu²⁺ (+0.34 V) is more positive than water (−0.83 V).' },
+   { product: 'anode', ask: 'What forms at the anode?', o: ['Oxygen', 'Sulfur dioxide', 'Copper(II) ions', 'Hydrogen'], a: 0, e: 'Sulfate isn’t oxidised; water is.' },
+   { product: 'colour', ask: 'What happens to the blue colour?', o: ['It fades', 'It stays the same', 'It turns green', 'It darkens'], a: 0, e: 'Cu²⁺ is used up and not replaced.' } ] },
+ { start: 'CuSO₄(aq) + Cu', target: 'pure copper', steps: [
+   { product: 'anode', ask: 'What happens at the anode?', o: ['Cu → Cu²⁺ + 2e⁻', 'O₂ bubbles off', 'H₂ bubbles off', 'Nothing'], a: 0, e: 'The copper anode is the best reducing agent present.' },
+   { product: 'cathode', ask: 'What happens at the cathode?', o: ['Cu²⁺ + 2e⁻ → Cu', 'Cu → Cu²⁺ + 2e⁻', '2H₂O + 2e⁻ → H₂ + 2OH⁻', 'Nothing'], a: 0, e: 'Copper deposits.' },
+   { product: '[Cu²⁺]', ask: 'What happens to [Cu²⁺]?', o: ['Stays constant', 'Decreases', 'Increases', 'Drops to zero'], a: 0, e: 'Made at the anode as fast as it is used at the cathode.' } ] },
+ { start: 'Mg + Ag⁺ cell', target: 'ΔG⦵', steps: [
+   { product: 'n', ask: 'How many electrons are transferred in Mg + 2Ag⁺ → Mg²⁺ + 2Ag?', o: ['2', '1', '3', '4'], a: 0, e: 'Mg loses 2 electrons; two Ag⁺ each gain 1.' },
+   { product: 'E⦵cell', ask: 'Calculate E⦵cell.', o: ['+3.17 V', '+3.97 V', '+1.57 V', '−3.17 V'], a: 0, e: '0.80 − (−2.37) = +3.17 V.' },
+   { product: 'ΔG⦵', ask: 'Calculate ΔG⦵.', o: ['−612 kJ mol⁻¹', '−306 kJ mol⁻¹', '+612 kJ mol⁻¹', '−612 000 kJ mol⁻¹'], a: 0, e: '−2 × 96 500 × 3.17 = −611 810 J mol⁻¹.' } ] },
+ { start: 'Cu + HCl(aq)?', target: 'verdict', steps: [
+   { product: 'reduced', ask: 'In the reaction as written, which species would be reduced?', o: ['H⁺', 'Cu', 'Cl⁻', 'Cu²⁺'], a: 0, e: 'H⁺ would gain electrons to form H₂.' },
+   { product: 'E⦵cell', ask: 'Calculate E⦵cell.', o: ['−0.34 V', '+0.34 V', '0.00 V', '+0.68 V'], a: 0, e: '0.00 − (+0.34) = −0.34 V.' },
+   { product: 'verdict', ask: 'Does copper dissolve?', o: ['No: non-spontaneous', 'Yes: spontaneous', 'Yes, but slowly', 'Only when heated'], a: 0, e: 'Negative E⦵cell, positive ΔG⦵.' } ] }
+];
+
+/* ===================== reaction map: electrolysis products ===================== */
+const MAPNODES = {
+ na: [110, 40, 'Na(l)'], h2: [110, 230, 'H₂(g)'], cu: [110, 430, 'Cu(s)'], ag: [110, 530, 'Ag(s)'],
+ molten: [480, 40, 'Molten NaCl'], brine: [480, 110, 'Conc. NaCl(aq)'], cucl2: [480, 180, 'Conc. CuCl₂(aq)'], dil: [480, 250, 'Dilute NaCl(aq)'],
+ water: [480, 320, 'Water + dil. H₂SO₄'], cusg: [480, 390, 'CuSO₄(aq), graphite'], cuscu: [480, 460, 'CuSO₄(aq), copper'], agp: [480, 530, 'Silver-plating bath'],
+ cl2: [850, 110, 'Cl₂(g)'], o2: [850, 300, 'O₂(g)'], cu2: [850, 460, 'Cu²⁺(aq)'], agi: [850, 530, 'Ag⁺(aq)']
+};
+const MAPEDGES = [
+ ['molten', 'na', 0, 'Na⁺ + e⁻ → Na', 'Cathode (−): reduction', 'SL recap', 'No water present, so the only cation, Na⁺, must be reduced. Liquid sodium forms.'],
+ ['molten', 'cl2', 0, '2Cl⁻ → Cl₂ + 2e⁻', 'Anode (+): oxidation', 'SL recap', 'The only anion is oxidised.'],
+ ['brine', 'h2', 0, '2H₂O + 2e⁻ → H₂ + 2OH⁻', 'Cathode (−): reduction', 'Position in series', 'Water (−0.83 V) is less negative than Na⁺ (−2.71 V), so water is reduced.'],
+ ['brine', 'cl2', 0, '2Cl⁻ → Cl₂ + 2e⁻', 'Anode (+): oxidation', 'Concentration', 'Cl⁻ (+1.36 V) only just loses to water (+1.23 V) on E⦵, so the high [Cl⁻] wins. NaOH is left in solution.'],
+ ['cucl2', 'cu', 0, 'Cu²⁺ + 2e⁻ → Cu', 'Cathode (−): reduction', 'Position in series', 'Cu²⁺ (+0.34 V) is more positive than water (−0.83 V), so copper is deposited.'],
+ ['cucl2', 'cl2', 0, '2Cl⁻ → Cl₂ + 2e⁻', 'Anode (+): oxidation', 'Concentration', 'Concentrated chloride gives chlorine.'],
+ ['dil', 'h2', 0, '2H₂O + 2e⁻ → H₂ + 2OH⁻', 'Cathode (−): reduction', 'Position in series', 'Same as brine: Na⁺ is never reduced from water.'],
+ ['dil', 'o2', 0, '2H₂O → O₂ + 4H⁺ + 4e⁻', 'Anode (+): oxidation', 'Concentration', 'Too little Cl⁻, so water (+1.23 V) is oxidised and oxygen forms.'],
+ ['water', 'h2', 0, '2H₂O + 2e⁻ → H₂ + 2OH⁻ (or 2H⁺ + 2e⁻ → H₂)', 'Cathode (−): reduction', 'Electrolysis of water', 'The H₂SO₄ is only there to let the water conduct. Twice the volume of H₂ as O₂.'],
+ ['water', 'o2', 0, '2H₂O → O₂ + 4H⁺ + 4e⁻', 'Anode (+): oxidation', 'Electrolysis of water', 'Sulfate is not oxidised. Overall: 2H₂O → 2H₂ + O₂.'],
+ ['cusg', 'cu', 0, 'Cu²⁺ + 2e⁻ → Cu', 'Cathode (−): reduction', 'Position in series', 'Pink-brown copper deposits; the blue colour fades.'],
+ ['cusg', 'o2', 0, '2H₂O → O₂ + 4H⁺ + 4e⁻', 'Anode (+): oxidation', 'Nature of electrode', 'Graphite is inert and sulfate can’t be oxidised, so water is. The solution becomes acidic.'],
+ ['cuscu', 'cu', 0, 'Cu²⁺ + 2e⁻ → Cu', 'Cathode (−): reduction', 'Position in series', 'Copper deposits on the cathode, which gains mass.'],
+ ['cuscu', 'cu2', 0, 'Cu → Cu²⁺ + 2e⁻', 'Anode (+): oxidation', 'Nature of electrode', 'The copper anode (+0.34 V) is oxidised before water (+1.23 V). It dissolves; [Cu²⁺] stays constant.'],
+ ['agp', 'ag', 0, 'Ag⁺ + e⁻ → Ag', 'Cathode (−): reduction', 'Electroplating', 'The object being plated is the cathode, and silver deposits on it.'],
+ ['agp', 'agi', 0, 'Ag → Ag⁺ + e⁻', 'Anode (+): oxidation', 'Electroplating', 'The silver anode dissolves, replacing the Ag⁺ used at the cathode.']
+];
+
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ee_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('ee_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s).replace(/SN([12])/g, 'S<sub>N</sub>$1');
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'map', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, map: renderMap, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Sparky says: kia kaha! A little revision every day keeps the flat battery away.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>Topic 19 statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">Topic 19</span>' : ''}
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Topic 19 checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The learning statements from your Topic 19 notes. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- notes ---------- */
+let curTopic = 'vc', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">In your Topic 19 notes</span>' : ''}</div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3200);
+  };
+  draw();
+}
+
+/* ---------- reaction map ---------- */
+function renderMap() {
+  const W = 960, H = 570, hw = 100, hh = 22;
+  const edgeEnd = (c, toward) => { const dx = toward[0] - c[0], dy = toward[1] - c[1]; const t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6)); return [c[0] + dx * t, c[1] + dy * t]; };
+  let edges = '', nodes = '';
+  MAPEDGES.forEach((e, i) => {
+    const a = MAPNODES[e[0]], b = MAPNODES[e[1]], off = e[2];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = mx - dy / len * off, cy = my + dx / len * off;
+    const s = edgeEnd(a, [cx, cy]), t = edgeEnd(b, [cx, cy]);
+    const bx = .25 * s[0] + .5 * cx + .25 * t[0], by = .25 * s[1] + .5 * cy + .25 * t[1];
+    edges += `<g class="edge" data-e="${i}" tabindex="0" role="button" aria-label="Reaction ${i + 1}"><path d="M${s[0]},${s[1]} Q${cx},${cy} ${t[0]},${t[1]}" marker-end="url(#mapah)"/><circle cx="${bx}" cy="${by}" r="13"/><text x="${bx}" y="${by + 1}">${i + 1}</text></g>`;
+  });
+  Object.entries(MAPNODES).forEach(([k, n]) => { nodes += `<g class="node" data-n="${k}" tabindex="0" role="button" aria-label="${n[2]}"><rect x="${n[0] - hw}" y="${n[1] - hh}" width="${hw * 2}" height="${hh * 2}"/><text x="${n[0]}" y="${n[1] + 1}">${n[2]}</text></g>`; });
+  $('#mapSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Electrolysis product map">${edges}${nodes}</svg>`;
+  const info = $('#mapInfo');
+  const selEdge = i => {
+    const e = MAPEDGES[i];
+    $$('#mapSvg .edge').forEach(g => { const on = +g.dataset.e === i; g.classList.toggle('sel', on); $('path', g).setAttribute('marker-end', on ? 'url(#mapahsel)' : 'url(#mapah)'); });
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === e[0] || g.dataset.n === e[1]));
+    info.innerHTML = `<span class="badge">${e[5]}</span><h3 style="margin-top:8px">${i + 1}. ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]}</h3>
+      <p><b>Half-equation</b><br>${e[3]}</p><p><b>Electrode</b><br>${e[4]}</p><p><b>Why this one wins</b><br>${e[6]}</p>`;
+  };
+  const selNode = k => {
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === k));
+    $$('#mapSvg .edge').forEach(g => { g.classList.remove('sel'); $('path', g).setAttribute('marker-end', 'url(#mapah)'); });
+    const out = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[0] === k), inn = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[1] === k);
+    const li = arr => arr.length ? '<ul>' + arr.map(([e, i]) => `<li><a href="#map" data-go="${i}">${i + 1}</a>: ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]} (${e[3]})</li>`).join('') + '</ul>' : '<p>None on this map.</p>';
+    info.innerHTML = `<h3>${MAPNODES[k][2]}</h3>${out.length ? '<p><b>Products</b></p>' + li(out) : ''}${inn.length ? '<p><b>Formed from</b></p>' + li(inn) : ''}`;
+    $$('[data-go]', info).forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); selEdge(+a.dataset.go); }));
+  };
+  $$('#mapSvg .edge').forEach(g => { const f = () => selEdge(+g.dataset.e); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#mapSvg .node').forEach(g => { const f = () => selNode(g.dataset.n); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  info.innerHTML = `<h3>How to use the map</h3><p>Select a numbered circle to see the half-equation, the electrode and the reason that product wins.</p><p>Select an electrolyte to see both of its products, or a product to see every electrolysis that makes it.</p><p>Challenge: cover this panel and say the half-equation for each number aloud.</p>`;
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Superb work!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Couples Therapy', desc: 'Memory match: pair each redox term with its partner.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'spont', name: 'Spontaneity Speedrun', desc: '60 seconds: will it react or won’t it?', icon: ICON('<circle cx="22" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V13 M22,24 L30,28" stroke="#E5383B" stroke-width="3" stroke-linecap="round"/><path d="M18,4 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'spont', title: 'Spontaneity Speedrun', intro: 'Spontaneous or not under standard conditions? Use your E⦵ values. You have 60 seconds: go!', items: SPONT, timed: 60 }) },
+ { id: 'volt', name: 'Volt Face', desc: 'Calculate E⦵cell without flipping out.', icon: ICON('<circle cx="22" cy="22" r="17" fill="#FFD34D" stroke="currentColor" stroke-width="2.5"/><text x="22" y="29" text-anchor="middle" font-size="19" font-weight="700" fill="#17233B">V</text>'), run: () => roundGame({ key: 'volt', title: 'Volt Face', intro: 'E⦵cell = E⦵(reduction) − E⦵(oxidation). Never multiply E⦵ by the coefficients.', items: VOLT }) },
+ { id: 'elec', name: 'Who Gets Discharged?', desc: 'Predict the products of electrolysis.', icon: ICON('<path d="M14,6 V34 M30,6 V34" stroke="currentColor" stroke-width="4"/><circle cx="9" cy="20" r="3" fill="none" stroke="#2F6FED" stroke-width="2"/><circle cx="36" cy="14" r="3" fill="none" stroke="#E5383B" stroke-width="2"/><path d="M4,38 H40" stroke="#2F6FED" stroke-width="3"/>'), run: () => roundGame({ key: 'elec', title: 'Who Gets Discharged?', intro: 'Remember water at both electrodes, then check concentration and the electrode material.', items: ELEC }) },
+ { id: 'gibbs', name: 'Gibbs Me a Break', desc: 'ΔG⦵ = −nFE⦵ with sign and unit traps.', icon: ICON('<text x="22" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#169C5B">ΔG</text>'), run: () => roundGame({ key: 'gibbs', title: 'Gibbs Me a Break', intro: 'F = 96 500 C mol⁻¹. The answer comes out in J mol⁻¹, so watch the conversion and the sign.', items: GIBBS }) },
+ { id: 'agents', name: 'Secret Agents', desc: 'Strongest oxidising or reducing agent?', icon: ICON('<circle cx="22" cy="16" r="9" fill="#17233B"/><path d="M6,40 q16,-18 32,0" fill="#17233B"/><rect x="11" y="12" width="22" height="5" rx="2" fill="#FFD34D"/>'), run: () => roundGame({ key: 'agents', title: 'Secret Agents', intro: 'Most positive E⦵ = strongest oxidising agent; most negative E⦵ = strongest reducing agent. Use the electrochemical series.', items: AGENTS }) },
+ { id: 'synth', name: 'Electro Escape Room', desc: 'Answer each step correctly to escape.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Nailed it!', 'Positively charged!', 'Electrifying!', 'Shockingly good!', 'Totally spontaneous!', 'You’re a live wire!'];
+const groans = ['Not quite.', 'Short circuit!', 'That one needs a power supply.', 'Non-spontaneous, sorry.', 'Flat battery moment.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  let items = shuffle(cfg.items), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Couples Therapy</h3><p class="lead">Turn over two cards at a time. Match each term to its partner in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">e⁻</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Every redox couple needs a partner. Find them.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">e⁻</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.o[x.a] : x.product + '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Electro Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Start: <b>${room.start}</b>. Escape with: <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> ${st.ask}</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right answer opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That’s not it. Check your E⦵ values and try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { if (/^\d+$/.test(it.o[0])) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+
+</script>
+</body>
+</html>
