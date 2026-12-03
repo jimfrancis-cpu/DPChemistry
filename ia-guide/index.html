@@ -30,12 +30,14 @@ li[data-checked] input{width:18px;height:18px;margin-top:.25rem;flex:none;accent
 .frac{display:inline-flex;flex-direction:column;text-align:center}
 .frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3rem}
 @media print{body{background:#fff} .toc{display:none}}
+.dlbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:1rem 1.2rem;margin:0 0 1.5rem}.dlbox b{display:block;margin-bottom:.5rem}.dlbtn{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}.dlbtn:hover{filter:brightness(1.08)}.dlbox p{margin:.5rem 0 0;font-size:.88rem;color:var(--muted)}@media (prefers-color-scheme:dark){.dlbtn{color:#12181F}}@media print{.dlbox{display:none}}
 </style>
 </head>
 <body>
 <main>
 <p class="hub"><a href="../">← All DP Chemistry sites</a></p>
 <h1 id="te-haerenga-rangahau-matū-your-dp-chemistry-ia-survival-guide">Te Haerenga Rangahau Matū: Your DP Chemistry IA Survival Guide</h1>
+<div class="dlbox" id="iaDl"><b>Save this guide to Word</b><button class="dlbtn" id="iaDlBtn" type="button">⬇ Download the IA guide (.docx)</button><p id="iaDlMsg" aria-live="polite">Opens in Microsoft Word, Google Docs or Pages. Any checklist boxes you have ticked are saved as ticked.</p></div>
 <nav class="toc" aria-label="Contents"><strong>Contents</strong><ol><li><a href="#nau-mai-haere-mai-welcome-to-your-ia">Nau mai, haere mai: welcome to your IA</a></li><li><a href="#step-1-choosing-your-pātai-rangahau-research-question">Step 1: Choosing your pātai rangahau (research question)</a></li><li><a href="#criterion-1-hoahoa-rangahau-research-design-6-marks">Criterion 1: Hoahoa rangahau (Research design), 6 marks</a></li><li><a href="#criterion-2-tātari-raraunga-data-analysis-6-marks">Criterion 2: Tātari raraunga (Data analysis), 6 marks</a></li><li><a href="#criterion-3-whakatau-conclusion-6-marks">Criterion 3: Whakatau (Conclusion), 6 marks</a></li><li><a href="#criterion-4-arotake-evaluation-6-marks">Criterion 4: Arotake (Evaluation), 6 marks</a></li><li><a href="#writing-the-report-putting-the-waka-together">Writing the report: putting the waka together</a></li></ol></nav>
 <h2 id="nau-mai-haere-mai-welcome-to-your-ia">Nau mai, haere mai: welcome to your IA</h2>
 <p>Kia ora e te ākonga! Your Internal Assessment (IA) is one investigation, about 10 hours of mahi, written up in no more than 3000 kupu, and it is worth 20% of your final DP Chemistry grade. That is a lot of marks riding on one report, so this booklet walks you through every step, criterion by criterion, so nothing catches you out.</p>
@@ -133,5 +135,117 @@ li[data-checked] input{width:18px;height:18px;margin-top:.25rem;flex:none;accent
 <p>Ask your kaiako for moderated examples marked under the current criteria (first marked in May 2025). Try marking one yourself with the criteria before reading the examiner&#39;s comments. It is the fastest way to learn what a 6 looks like.</p>
 
 </main>
+<script>
+/* ===== Word (.docx) download: builds the file in the browser, no server needed ===== */
+(function () {
+  const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zipStore(files) {
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    files.forEach(([name, text]) => {
+      const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(12, 0x21, true);
+      h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+      parts.push(new Uint8Array(h.buffer), n, d);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+      c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), n);
+      off += 30 + n.length + d.length;
+    });
+    const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+  const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const run = (text, st) => text ? `<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${st.link ? '<w:color w:val="1F7A5A"/><w:u w:val="single"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(text)}</w:t></w:r>` : '';
+
+  /* inline content of an element → Word runs */
+  function inl(node, st) {
+    st = st || {}; let out = '';
+    node.childNodes.forEach(ch => {
+      if (ch.nodeType === 3) { out += run(ch.textContent.replace(/\s+/g, ' '), st); return; }
+      if (ch.nodeType !== 1) return;
+      const tag = ch.tagName.toLowerCase();
+      if (tag === 'input') { out += run(ch.checked ? '☒ ' : '☐ ', st); return; }
+      if (tag === 'br') { out += run(' ', st); return; }
+      if (ch.classList.contains('frac')) { const [a, b] = ch.children; out += run(`(${a.textContent}) ÷ (${b.textContent})`, st); return; }
+      if (tag === 'ul' || tag === 'ol' || tag === 'table') return;
+      out += inl(ch, Object.assign({}, st, { b: st.b || tag === 'strong' || tag === 'b', i: st.i || tag === 'em' || tag === 'i', link: st.link || tag === 'a' }));
+    });
+    return out;
+  }
+  const P = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+
+  function list(el, level) {
+    let out = '', n = 0; const ordered = el.tagName === 'OL';
+    Array.from(el.children).forEach(li => {
+      n++;
+      const check = li.hasAttribute('data-checked');
+      const marker = check ? '' : (ordered ? n + '. ' : '• ');
+      const ind = `<w:ind w:left="${360 + level * 360}" w:hanging="${check ? 0 : 300}"/>`;
+      const ps = Array.from(li.children).filter(c => c.tagName === 'P');
+      if (ps.length) ps.forEach((p, k) => { out += P((k ? '' : run(marker, {})) + inl(p), ind + '<w:spacing w:after="40"/>'); });
+      else out += P(run(marker, {}) + inl(li), ind + '<w:spacing w:after="40"/>');
+      Array.from(li.children).filter(c => c.tagName === 'UL' || c.tagName === 'OL').forEach(sub => { out += list(sub, level + 1); });
+    });
+    return out;
+  }
+
+  function table(t) {
+    const rows = Array.from(t.querySelectorAll('tr')), cols = Math.max(...rows.map(r => r.children.length)), W = 9638, cw = Math.floor(W / cols);
+    const border = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:color="A9B4C0"/>`).join('');
+    return `<w:tbl><w:tblPr><w:tblW w:w="${cw * cols}" w:type="dxa"/><w:tblBorders>${border}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${('<w:gridCol w:w="' + cw + '"/>').repeat(cols)}</w:tblGrid>` +
+      rows.map(r => {
+        const head = r.parentElement.tagName === 'THEAD';
+        return `<w:tr><w:trPr><w:cantSplit/>${head ? '<w:tblHeader/>' : ''}</w:trPr>` + Array.from(r.children).map(c =>
+          `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/>${head ? '<w:shd w:val="clear" w:color="auto" w:fill="E4F2EC"/>' : ''}</w:tcPr>${P(inl(c, { b: head }), '<w:spacing w:after="0"/>')}</w:tc>`).join('') + '</w:tr>';
+      }).join('') + '</w:tbl>' + P('', '<w:spacing w:after="60"/>');
+  }
+
+  function buildDocx() {
+    let body = P(run('DP Chemistry · IA Survival Guide', {}), '<w:pStyle w:val="Small"/>');
+    Array.from(document.querySelector('main').children).forEach(el => {
+      if (el.matches('.hub, .toc, #iaDl, script')) return;
+      const tag = el.tagName;
+      if (tag === 'H1') body += P(inl(el), '<w:pStyle w:val="Title"/>');
+      else if (tag === 'H2') body += P(inl(el), '<w:pStyle w:val="Heading1"/>');
+      else if (tag === 'H3') body += P(inl(el), '<w:pStyle w:val="Heading2"/>');
+      else if (tag === 'P' && el.classList.contains('formula')) body += P(inl(el, { b: true }), '<w:shd w:val="clear" w:color="auto" w:fill="E4F2EC"/><w:spacing w:before="80" w:after="120"/><w:ind w:left="200" w:right="200"/>');
+      else if (tag === 'P') body += P(inl(el));
+      else if (tag === 'UL' || tag === 'OL') body += list(el, 0);
+      else if (tag === 'TABLE') body += table(el);
+      else if (tag === 'DIV') { const t = el.querySelector('table'); if (t) body += table(t); else body += P(inl(el)); }
+    });
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const hs = (id, name, sz, lvl, extra) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/>${extra || ''}${lvl === null ? '' : `<w:outlineLvl w:val="${lvl}"/>`}</w:pPr><w:rPr><w:b/><w:color w:val="1A222C"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr></w:style>`;
+    const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>` +
+      hs('Title', 'Title', 44, null, '<w:spacing w:after="240"/>') +
+      hs('Heading1', 'heading 1', 32, 0, '<w:spacing w:before="360" w:after="120"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="1F7A5A"/></w:pBdr>') +
+      hs('Heading2', 'heading 2', 26, 1, '<w:spacing w:before="240" w:after="80"/>') +
+      `<w:style w:type="paragraph" w:styleId="Small"><w:name w:val="Small"/><w:basedOn w:val="Normal"/><w:rPr><w:color w:val="5A6573"/><w:sz w:val="18"/></w:rPr></w:style></w:styles>`;
+    return zipStore([
+      ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+      ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['word/document.xml', doc], ['word/styles.xml', styles]
+    ]);
+  }
+
+  async function saveFile(filename, blob, statusEl) {
+    const say = m => { statusEl.textContent = m; };
+    try {
+      const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+      if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+    } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    say('Downloaded: ' + filename + ' (check your Downloads folder).');
+  }
+
+  document.getElementById('iaDlBtn').addEventListener('click', () => saveFile('DP-Chemistry-IA-Survival-Guide.docx', buildDocx(), document.getElementById('iaDlMsg')));
+})();
+</script>
 </body>
 </html>
