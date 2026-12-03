@@ -430,99 +430,11 @@ const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${c
 const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
 const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
 const LP = (x, y) => `<circle class="lp" cx="${x}" cy="${y}" r="2.3"/><circle class="lp" cx="${x + 8}" cy="${y}" r="2.3"/>`;
-const WEDGE = (x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len * 5, ny = dx / len * 5; return `<polygon points="${x1},${y1} ${x2 + nx},${y2 + ny} ${x2 - nx},${y2 - ny}" style="fill:var(--ink);stroke:none"/>`; };
 const HASH = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--ink);stroke-width:7;stroke-dasharray:2 3"/>`;
-const HEX = (cx, cy, R) => { let p = []; for (let k = 0; k < 6; k++) { const a = (-90 + 60 * k) * Math.PI / 180; p.push((cx + R * Math.cos(a)).toFixed(1) + ',' + (cy + R * Math.sin(a)).toFixed(1)); } return `<polygon points="${p.join(' ')}"/>`; };
 
-function alkeneSVG(tl, bl, tr, br, label) {
-  return `<div style="max-width:300px">` + SV(260, 150,
-    T(100, 85, 'C', '', 'middle') + T(160, 85, 'C', '', 'middle') +
-    L(112, 70, 148, 70) + L(112, 79, 148, 79) +
-    L(92, 64, 72, 42) + L(92, 88, 72, 110) + L(168, 64, 188, 42) + L(168, 88, 188, 110) +
-    T(62, 34, tl, 'small', 'middle') + T(62, 132, bl, 'small', 'middle') + T(198, 34, tr, 'small', 'middle') + T(198, 132, br, 'small', 'middle'), label) + `</div>`;
-}
 
 /* ===================== mechanisms ===================== */
-const MECH = {
-  sn2: { title: 'SN2: hydroxide ion + bromomethane', frames: [
-    { svg: SV(560, 220, T(30, 125, 'HO') + T(64, 106, '−', 'small') + LP(34, 100) +
-      T(244, 92, 'δ+', 'small red') + T(262, 126, 'C', '', 'middle') +
-      L(256, 110, 238, 80) + T(228, 72, 'H', 'small') + L(256, 134, 236, 166) + T(222, 186, 'H', 'small') + HASH(268, 136, 284, 176) + T(282, 198, 'H', 'small') +
-      L(278, 118, 340, 118) + T(346, 126, 'Br') + T(380, 100, 'δ−', 'small red') +
-      ARR('M46,96 C110,26 214,36 252,104') + ARR('M312,112 C322,80 356,76 368,98'), 'SN2 step with curly arrows'),
-      cap: 'One step. A lone pair on the oxygen of OH⁻ attacks the δ+ carbon from the side opposite bromine (backside attack, 180°). At the same time the C–Br bond breaks heterolytically and both electrons go to Br.' },
-    { svg: SV(560, 220, `<path class="b" d="M138,36 h-12 v164 h12 M452,36 h12 v164 h-12"/>` + T(472, 46, '‡', 'small') + T(488, 46, '−', 'small') +
-      T(150, 126, 'HO') + L(196, 118, 248, 118, 'dash') + T(262, 126, 'C', '', 'middle') + L(276, 118, 340, 118, 'dash') + T(346, 126, 'Br') +
-      L(262, 106, 262, 64) + T(254, 56, 'H', 'small') + L(254, 132, 232, 168) + T(218, 188, 'H', 'small') + L(270, 132, 292, 168) + T(290, 188, 'H', 'small'), 'SN2 transition state'),
-      cap: 'Transition state, shown in square brackets with an overall negative charge. Carbon has five groups: partial bonds (dotted) to OH and Br, and three H atoms in one plane. This is not an intermediate: it cannot be isolated.' },
-    { svg: SV(560, 220, T(150, 126, 'HO') + L(196, 118, 250, 118) + T(262, 126, 'C', '', 'middle') +
-      L(270, 110, 290, 80) + T(290, 72, 'H', 'small') + L(270, 134, 292, 166) + T(292, 186, 'H', 'small') + HASH(258, 136, 244, 176) + T(232, 198, 'H', 'small') +
-      T(400, 126, 'Br') + T(434, 108, '−', 'small') + T(330, 40, 'H atoms have flipped like an umbrella in the wind', 'tiny'), 'SN2 product'),
-      cap: 'Products: methanol and Br⁻. The three groups have flipped to the other side, so the configuration is inverted. Rate = k[CH₃Br][OH⁻]. With a chiral substrate, one enantiomer gives a single inverted product: SN2 is stereospecific.' }
-  ] },
-  sn1: { title: 'SN1: 2-bromo-2-methylpropane + hydroxide ion', frames: [
-    { svg: SV(560, 220, T(280, 126, 'C', '', 'middle') + L(280, 110, 280, 70) + T(264, 60, 'CH₃', 'small') + L(272, 134, 244, 166) + T(206, 190, 'H₃C', 'small') + HASH(288, 136, 312, 172) + T(304, 196, 'CH₃', 'small') +
-      L(296, 118, 356, 118) + T(362, 126, 'Br') + ARR('M326,112 C336,80 376,76 390,98'), 'SN1 step 1'),
-      cap: 'Step 1 (slow, rate-determining): the C–Br bond breaks heterolytically. Bromine leaves with both bonding electrons as Br⁻. This needs no nucleophile at all.' },
-    { svg: SV(560, 220, T(280, 126, 'C', '', 'middle') + T(298, 106, '+', 'red') + L(280, 110, 280, 70) + T(264, 60, 'CH₃', 'small') + L(272, 134, 244, 166) + T(206, 190, 'H₃C', 'small') + L(288, 134, 316, 166) + T(308, 190, 'CH₃', 'small') +
-      T(60, 126, 'HO') + T(94, 108, '−', 'small') + LP(64, 100) + ARR('M76,96 C130,40 228,50 266,104') + T(440, 126, 'Br') + T(474, 108, '−', 'small') +
-      T(330, 52, 'planar carbocation: attack from either face', 'tiny'), 'SN1 carbocation'),
-      cap: 'Intermediate: a tertiary carbocation. It is planar (sp², 120°) and is stabilised by the positive inductive effect of three methyl groups. Step 2 (fast): a lone pair on OH⁻ bonds to C⁺.' },
-    { svg: SV(560, 220, T(150, 126, 'HO') + L(196, 118, 256, 118) + T(268, 126, 'C', '', 'middle') + L(276, 110, 304, 78) + T(302, 70, 'CH₃', 'small') + L(278, 134, 306, 166) + T(304, 190, 'CH₃', 'small') + HASH(262, 136, 252, 176) + T(232, 198, 'CH₃', 'small') +
-      T(440, 126, 'Br') + T(474, 108, '−', 'small'), 'SN1 product'),
-      cap: 'Product: 2-methylpropan-2-ol. Rate = k[(CH₃)₃CBr], so only the halogenoalkane is in the rate equation. If the carbon were chiral, attack from both faces would give a racemic mixture.' }
-  ] },
-  hbr: { title: 'Electrophilic addition: HBr + propene (unsymmetrical)', frames: [
-    { svg: SV(560, 220, T(76, 140, 'H₂C') + L(128, 128, 176, 128) + L(128, 137, 176, 137) + T(180, 140, 'CH') + L(214, 132, 250, 132) + T(254, 140, 'CH₃') +
-      T(132, 62, 'H') + T(118, 42, 'δ+', 'small red') + L(152, 55, 196, 55) + T(200, 62, 'Br') + T(226, 42, 'δ−', 'small red') +
-      ARR('M150,124 C138,104 136,90 140,72') + ARR('M172,50 C182,24 210,22 218,38'), 'HBr adds to propene, step 1'),
-      cap: 'Step 1: the electron-rich π bond attacks the δ+ hydrogen of H–Br. The H–Br bond breaks heterolytically and both electrons go to bromine.' },
-    { svg: SV(560, 220, T(64, 140, 'H₃C') + L(116, 132, 156, 132) + T(160, 140, 'CH') + T(186, 118, '+', 'red') + L(196, 132, 232, 132) + T(236, 140, 'CH₃') +
-      T(150, 210, 'Br') + T(182, 196, '−', 'small') + LP(154, 182) + ARR('M166,178 C168,166 170,158 172,148') +
-      T(320, 84, 'Secondary carbocation (major route):', 'tiny') + T(320, 104, 'two alkyl groups push electron density', 'tiny') + T(320, 124, 'towards C⁺, so it is more stable', 'tiny') + T(320, 144, 'than the primary carbocation.', 'tiny'), 'HBr adds to propene, step 2'),
-      cap: 'The H went to the end carbon, the one that already had more hydrogens. That leaves the + on the middle carbon, giving the more stable secondary carbocation. Step 2: Br⁻ donates a lone pair to C⁺.' },
-    { svg: SV(560, 220, T(64, 140, 'H₃C') + L(116, 132, 156, 132) + T(160, 140, 'CH') + L(196, 132, 232, 132) + T(236, 140, 'CH₃') + L(174, 148, 174, 180) + T(160, 204, 'Br') +
-      T(320, 110, 'Major: 2-bromopropane', 'tiny') + T(320, 130, 'Minor: 1-bromopropane (via 1° carbocation)', 'tiny'), 'Product 2-bromopropane'),
-      cap: 'Markovnikov’s rule: “the rich get richer, and hydrogen is the currency.” H adds to the carbon that already has more H atoms, so 2-bromopropane is the major product.' }
-  ] },
-  br2: { title: 'Electrophilic addition: bromine + ethene (symmetrical)', frames: [
-    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(130, 98, 178, 98) + L(130, 107, 178, 107) + T(182, 110, 'CH₂') +
-      T(122, 186, 'Br') + L(154, 178, 202, 178) + T(206, 186, 'Br') + T(100, 206, 'δ+', 'small red') + T(240, 206, 'δ−', 'small red') +
-      ARR('M150,112 C128,128 128,148 136,162') + ARR('M180,172 C190,150 220,150 226,164') +
-      T(310, 70, 'Br₂ is non-polar, but the π electron cloud', 'tiny') + T(310, 90, 'repels the Br–Br bonding pair, inducing', 'tiny') + T(310, 110, 'a temporary dipole as Br₂ approaches.', 'tiny'), 'Bromine adds to ethene step 1'),
-      cap: 'As Br₂ approaches the C=C, the π electrons induce a dipole in it. The π bond attacks the nearer, now δ+, bromine, and the Br–Br bond breaks heterolytically.' },
-    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(102, 118, 102, 150) + T(88, 174, 'Br') + L(130, 102, 172, 102) + T(176, 110, 'CH₂') + T(208, 92, '+', 'red') +
-      T(250, 196, 'Br') + T(282, 182, '−', 'small') + LP(256, 168) + ARR('M262,162 C250,140 232,120 214,112'), 'Bromine adds to ethene step 2'),
-      cap: 'A carbocation intermediate and a bromide ion form. (This is the IB carbocation model; you may see a cyclic bromonium ion in university textbooks.) The bromide ion then donates a lone pair to C⁺.' },
-    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(102, 118, 102, 150) + T(88, 174, 'Br') + L(130, 102, 172, 102) + T(176, 110, 'CH₂') + L(198, 118, 198, 150) + T(184, 174, 'Br') +
-      T(300, 100, '1,2-dibromoethane', 'tiny') + T(300, 122, 'This is why bromine water goes', 'tiny') + T(300, 142, 'from orange/brown to colourless.', 'tiny'), 'Product 1,2-dibromoethane'),
-      cap: 'Product: 1,2-dibromoethane. Cl₂ reacts the same way to give 1,2-dichloroethane.' }
-  ] },
-  water: { title: 'Electrophilic addition: water + ethene (acid catalysed)', frames: [
-    { svg: SV(560, 220, T(80, 110, 'H₂C') + L(130, 98, 178, 98) + L(130, 107, 178, 107) + T(182, 110, 'CH₂') + T(140, 190, 'H') + T(158, 176, '+', 'small red') +
-      ARR('M152,114 C140,134 140,152 146,168') + T(310, 90, 'H⁺ comes from the acid catalyst', 'tiny') + T(310, 110, '(H₃PO₄ or conc. H₂SO₄).', 'tiny') + T(310, 130, 'Conditions: steam, about 300 °C, high pressure.', 'tiny'), 'Hydration step 1'),
-      cap: 'Step 1: the π bond attacks H⁺ (the electrophile), forming a carbocation.' },
-    { svg: SV(560, 220, T(80, 110, 'H₃C') + L(130, 102, 172, 102) + T(176, 110, 'CH₂') + T(208, 92, '+', 'red') + T(240, 196, 'H₂O') + LP(258, 168) + ARR('M262,162 C252,140 234,120 214,112'), 'Hydration step 2'),
-      cap: 'Step 2: a lone pair on the oxygen of a water molecule bonds to C⁺, giving a protonated alcohol (an oxonium ion, CH₃CH₂OH₂⁺).' },
-    { svg: SV(560, 220, T(60, 110, 'H₃C') + L(110, 102, 150, 102) + T(154, 110, 'CH₂') + L(196, 102, 232, 102) + T(236, 110, 'OH') + T(320, 110, '+  H⁺') +
-      T(60, 170, 'Ethanol. Losing H⁺ regenerates the catalyst.', 'tiny'), 'Hydration product'),
-      cap: 'Step 3: the oxonium ion loses H⁺, so the acid is regenerated: it is a catalyst. Overall: CH₂=CH₂ + H₂O → CH₃CH₂OH. With propene, Markovnikov’s rule makes propan-2-ol the major product.' }
-  ] },
-  nitration: { title: 'Electrophilic substitution: nitration of benzene', frames: [
-    { svg: SV(560, 220, T(30, 70, 'HNO₃ + H₂SO₄ ⇌ H₂NO₃⁺ + HSO₄⁻', 'small') + T(30, 104, 'H₂NO₃⁺ ⇌ NO₂⁺ + H₂O', 'small') + T(30, 150, 'Overall:  HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O', 'small') +
-      T(30, 190, 'Conditions: conc. HNO₃ and conc. H₂SO₄, about 50 °C', 'tiny'), 'Forming the nitronium ion'),
-      cap: 'Making the electrophile. Sulfuric acid is the stronger acid, so it protonates nitric acid, which then loses water. The result is the nitronium ion, NO₂⁺.' },
-    { svg: SV(560, 220, HEX(200, 120, 55) + `<circle class="ring" cx="200" cy="120" r="32"/>` + T(300, 70, 'NO₂') + T(342, 54, '+', 'small red') + ARR('M210,90 C228,48 262,42 294,58'), 'Benzene attacks NO2+'),
-      cap: 'Step 1 (slow): electrons from the delocalised π ring attack NO₂⁺, forming a new C–N bond.' },
-    { svg: SV(560, 220, HEX(200, 120, 55) + `<path class="b" d="M220.6,95.5 A32,32 0 1 1 179.4,95.5"/>` + T(200, 132, '+', 'red', 'middle') +
-      L(194, 62, 178, 40) + T(160, 34, 'H', 'small') + L(206, 62, 222, 40) + T(222, 34, 'NO₂', 'small') + ARR('M184,46 C160,58 168,86 186,96') +
-      T(300, 110, 'Intermediate: the horseshoe covers', 'tiny') + T(300, 130, '5 carbons and holds the + charge;', 'tiny') + T(300, 150, 'the top carbon is now sp³.', 'tiny'), 'Arenium intermediate'),
-      cap: 'Intermediate: the delocalisation is broken over one carbon. Draw a horseshoe over five carbons with + inside, and leave out the sp³ carbon. Step 2 (fast): the C–H bond breaks and its electrons return to the ring.' },
-    { svg: SV(560, 220, HEX(200, 120, 55) + `<circle class="ring" cx="200" cy="120" r="32"/>` + L(200, 65, 200, 42) + T(184, 34, 'NO₂', 'small') + T(300, 128, '+  H⁺') +
-      T(300, 170, 'H⁺ + HSO₄⁻ → H₂SO₄ (catalyst regenerated)', 'tiny'), 'Nitrobenzene'),
-      cap: 'Product: nitrobenzene. Losing H⁺ restores the full delocalised π system, which is why benzene substitutes rather than adds. Overall: C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O.' }
-  ] }
-};
+const MECH = {};
 
 
 /* ===================== visuals ===================== */
@@ -530,8 +442,14 @@ const MECH = {
 
 /* ===================== SL mechanisms (built from the shared drawings) ===================== */
 MECH.nsub = { title: 'Nucleophilic substitution: hydroxide ion + bromomethane', frames: [
-  { svg: MECH.sn2.frames[0].svg, cap: 'A lone pair on the oxygen of OH⁻ (the nucleophile) is attracted to the δ+ carbon. The <b>tail</b> of each curly arrow shows where the electron pair comes from and the <b>head</b> shows where it goes: one arrow from the lone pair to the carbon, and one from the C–Br bond to Br.' },
-  { svg: MECH.sn2.frames[2].svg, cap: 'The C–Br bond breaks by <b>heterolytic fission</b>: both electrons go to bromine, which leaves as Br⁻, the <b>leaving group</b>. Products: methanol and a bromide ion. Overall: CH₃Br + OH⁻ → CH₃OH + Br⁻.' }
+  { svg: SV(560, 220, T(30, 125, 'HO') + T(64, 106, '−', 'small') + LP(34, 100) +
+      T(244, 92, 'δ+', 'small red') + T(262, 126, 'C', '', 'middle') +
+      L(256, 110, 238, 80) + T(228, 72, 'H', 'small') + L(256, 134, 236, 166) + T(222, 186, 'H', 'small') + HASH(268, 136, 284, 176) + T(282, 198, 'H', 'small') +
+      L(278, 118, 340, 118) + T(346, 126, 'Br') + T(380, 100, 'δ−', 'small red') +
+      ARR('M46,96 C110,26 214,36 252,104') + ARR('M312,112 C322,80 356,76 368,98'), 'Nucleophilic substitution with curly arrows'), cap: 'A lone pair on the oxygen of OH⁻ (the nucleophile) is attracted to the δ+ carbon. The <b>tail</b> of each curly arrow shows where the electron pair comes from and the <b>head</b> shows where it goes: one arrow from the lone pair to the carbon, and one from the C–Br bond to Br.' },
+  { svg: SV(560, 220, T(150, 126, 'HO') + L(196, 118, 250, 118) + T(262, 126, 'C', '', 'middle') +
+      L(270, 110, 290, 80) + T(290, 72, 'H', 'small') + L(270, 134, 292, 166) + T(292, 186, 'H', 'small') + HASH(258, 136, 244, 176) + T(232, 198, 'H', 'small') +
+      T(400, 126, 'Br') + T(434, 108, '−', 'small'), 'Products of nucleophilic substitution'), cap: 'The C–Br bond breaks by <b>heterolytic fission</b>: both electrons go to bromine, which leaves as Br⁻, the <b>leaving group</b>. Products: methanol and a bromide ion. Overall: CH₃Br + OH⁻ → CH₃OH + Br⁻.' }
 ] };
 MECH.radical = { title: 'Radical substitution: chlorine + methane in UV light', frames: [
   { svg: SV(560, 200, T(40, 70, 'Initiation', 'small red') + T(40, 112, 'Cl–Cl  →  Cl•  +  Cl•') + T(330, 106, 'UV', 'small red') + T(40, 160, 'UV light breaks Cl–Cl homolytically (two fish-hook arrows).', 'tiny'), 'Initiation'),
@@ -541,7 +459,6 @@ MECH.radical = { title: 'Radical substitution: chlorine + methane in UV light', 
   { svg: SV(560, 200, T(40, 50, 'Termination', 'small red') + T(40, 90, 'Cl•  +  Cl•  →  Cl₂') + T(40, 128, '•CH₃  +  Cl•  →  CH₃Cl') + T(40, 166, '•CH₃  +  •CH₃  →  C₂H₆') + T(40, 194, 'Two radicals pair up and the chain stops.', 'tiny'), 'Termination'),
     cap: 'Termination: two radicals combine to form a single covalent molecule, ending the chain. Overall: CH₄ + Cl₂ → CH₃Cl + HCl.' }
 ] };
-['sn2', 'sn1', 'hbr', 'water', 'nitration', 'br2'].forEach(k => delete MECH[k]);
 
 /* ===================== SL visuals ===================== */
 const bpChart = SV(560, 230, [['methane', -162], ['ethane', -89], ['propane', -42], ['butane', -1], ['pentane', 36], ['hexane', 69]].map((d, i) => {
@@ -1398,27 +1315,6 @@ function gameMatch() {
   }));
 }
 
-function spectrumSVG(peaks) {
-  const x = w => 40 + (4000 - w) / 3500 * 560;
-  let pts = [];
-  for (let w = 4000; w >= 500; w -= 5) {
-    let T = 0.95;
-    peaks.forEach(([c, wd, d]) => { T -= d * Math.exp(-Math.pow((w - c) / wd, 2)); });
-    pts.push(`${x(w).toFixed(1)},${(20 + (1 - Math.max(T, .03)) * 180).toFixed(1)}`);
-  }
-  const ticks = [4000, 3500, 3000, 2500, 2000, 1500, 1000, 500].map(w => `<line class="axis" x1="${x(w)}" y1="208" x2="${x(w)}" y2="214"/><text x="${x(w)}" y="228" text-anchor="middle">${w}</text>`).join('');
-  return `<div class="spec"><svg viewBox="0 0 620 250" role="img" aria-label="Infrared spectrum"><line class="axis" x1="40" y1="208" x2="600" y2="208"/><line class="axis" x1="40" y1="14" x2="40" y2="208"/>
-    <text x="14" y="110" transform="rotate(-90 14 110)" text-anchor="middle">transmittance</text>${ticks}<text x="320" y="246" text-anchor="middle">wavenumber / cm⁻¹</text>
-    <polyline class="trace" points="${pts.join(' ')}"/></svg></div>`;
-}
-function gameIR() {
-  const items = shuffle(IRSPEC).map(s => {
-    const opts = shuffle([s.name].concat(shuffle(IRSPEC.filter(o => o !== s)).slice(0, 3).map(o => o.name)));
-    const hints = { 'Ethanol': 'Broad O–H near 3350 and C–O near 1050, but no C=O.', 'Ethanoic acid': 'A very broad O–H from 2500–3300 sitting under the C–H, plus C=O at 1715.', 'Propanone': 'Strong C=O at 1715 with no O–H anywhere.', 'Ethyl ethanoate': 'C=O at 1740 plus a strong C–O near 1240, with no O–H.', 'Hex-1-ene': 'C=C near 1640 and =C–H just above 3000; no O–H and no C=O.' };
-    return { q: spectrumSVG(s.peaks) + '<p style="font-size:1rem;margin-top:10px">Which compound produced this spectrum?</p>', o: opts, a: opts.indexOf(s.name), e: hints[s.name] };
-  });
-  roundGame({ key: 'ir', title: 'IR Detective', intro: 'Use the key absorptions: O–H, C=O, C=C, C–O. Your data booklet is your magnifying glass.', items });
-}
 function gameSynth() {
   const S = $('#gameStage');
   let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
