@@ -312,7 +312,7 @@ footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);f
       <h1>SL Organic Chemistry, one link at a time.
         <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#E5383B" stroke-width="4" stroke-linejoin="round"/></svg>
       </h1>
-      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025): formulas and naming, isomers, spectroscopy and the SL reactions of organic compounds. Read the notes, then test yourself until it sticks.</p>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025): formulas and naming, isomers, radicals, nucleophiles and electrophiles, and polymers. Read the notes, then test yourself until it sticks.</p>
       <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
     </div>
     <div class="mascotbox">
@@ -526,43 +526,22 @@ const MECH = {
 
 
 /* ===================== visuals ===================== */
-function irChart() {
-  const x = w => 30 + (4000 - w) / 3500 * 540;
-  const bands = [['O–H acids', 2500, 3000, 'var(--oxygen)'], ['O–H alcohols', 3200, 3600, 'var(--oxygen)'], ['N–H', 3300, 3500, 'var(--nitrogen)'], ['C–H', 2850, 3090, 'var(--carbon)'], ['C≡C', 2100, 2260, 'var(--carbon)'], ['C=O', 1700, 1750, 'var(--oxygen)'], ['C=C', 1620, 1680, 'var(--carbon)'], ['C–O', 1050, 1410, 'var(--oxygen)']];
-  let b = '';
-  bands.forEach((d, i) => { const y = 20 + i * 24; b += `<rect x="${x(d[2])}" y="${y}" width="${x(d[1]) - x(d[2])}" height="16" rx="4" style="fill:${d[3]};opacity:.8"/>` + T(Math.min(x(d[1]) + 6, 500), y + 13, `${d[0]} ${d[1]}–${d[2]}`, 'tiny'); });
-  b += L(30, 220, 570, 220) + [4000, 3000, 2000, 1500, 1000, 500].map(w => T(x(w), 238, w, 'tiny', 'middle')).join('') + T(300, 256, 'wavenumber / cm⁻¹ (fingerprint region below 1500)', 'tiny', 'middle');
-  return SV(600, 262, b, 'Infrared absorption ranges');
-}
-function nmrRuler() {
-  const x = d => 20 + (13 - d) / 13 * 560;
-  const bands = [['TMS', 0, 0.15], ['–CH₃ (alkyl)', 0.9, 1.0], ['–CH₂– / R₃CH', 1.3, 1.5], ['CH₃CO–', 2.0, 2.5], ['C₆H₅–CH₃', 2.5, 3.5], ['–CH₂–Hal / –O–CH₂–', 3.3, 4.4], ['–COO–CH₂–', 3.7, 4.8], ['ring H on benzene', 6.9, 9.0], ['–CHO', 9.4, 10.0], ['–COOH', 9.0, 13.0]];
-  let b = '';
-  bands.forEach((d, i) => { const y = 16 + i * 20; b += `<rect x="${x(d[2])}" y="${y}" width="${Math.max(4, x(d[1]) - x(d[2]))}" height="13" rx="3" style="fill:var(--nitrogen);opacity:.75"/>` + T(x(d[2]) - 6, y + 11, d[0], 'tiny', 'end'); });
-  b += L(20, 222, 580, 222) + [13, 12, 10, 8, 6, 4, 2, 0].map(d => T(x(d), 240, d, 'tiny', 'middle')).join('') + T(300, 256, 'chemical shift δ / ppm (deshielded, left → shielded, right)', 'tiny', 'middle');
-  return SV(600, 262, b, 'Typical 1H NMR chemical shifts');
-}
-const oxLadder = `<div class="tablewrap"><table><tr><th>Alcohol</th><th>Acidified K₂Cr₂O₇, heat</th><th>Product</th><th>Colour change</th></tr>
-<tr><td>Primary</td><td>Distil off as it forms</td><td>Aldehyde</td><td>orange → green</td></tr>
-<tr><td>Primary</td><td>Excess oxidant, reflux</td><td>Carboxylic acid</td><td>orange → green</td></tr>
-<tr><td>Secondary</td><td>Reflux</td><td>Ketone</td><td>orange → green</td></tr>
-<tr><td>Tertiary</td><td>—</td><td>No reaction (no H on the C–OH carbon)</td><td>stays orange</td></tr></table></div>`;
+
 
 /* ===================== SL mechanisms (built from the shared drawings) ===================== */
-MECH.nsub = { title: 'Nucleophilic substitution: hydroxide ion + bromomethane', frames: MECH.sn2.frames.map((f, i) => ({ svg: f.svg, cap: [
-  'A lone pair on the oxygen of OH⁻ is attracted to the δ+ carbon. One curly arrow goes from that lone pair to the carbon; a second goes from the C–Br bond to Br, because the bond breaks heterolytically and both electrons go to bromine.',
-  'For a split second the carbon is partly bonded to both OH and Br. (HL students call this the SN2 transition state. At SL you only need the arrows and the products.)',
-  'Products: methanol and a bromide ion. Br⁻ is the <b>leaving group</b>: it leaves with the pair of electrons from the C–Br bond. Overall: CH₃Br + OH⁻ → CH₃OH + Br⁻.'][i] })) };
-MECH.radical = { title: 'Radical substitution: chlorine + methane in UV light', frames: [
-  { svg: SV(560, 200, T(40, 70, 'Initiation', 'small red') + T(40, 112, 'Cl–Cl  →  Cl•  +  Cl•') + T(40, 160, 'UV light supplies the energy to break Cl–Cl homolytically.', 'tiny'), 'Initiation'),
-    cap: 'Initiation: UV light breaks the weakest bond, Cl–Cl, by <b>homolytic fission</b>. Each chlorine atom keeps one electron, so two radicals form. Radicals are shown with a dot for the unpaired electron.' },
-  { svg: SV(560, 200, T(40, 60, 'Propagation', 'small red') + T(40, 104, 'CH₄  +  Cl•  →  •CH₃  +  HCl') + T(40, 148, '•CH₃  +  Cl₂  →  CH₃Cl  +  Cl•') + T(40, 186, 'One radical in, one radical out: the chain keeps going.', 'tiny'), 'Propagation'),
-    cap: 'Propagation: each step uses up one radical and makes another, so a single Cl• can make thousands of CH₃Cl molecules. That is why it is called a chain reaction.' },
-  { svg: SV(560, 200, T(40, 50, 'Termination', 'small red') + T(40, 90, 'Cl•  +  Cl•  →  Cl₂') + T(40, 128, '•CH₃  +  Cl•  →  CH₃Cl') + T(40, 166, '•CH₃  +  •CH₃  →  C₂H₆') + T(40, 194, 'Two radicals pair up and the chain stops.', 'tiny'), 'Termination'),
-    cap: 'Termination: two radicals combine, their unpaired electrons form a bond and the chain stops. Further substitution gives CH₂Cl₂, CHCl₃ and CCl₄, so the product is a mixture.' }
+MECH.nsub = { title: 'Nucleophilic substitution: hydroxide ion + bromomethane', frames: [
+  { svg: MECH.sn2.frames[0].svg, cap: 'A lone pair on the oxygen of OH⁻ (the nucleophile) is attracted to the δ+ carbon. The <b>tail</b> of each curly arrow shows where the electron pair comes from and the <b>head</b> shows where it goes: one arrow from the lone pair to the carbon, and one from the C–Br bond to Br.' },
+  { svg: MECH.sn2.frames[2].svg, cap: 'The C–Br bond breaks by <b>heterolytic fission</b>: both electrons go to bromine, which leaves as Br⁻, the <b>leaving group</b>. Products: methanol and a bromide ion. Overall: CH₃Br + OH⁻ → CH₃OH + Br⁻.' }
 ] };
-MECH.br2.title = 'Going further: bromine + ethene (the mechanism is assessed at HL)';
-['sn2', 'sn1', 'hbr', 'water', 'nitration'].forEach(k => delete MECH[k]);
+MECH.radical = { title: 'Radical substitution: chlorine + methane in UV light', frames: [
+  { svg: SV(560, 200, T(40, 70, 'Initiation', 'small red') + T(40, 112, 'Cl–Cl  →  Cl•  +  Cl•') + T(330, 106, 'UV', 'small red') + T(40, 160, 'UV light breaks Cl–Cl homolytically (two fish-hook arrows).', 'tiny'), 'Initiation'),
+    cap: 'Initiation: UV light breaks the Cl–Cl bond by <b>homolytic fission</b>. Each chlorine atom keeps one electron, so two radicals form. In a mechanism this is shown with two single-barbed (fish-hook) arrows, one for each electron.' },
+  { svg: SV(560, 200, T(40, 60, 'Propagation', 'small red') + T(40, 104, 'CH₄  +  Cl•  →  •CH₃  +  HCl') + T(40, 148, '•CH₃  +  Cl₂  →  CH₃Cl  +  Cl•') + T(40, 186, 'One radical in, one radical out: a chain reaction.', 'tiny'), 'Propagation'),
+    cap: 'Propagation: a radical reacts with a covalent molecule to make a new radical and a new molecule. Because a radical is always regenerated, the chain keeps going.' },
+  { svg: SV(560, 200, T(40, 50, 'Termination', 'small red') + T(40, 90, 'Cl•  +  Cl•  →  Cl₂') + T(40, 128, '•CH₃  +  Cl•  →  CH₃Cl') + T(40, 166, '•CH₃  +  •CH₃  →  C₂H₆') + T(40, 194, 'Two radicals pair up and the chain stops.', 'tiny'), 'Termination'),
+    cap: 'Termination: two radicals combine to form a single covalent molecule, ending the chain. Overall: CH₄ + Cl₂ → CH₃Cl + HCl.' }
+] };
+['sn2', 'sn1', 'hbr', 'water', 'nitration', 'br2'].forEach(k => delete MECH[k]);
 
 /* ===================== SL visuals ===================== */
 const bpChart = SV(560, 230, [['methane', -162], ['ethane', -89], ['propane', -42], ['butane', -1], ['pentane', 36], ['hexane', 69]].map((d, i) => {
@@ -572,323 +551,278 @@ const bpChart = SV(560, 230, [['methane', -162], ['ethane', -89], ['propane', -4
     T(85 + i * 80, d[1] >= 0 ? top - 6 : top + h + 16, d[1] + ' °C', 'tiny', 'middle') + T(85 + i * 80, 224, d[0], 'tiny', 'middle');
 }).join('') + L(40, 110, 540, 110) + T(44, 102, '0 °C', 'tiny'), 'Boiling points of the first six alkanes');
 
-const msSVG = SV(560, 230, [[15, .35, 'CH₃⁺'], [43, 1, 'CH₃CO⁺'], [58, .55, 'M⁺']].map(([mz, h, lab]) => {
-  const x = 50 + mz * 8; return L(x, 190, x, 190 - h * 150) + T(x, 180 - h * 150, lab, 'tiny', 'middle') + T(x, 208, mz, 'tiny', 'middle');
-}).join('') + L(40, 190, 540, 190) + L(40, 30, 40, 190) + T(290, 226, 'm/z', 'tiny', 'middle') + '<text x="24" y="110" class="tiny" text-anchor="middle" transform="rotate(-90 24 110)">abundance</text>', 'Mass spectrum of propanone');
-
-const ihdWidget = `<div class="figure"><b>IHD calculator</b>
-<div class="row" style="margin-top:8px">${['C', 'H', 'N', 'X (halogens)'].map((l, i) => `<label style="font-size:.95rem">${l} <input type="number" min="0" value="${[6, 6, 0, 0][i]}" data-ihd="${i}" style="width:64px;font:inherit;padding:4px 6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)"></label>`).join('')}</div>
-<p id="ihdOut" aria-live="polite" style="margin-top:10px;font-family:var(--display);font-size:1.1rem"></p>
-<figcaption>Ignore oxygen and sulfur: they don’t change the IHD. Try C₄H₈, C₂H₄O₂ and C₆H₆.</figcaption></div>`;
-
 const polySVG = SV(560, 170,
   T(20, 60, 'n', 'small') + T(40, 60, 'H₂C') + L(84, 52, 118, 52) + L(84, 60, 118, 60) + T(122, 60, 'CH') + L(148, 66, 148, 92) + T(134, 112, 'CH₃', 'small') +
   `<path class="arrow" d="M200,56 H260" marker-end="url(#ah)"/>` +
   `<path class="b" d="M300,24 v80 M486,24 v80"/>` + L(278, 56, 320, 56) + T(322, 62, 'CH₂') + L(366, 56, 392, 56) + T(394, 62, 'CH') + L(418, 66, 418, 92) + T(404, 112, 'CH₃', 'small') + L(434, 56, 508, 56) + T(494, 120, 'n', 'small') +
   T(280, 150, 'repeating unit of poly(propene)', 'tiny'), 'Propene polymerising to poly(propene)');
 
-const combustTable = `<div class="tablewrap"><table><tr><th>Oxygen supply</th><th>Products</th><th>Why it matters</th></tr>
-<tr><td>Plenty (complete)</td><td>CO₂ + H₂O</td><td>Most energy released; CO₂ is a greenhouse gas</td></tr>
-<tr><td>Limited (incomplete)</td><td>CO and/or C (soot) + H₂O</td><td>CO is toxic: it binds to haemoglobin. Soot causes breathing problems and blackens surfaces</td></tr></table></div>`;
-
-/* ===================== topics ===================== */
+/* ===================== topics (matched to the Topic 10 SL notes) ===================== */
 const TOPICS = [
-{ id: 'fg', code: 'S3.2', level: 'SL', color: 'var(--carbon)', title: 'Formulas, functional groups and series', blurb: 'Representing molecules, functional groups, homologous series, boiling point trends.',
+{ id: 'fg', code: 'S3.2', level: 'SL', color: 'var(--carbon)', title: 'Formulas, functional groups and series', blurb: 'Formula types, functional groups, homologous series, melting and boiling point trends.',
   quick: `<ul>
-<li><b>Empirical</b> formula: simplest whole-number ratio. <b>Molecular</b> formula: actual numbers of atoms. <b>Condensed structural</b>: CH₃CH₂OH. <b>Full structural</b>: every bond drawn. <b>Skeletal</b>: zig-zag lines where every corner and end is a carbon and H on carbon is left out. <b>Stereochemical</b>: wedges and dashes for 3D.</li>
-<li>In skeletal formulas, always write out O, N and halogen atoms, and any H attached to them.</li>
-<li>A <b>functional group</b> is the atom or group of atoms that gives a compound its characteristic reactions.</li>
-<li>A <b>homologous series</b> has the same functional group and general formula. Successive members differ by CH₂, have similar chemical properties and show a gradual trend in physical properties.</li>
-<li>General formulas: alkanes CₙH₂ₙ₊₂, alkenes CₙH₂ₙ, alkynes CₙH₂ₙ₋₂, alcohols CₙH₂ₙ₊₁OH, aldehydes and ketones CₙH₂ₙO, carboxylic acids CₙH₂ₙ₊₁COOH.</li>
-<li><b>Boiling point</b> rises along a series: more electrons and more surface contact give stronger London (dispersion) forces. <b>Branching</b> lowers the boiling point because the molecules touch less.</li>
-<li>Alcohols and carboxylic acids boil much higher than alkanes of similar mass because they <b>hydrogen bond</b>.</li></ul>`,
-  visual: `<div class="tablewrap"><table><tr><th>Class</th><th>Functional group</th><th>Name of group</th><th>Naming</th><th>Example</th></tr>
-<tr><td>Alkane</td><td>C–C only</td><td>–</td><td>-ane</td><td>propane</td></tr><tr><td>Alkene</td><td>C=C</td><td>alkenyl</td><td>-ene</td><td>but-2-ene</td></tr>
-<tr><td>Alkyne</td><td>C≡C</td><td>alkynyl</td><td>-yne</td><td>ethyne</td></tr><tr><td>Halogenoalkane</td><td>–X</td><td>halogeno</td><td>chloro-, bromo-, iodo-</td><td>2-chlorobutane</td></tr>
-<tr><td>Alcohol</td><td>–OH</td><td>hydroxyl</td><td>-ol</td><td>propan-2-ol</td></tr><tr><td>Ether</td><td>R–O–R′</td><td>ether</td><td>alkoxyalkane</td><td>methoxyethane</td></tr>
-<tr><td>Aldehyde</td><td>–CHO</td><td>carbonyl</td><td>-al</td><td>ethanal</td></tr><tr><td>Ketone</td><td>R–CO–R′</td><td>carbonyl</td><td>-one</td><td>propanone</td></tr>
-<tr><td>Carboxylic acid</td><td>–COOH</td><td>carboxyl</td><td>-oic acid</td><td>ethanoic acid</td></tr><tr><td>Ester</td><td>–COO–</td><td>ester</td><td>alkyl alkanoate</td><td>ethyl ethanoate</td></tr>
-<tr><td>Amine</td><td>–NH₂</td><td>amino</td><td>-amine</td><td>ethanamine</td></tr><tr><td>Amide</td><td>–CONH₂</td><td>amido</td><td>-amide</td><td>ethanamide</td></tr>
-<tr><td>Arene</td><td>C₆H₅–</td><td>phenyl</td><td>phenyl- or -benzene</td><td>methylbenzene</td></tr></table></div>
+<li><b>Organic chemistry</b> is the chemistry of carbon compounds. Carbon can bond to itself in chains, branches and rings (<b>catenation</b>), which is why there are over ten million organic compounds.</li>
+<li><b>Formulas</b> for butane: <b>empirical</b> C₂H₅ (simplest ratio); <b>molecular</b> C₄H₁₀ (actual atoms); <b>full structural</b> (every bond drawn); <b>condensed</b> CH₃CH₂CH₂CH₃; <b>skeletal</b> (a zig-zag where every corner and end is a carbon and H on carbon is left out).</li>
+<li>A <b>homologous series</b> is a group of compounds with similar structures and reactions. Members share a general formula and differ from the next member by one CH₂ group.</li>
+<li>Each homologous series has a different <b>functional group</b>: the reactive part of the molecule.</li>
+<li><b>Saturated</b>: only C–C single bonds. <b>Unsaturated</b>: at least one C=C or C≡C bond.</li>
+<li>Know how to identify: alkanes, alkenes, alkynes, halogenoalkanes, alcohols, aldehydes, ketones, carboxylic acids, ethers, amines, amides, esters, and arenes (phenyl).</li>
+<li><b>Melting point</b>: the temperature at which a solid turns into a liquid. <b>Boiling point</b>: the temperature at which a liquid turns into a gas.</li>
+<li>Melting and boiling points <b>increase</b> as the carbon chain gets longer: more electrons and more surface contact mean stronger London (dispersion) forces, which need more energy to overcome.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Homologous series</th><th>Functional group</th><th>Structure</th><th>Example</th></tr>
+<tr><td>Alkane</td><td>–</td><td>C–C only</td><td>propane</td></tr><tr><td>Alkene</td><td>alkenyl</td><td>C=C</td><td>but-2-ene</td></tr>
+<tr><td>Alkyne</td><td>alkynyl</td><td>C≡C</td><td>ethyne</td></tr><tr><td>Alcohol</td><td>hydroxyl</td><td>–OH</td><td>propan-2-ol</td></tr>
+<tr><td>Halogenoalkane</td><td>halogeno</td><td>–X (Cl, Br, I)</td><td>2-bromobutane</td></tr><tr><td>Aldehyde</td><td>carbonyl</td><td>–CHO</td><td>ethanal</td></tr>
+<tr><td>Ketone</td><td>carbonyl</td><td>R–CO–R′</td><td>propanone</td></tr><tr><td>Carboxylic acid</td><td>carboxyl</td><td>–COOH</td><td>ethanoic acid</td></tr>
+<tr><td>Ester</td><td>ester</td><td>–COO–</td><td>CH₃COOCH₂CH₃</td></tr><tr><td>Ether</td><td>alkoxy</td><td>R–O–R′</td><td>CH₃OCH₃</td></tr>
+<tr><td>Amine</td><td>amino</td><td>–NH₂</td><td>CH₃NH₂</td></tr><tr><td>Amide</td><td>amido</td><td>–CONH₂</td><td>CH₃CONH₂</td></tr>
+<tr><td>Arene</td><td>phenyl</td><td>C₆H₅–</td><td>C₆H₅CH₃</td></tr></table></div>
 <div class="figure">${bpChart}<figcaption>Boiling points of the first six alkanes: each extra CH₂ adds electrons and surface area, so London forces get stronger.</figcaption></div>`,
-  simple: `Think of the carbon chain as a coat hanger and the functional group as the coat. The coat decides what happens in the rain (the reactions). The length of the hanger decides how heavy the whole thing is (the boiling point). Swap the coat and you have a new homologous series. Add another hanger section and you have the next member of the family.`,
-  hooks: ['<b>Meth, eth, prop, but, pent, hex</b>: “<b>M</b>onkeys <b>E</b>at <b>P</b>eeled <b>B</b>ananas, <b>P</b>robably <b>H</b>ungry.”', 'Aldehydes sit at the <b>end</b> of a chain, so the “-al” goes on the end, like the “al” in “final”.', 'Longer chain = more “Velcro” between molecules = higher boiling point. Branches = less Velcro.', 'Joke: organic chemistry is hard. People who study it have <b>alkynes</b> of trouble.'],
-  traps: ['Count the carbon of –COOH or –CHO in the chain: CH₃COOH is <b>ethanoic</b> acid, not methanoic acid.', 'Butane and 2-methylpropane are both C₄H₁₀. A formula alone doesn’t tell you the structure.', 'In skeletal formulas, don’t forget the H on an –OH or –NH₂.', 'Say <b>London (dispersion) forces</b>, not just “intermolecular forces”, when explaining alkane boiling points.'],
-  practice: [['Write the empirical, molecular and condensed formulas of butan-1-ol.', 'Empirical C₄H₁₀O; molecular C₄H₁₀O; condensed CH₃CH₂CH₂CH₂OH.'], ['Why does pentane boil higher than butane?', 'Pentane has more electrons and a larger surface area, so the London forces between its molecules are stronger and need more energy to overcome.'], ['Why does ethanol (Mᵣ 46) boil far higher than propane (Mᵣ 44)?', 'Ethanol molecules form hydrogen bonds through their –OH groups; propane has only weak London forces.']],
-  summary: 'Learn to switch between formula types. The functional group decides the chemistry; the chain length and branching decide the boiling point through London forces, and –OH groups add hydrogen bonding.' },
+  simple: `Think of the carbon chain as a coat hanger and the functional group as the coat. The coat decides what happens in the rain (the reactions). The length of the hanger decides how heavy the whole thing is (the boiling point). Swap the coat and you have a new homologous series. Add another CH₂ to the hanger and you have the next member of the family.`,
+  hooks: ['<b>Meth, eth, prop, but, pent, hex</b>: “<b>M</b>onkeys <b>E</b>at <b>P</b>eeled <b>B</b>ananas, <b>P</b>robably <b>H</b>ungry.”', '<b>Saturated</b> = “full up” with H: only single bonds. <b>Unsaturated</b> = room for more: a double or triple bond.', 'Longer chain = more “Velcro” between molecules = higher melting and boiling points.', 'Joke: organic chemistry is hard. People who study it have <b>alkynes</b> of trouble.'],
+  traps: ['Count the carbon of –COOH or –CHO in the chain: CH₃COOH is <b>ethanoic</b> acid, not methanoic acid.', 'The empirical formula of butane is C₂H₅, not C₄H₁₀.', 'In skeletal formulas, always write out O, N and halogen atoms, and the H on an –OH or –NH₂.', 'Say <b>London (dispersion) forces</b> get stronger, not that “bonds” get stronger. No covalent bonds break when a substance boils.'],
+  practice: [['Give the empirical, molecular and condensed formulas of hexane.', 'Empirical C₃H₇; molecular C₆H₁₄; condensed CH₃CH₂CH₂CH₂CH₂CH₃.'], ['Is propene saturated or unsaturated? Explain.', 'Unsaturated: it contains a C=C double bond.'], ['Explain why pentane has a higher boiling point than butane.', 'Pentane has more electrons and a larger surface area, so the London forces between its molecules are stronger and need more energy to overcome.'], ['Identify the functional groups in CH₃CONH₂ and CH₃OCH₃.', 'CH₃CONH₂: amide (amido group). CH₃OCH₃: ether (alkoxy group).']],
+  summary: 'Learn the formula types and the functional groups. Members of a homologous series share a general formula and differ by CH₂; melting and boiling points rise with chain length because London forces get stronger.' },
 
-{ id: 'nm', code: 'S3.2', level: 'SL', color: 'var(--nitrogen)', title: 'IUPAC naming', blurb: 'Stems, locants, prefixes and suffixes for up to six carbons.',
+{ id: 'nm', code: 'S3.2', level: 'SL', color: 'var(--nitrogen)', title: 'IUPAC naming', blurb: 'Up to six carbons: halogeno, hydroxyl, carbonyl and carboxyl groups; mono-unsaturated compounds.',
   quick: `<ul>
-<li>Stems: meth (1), eth (2), prop (3), but (4), pent (5), hex (6).</li>
-<li><b>Step 1</b>: find the longest carbon chain that contains the functional group.</li>
-<li><b>Step 2</b>: number it so the functional group gets the lowest locant. The aldehyde and carboxylic acid carbons are always C1, so no number is needed.</li>
-<li><b>Step 3</b>: name side chains (methyl, ethyl) and halogens as prefixes, in alphabetical order, with locants. Use di-, tri- for repeats (2,2-dimethyl…), but ignore di- and tri- when sorting alphabetically.</li>
-<li><b>Step 4</b>: add the suffix of the main functional group (-ol, -al, -one, -oic acid, -amine, -amide).</li>
-<li><b>Esters</b> are named alcohol part first, then acid part: CH₃COOCH₂CH₃ is ethyl ethanoate.</li>
-<li><b>Ethers</b> are named as an alkoxy group on the longer alkane: CH₃OCH₂CH₃ is methoxyethane.</li></ul>`,
+<li><b>Step 1</b>: identify the functional group and its suffix: -ane, -ene, -yne, -ol (hydroxyl), -al (aldehyde), -one (ketone), -oic acid (carboxyl). Halogens are prefixes: fluoro-, chloro-, bromo-, iodo-.</li>
+<li><b>Step 2</b>: count the carbons in the longest chain that includes the functional group: meth (1), eth (2), prop (3), but (4), pent (5), hex (6).</li>
+<li><b>Step 3</b>: number the chain from the end closest to the functional group and put the number in the right place: but-1-ene, pentan-3-ol, 2-bromobutane. If there is only one possible position, leave the number out.</li>
+<li>Carboxylic acids and aldehydes always have their group on an end carbon (C1), so no number is needed: propanoic acid, butanal.</li>
+<li><b>Step 4</b>: add branches as prefixes with their positions: methyl (1 C), ethyl (2 C), propyl (3 C), e.g. 4-methylpentan-2-ol. Use di-, tri-, tetra- for two, three or four of the same group: 2,2-dimethylpropane, 1,1,1-trichloroethane.</li>
+<li><b>Mono-unsaturated compounds</b> (one C=C): the functional group usually has priority over the C=C and gets the lower number. Drop the “e” of the alkene and add the suffix: CH₂=CHOH is ethenol; CH₂=CHCH₂OH is prop-2-en-1-ol; CH₂=CHCOOH is propenoic acid; CH₂=CHCOCH₃ is but-3-en-2-one.</li>
+<li>Halogens are the exception: the C=C has priority over the halogen. CH₂=CHCl is chloroethene.</li></ul>`,
   visual: `<div class="tablewrap"><table><tr><th>Formula</th><th>Name</th><th>Why</th></tr>
 <tr><td>CH₃CH(OH)CH₃</td><td>propan-2-ol</td><td>OH on C2 of a 3-carbon chain</td></tr>
-<tr><td>CH₃CH₂CH(CH₃)CH₂OH</td><td>2-methylbutan-1-ol</td><td>number from the CH₂OH end so OH gets 1</td></tr>
-<tr><td>CH₂=CHCH₂CH₃</td><td>but-1-ene</td><td>lowest locant for C=C</td></tr>
+<tr><td>CH₃CH(OH)CH₂CH(CH₃)CH₃</td><td>4-methylpentan-2-ol</td><td>number from the end nearest the OH</td></tr>
+<tr><td>CH₂=CHCH₂CH₃</td><td>but-1-ene</td><td>lowest number for the C=C</td></tr>
+<tr><td>CH₃CHBrCH₂CH₃</td><td>2-bromobutane</td><td>halogen as a prefix</td></tr>
+<tr><td>CH₃CH₂CH₂CHO</td><td>butanal</td><td>the CHO carbon is C1: no number</td></tr>
 <tr><td>CH₃COCH₂CH₃</td><td>butan-2-one (butanone)</td><td>C=O inside a 4-carbon chain</td></tr>
-<tr><td>CH₃CHBrCH₂Cl</td><td>2-bromo-1-chloropropane</td><td>bromo before chloro alphabetically</td></tr>
-<tr><td>CH₃CH₂COOCH₃</td><td>methyl propanoate</td><td>alcohol part (methyl) first</td></tr>
-<tr><td>CH₃OCH₂CH₃</td><td>methoxyethane</td><td>CH₃O– on a 2-carbon chain</td></tr>
-<tr><td>CH₃CH₂NH₂</td><td>ethanamine</td><td>–NH₂ on a 2-carbon chain</td></tr>
-<tr><td>CH₃CONH₂</td><td>ethanamide</td><td>the C=O carbon counts in the chain</td></tr>
-<tr><td>(CH₃)₃COH</td><td>2-methylpropan-2-ol</td><td>longest chain is 3 carbons</td></tr></table></div>`,
-  simple: `Naming a molecule is like writing an address. The stem is the street (how many carbons), the suffix is the type of building (the functional group), and the numbers are the house numbers. You always choose the numbering that gives the functional group the smallest house number, because the postie likes short walks.`,
-  hooks: ['<b>Longest chain, lowest number, alphabetical prefixes, suffix last.</b> Say it like a recipe.', 'Esters: “<b>Alcohol ALways first</b>”: ethyl (from the alcohol) ethanoate (from the acid).', 'An aldehyde is like an end-of-terrace house: always number 1, so you never write the number.', 'Joke: why was the IUPAC name so long? It had a lot of <b>branches</b> to get through.'],
-  traps: ['The longest chain may bend: count carefully in condensed formulas like CH₃CH(CH₂CH₃)CH₃ (that’s 2-methylbutane).', 'There is no “ethanone”: a ketone needs at least three carbons.', 'Never write “1-methyl”: a methyl on C1 just makes the chain longer.', 'Ester trap: CH₃COOCH₃ is methyl ethanoate, while HCOOCH₂CH₃ is ethyl methanoate.'],
-  practice: [['Name CH₃CH₂CH(CH₃)CH₃.', '2-methylbutane: the longest chain is four carbons with a methyl on C2.'], ['Name CH₃CH₂CH₂CHO.', 'Butanal: four carbons including the CHO carbon, which is C1.'], ['Draw the condensed formula of 3-methylpentan-2-one.', 'CH₃COCH(CH₃)CH₂CH₃.'], ['Name CH₃CH₂COOCH₂CH₃.', 'Ethyl propanoate.']],
-  summary: 'Longest chain containing the functional group, number for the lowest locant, list prefixes alphabetically, finish with the suffix. Esters: alcohol part first, then the “-oate”.' },
+<tr><td>CH₃CH₂COOH</td><td>propanoic acid</td><td>the COOH carbon counts in the chain</td></tr>
+<tr><td>CH₂=CHCH₂OH</td><td>prop-2-en-1-ol</td><td>OH has priority over C=C</td></tr>
+<tr><td>CH₂=CHCOCH₃</td><td>but-3-en-2-one</td><td>C=O has priority over C=C</td></tr>
+<tr><td>CH₂=CHCl</td><td>chloroethene</td><td>C=C has priority over the halogen</td></tr></table></div>`,
+  simple: `Naming a molecule is like writing an address. The stem is the street (how many carbons), the suffix is the type of building (the functional group), and the numbers are the house numbers. You always number so the functional group gets the smallest house number, because the postie likes short walks.`,
+  hooks: ['<b>Suffix, stem, number, branches</b>: say it like a recipe.', 'An aldehyde or acid is like an end-of-terrace house: always number 1, so you never write the number.', 'Priority rule: “<b>groups beat double bonds, double bonds beat halogens</b>.”', 'Joke: why was the IUPAC name so long? It had a lot of <b>branches</b> to get through.'],
+  traps: ['The longest chain may bend in a condensed formula: CH₃CH(CH₃)CH₂CH₃ is 2-methylbutane, not 2-ethylpropane.', 'There is no “ethanone”: a ketone needs at least three carbons.', 'Never write “1-methyl”: a methyl on C1 just makes the chain longer.', 'In an unsaturated alcohol, the OH gets the lower number: prop-2-en-1-ol, not prop-1-en-3-ol.'],
+  practice: [['Name CH₃CH₂CH(CH₃)CH₃.', '2-methylbutane: the longest chain is four carbons with a methyl on C2.'], ['Name CH₃CH₂CH₂CH₂COOH.', 'Pentanoic acid.'], ['Draw the condensed formula of 3-methylpentan-2-one.', 'CH₃COCH(CH₃)CH₂CH₃.'], ['Name CH₂=CHCH₂CH₂OH.', 'But-3-en-1-ol: the OH has priority, so it is on C1 and the C=C starts at C3.']],
+  summary: 'Suffix for the functional group, stem for the longest chain, numbers for the lowest positions, prefixes for branches and halogens. In mono-unsaturated compounds the functional group beats the C=C, but the C=C beats a halogen.' },
 
-{ id: 'iso', code: 'S3.2', level: 'SL', color: 'var(--sulfur)', title: 'Structural isomers and 1°, 2°, 3°', blurb: 'Chain, position and functional group isomers; classifying alcohols, halogenoalkanes and amines.',
+{ id: 'iso', code: 'S3.2', level: 'SL', color: 'var(--sulfur)', title: 'Isomers and 1°, 2°, 3°', blurb: 'Straight-chain, branched, position and functional group isomers; classifying molecules.',
   quick: `<ul>
-<li><b>Structural isomers</b> have the same molecular formula but different connectivity (a different structural formula).</li>
-<li><b>Chain isomers</b>: different carbon skeleton, e.g. butane and 2-methylpropane.</li>
+<li><b>Structural isomers</b> have the same molecular formula but a different structural formula: the same atoms arranged differently. Example: heptane and 2,3-dimethylpentane are both C₇H₁₆.</li>
+<li><b>Straight-chain and branched (chain) isomers</b>: different carbon skeleton, e.g. butane and 2-methylpropane.</li>
 <li><b>Position isomers</b>: the same group in a different place, e.g. propan-1-ol and propan-2-ol.</li>
-<li><b>Functional group isomers</b>: different classes, e.g. propanal and propanone (C₃H₆O), or ethanol and methoxymethane (C₂H₆O).</li>
-<li><b>Alcohols and halogenoalkanes</b>: count the carbons bonded to the carbon that carries the –OH or –X. One = primary (1°), two = secondary (2°), three = tertiary (3°). Methanol counts as primary.</li>
-<li><b>Amines</b> are different: count the carbons bonded directly to the nitrogen. CH₃NH₂ is 1°, (CH₃)₂NH is 2°, (CH₃)₃N is 3°.</li>
-<li>Isomers have different physical properties (branched isomers boil lower) and functional group isomers have different chemical properties too.</li></ul>`,
+<li><b>Functional group isomers</b>: different classes, e.g. propanal CH₃CH₂CHO and propanone CH₃COCH₃.</li>
+<li>Isomers have different physical properties (melting point, boiling point, solubility) and, if their functional groups differ, different chemical properties too.</li>
+<li><b>Halogenoalkanes and alcohols</b> are classified by the carbon carrying the functional group: count the carbons bonded to it. One = primary (1°), two = secondary (2°), three = tertiary (3°). This decides what an alcohol gives when it is oxidised.</li>
+<li><b>Amines</b> are derivatives of ammonia: replace one H with an alkyl group for a primary amine, two for secondary, three for tertiary. (You don’t need to name 2° or 3° amines.)</li></ul>`,
   visual: `<div class="tablewrap"><table><tr><th>Formula</th><th>Isomers</th><th>Type</th></tr>
-<tr><td>C₄H₁₀</td><td>butane, 2-methylpropane</td><td>chain</td></tr>
-<tr><td>C₅H₁₂</td><td>pentane, 2-methylbutane, 2,2-dimethylpropane</td><td>chain</td></tr>
-<tr><td>C₃H₈O</td><td>propan-1-ol, propan-2-ol, methoxyethane</td><td>position and functional group</td></tr>
+<tr><td>C₄H₁₀</td><td>butane, 2-methylpropane</td><td>straight-chain and branched</td></tr>
+<tr><td>C₅H₁₂</td><td>pentane, 2-methylbutane, 2,2-dimethylpropane</td><td>straight-chain and branched</td></tr>
+<tr><td>C₃H₈O</td><td>propan-1-ol, propan-2-ol</td><td>position</td></tr>
 <tr><td>C₃H₆O</td><td>propanal, propanone</td><td>functional group</td></tr>
-<tr><td>C₄H₈</td><td>but-1-ene, but-2-ene, 2-methylpropene (and two cycloalkanes)</td><td>position and chain</td></tr></table></div>
-<div class="tablewrap"><table><tr><th></th><th>C atoms on the C–OH or C–X carbon</th><th>Alcohol example</th><th>Halogenoalkane example</th></tr>
-<tr><td>Primary 1°</td><td>1 (0 for methanol)</td><td>butan-1-ol</td><td>1-bromobutane</td></tr>
-<tr><td>Secondary 2°</td><td>2</td><td>butan-2-ol</td><td>2-bromobutane</td></tr>
-<tr><td>Tertiary 3°</td><td>3</td><td>2-methylpropan-2-ol</td><td>2-bromo-2-methylpropane</td></tr></table></div>`,
+<tr><td>C₄H₈</td><td>but-1-ene, but-2-ene</td><td>position</td></tr></table></div>
+<div class="tablewrap"><table><tr><th></th><th>Alcohol / halogenoalkane: C atoms on the C–OH or C–X carbon</th><th>Example</th><th>Amine: alkyl groups on N</th><th>Example</th></tr>
+<tr><td>Primary 1°</td><td>1</td><td>butan-1-ol, 1-bromobutane</td><td>1</td><td>CH₃NH₂</td></tr>
+<tr><td>Secondary 2°</td><td>2</td><td>butan-2-ol, 2-bromobutane</td><td>2</td><td>(CH₃)₂NH</td></tr>
+<tr><td>Tertiary 3°</td><td>3</td><td>2-methylpropan-2-ol</td><td>3</td><td>(CH₃)₃N</td></tr></table></div>`,
   simple: `Isomers are like the same box of LEGO built into different models. Same bricks (molecular formula), different build (structure). To classify an alcohol, look at the carbon holding the –OH and count how many carbon “friends” it is holding hands with: one, two or three.`,
-  hooks: ['<b>Chain, Position, Functional group</b>: “<b>C</b>ats <b>P</b>refer <b>F</b>ish.”', '1°/2°/3°: count the <b>carbon friends</b> of the carbon with the –OH, not the H atoms.', 'Amines are rebels: they count carbons on the <b>N</b> instead.', 'Joke: two isomers walk into a bar. The barman says, “You look familiar.” They say, “Same formula, different structure.”'],
-  traps: ['2-methylpropan-2-ol is tertiary: it has three carbons on the C–OH carbon, not three –OH groups.', 'Drawing the same molecule bent a different way is not a new isomer. Check the names: if they match, it’s the same compound.', 'For amines don’t use the alcohol rule: (CH₃)₂NH is a secondary amine.'],
-  practice: [['Draw and name all the isomers of C₄H₉Br. Classify each.', '1-bromobutane (1°), 2-bromobutane (2°), 1-bromo-2-methylpropane (1°), 2-bromo-2-methylpropane (3°).'], ['Classify CH₃CH(OH)CH₂CH₃.', 'Butan-2-ol: secondary, because the C–OH carbon is bonded to two other carbons.'], ['Give a functional group isomer of ethanol.', 'Methoxymethane, CH₃OCH₃ (an ether).']],
-  summary: 'Same molecular formula, different structure: chain, position or functional group isomers. Classify alcohols and halogenoalkanes by the carbons on the C–OH/C–X carbon, and amines by the carbons on N.' },
+  hooks: ['Isomer types: <b>Chain, Position, Functional group</b>: “<b>C</b>ats <b>P</b>refer <b>F</b>ish.”', '1°/2°/3°: count the <b>carbon friends</b> of the carbon with the –OH, not the H atoms.', 'Amines are rebels: they count the alkyl groups on the <b>N</b>.', 'Joke: two isomers walk into a bar. The barman says, “You look familiar.” They say, “Same formula, different structure.”'],
+  traps: ['2-methylpropan-2-ol is tertiary: three carbons on the C–OH carbon, not three –OH groups.', 'Drawing the same molecule bent a different way is not a new isomer. If the names match, it’s the same compound.', 'For amines don’t use the alcohol rule: (CH₃)₂NH is a secondary amine.'],
+  practice: [['Draw and name the isomers of C₄H₉Br. Classify each.', '1-bromobutane (1°), 2-bromobutane (2°), 1-bromo-2-methylpropane (1°), 2-bromo-2-methylpropane (3°).'], ['Classify CH₃CH(OH)CH₂CH₃.', 'Butan-2-ol: secondary, because the C–OH carbon is bonded to two other carbons.'], ['Give a functional group isomer of propanone.', 'Propanal, CH₃CH₂CHO (both C₃H₆O).']],
+  summary: 'Same molecular formula, different structure: straight-chain/branched, position or functional group isomers. Classify alcohols and halogenoalkanes by the carbons on the C–OH/C–X carbon, and amines by the alkyl groups on N.' },
 
-{ id: 'spec', code: 'S3.2', level: 'SL', color: 'var(--oxygen)', title: 'IHD, mass spectrometry and IR', blurb: 'Index of hydrogen deficiency, fragments, infrared absorptions.',
+{ id: 'rdx', code: 'R3.2', level: 'SL', color: 'var(--hl)', title: 'Oxidation, reduction and hydrogenation', blurb: 'Oxidising alcohols, distil vs reflux, reducing acids and ketones, adding hydrogen.',
   quick: `<ul>
-<li><b>IHD</b> = (2C + 2 + N − H − X) ÷ 2. Ignore oxygen. Each ring or double bond (C=C or C=O) counts 1, a triple bond 2, a benzene ring 4.</li>
-<li><b>Mass spectrometry</b>: molecules are ionised and many break into fragments; only positive ions are detected. The <b>molecular ion</b> M⁺ (highest m/z, ignoring small isotope peaks) gives Mᵣ.</li>
-<li>Losses from M⁺: −15 CH₃, −17 OH, −29 C₂H₅ or CHO, −31 CH₃O, −45 COOH. Fragment peaks: 15 CH₃⁺, 29 C₂H₅⁺/CHO⁺, 31 CH₂OH⁺, 43 CH₃CO⁺/C₃H₇⁺, 45 COOH⁺.</li>
-<li><b>Infrared</b>: a bond absorbs IR at a characteristic wavenumber when its vibration changes the molecule’s dipole moment. IR identifies <b>bonds</b>, and so functional groups.</li>
-<li>Key absorptions: O–H alcohol 3200–3600 (broad); O–H acid 2500–3000 (very broad); N–H 3300–3500; C–H 2850–3090; C≡C 2100–2260; C=O 1700–1750 (strong, sharp); C=C 1620–1680; C–O 1050–1410.</li>
-<li>Below about 1500 cm⁻¹ is the <b>fingerprint region</b>, unique to each compound.</li></ul>`,
-  visual: `${ihdWidget}<div class="figure">${msSVG}<figcaption>Mass spectrum of propanone, CH₃COCH₃ (Mᵣ 58). Losing CH₃ (15) from M⁺ gives CH₃CO⁺ at 43.</figcaption></div>
-<div class="figure">${irChart()}<figcaption>Typical IR ranges. Check the exact values in your data booklet.</figcaption></div>`,
-  simple: `Mass spectrometry smashes a molecule and weighs the pieces: the heaviest piece is the whole molecule. Infrared finds which bonds are present, because each bond vibrates like a guitar string at its own note. IHD counts how many H₂ molecules the structure is “missing” compared with the saturated, open-chain compound.`,
-  hooks: ['A broad, rounded dip near 3300 cm⁻¹ = alcohol O–H, smeared out by hydrogen bonding.', 'A huge “beard” from 2500–3000 cm⁻¹ hanging over the C–H peaks = carboxylic acid O–H.', 'A sharp, strong dip near 1700 cm⁻¹ = C=O. That one shows up in nearly every exam.', 'Joke: the mass spectrometer is the only place where breaking up is genuinely helpful.'],
-  traps: ['Do not count O atoms in the IHD formula.', 'Write fragments with a positive charge: CH₃⁺, not CH₃.', 'The O–H of an acid (2500–3000) and of an alcohol (3200–3600) appear in different ranges. Say which one you mean.', 'Almost every organic molecule has C–H absorptions, so C–H alone tells you very little.'],
-  practice: [['Calculate the IHD of C₄H₆.', '(2×4 + 2 − 6) ÷ 2 = 2, for example two C=C, one C≡C, or a ring plus a C=C.'], ['A spectrum shows M⁺ at 46 and a big peak at 31. Suggest the compound.', 'Ethanol, CH₃CH₂OH (Mᵣ 46). The peak at 31 is CH₂OH⁺, from loss of CH₃.'], ['IR: strong peak at 1715 cm⁻¹, nothing from 2500–3600 cm⁻¹. Which classes are possible?', 'A ketone, aldehyde or ester (C=O present). Not an alcohol or a carboxylic acid (no O–H).']],
-  summary: 'IHD tells you about rings and multiple bonds, MS gives Mᵣ and the pieces that broke off, and IR tells you which bonds are present.' },
+<li>In IB answers an oxidising agent is written <b>[O]</b> and a reducing agent <b>[H]</b>. (Acidified potassium dichromate(VI) and acidified potassium manganate(VII) are common oxidising agents; dichromate turns from orange to green.)</li>
+<li><b>Primary alcohol → aldehyde</b>: heat and <b>distil</b>. The aldehyde has the lowest boiling point (only dipole–dipole forces; the alcohol and the acid can hydrogen bond), so it evaporates and is collected before it can be oxidised further.</li>
+<li><b>Primary alcohol → aldehyde → carboxylic acid</b>: heat under <b>reflux</b> with excess oxidising agent. The vapours condense and fall back into the flask, so oxidation is complete. This is the two-step oxidation.</li>
+<li><b>Secondary alcohol → ketone</b>: heat under reflux.</li>
+<li><b>Tertiary alcohols are not oxidised</b>: it would need a carbon to form five bonds.</li>
+<li><b>Reduction</b> with [H]: carboxylic acid → aldehyde → primary alcohol; ketone → secondary alcohol. The δ+ carbon of C=O is attacked by a hydride ion (H⁻) from reducing agents such as NaBH₄ or LiAlH₄ (you don’t need their names).</li>
+<li><b>Hydrogenation</b>: H₂ adds across C=C or C≡C with a <b>nickel catalyst</b> at high temperature and pressure. Alkene → alkane; alkyne → alkene → alkane.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Alcohol</th><th>Conditions</th><th>Product</th><th>Equation (propan-1-ol / propan-2-ol)</th></tr>
+<tr><td>Primary</td><td>[O], heat, distil</td><td>Aldehyde</td><td>CH₃CH₂CH₂OH + [O] → CH₃CH₂CHO + H₂O</td></tr>
+<tr><td>Primary</td><td>excess [O], reflux</td><td>Carboxylic acid</td><td>CH₃CH₂CHO + [O] → CH₃CH₂COOH</td></tr>
+<tr><td>Secondary</td><td>[O], reflux</td><td>Ketone</td><td>CH₃CH(OH)CH₃ + [O] → CH₃COCH₃ + H₂O</td></tr>
+<tr><td>Tertiary</td><td>–</td><td>No reaction</td><td>–</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Reduction / hydrogenation</th><th>Equation</th></tr>
+<tr><td>Carboxylic acid → aldehyde → 1° alcohol</td><td>CH₃COOH + 2[H] → CH₃CHO + H₂O; CH₃CHO + 2[H] → CH₃CH₂OH</td></tr>
+<tr><td>Ketone → 2° alcohol</td><td>CH₃COCH₃ + 2[H] → CH₃CH(OH)CH₃</td></tr>
+<tr><td>Alkene → alkane (Ni, heat, pressure)</td><td>CH₂=CH₂ + H₂ → CH₃CH₃</td></tr>
+<tr><td>Alkyne → alkene → alkane</td><td>HC≡CH + H₂ → CH₂=CH₂; CH₂=CH₂ + H₂ → CH₃CH₃</td></tr></table></div>
+<div class="figure"><b>Distil vs reflux</b><br><b>Distillation</b>: the aldehyde vapour leaves the flask, condenses and is collected, so it escapes before it can react again.<br><b>Reflux</b>: a vertical condenser drips the vapour straight back into the flask, so the alcohol and oxidising agent stay in contact until oxidation is complete.</div>`,
+  simple: `Oxidising an alcohol is like climbing a ladder. A primary alcohol can climb two rungs (aldehyde, then acid). A secondary alcohol can climb one rung (ketone). A tertiary alcohol has no foothold, so it stays on the ground. Reduction is just climbing back down, and hydrogenation is filling up the empty seats on a double or triple bond with hydrogen.`,
+  hooks: ['Distil for aldehyde, reflux for acid: “<b>D</b>istil = <b>D</b>on’t go all the way.”', '<b>[O]</b> for oxidation, <b>[H]</b> for reduction: the brackets mean “from a suitable reagent”.', 'Hydrogenation needs <b>Ni</b>: “<b>N</b>o <b>i</b>ron, nickel!”', 'Joke: a tertiary alcohol walks past the oxidising agent. Nothing happens. It has no H to give.'],
+  traps: ['Balance [O] equations: alcohol + [O] → aldehyde or ketone + H₂O; aldehyde + [O] → acid.', 'A ketone cannot be oxidised further.', 'Reduction of an acid goes <b>via the aldehyde</b>; you may be asked for both steps.', 'Hydrogenation needs a catalyst; H₂ and an alkene alone won’t react.'],
+  practice: [['Draw and name the product of oxidising pentan-1-ol under reflux.', 'Pentanoic acid, CH₃CH₂CH₂CH₂COOH.'], ['Draw and name the product of oxidising hexan-1-ol under distillation.', 'Hexanal, CH₃CH₂CH₂CH₂CH₂CHO.'], ['Name the product of oxidising pentan-2-ol under reflux.', 'Pentan-2-one, CH₃COCH₂CH₂CH₃.'], ['What forms when propyne reacts with excess hydrogen and a nickel catalyst?', 'Propane (via propene).']],
+  summary: '1° alcohol → aldehyde (distil) → carboxylic acid (reflux); 2° → ketone; 3° no reaction. [H] reduces acids to 1° alcohols via the aldehyde, and ketones to 2° alcohols. H₂ with Ni turns alkynes and alkenes into alkanes.' },
 
-{ id: 'nmr', code: 'S3.2', level: 'SL', color: 'var(--nitrogen)', title: '¹H NMR and combined analysis', blurb: 'Environments, integration, chemical shift, TMS, solving structures.',
+{ id: 'rad', code: 'R3.3', level: 'SL', color: 'var(--chlorine)', title: 'Radicals and radical substitution', blurb: 'Radicals, homolytic fission, initiation, propagation, termination.',
   quick: `<ul>
-<li>A low-resolution ¹H NMR spectrum tells you three things.</li>
-<li><b>Number of signals</b> = number of different hydrogen environments. Equivalent H atoms (e.g. the two CH₃ groups in propanone) give one signal.</li>
-<li><b>Integration</b> (area under each signal) = the <b>ratio</b> of H atoms in each environment.</li>
-<li><b>Chemical shift</b> δ (ppm) = what each hydrogen is near. Electronegative atoms and C=O shift signals to higher δ. Use the data booklet: e.g. –CHO 9.4–10.0, –COOH 9.0–13.0, CH₃CO– 2.0–2.5.</li>
-<li>Shifts are measured relative to <b>TMS</b>, Si(CH₃)₄, at 0 ppm. Its 12 equivalent H atoms give one strong signal away from almost every other signal, and it is inert and volatile.</li>
-<li><b>Combined analysis</b>: MS (Mᵣ) → IHD (rings and multiple bonds) → IR (functional groups) → NMR (environments and ratios). Then check your structure against every piece of data.</li>
-<li>(Splitting patterns, the n + 1 rule, are HL only.)</li></ul>`,
-  visual: `<div class="figure">${nmrRuler()}<figcaption>Typical shift ranges. Check exact values against your data booklet.</figcaption></div>
-<div class="tablewrap"><table><tr><th>Compound</th><th>Signals</th><th>Ratio</th></tr>
-<tr><td>Ethanol CH₃CH₂OH</td><td>3</td><td>3 : 2 : 1</td></tr><tr><td>Propan-2-ol (CH₃)₂CHOH</td><td>3</td><td>6 : 1 : 1</td></tr>
-<tr><td>Propanone CH₃COCH₃</td><td>1</td><td>–</td></tr><tr><td>Methyl propanoate CH₃CH₂COOCH₃</td><td>3</td><td>3 : 2 : 3</td></tr>
-<tr><td>Ethanoic acid CH₃COOH</td><td>2</td><td>3 : 1</td></tr></table></div>`,
-  simple: `Each set of hydrogens is a different “neighbourhood”. The number of signals is the number of neighbourhoods, the area of each signal is how many people live there, and the chemical shift tells you what kind of street it is. Living next to an oxygen is a busy, deshielded street, so it shows up further to the left.`,
-  hooks: ['<b>Signals = Sets</b> of equivalent H. <b>Area = Amount</b>. <b>Shift = Surroundings.</b>', 'Over 9.4 ppm: an aldehyde H or a carboxylic acid H. Those are the attention-seekers.', 'Symmetry is your friend: mirror-image halves of a molecule share signals.', 'Joke: TMS is the zero of the NMR world, and proud of it.'],
-  traps: ['Integration gives a ratio, not the actual number of H atoms. Use the molecular formula to scale it.', 'Check for symmetry before counting environments: propanone has one signal, not two.', 'Don’t describe splitting (doublets, triplets) in an SL answer unless the question gives it to you.'],
-  practice: [['How many signals does propan-2-ol give, and in what ratio?', 'Three signals: 6 : 1 : 1 (two equivalent CH₃ groups, the CH and the OH).'], ['Which signal would distinguish butanal from butanone?', 'Butanal has a –CHO hydrogen at 9.4–10.0 ppm; butanone has none.'], ['C₂H₄O₂: very broad IR 2500–3000 cm⁻¹ and 1715 cm⁻¹; NMR signals at 2.1 (3H) and 11.5 (1H). Identify it.', 'Ethanoic acid, CH₃COOH: IHD 1 (the C=O), acid O–H and C=O in the IR, CH₃ next to C=O and a COOH proton in the NMR.']],
-  summary: 'Number of signals = environments; area = ratio; shift = type of environment. Combine with MS, IHD and IR to fix a structure, and quote the evidence for each conclusion.' },
-
-{ id: 'comb', code: 'R1.3', level: 'SL', color: 'var(--bromine)', title: 'Combustion', blurb: 'Complete and incomplete combustion of hydrocarbons and alcohols.',
-  quick: `<ul>
-<li>Hydrocarbons and alcohols burn in oxygen, releasing energy: combustion is strongly exothermic.</li>
-<li><b>Complete combustion</b> (plenty of O₂) gives CO₂ and H₂O: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.</li>
-<li>Alcohols: C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O. They already contain oxygen, so they need less O₂ than alkanes of a similar size.</li>
-<li><b>Incomplete combustion</b> (limited O₂) also gives carbon monoxide, CO, and/or carbon (soot): CH₄ + 1½O₂ → CO + 2H₂O.</li>
-<li>CO is toxic because it binds to haemoglobin and reduces oxygen transport in the blood. Soot (particulates) causes respiratory problems.</li>
-<li>Balancing tip: balance C first, then H, then O last. Use halves if you need to, then double everything.</li></ul>`,
-  visual: combustTable + `<div class="figure"><b>Balancing butane step by step</b><br>C₄H₁₀ + ? O₂ → 4CO₂ + 5H₂O<br>O atoms on the right: 8 + 5 = 13, so 6½ O₂.<br>Double it: <b>2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O</b></div>`,
-  simple: `A fuel is a log on a campfire. With lots of air you get a clean blue flame and only CO₂ and water. Starve it of air and it smokes and sputters, making soot and invisible, poisonous carbon monoxide.`,
-  hooks: ['Balance <b>C, H, O</b>, in that order: “<b>C</b>an <b>H</b>elp <b>O</b>ften.”', 'Yellow, smoky flame = incomplete combustion = soot.', 'Joke: why did the hydrocarbon fail its exam? Incomplete combustion: it ran out of oxygen halfway through.'],
-  traps: ['Water is a product of both complete and incomplete combustion.', 'Don’t forget the O in an alcohol when you balance the oxygen atoms.', 'CO is toxic; CO₂ is a greenhouse gas. Don’t swap them.'],
-  practice: [['Balance the complete combustion of pentane.', 'C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O.'], ['Balance the complete combustion of propan-1-ol.', '2C₃H₇OH + 9O₂ → 6CO₂ + 8H₂O.'], ['Write an equation for the incomplete combustion of ethane forming carbon monoxide.', 'C₂H₆ + 2½O₂ → 2CO + 3H₂O (or 2C₂H₆ + 5O₂ → 4CO + 6H₂O).']],
-  summary: 'Complete combustion gives CO₂ + H₂O; limited oxygen also gives toxic CO and soot. Balance C, then H, then O.' },
-
-{ id: 'rad', code: 'R3.3', level: 'SL', color: 'var(--chlorine)', title: 'Radical substitution of alkanes', blurb: 'Homolytic fission, initiation, propagation, termination.',
-  quick: `<ul>
-<li>Alkanes are fairly unreactive: their C–C and C–H bonds are strong and non-polar. They do react with halogens in <b>UV light</b>.</li>
-<li>A <b>radical</b> is a species with an unpaired electron, shown with a dot: Cl•, •CH₃. Radicals are very reactive.</li>
-<li>Radicals form by <b>homolytic fission</b>: a covalent bond breaks and each atom keeps one of the two electrons.</li>
-<li><b>Initiation</b>: Cl₂ → 2Cl• (UV light).</li>
-<li><b>Propagation</b>: CH₄ + Cl• → •CH₃ + HCl, then •CH₃ + Cl₂ → CH₃Cl + Cl•. Each step uses one radical and makes another.</li>
-<li><b>Termination</b>: two radicals combine: Cl• + Cl• → Cl₂; •CH₃ + Cl• → CH₃Cl; •CH₃ + •CH₃ → C₂H₆.</li>
-<li>Further substitution gives CH₂Cl₂, CHCl₃ and CCl₄, so the product is a mixture. Bromine reacts in the same way.</li></ul>`,
-  visual: `<div data-mech="radical"></div><div class="tablewrap"><table><tr><th>Step</th><th>Radicals in</th><th>Radicals out</th></tr>
-<tr><td>Initiation</td><td>0</td><td>2</td></tr><tr><td>Propagation</td><td>1</td><td>1</td></tr><tr><td>Termination</td><td>2</td><td>0</td></tr></table></div>`,
+<li>A <b>radical</b> is a species with an unpaired electron, shown with a dot: •Cl, •OH, •CH₃. Radicals are highly reactive and unstable because the unpaired electron “wants” to pair up.</li>
+<li>A radical can be an atom (•Cl), a molecule (•OH), a cation or an anion (superoxide, •O₂⁻).</li>
+<li><b>Homolytic fission</b>: a covalent bond breaks evenly and each atom keeps one electron. UV light has enough energy to do this for bonds with a relatively low bond enthalpy, such as Cl–Cl: Cl₂ → 2•Cl.</li>
+<li>In a mechanism, homolytic fission is shown with two <b>single-barbed (fish-hook) arrows</b>, each showing one electron moving.</li>
+<li><b>Alkanes are unreactive</b> because their C–C and C–H bonds are non-polar (no partial charges) and strong (high bond enthalpy).</li>
+<li><b>Radical substitution</b>: CH₄ + Cl₂ → CH₃Cl + HCl in UV light.</li>
+<li><b>Initiation</b> forms radicals: Cl₂ → 2•Cl. <b>Propagation</b>: a radical reacts with a molecule, forming a new radical and a new molecule (a chain reaction): CH₄ + •Cl → •CH₃ + HCl, then •CH₃ + Cl₂ → CH₃Cl + •Cl. <b>Termination</b>: two radicals form one molecule: •Cl + •Cl → Cl₂, •CH₃ + •Cl → CH₃Cl, •CH₃ + •CH₃ → C₂H₆.</li>
+<li>You should be able to write these steps for Cl₂ and Br₂ with methane and ethane.</li>
+<li>Real-world link: UV light breaks down CFCs into radicals that destroy the ozone layer.</li></ul>`,
+  visual: `<div data-mech="radical"></div><div class="tablewrap"><table><tr><th>Step</th><th>Radicals in</th><th>Radicals out</th><th>Example (bromine + ethane)</th></tr>
+<tr><td>Initiation</td><td>0</td><td>2</td><td>Br₂ → 2•Br</td></tr><tr><td>Propagation</td><td>1</td><td>1</td><td>C₂H₆ + •Br → •C₂H₅ + HBr<br>•C₂H₅ + Br₂ → C₂H₅Br + •Br</td></tr><tr><td>Termination</td><td>2</td><td>0</td><td>•C₂H₅ + •Br → C₂H₅Br</td></tr></table></div>`,
   simple: `Radicals are atoms with a lonely, unpaired electron, desperate to pair it. In propagation they pass the lonely electron along like a game of tag: whoever is “it” tags the next molecule, and the game keeps going. The game only ends when two radicals bump into each other and pair up (termination).`,
-  hooks: ['Radical steps: <b>I-P-T</b>, “<b>I P</b>refer <b>T</b>ea”: Initiation, Propagation, Termination.', 'Count the dots: initiation 0 → 2, propagation 1 → 1, termination 2 → 0.', 'Joke: why do radicals make terrible friends? They’re always looking to steal an electron.'],
-  traps: ['In propagation, the first step makes HCl and •CH₃, not H• and CH₃Cl.', 'Put the dot on the atom that has the unpaired electron: •CH₃ (on carbon), Cl•.', 'UV light is needed for initiation only; the chain then runs by itself.', 'Homolytic = each atom gets one electron. Heterolytic = one atom gets both.'],
-  practice: [['Write the initiation and two propagation steps for bromine + ethane.', 'Br₂ → 2Br•; C₂H₆ + Br• → •C₂H₅ + HBr; •C₂H₅ + Br₂ → C₂H₅Br + Br•.'], ['Write a termination step that forms butane in the reaction of ethane with chlorine.', '•C₂H₅ + •C₂H₅ → C₄H₁₀.'], ['Why is UV light needed?', 'It provides the energy to break the Cl–Cl bond homolytically and start the chain.']],
-  summary: 'UV light breaks X₂ homolytically into radicals (initiation). Propagation steps pass the radical on; termination steps pair radicals up. The result is a mixture of halogenoalkanes.' },
+  hooks: ['Radical steps: <b>I-P-T</b>, “<b>I P</b>refer <b>T</b>ea”: Initiation, Propagation, Termination.', 'Count the dots: initiation 0 → 2, propagation 1 → 1, termination 2 → 0.', '<b>Fish-hook = one electron</b>; full curly arrow = a pair.', 'Joke: why do radicals make terrible friends? They’re always looking to steal an electron.'],
+  traps: ['In the first propagation step the products are HCl and •CH₃, not H• and CH₃Cl.', 'Put the dot on the atom that has the unpaired electron: •CH₃ (on carbon), •Cl.', 'Write UV over the arrow in the initiation step.', 'Homolytic = each atom gets one electron. Heterolytic = one atom gets both.'],
+  practice: [['Write the initiation and two propagation steps for bromine + methane.', 'Br₂ → 2•Br; CH₄ + •Br → •CH₃ + HBr; •CH₃ + Br₂ → CH₃Br + •Br.'], ['Write a termination step that forms butane when ethane reacts with chlorine.', '•C₂H₅ + •C₂H₅ → C₄H₁₀.'], ['Give two reasons why alkanes are unreactive.', 'Their C–C and C–H bonds are non-polar, so there are no partial charges to attract other species, and they are strong, so a lot of energy is needed to break them.']],
+  summary: 'A radical has an unpaired electron. UV light breaks X₂ by homolytic fission (initiation); propagation steps pass the radical on; termination steps pair radicals up. Alkanes react this way because their bonds are strong and non-polar.' },
 
-{ id: 'nuc', code: 'R3.4', level: 'SL', color: 'var(--oxygen)', title: 'Nucleophiles and substitution', blurb: 'Heterolytic fission, nucleophiles, electrophiles, curly arrows, leaving groups.',
+{ id: 'nuc', code: 'R3.4', level: 'SL', color: 'var(--oxygen)', title: 'Nucleophiles and heterolytic fission', blurb: 'Nucleophiles, curly arrows, leaving groups and the formation of ions.',
   quick: `<ul>
-<li>In <b>heterolytic fission</b> both bonding electrons go to one atom, forming a positive and a negative ion.</li>
-<li>A <b>nucleophile</b> is an electron-pair donor. It has a lone pair, and often a negative charge, and is attracted to an electron-deficient (δ+) atom: OH⁻, H₂O, NH₃, CN⁻, Cl⁻. Nucleophiles are Lewis bases.</li>
-<li>An <b>electrophile</b> is an electron-pair acceptor. It is electron-deficient: H⁺, the δ+ end of HBr, NO₂⁺, a carbocation. Electrophiles are Lewis acids.</li>
-<li>The C–X bond in a halogenoalkane is polar (Cδ+, Xδ−), so the carbon is attacked by nucleophiles.</li>
-<li><b>Nucleophilic substitution</b>: CH₃CH₂Br + OH⁻ → CH₃CH₂OH + Br⁻, with warm aqueous NaOH. The halide ion is the <b>leaving group</b>: it leaves with the pair of electrons from the C–X bond.</li>
-<li><b>Curly arrows</b> show the movement of an electron pair. They start at a lone pair or a bond and end where the pair goes: one arrow from the O lone pair to the δ+ carbon, one from the C–Br bond to Br.</li></ul>`,
-  visual: `<div data-mech="nsub"></div><div class="tablewrap"><table><tr><th>Nucleophiles (donate a pair)</th><th>Electrophiles (accept a pair)</th></tr>
-<tr><td>OH⁻, CN⁻, Cl⁻, Br⁻</td><td>H⁺, NO₂⁺</td></tr><tr><td>H₂O, NH₃ (lone pair on O or N)</td><td>the δ+ H in H–Br, a polarised Br–Br</td></tr><tr><td>Lewis bases</td><td>Lewis acids, carbocations</td></tr></table></div>`,
-  simple: `A nucleophile is a “positive-seeker”: it carries spare electrons and goes looking for a carbon that is a bit short of them. In substitution it’s like a game of musical chairs at a party: the hydroxide sits down on the carbon and the bromide is pushed out of the seat, taking its electron pair with it.`,
-  hooks: ['<b>Nucleo-phile = nucleus lover</b>: it loves positive charge, so it brings electrons. <b>Electro-phile = electron lover</b>: it wants electrons.', 'Curly arrows go from <b>electrons to where they’re going</b>, never from an atom’s nucleus or from a positive charge.', 'Joke: the nucleophile asked the carbon out. The bromide left. Classic leaving group.'],
-  traps: ['Start the arrow at the lone pair on the <b>O</b> of OH⁻, not at the H or the minus sign floating in space.', 'Include the δ+ and δ− on the C–X bond, and show Br⁻ as a product.', 'NaOH must be <b>aqueous</b> and warm for substitution.', 'A nucleophile donates a pair; an electrophile accepts a pair. Don’t swap them.'],
-  practice: [['Identify the nucleophile and leaving group in CH₃CH₂CH₂Cl + OH⁻ → CH₃CH₂CH₂OH + Cl⁻.', 'Nucleophile: OH⁻. Leaving group: Cl⁻.'], ['Why is ammonia a nucleophile?', 'The nitrogen has a lone pair it can donate to an electron-deficient carbon.'], ['Describe heterolytic fission of the C–Br bond.', 'The bond breaks with both electrons going to Br, forming Br⁻ and leaving the carbon electron-deficient.']],
-  summary: 'Nucleophiles donate an electron pair; electrophiles accept one. In nucleophilic substitution, a nucleophile attacks the δ+ carbon of a halogenoalkane and the halide leaves with the bonding pair (heterolytic fission).' },
+<li>A <b>nucleophile</b> is an electron-rich species (a neutral molecule or a negative ion) that donates a pair of non-bonding electrons to an electron-deficient species to form a new covalent bond.</li>
+<li>Examples, each with at least one lone pair: OH⁻, CN⁻, Cl⁻, NH₃, H₂O, CH₃OH.</li>
+<li>In a halogenoalkane the halogen is more electronegative than carbon, so the carbon is δ+ and is attacked by nucleophiles.</li>
+<li><b>Nucleophilic substitution</b>: CH₃CH₂Br + OH⁻ → CH₃CH₂OH + Br⁻. Water works too: CH₃CH₂Br + H₂O → CH₃CH₂OH + HBr.</li>
+<li>The halide ion that is replaced is the <b>leaving group</b>. It is more stable and less reactive than the nucleophile.</li>
+<li><b>Curly arrows</b> show the movement of a pair of electrons: the <b>tail</b> is the source of the pair (a lone pair or a bond) and the <b>head</b> is its destination.</li>
+<li><b>Heterolytic fission</b>: a bond breaks with both electrons going to one atom, forming two oppositely charged ions. The more electronegative atom takes the pair: C–Cl breaks to give a carbocation (C⁺) and Cl⁻.</li>
+<li>If carbon is the more electronegative atom (as in a C–H bond), the carbon gets the pair and the negative charge, and H becomes H⁺.</li></ul>`,
+  visual: `<div data-mech="nsub"></div><div class="tablewrap"><table><tr><th>Bond broken heterolytically</th><th>More electronegative atom</th><th>Ions formed</th></tr>
+<tr><td>C–Cl in chloropropane</td><td>Cl</td><td>C₃H₇⁺ (carbocation) + Cl⁻</td></tr><tr><td>C–Br in bromoethane</td><td>Br</td><td>C₂H₅⁺ + Br⁻</td></tr><tr><td>C–H</td><td>C</td><td>C⁻ (carbanion) + H⁺</td></tr></table></div>`,
+  simple: `A nucleophile is a “positive-seeker”: it carries a spare pair of electrons and goes looking for a carbon that is a bit short of them. In substitution it’s like a game of musical chairs: the hydroxide sits down on the carbon and the bromide is pushed out of the seat, taking the bonding pair of electrons with it.`,
+  hooks: ['<b>Nucleo-phile = nucleus lover</b>: it loves positive charge, so it brings electrons.', 'Curly arrows: <b>tail = where the pair starts, head = where it ends up</b>.', 'Heterolytic = “<b>hetero</b> = different”: the two fragments end up different (one +, one −).', 'Joke: the nucleophile asked the carbon out. The bromide left. Classic leaving group.'],
+  traps: ['Start the arrow at the lone pair on the <b>O</b> of OH⁻, not at the H or a floating minus sign.', 'Show δ+ on C and δ− on the halogen, and include Br⁻ as a product.', 'With water as the nucleophile the second product is HBr, not Br⁻.', 'In heterolytic fission the more electronegative atom gets <b>both</b> electrons.'],
+  practice: [['Identify the nucleophile and the leaving group in CH₃CH₂CH₂Cl + OH⁻ → CH₃CH₂CH₂OH + Cl⁻.', 'Nucleophile: OH⁻. Leaving group: Cl⁻.'], ['Why can ammonia act as a nucleophile?', 'The nitrogen has a lone pair it can donate to an electron-deficient carbon.'], ['Write an equation for the heterolytic fission of the C–Cl bond in 2-chloropropane.', 'CH₃CHClCH₃ → CH₃C⁺HCH₃ + Cl⁻.']],
+  summary: 'Nucleophiles donate an electron pair to a δ+ carbon. In nucleophilic substitution the halide leaves with the bonding pair. Heterolytic fission gives a cation and an anion, with the more electronegative atom taking both electrons.' },
 
-{ id: 'ea', code: 'R3.4', level: 'SL', color: 'var(--bromine)', title: 'Electrophilic addition to alkenes', blurb: 'Alkenes with H₂, halogens, hydrogen halides and water; the bromine water test.',
+{ id: 'ea', code: 'R3.4', level: 'SL', color: 'var(--bromine)', title: 'Electrophiles and alkene addition', blurb: 'Electrophiles; alkenes with halogens, hydrogen halides and water; bromine water test.',
   quick: `<ul>
-<li>The C=C double bond has a high electron density (the π bond), so alkenes are attacked by <b>electrophiles</b>. The π bond breaks and two new single bonds form: <b>addition</b>.</li>
-<li><b>Hydrogen</b>: CH₂=CH₂ + H₂ → CH₃CH₃ (Ni catalyst, about 150 °C). Used to harden vegetable oils into margarine.</li>
-<li><b>Halogens</b>: CH₂=CH₂ + Br₂ → CH₂BrCH₂Br (1,2-dibromoethane), room temperature.</li>
-<li><b>Hydrogen halides</b>: CH₂=CH₂ + HBr → CH₃CH₂Br (bromoethane), room temperature.</li>
-<li><b>Water</b> (hydration): CH₂=CH₂ + H₂O → CH₃CH₂OH, with steam, an H₃PO₄ catalyst and high temperature and pressure. This is how industrial ethanol is made.</li>
-<li><b>Test for unsaturation</b>: shake with bromine water. An alkene turns it from orange-brown to colourless; an alkane does not (in the dark).</li>
-<li>Unsymmetrical alkenes (e.g. propene + HBr) can give two products. The explanation (Markovnikov’s rule) is HL.</li></ul>`,
-  visual: `<div class="tablewrap"><table><tr><th>Reagent</th><th>Conditions</th><th>Product from ethene</th><th>Product from propene</th></tr>
-<tr><td>H₂</td><td>Ni catalyst, ~150 °C</td><td>ethane</td><td>propane</td></tr>
-<tr><td>Br₂</td><td>room temperature</td><td>1,2-dibromoethane</td><td>1,2-dibromopropane</td></tr>
-<tr><td>HBr</td><td>room temperature</td><td>bromoethane</td><td>2-bromopropane (major) + 1-bromopropane</td></tr>
-<tr><td>H₂O (steam)</td><td>H₃PO₄ catalyst, high T and P</td><td>ethanol</td><td>propan-2-ol (major) + propan-1-ol</td></tr></table></div>
-<div data-mech="br2"></div>`,
-  simple: `The double bond is a cloud of electrons sitting above and below the C=C, like a bowl of chips left out at a party. Anything electron-hungry (an electrophile) helps itself. Once the π bond is used, the two carbons each grab a new partner and the molecule becomes saturated.`,
-  hooks: ['<b>Bromine water decolourised = alkene alert.</b>', 'Addition to an alkene: “two in, one out”: two molecules react to give one product, with nothing else made.', 'Hydration needs <b>steam + acid</b>: “Steamy Phosphoric Party.”', 'Joke: alkenes are always open to <b>addition</b>.'],
-  traps: ['Bromine water goes orange-brown → <b>colourless</b>, not “clear”. Clear means see-through, and bromine water was already clear.', 'Addition reactions give only one product; substitution gives two.', 'Don’t confuse hydration of alkenes (adds water) with hydrolysis of halogenoalkanes (NaOH(aq)).', 'Hydrogenation needs a catalyst (Ni); the alkene + H₂ alone won’t react.'],
-  practice: [['Write an equation for but-2-ene + HCl.', 'CH₃CH=CHCH₃ + HCl → CH₃CHClCH₂CH₃ (2-chlorobutane).'], ['How could you tell cyclohexane from cyclohexene?', 'Add bromine water: cyclohexene decolourises it (orange-brown to colourless); cyclohexane does not.'], ['State the conditions for making ethanol from ethene.', 'Steam, phosphoric acid (H₃PO₄) catalyst, about 300 °C and high pressure.']],
-  summary: 'Electron-rich C=C bonds undergo electrophilic addition with H₂ (Ni), halogens, hydrogen halides and steam (H₃PO₄). Bromine water decolourises: the test for unsaturation.' },
+<li>An <b>electrophile</b> is an electron-deficient species (neutral or positively charged) that accepts a pair of electrons from an electron-rich region.</li>
+<li>Examples: a carbocation (C⁺); the δ+ H in H–Br; the δ+ carbon in C–X or C=O; molecules with an incomplete octet such as AlCl₃, BF₃ and BH₃. A neutral electrophile like AlBr₃ accepts a lone pair to form a coordination bond.</li>
+<li>Nucleophiles attack electrophiles: e.g. OH⁻ donates a lone pair to a carbocation, forming a new bond.</li>
+<li>Alkenes have a <b>high electron density</b> in the C=C double bond, so they are attacked by electrophiles. The double bond opens up and two atoms add on: <b>addition</b>.</li>
+<li><b>Halogens</b>: C₂H₄ + Br₂ → CH₂BrCH₂Br (1,2-dibromoethane).</li>
+<li><b>Hydrogen halides</b>: C₂H₄ + HCl → C₂H₅Cl (chloroethane); C₂H₄ + HBr → C₂H₅Br (bromoethane). H–Br breaks heterolytically: H adds to one carbon and Br to the other.</li>
+<li><b>Water (hydration)</b>: C₂H₄ + H₂O → C₂H₅OH, with a sulfuric acid catalyst.</li>
+<li><b>Test for unsaturation</b>: bromine water turns from brown (orange-brown) to colourless with an alkene.</li>
+<li>At SL use symmetrical alkenes such as ethene. Unsymmetrical alkenes are HL.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Reaction</th><th>Reagent and conditions</th><th>Equation (ethene)</th><th>Product</th></tr>
+<tr><td>Halogenation</td><td>Br₂ or Cl₂, room temperature</td><td>C₂H₄ + Br₂ → CH₂BrCH₂Br</td><td>1,2-dibromoethane</td></tr>
+<tr><td>Hydrohalogenation</td><td>HCl, HBr or HI</td><td>C₂H₄ + HCl → C₂H₅Cl</td><td>chloroethane</td></tr>
+<tr><td>Hydration</td><td>H₂O, sulfuric acid catalyst</td><td>C₂H₄ + H₂O → C₂H₅OH</td><td>ethanol</td></tr>
+<tr><td>Hydrogenation</td><td>H₂, Ni catalyst, heat, pressure</td><td>C₂H₄ + H₂ → C₂H₆</td><td>ethane</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Nucleophiles (donate a pair)</th><th>Electrophiles (accept a pair)</th></tr>
+<tr><td>OH⁻, CN⁻, Cl⁻</td><td>carbocations, e.g. CH₃⁺</td></tr><tr><td>H₂O, NH₃, CH₃OH (lone pair on O or N)</td><td>δ+ H in HBr; δ+ C in C–X or C=O</td></tr><tr><td>electron-rich C=C</td><td>AlCl₃, BF₃, BH₃ (incomplete octet)</td></tr></table></div>`,
+  simple: `The double bond is a cloud of electrons sitting above and below the C=C, like a bowl of chips left out at a party. Anything electron-hungry (an electrophile) helps itself. Once the double bond is used, the two carbons each grab a new partner and the molecule becomes saturated.`,
+  hooks: ['<b>Electro-phile = electron lover</b>: it accepts a pair. <b>Nucleo-phile</b> gives one.', '<b>Bromine water decolourised = alkene alert.</b>', 'Addition: “two molecules in, one molecule out”, with nothing else made.', 'Joke: alkenes are always open to <b>addition</b>.'],
+  traps: ['Bromine water goes brown → <b>colourless</b>, not “clear”. It was already clear (see-through).', 'Addition reactions give one product; substitution gives two.', 'Don’t confuse hydration of alkenes (adds water across C=C) with substitution of halogenoalkanes (OH⁻ replaces X).', 'Electrophiles accept an electron pair; they don’t donate one.'],
+  practice: [['Write an equation for ethene reacting with chlorine.', 'C₂H₄ + Cl₂ → CH₂ClCH₂Cl (1,2-dichloroethane).'], ['How could you tell cyclohexane from cyclohexene?', 'Add bromine water: cyclohexene turns it from brown to colourless; cyclohexane does not.'], ['Write an equation for but-2-ene reacting with HBr.', 'CH₃CH=CHCH₃ + HBr → CH₃CHBrCH₂CH₃ (2-bromobutane). But-2-ene is symmetrical, so there is only one product.'], ['Is BF₃ a nucleophile or an electrophile? Explain.', 'An electrophile: boron has an incomplete octet, so it can accept a pair of electrons.']],
+  summary: 'Electrophiles accept an electron pair. Electron-rich C=C bonds undergo electrophilic addition with halogens, hydrogen halides and water (sulfuric acid catalyst). Bromine water decolourises: the test for unsaturation.' },
 
-{ id: 'rdx', code: 'R3.2', level: 'SL', color: 'var(--hl)', title: 'Oxidation and reduction', blurb: 'Oxidising alcohols, distil vs reflux, reducing carbonyls and acids.',
+{ id: 'pol', code: 'S2.4', level: 'SL', color: 'var(--sulfur)', title: 'Polymers and plastics', blurb: 'Monomers, properties of plastics, natural polymers, repeating units of addition polymers.',
   quick: `<ul>
-<li>Organic <b>oxidation</b> = gaining O or losing H. <b>Reduction</b> = gaining H or losing O. Use [O] and [H] in simplified equations: CH₃CH₂OH + [O] → CH₃CHO + H₂O.</li>
-<li>Oxidising agent: acidified potassium dichromate(VI), K₂Cr₂O₇/H⁺. It turns from <b>orange</b> (Cr₂O₇²⁻) to <b>green</b> (Cr³⁺). Acidified KMnO₄ (purple → colourless) also works.</li>
-<li><b>Primary alcohol</b> → aldehyde: heat and <b>distil</b> the aldehyde off as it forms (it has a lower boiling point, with no hydrogen bonding), so it can’t be oxidised further.</li>
-<li><b>Primary alcohol</b> → carboxylic acid: excess oxidant, heat under <b>reflux</b>, so everything stays in the flask until oxidation is complete.</li>
-<li><b>Secondary alcohol</b> → ketone (reflux). <b>Tertiary</b> alcohols are not oxidised: there is no H on the C–OH carbon, so the dichromate stays orange.</li>
-<li><b>Reduction</b>: NaBH₄ (or LiAlH₄) reduces aldehydes to 1° alcohols and ketones to 2° alcohols. Carboxylic acids need LiAlH₄ (in dry ether); they go via an aldehyde that can’t be isolated.</li>
-<li>Alkynes → alkenes → alkanes with H₂ and a Ni, Pd or Pt catalyst.</li></ul>`,
-  visual: oxLadder + `<div class="figure"><b>Distil vs reflux</b><br><b>Distillation</b>: the vapour leaves the flask, condenses and is collected, so the aldehyde escapes before it can react again.<br><b>Reflux</b>: a vertical condenser drips the vapour straight back into the flask, so the reaction runs to completion without losing anything.</div>`,
-  simple: `Oxidising an alcohol is like climbing a ladder. A primary alcohol can climb two rungs (aldehyde, then acid). A secondary alcohol can climb one rung (ketone). A tertiary alcohol has no foothold, because there is no hydrogen on its carbon to remove, so it stays on the ground. Reduction is just climbing back down.`,
-  hooks: ['Distil for aldehyde, reflux for acid: “<b>D</b>istil = <b>D</b>on’t go all the way.”', 'Dichromate goes from <b>orange to green</b> like a traffic light that’s changing its mind.', '<b>NaBH₄</b> is the “gentle” reducer (aldehydes and ketones); <b>LiAlH₄</b> is the “heavy lifter” that also does acids.', 'Joke: a tertiary alcohol walks past the dichromate. Nothing happens. It just won’t be oxidised: it has no H to give.'],
-  traps: ['Write [O] in organic oxidation equations and don’t forget the H₂O.', 'NaBH₄ will not reduce carboxylic acids.', 'A ketone cannot be oxidised further with dichromate.', 'Colour change: orange to green, not green to orange.'],
-  practice: [['How would you make propanal from propan-1-ol?', 'Heat with acidified K₂Cr₂O₇ and distil off the propanal as it forms.'], ['Write an equation, using [O], for oxidising propan-2-ol.', 'CH₃CH(OH)CH₃ + [O] → CH₃COCH₃ + H₂O (propanone).'], ['Which reagent turns butanoic acid into butan-1-ol?', 'LiAlH₄ in dry ether (then dilute acid).']],
-  summary: '1° alcohol → aldehyde (distil) → carboxylic acid (reflux); 2° → ketone; 3° no reaction. Dichromate orange → green. NaBH₄/LiAlH₄ reduce carbonyls back to alcohols; only LiAlH₄ reduces acids.' },
-
-{ id: 'pol', code: 'S2.4', level: 'SL', color: 'var(--sulfur)', title: 'Addition polymers', blurb: 'Monomers, repeating units, poly(ethene), PVC, PTFE.',
-  quick: `<ul>
-<li>Alkene <b>monomers</b> join when their C=C double bonds open up, forming a long saturated chain: <b>addition polymerisation</b>. No other product forms.</li>
-<li>n CH₂=CH₂ → –[CH₂–CH₂]ₙ– poly(ethene); n CH₂=CHCH₃ → –[CH₂–CH(CH₃)]ₙ– poly(propene); n CH₂=CHCl → –[CH₂–CHCl]ₙ– poly(chloroethene), PVC; n CF₂=CF₂ → –[CF₂–CF₂]ₙ– PTFE.</li>
-<li><b>Repeating unit</b>: two carbons from the double bond, with the side groups attached, inside square brackets. The continuation bonds cross the brackets, and n goes outside.</li>
-<li><b>Monomer from a polymer</b>: take two main-chain carbons of the repeating unit and put a double bond between them.</li>
-<li>Side groups (CH₃, Cl, C₆H₅) hang off the chain; they are never part of the backbone.</li>
-<li>Addition polymers are unreactive (saturated, strong C–C bonds), which makes them useful but also hard to biodegrade, so plastic waste builds up in the environment.</li></ul>`,
-  visual: `<div class="figure">${polySVG}<figcaption>The C=C of each propene opens up and the monomers join head to tail. The CH₃ becomes a side group.</figcaption></div>
-<div class="tablewrap"><table><tr><th>Monomer</th><th>Repeating unit</th><th>Polymer</th><th>Typical use</th></tr>
-<tr><td>ethene CH₂=CH₂</td><td>–CH₂–CH₂–</td><td>poly(ethene)</td><td>plastic bags, bottles</td></tr>
-<tr><td>propene CH₂=CHCH₃</td><td>–CH₂–CH(CH₃)–</td><td>poly(propene)</td><td>containers, ropes</td></tr>
-<tr><td>chloroethene CH₂=CHCl</td><td>–CH₂–CHCl–</td><td>PVC</td><td>pipes, window frames</td></tr>
-<tr><td>tetrafluoroethene CF₂=CF₂</td><td>–CF₂–CF₂–</td><td>PTFE</td><td>non-stick pans</td></tr></table></div>`,
+<li>A <b>polymer</b> (“many parts”) is a macromolecule made of repeating subunits called <b>monomers</b>.</li>
+<li>A <b>plastic</b> is a polymer that can be moulded or extruded into shape. Examples: poly(ethene), poly(propene), poly(chloroethene) (PVC), poly(phenylethene) (polystyrene), PTFE and PET.</li>
+<li>Properties of plastics: <b>flexible</b>, <b>durable</b>, easily <b>moulded</b>, <b>lightweight</b>, and good <b>electrical and thermal insulators</b>. These come from their long, covalently bonded chains of mostly non-polar C–C and C–H bonds.</li>
+<li><b>Natural polymers</b>: cellulose and starch (sugars), proteins (from amino acids), DNA, and spider silk. Synthetic polymers are made by humans, usually from fossil fuel monomers.</li>
+<li><b>Addition polymers</b> form when alkene monomers join as their C=C bonds open up: n CH₂=CH₂ → –[CH₂–CH₂]ₙ–.</li>
+<li><b>Repeating unit</b>: the two carbons from the C=C with their side groups, inside square brackets, with the continuation bonds crossing the brackets and n outside.</li>
+<li>To find the <b>monomer</b> from a repeating unit, put a C=C between the two backbone carbons. Side groups (CH₃, Cl, C₆H₅, F) hang off the chain.</li></ul>`,
+  visual: `<div class="figure">${polySVG}<figcaption>The C=C of each propene opens up and the monomers join. The CH₃ becomes a side group.</figcaption></div>
+<div class="tablewrap"><table><tr><th>Monomer</th><th>Repeating unit</th><th>Polymer</th></tr>
+<tr><td>ethene CH₂=CH₂</td><td>–CH₂–CH₂–</td><td>poly(ethene), polythene</td></tr>
+<tr><td>propene CH₂=CHCH₃</td><td>–CH₂–CH(CH₃)–</td><td>poly(propene)</td></tr>
+<tr><td>chloroethene CH₂=CHCl</td><td>–CH₂–CHCl–</td><td>poly(chloroethene), PVC</td></tr>
+<tr><td>phenylethene CH₂=CHC₆H₅</td><td>–CH₂–CH(C₆H₅)–</td><td>poly(phenylethene), polystyrene</td></tr>
+<tr><td>tetrafluoroethene CF₂=CF₂</td><td>–CF₂–CF₂–</td><td>PTFE</td></tr></table></div>`,
   simple: `Each monomer is a person holding a skipping rope with both hands (the double bond). In polymerisation everyone lets go with one hand and grabs the next person, making one enormous chain of people. Whatever they were carrying (a CH₃, a Cl) is still dangling from their side.`,
-  hooks: ['<b>Two carbons in the backbone</b>, everything else hangs off.', '“Poly” = many: poly(ethene) is just “many ethenes”.', 'Joke: why did the ethene molecules join a polymer? They wanted to be part of something bigger.'],
-  traps: ['A CH₃ side group never goes into the main chain: poly(propene) is –CH₂–CH(CH₃)–, not –CH₂–CH₂–CH₂–.', 'The repeating unit has no double bond.', 'Show continuation bonds through the brackets and the n.', 'Addition polymerisation gives no water or other small molecule.'],
-  practice: [['Draw the repeating unit of the polymer made from but-2-ene.', '–[CH(CH₃)–CH(CH₃)]– : the two CH₃ groups are side groups.'], ['Identify the monomer of –[CH₂–CH(C₆H₅)]ₙ–.', 'Phenylethene (styrene), CH₂=CHC₆H₅.'], ['Why are addition polymers a waste problem?', 'They are saturated and unreactive, so they are not easily broken down in the environment.']],
-  summary: 'The C=C of an alkene monomer opens and monomers join into a saturated chain. The repeating unit is the two backbone carbons with their side groups; to get the monomer back, put the double bond between them.' }
+  hooks: ['<b>Two carbons in the backbone</b>, everything else hangs off.', 'Plastics are <b>FDMLI</b>: Flexible, Durable, Mouldable, Lightweight, Insulating: “<b>F</b>ive <b>D</b>ucks <b>M</b>ake <b>L</b>ovely <b>I</b>slands.”', '“Poly” = many: poly(ethene) is just “many ethenes”.', 'Joke: why did the ethene molecules join a polymer? They wanted to be part of something bigger.'],
+  traps: ['A CH₃ side group never goes into the main chain: poly(propene) is –CH₂–CH(CH₃)–, not –CH₂–CH₂–CH₂–.', 'The repeating unit has no double bond.', 'Show continuation bonds through the brackets and the n.', 'Addition polymerisation makes no other product.'],
+  practice: [['Draw the repeating unit of the polymer made from but-2-ene.', '–[CH(CH₃)–CH(CH₃)]– : the two CH₃ groups are side groups.'], ['Identify the monomer of –[CH₂–CH(C₆H₅)]ₙ–.', 'Phenylethene (styrene), CH₂=CHC₆H₅.'], ['Give three properties of plastics.', 'Any three of: flexible, durable, easily moulded, lightweight, good electrical and thermal insulators.'], ['Name two natural polymers.', 'Any two of: cellulose, starch, proteins, DNA, spider silk.']],
+  summary: 'Polymers are long chains of monomers. Plastics are flexible, durable, mouldable, lightweight insulators. In an addition polymer the C=C opens; the repeating unit is the two backbone carbons with their side groups.' }
 ];
 
-/* SL syllabus checklist (key understandings) */
+/* Learning statements from the Topic 10 SL notes */
 const T20 = [
-  ['S3.2', 'Represent organic compounds with empirical, molecular, condensed, full and skeletal formulas.', 'fg'],
-  ['S3.2', 'Identify functional groups and explain trends in boiling point within a homologous series.', 'fg'],
-  ['S3.2', 'Apply IUPAC rules to name compounds with up to six carbons.', 'nm'],
-  ['S3.2', 'Identify structural isomers and classify alcohols, halogenoalkanes and amines as 1°, 2° or 3°.', 'iso'],
-  ['S3.2', 'Calculate the index of hydrogen deficiency from a molecular formula.', 'spec'],
-  ['S3.2', 'Use mass spectra and IR spectra to identify fragments and bonds.', 'spec'],
-  ['S3.2', 'Interpret ¹H NMR spectra (signals, integration, chemical shift) and combine spectroscopic data.', 'nmr'],
-  ['R1.3', 'Deduce equations for complete and incomplete combustion of hydrocarbons and alcohols.', 'comb'],
-  ['R3.3', 'Explain radical substitution of alkanes with initiation, propagation and termination steps.', 'rad'],
-  ['R3.4', 'Describe nucleophiles and electrophiles, and use curly arrows in nucleophilic substitution.', 'nuc'],
-  ['R3.4', 'Deduce equations for alkenes reacting with hydrogen, halogens, hydrogen halides and water.', 'ea'],
-  ['R3.2', 'Deduce the products of oxidising 1°, 2° and 3° alcohols and of reducing carbonyl compounds.', 'rdx'],
-  ['S2.4', 'Represent the repeating unit of an addition polymer from its monomer, and back again.', 'pol']
+  ['S3.2', 'Identify alkanes, alkenes, alkynes, halogenoalkanes, alcohols, aldehydes, ketones, carboxylic acids, ethers, amines, amides and esters.', 'fg'],
+  ['S3.2', 'Describe and explain the trend in melting and boiling points of members of a homologous series.', 'fg'],
+  ['S3.2', 'Apply IUPAC naming (saturated or mono-unsaturated, up to 6 C) with a halogeno, hydroxyl, carbonyl or carboxyl group.', 'nm'],
+  ['S3.2', 'Recognise isomers, including branched, straight-chain, position and functional group isomers.', 'iso'],
+  ['R3.2', 'Deduce equations showing oxidation of 1° and 2° alcohols, including the two-step oxidation of 1° alcohols.', 'rdx'],
+  ['R3.2', 'Deduce equations for reducing carboxylic acids to 1° alcohols via the aldehyde, and ketones to 2° alcohols.', 'rdx'],
+  ['R3.2', 'Deduce the products of the reactions of hydrogen with alkenes and alkynes.', 'rdx'],
+  ['R3.3', 'Identify and represent radicals.', 'rad'],
+  ['R3.3', 'Explain, including with equations, the homolytic fission of halogens.', 'rad'],
+  ['R3.3', 'Explain, using equations, the initiation, propagation and termination steps between alkanes and halogens.', 'rad'],
+  ['R3.4', 'Recognise nucleophiles in chemical reactions.', 'nuc'],
+  ['R3.4', 'Deduce equations, with the movement of electron pairs, for nucleophilic substitution reactions.', 'nuc'],
+  ['R3.4', 'Explain, with equations, the formation of ions by heterolytic fission.', 'nuc'],
+  ['R3.4', 'Recognise electrophiles in chemical reactions.', 'ea'],
+  ['R3.4', 'Deduce equations for the reactions of alkenes with water, halogens and hydrogen halides.', 'ea'],
+  ['S2.4', 'Describe the common properties of plastics in terms of their structures.', 'pol'],
+  ['S2.4', 'Identify the repeating unit of a polymer.', 'pol'],
+  ['S2.4', 'Represent the repeating unit of an addition polymer from given monomer structures.', 'pol']
 ];
 
 /* ===================== flashcards ===================== */
 const CARDS = [
- ['fg', 'Define homologous series.', 'A family of compounds with the same functional group and general formula; successive members differ by CH₂, have similar chemical properties and a gradual trend in physical properties.'],
- ['fg', 'Define functional group.', 'The atom or group of atoms responsible for a compound’s characteristic reactions.'],
- ['fg', 'General formula of the alkanes, alkenes and alkynes?', 'CₙH₂ₙ₊₂, CₙH₂ₙ and CₙH₂ₙ₋₂.'],
- ['fg', 'Why does boiling point increase along a homologous series?', 'More electrons and greater surface area, so stronger London (dispersion) forces.'],
- ['fg', 'Why do branched isomers boil lower?', 'Less surface contact between molecules, so weaker London forces.'],
- ['fg', 'What does a skeletal formula leave out?', 'Carbon atoms (each corner or end is a C) and H atoms bonded to carbon.'],
+ ['fg', 'Define homologous series.', 'A group of compounds with similar structures and reactions, sharing a general formula; each member differs from the next by one CH₂ group.'],
+ ['fg', 'Define functional group.', 'The reactive part of a molecule; each homologous series has a different one.'],
+ ['fg', 'Saturated vs unsaturated?', 'Saturated: only C–C single bonds. Unsaturated: at least one C=C or C≡C bond.'],
+ ['fg', 'What is catenation?', 'Carbon bonding to other carbon atoms to form chains, branches and rings.'],
+ ['fg', 'Empirical and molecular formula of butane?', 'Empirical C₂H₅; molecular C₄H₁₀.'],
+ ['fg', 'Define melting point and boiling point.', 'Melting point: temperature at which a solid becomes a liquid. Boiling point: temperature at which a liquid becomes a gas.'],
+ ['fg', 'Why do boiling points rise along a homologous series?', 'More electrons and greater surface area, so stronger London (dispersion) forces that need more energy to overcome.'],
+ ['fg', 'Functional group names for ether, amine and amide?', 'Alkoxy (R–O–R′), amino (–NH₂), amido (–CONH₂).'],
  ['nm', 'Stems for 1 to 6 carbons?', 'Meth, eth, prop, but, pent, hex.'],
  ['nm', 'Suffixes for alcohol, aldehyde, ketone, carboxylic acid?', '-ol, -al, -one, -oic acid.'],
- ['nm', 'Name CH₃COOCH₂CH₃.', 'Ethyl ethanoate (alcohol part first).'],
- ['nm', 'Name CH₃OCH₂CH₃.', 'Methoxyethane.'],
- ['nm', 'In what order do you list prefixes?', 'Alphabetically, ignoring di-, tri-: 2-bromo-1-chloropropane.'],
- ['iso', 'Define structural isomers.', 'Same molecular formula, different structural formula (connectivity).'],
- ['iso', 'Three types of structural isomer?', 'Chain, position and functional group isomers.'],
- ['iso', 'How do you classify an alcohol as 1°, 2° or 3°?', 'Count the carbons bonded to the carbon carrying –OH: one, two or three.'],
- ['iso', 'How do you classify an amine?', 'Count the carbons bonded directly to the nitrogen.'],
+ ['nm', 'Why don’t aldehydes and carboxylic acids need a position number?', 'Their functional group is always on the end carbon, C1.'],
+ ['nm', 'Name CH₂=CHCH₂OH.', 'Prop-2-en-1-ol: the OH has priority over the C=C.'],
+ ['nm', 'Name CH₂=CHCOCH₃.', 'But-3-en-2-one.'],
+ ['nm', 'Name CH₂=CHCl and explain the numbering rule.', 'Chloroethene. The C=C has priority over a halogen.'],
+ ['iso', 'Define structural isomers.', 'Same molecular formula, different structural formula.'],
+ ['iso', 'Types of structural isomer in this topic?', 'Straight-chain and branched (chain), position, and functional group isomers.'],
+ ['iso', 'How do you classify an alcohol or halogenoalkane as 1°, 2° or 3°?', 'Count the carbons bonded to the carbon carrying the –OH or –X: one, two or three.'],
+ ['iso', 'How do you classify an amine?', 'By how many H atoms of ammonia have been replaced by alkyl groups: one, two or three.'],
  ['iso', 'Give a functional group isomer of propanal.', 'Propanone (both C₃H₆O).'],
- ['spec', 'Formula for the index of hydrogen deficiency?', 'IHD = (2C + 2 + N − H − X) ÷ 2. Ignore O. Each ring or double bond = 1.'],
- ['spec', 'IHD of benzene?', '4: three double bonds and one ring.'],
- ['spec', 'What does the molecular ion peak tell you?', 'The relative molecular mass, Mᵣ.'],
- ['spec', 'Which fragments give m/z 15, 29, 31, 45?', 'CH₃⁺; C₂H₅⁺ or CHO⁺; CH₂OH⁺; COOH⁺.'],
- ['spec', 'IR range for C=O?', '1700–1750 cm⁻¹ (strong, sharp).'],
- ['spec', 'IR evidence for a carboxylic acid?', 'Very broad O–H at 2500–3000 cm⁻¹ plus C=O at 1700–1750 cm⁻¹.'],
- ['spec', 'IR range for the O–H of an alcohol?', '3200–3600 cm⁻¹, broad (hydrogen bonding).'],
- ['spec', 'Why does a bond absorb IR radiation?', 'Its vibration changes the dipole moment of the molecule.'],
- ['nmr', 'What does the number of ¹H NMR signals tell you?', 'The number of different hydrogen environments.'],
- ['nmr', 'What does integration show?', 'The ratio of H atoms in each environment.'],
- ['nmr', 'Why is TMS used as the reference?', '12 equivalent H atoms give one strong signal at 0 ppm, away from most others; it is inert and volatile.'],
- ['nmr', 'Where does an aldehyde –CHO proton appear?', '9.4–10.0 ppm.'],
- ['nmr', '¹H NMR of propanone?', 'One signal: all six H are equivalent.'],
- ['comb', 'Products of complete combustion of a hydrocarbon?', 'Carbon dioxide and water.'],
- ['comb', 'Extra products of incomplete combustion?', 'Carbon monoxide and/or carbon (soot).'],
- ['comb', 'Why is carbon monoxide toxic?', 'It binds to haemoglobin and reduces oxygen transport in the blood.'],
- ['comb', 'Balance: C₂H₅OH + O₂ →', 'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O.'],
- ['rad', 'Define a radical.', 'A species with an unpaired electron.'],
- ['rad', 'Homolytic vs heterolytic fission?', 'Homolytic: each atom gets one electron (radicals). Heterolytic: one atom gets both (ions).'],
- ['rad', 'Conditions for chlorinating methane?', 'Chlorine and UV light.'],
- ['rad', 'Initiation step for chlorine + methane?', 'Cl₂ → 2Cl•.'],
- ['rad', 'Two propagation steps for chlorine + methane?', 'CH₄ + Cl• → •CH₃ + HCl; •CH₃ + Cl₂ → CH₃Cl + Cl•.'],
- ['rad', 'What happens in a termination step?', 'Two radicals combine, removing radicals and ending the chain.'],
- ['nuc', 'Define nucleophile.', 'An electron-pair donor (Lewis base), attracted to an electron-deficient atom.'],
- ['nuc', 'Define electrophile.', 'An electron-pair acceptor (Lewis acid); it is electron-deficient.'],
- ['nuc', 'Reagent and conditions: bromoethane → ethanol?', 'NaOH(aq), warm. Nucleophilic substitution.'],
- ['nuc', 'What is the leaving group in CH₃Br + OH⁻?', 'Br⁻, which leaves with the C–Br bonding pair.'],
- ['nuc', 'Where do curly arrows start and finish?', 'They start at an electron pair (lone pair or bond) and end where that pair goes.'],
- ['ea', 'Why are alkenes attacked by electrophiles?', 'The C=C double bond (π bond) has a high electron density.'],
- ['ea', 'Test for an alkene?', 'Bromine water turns from orange-brown to colourless.'],
- ['ea', 'Conditions for hydrogenating an alkene?', 'H₂ with a nickel catalyst at about 150 °C.'],
- ['ea', 'Conditions for hydrating ethene?', 'Steam, H₃PO₄ catalyst, high temperature and pressure.'],
- ['ea', 'Product of ethene + HBr?', 'Bromoethane, CH₃CH₂Br.'],
- ['rdx', 'Oxidising agent for alcohols, and its colour change?', 'Acidified K₂Cr₂O₇: orange to green.'],
- ['rdx', 'Conditions to make an aldehyde from a 1° alcohol?', 'Heat with acidified K₂Cr₂O₇ and distil off the aldehyde as it forms.'],
- ['rdx', 'Conditions to make a carboxylic acid from a 1° alcohol?', 'Excess acidified K₂Cr₂O₇, heat under reflux.'],
- ['rdx', 'What does a 2° alcohol oxidise to?', 'A ketone.'],
- ['rdx', 'Why isn’t a 3° alcohol oxidised?', 'No H atom on the carbon bearing the –OH.'],
- ['rdx', 'Which reagent reduces carboxylic acids to 1° alcohols?', 'LiAlH₄ in dry ether. NaBH₄ is too weak.'],
- ['pol', 'What is addition polymerisation?', 'Alkene monomers join as their C=C bonds open, forming a saturated chain and no other product.'],
+ ['rdx', 'How are oxidising and reducing agents written in IB equations?', '[O] for an oxidising agent and [H] for a reducing agent.'],
+ ['rdx', 'Conditions to make an aldehyde from a 1° alcohol?', 'Heat with [O] and distil the aldehyde off as it forms.'],
+ ['rdx', 'Why can the aldehyde be distilled off?', 'It has the lowest boiling point (dipole–dipole forces only); the alcohol and the acid hydrogen bond.'],
+ ['rdx', 'Conditions to make a carboxylic acid from a 1° alcohol?', 'Heat under reflux with excess [O].'],
+ ['rdx', 'What does a 2° alcohol oxidise to?', 'A ketone (heat under reflux).'],
+ ['rdx', 'Why isn’t a 3° alcohol oxidised?', 'The carbon would need to form five bonds: there is no H on the C–OH carbon.'],
+ ['rdx', 'What does reducing a carboxylic acid give?', 'A primary alcohol, via the aldehyde.'],
+ ['rdx', 'What does reducing a ketone give?', 'A secondary alcohol.'],
+ ['rdx', 'Conditions for hydrogenating an alkene?', 'H₂ with a nickel catalyst at high temperature and pressure.'],
+ ['rdx', 'Product of an alkyne with excess hydrogen?', 'An alkane (via the alkene).'],
+ ['rad', 'Define a radical.', 'A species with an unpaired electron, shown with a dot.'],
+ ['rad', 'Define homolytic fission.', 'A bond breaks evenly; each atom keeps one electron, forming two radicals.'],
+ ['rad', 'Which arrow shows one electron moving?', 'A single-barbed (fish-hook) arrow.'],
+ ['rad', 'Why are alkanes unreactive?', 'Their C–C and C–H bonds are non-polar and strong.'],
+ ['rad', 'Initiation step for chlorine + methane?', 'Cl₂ → 2•Cl (UV light).'],
+ ['rad', 'Two propagation steps for chlorine + methane?', 'CH₄ + •Cl → •CH₃ + HCl; •CH₃ + Cl₂ → CH₃Cl + •Cl.'],
+ ['rad', 'What happens in a termination step?', 'Two radicals form a single covalent molecule, ending the chain.'],
+ ['nuc', 'Define nucleophile.', 'An electron-rich species that donates a pair of non-bonding electrons to an electron-deficient species to form a covalent bond.'],
+ ['nuc', 'Give four nucleophiles.', 'Any four of OH⁻, CN⁻, Cl⁻, NH₃, H₂O, CH₃OH.'],
+ ['nuc', 'Equation: bromoethane + hydroxide ion?', 'CH₃CH₂Br + OH⁻ → CH₃CH₂OH + Br⁻.'],
+ ['nuc', 'What is a leaving group?', 'The species replaced by the nucleophile, e.g. Br⁻, which leaves with the bonding pair.'],
+ ['nuc', 'What do the tail and head of a curly arrow show?', 'Tail: the source of the electron pair. Head: where the pair goes.'],
+ ['nuc', 'Define heterolytic fission.', 'A bond breaks with both electrons going to one atom, forming a cation and an anion.'],
+ ['ea', 'Define electrophile.', 'An electron-deficient species (neutral or positive) that accepts a pair of electrons.'],
+ ['ea', 'Give three electrophiles.', 'Any three of: a carbocation, the δ+ H in HBr, AlCl₃, BF₃, BH₃.'],
+ ['ea', 'Why are alkenes attacked by electrophiles?', 'The C=C double bond has a high electron density.'],
+ ['ea', 'Test for an alkene?', 'Bromine water turns from brown to colourless.'],
+ ['ea', 'Equation: ethene + HCl?', 'C₂H₄ + HCl → C₂H₅Cl (chloroethane).'],
+ ['ea', 'Conditions for hydrating ethene?', 'Water with a sulfuric acid catalyst.'],
+ ['pol', 'Define polymer and monomer.', 'A polymer is a large molecule made of repeating subunits; the small molecules that join are monomers.'],
+ ['pol', 'Five properties of plastics?', 'Flexible, durable, easily moulded, lightweight, good electrical and thermal insulators.'],
+ ['pol', 'Name four natural polymers.', 'Cellulose, starch, proteins, DNA (also spider silk).'],
  ['pol', 'Repeating unit of poly(propene)?', '–[CH₂–CH(CH₃)]–.'],
  ['pol', 'Monomer of PVC?', 'Chloroethene, CH₂=CHCl.'],
- ['pol', 'How do you find the monomer from a repeating unit?', 'Take the two backbone carbons and put a C=C between them.'],
- ['pol', 'Why do addition polymers cause waste problems?', 'They are saturated and unreactive, so they don’t biodegrade easily.']
+ ['pol', 'How do you find the monomer from a repeating unit?', 'Put a C=C between the two backbone carbons.']
 ];
 
 /* ===================== jokes ===================== */
@@ -897,95 +831,95 @@ const JOKES = [
  'Alkenes: always open to <b>addition</b>.',
  'Organic chemistry is hard. People who study it have <b>alkynes</b> of trouble.',
  'Why do radicals make terrible friends? They’re always trying to steal an electron.',
- 'A tertiary alcohol walks past the dichromate. Nothing happens. It has no H to give.',
- 'TMS: the zero of the NMR world, and proud of it.',
- 'Why did the hydrocarbon fail its exam? <b>Incomplete combustion</b>: it ran out of oxygen halfway through.',
+ 'A tertiary alcohol walks past the oxidising agent. Nothing happens. It has no H to give.',
  'Never trust an atom. They make up everything.',
  'The nucleophile asked the carbon out. The bromide left. Classic <b>leaving group</b>.',
  'Two isomers walk into a bar. The barman says, “You look familiar.” “Same formula, different structure.”',
  'Why did the ethene join a polymer? It wanted to be part of something bigger.',
- 'What do you call a primary alcohol that’s been distilled too early? <b>Ald</b>-most finished.',
- 'The mass spectrometer: the only place where breaking up is genuinely helpful.',
- 'Why was the IUPAC name so long? It had a lot of <b>branches</b> to get through.'
+ 'Why was the IUPAC name so long? It had a lot of <b>branches</b> to get through.',
+ 'Homolytic fission: the fairest break-up in chemistry. Everyone keeps one electron.',
+ 'Heterolytic fission: one atom takes both electrons and the other walks away positive about it.',
+ 'Why did the aldehyde leave the party early? It didn’t want to get <b>oxidised</b>.',
+ 'Plastics are great insulators. They never let a <b>current</b> affair get to them.'
 ];
 
 /* ===================== Paper 1A style quiz ===================== */
 const QUIZ = [
- { t: 'fg', q: 'What is the general formula of the alkynes?', o: ['CₙH₂ₙ₋₂', 'CₙH₂ₙ', 'CₙH₂ₙ₊₂', 'CₙHₙ'], a: 0, e: 'Each triple bond has two fewer H than a double bond, four fewer than the alkane.' },
- { t: 'fg', q: 'Which has the highest boiling point?', o: ['Pentane', '2-methylbutane', '2,2-dimethylpropane', 'Butane'], a: 0, e: 'Pentane is unbranched with the most surface contact among the C₅ isomers, and butane has fewer electrons.' },
- { t: 'fg', q: 'Which statement about members of a homologous series is correct?', o: ['They have the same general formula and similar chemical properties.', 'They have the same molecular formula.', 'They have identical boiling points.', 'They differ from each other by CH₃.'], a: 0, e: 'Successive members differ by CH₂ and show a gradual trend in physical properties.' },
- { t: 'nm', q: 'What is the IUPAC name of CH₃CH₂CH(CH₃)CH₂OH?', o: ['2-methylbutan-1-ol', '3-methylbutan-1-ol', '2-ethylpropan-1-ol', 'pentan-1-ol'], a: 0, e: 'Number from the CH₂OH carbon so –OH gets locant 1. The methyl is on C2 of a four-carbon chain.' },
- { t: 'nm', q: 'What is the name of CH₃CH₂COOCH₃?', o: ['Methyl propanoate', 'Propyl methanoate', 'Ethyl ethanoate', 'Methyl ethanoate'], a: 0, e: 'The acid part has three carbons (propanoate); the alkyl on the O is methyl.' },
- { t: 'nm', q: 'Which name is correct for CH₃CHBrCH₂Cl?', o: ['2-bromo-1-chloropropane', '1-chloro-2-bromopropane', '2-bromo-3-chloropropane', '1-bromo-2-chloropropane'], a: 0, e: 'Prefixes alphabetically (bromo before chloro), lowest locants (1,2).' },
- { t: 'nm', q: 'Which compound is an ether?', o: ['CH₃OCH₃', 'CH₃CH₂OH', 'CH₃CHO', 'HCOOCH₃'], a: 0, e: 'An ether has an O bonded to two carbons, C–O–C: methoxymethane.' },
+ { t: 'fg', q: 'What is the empirical formula of butane?', o: ['C₂H₅', 'C₄H₁₀', 'CH₂', 'CH₃'], a: 0, e: 'C₄H₁₀ divided by 2 gives C₂H₅.' },
+ { t: 'fg', q: 'Which has the highest boiling point?', o: ['Hexane', 'Pentane', 'Butane', 'Propane'], a: 0, e: 'The longest chain has the most electrons and surface area, so the strongest London forces.' },
+ { t: 'fg', q: 'Which statement about a homologous series is correct?', o: ['Members share a general formula and differ by CH₂.', 'Members have the same molecular formula.', 'Members have identical boiling points.', 'Members differ by CH₃.'], a: 0, e: 'Successive members differ by one CH₂ group.' },
+ { t: 'fg', q: 'Which compound is unsaturated?', o: ['Propene', 'Propane', 'Propan-1-ol', 'Chloropropane'], a: 0, e: 'Propene has a C=C double bond.' },
+ { t: 'fg', q: 'Which functional group is present in CH₃CONH₂?', o: ['Amido', 'Amino', 'Carboxyl', 'Alkoxy'], a: 0, e: '–CONH₂ is the amido group of an amide.' },
+ { t: 'nm', q: 'What is the IUPAC name of CH₃CH(OH)CH₂CH(CH₃)CH₃?', o: ['4-methylpentan-2-ol', '2-methylpentan-4-ol', '4-methylpentan-4-ol', '2-methylhexan-2-ol'], a: 0, e: 'Number from the end nearest the OH: OH on C2, methyl on C4.' },
+ { t: 'nm', q: 'Which name is correct for CH₂=CHCH₂OH?', o: ['Prop-2-en-1-ol', 'Prop-1-en-3-ol', 'Propenal', 'Propan-1-ol'], a: 0, e: 'The OH has priority over the C=C, so it gets position 1.' },
+ { t: 'nm', q: 'What is the name of CH₃CH₂COOH?', o: ['Propanoic acid', 'Ethanoic acid', 'Propanal', 'Propan-1-oic acid'], a: 0, e: 'Three carbons including the COOH carbon; no number needed.' },
+ { t: 'nm', q: 'What is the name of CH₃CHBrCH₂CH₃?', o: ['2-bromobutane', '3-bromobutane', '1-bromobutane', '2-bromopropane'], a: 0, e: 'Number from the end nearest the Br.' },
  { t: 'iso', q: 'Which alcohol is secondary?', o: ['Propan-2-ol', '2-methylpropan-2-ol', 'Butan-1-ol', 'Methanol'], a: 0, e: 'The C–OH carbon in propan-2-ol is bonded to two other carbons.' },
- { t: 'iso', q: 'How many structural isomers have the formula C₄H₁₀?', o: ['2', '3', '4', '5'], a: 0, e: 'Butane and 2-methylpropane.' },
- { t: 'iso', q: 'Which pair are functional group isomers?', o: ['Propanal and propanone', 'Butan-1-ol and butan-2-ol', 'Butane and 2-methylpropane', 'Ethanol and propanol'], a: 0, e: 'Both C₃H₆O, but an aldehyde and a ketone. The others are position isomers, chain isomers and homologues.' },
- { t: 'iso', q: 'Which molecule is a secondary amine?', o: ['(CH₃)₂NH', 'CH₃CH₂NH₂', '(CH₃)₃N', 'CH₃CONH₂'], a: 0, e: 'For amines, count the carbons bonded directly to N: two means secondary.' },
- { t: 'spec', q: 'What is the IHD of C₆H₆?', o: ['4', '3', '6', '1'], a: 0, e: '(2×6 + 2 − 6) ÷ 2 = 4: three double bonds and one ring.' },
- { t: 'spec', q: 'An IR spectrum shows a very broad band at 2500–3000 cm⁻¹ and a strong band at 1710 cm⁻¹. Which class is it?', o: ['Carboxylic acid', 'Alcohol', 'Ketone', 'Alkene'], a: 0, e: 'The very broad O–H of an acid plus a C=O stretch.' },
- { t: 'spec', q: 'The mass spectrum of propanone (Mᵣ 58) has a strong peak at m/z 43. Which ion causes it?', o: ['CH₃CO⁺', 'C₂H₅⁺', 'COOH⁺', 'CH₃⁺'], a: 0, e: '58 − 15 = 43: losing CH₃ leaves CH₃CO⁺.' },
- { t: 'nmr', q: 'How many signals are in the ¹H NMR spectrum of propan-2-ol, and in what ratio?', o: ['3 signals, 6 : 1 : 1', '2 signals, 6 : 2', '4 signals, 3 : 3 : 1 : 1', '3 signals, 3 : 2 : 1'], a: 0, e: 'The two CH₃ groups are equivalent (6H), then the CH (1H) and the OH (1H).' },
- { t: 'nmr', q: 'Which ¹H NMR signal would distinguish butanal from butanone?', o: ['A signal at 9.4–10.0 ppm', 'A signal at 0.9 ppm', 'A signal at 2.2–2.7 ppm', 'A signal at 0 ppm'], a: 0, e: 'Only the aldehyde has a –CHO hydrogen.' },
- { t: 'comb', q: 'What is the coefficient of O₂ when C₃H₈ burns completely (smallest whole numbers)?', o: ['5', '3', '4', '7'], a: 0, e: 'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.' },
- { t: 'comb', q: 'Why is incomplete combustion dangerous?', o: ['Toxic carbon monoxide forms', 'More carbon dioxide forms', 'More energy is released', 'Oxygen is produced'], a: 0, e: 'CO binds to haemoglobin and reduces oxygen transport.' },
- { t: 'rad', q: 'Which is a propagation step in the chlorination of methane?', o: ['•CH₃ + Cl₂ → CH₃Cl + Cl•', 'Cl₂ → 2Cl•', '•CH₃ + Cl• → CH₃Cl', '•CH₃ + •CH₃ → C₂H₆'], a: 0, e: 'Propagation uses one radical and makes another.' },
- { t: 'rad', q: 'What type of bond breaking happens in Cl₂ → 2Cl•?', o: ['Homolytic fission', 'Heterolytic fission', 'Ionisation', 'Electrophilic addition'], a: 0, e: 'Each Cl keeps one electron, so two radicals form.' },
- { t: 'nuc', q: 'Which best describes a nucleophile?', o: ['An electron-pair donor', 'An electron-pair acceptor', 'A species with an unpaired electron', 'A proton donor'], a: 0, e: 'Nucleophiles donate a lone pair to an electron-deficient atom.' },
- { t: 'ea', q: 'Which compound decolourises bromine water at room temperature?', o: ['Cyclohexene', 'Cyclohexane', 'Hexane', 'Ethanol'], a: 0, e: 'Only the C=C in cyclohexene undergoes addition with bromine.' },
- { t: 'rdx', q: '2-methylpropan-2-ol is warmed with acidified K₂Cr₂O₇. What is seen?', o: ['The solution stays orange', 'It turns green', 'It turns colourless', 'A silver mirror forms'], a: 0, e: 'Tertiary alcohols have no H on the C–OH carbon, so they are not oxidised.' },
+ { t: 'iso', q: 'How many structural isomers have the formula C₅H₁₂?', o: ['3', '2', '4', '5'], a: 0, e: 'Pentane, 2-methylbutane and 2,2-dimethylpropane.' },
+ { t: 'iso', q: 'Which pair are functional group isomers?', o: ['Propanal and propanone', 'Butan-1-ol and butan-2-ol', 'Butane and 2-methylpropane', 'Ethanol and propanol'], a: 0, e: 'Both C₃H₆O, but an aldehyde and a ketone.' },
+ { t: 'iso', q: 'Which is a tertiary amine?', o: ['(CH₃)₃N', '(CH₃)₂NH', 'CH₃NH₂', 'CH₃CONH₂'], a: 0, e: 'All three H atoms of ammonia have been replaced by alkyl groups.' },
+ { t: 'rdx', q: 'What forms when propan-1-ol is heated under reflux with excess [O]?', o: ['Propanoic acid', 'Propanal', 'Propanone', 'Propene'], a: 0, e: 'Under reflux the aldehyde is oxidised further to the acid.' },
+ { t: 'rdx', q: 'Which alcohol cannot be oxidised?', o: ['2-methylpropan-2-ol', 'Butan-2-ol', 'Butan-1-ol', 'Ethanol'], a: 0, e: 'It is tertiary: no H on the C–OH carbon.' },
+ { t: 'rdx', q: 'What forms when propanone is reduced?', o: ['Propan-2-ol', 'Propan-1-ol', 'Propanal', 'Propanoic acid'], a: 0, e: 'Reducing a ketone gives a secondary alcohol.' },
+ { t: 'rdx', q: 'What forms when but-1-yne reacts with excess hydrogen and a nickel catalyst?', o: ['Butane', 'But-1-ene', 'Butan-1-ol', 'But-2-yne'], a: 0, e: 'Hydrogen adds across both bonds of the triple bond.' },
+ { t: 'rad', q: 'Which is a propagation step in the chlorination of methane?', o: ['•CH₃ + Cl₂ → CH₃Cl + •Cl', 'Cl₂ → 2•Cl', '•CH₃ + •Cl → CH₃Cl', '•CH₃ + •CH₃ → C₂H₆'], a: 0, e: 'Propagation uses one radical and makes another.' },
+ { t: 'rad', q: 'What type of bond breaking happens in Cl₂ → 2•Cl?', o: ['Homolytic fission', 'Heterolytic fission', 'Ionisation', 'Electrophilic addition'], a: 0, e: 'Each Cl keeps one electron, so two radicals form.' },
+ { t: 'rad', q: 'Why are alkanes relatively unreactive?', o: ['Their bonds are strong and non-polar', 'They have high electron density double bonds', 'They contain lone pairs', 'Their bonds are weak and polar'], a: 0, e: 'No partial charges and high bond enthalpies.' },
+ { t: 'nuc', q: 'Which species is a nucleophile?', o: ['NH₃', 'BF₃', 'CH₃⁺', 'AlCl₃'], a: 0, e: 'NH₃ has a lone pair to donate. The others accept electron pairs.' },
+ { t: 'nuc', q: 'What happens in heterolytic fission of the C–Cl bond?', o: ['Cl takes both electrons, forming Cl⁻ and a carbocation', 'Each atom keeps one electron', 'C takes both electrons', 'No ions form'], a: 0, e: 'The more electronegative atom takes the bonding pair.' },
+ { t: 'ea', q: 'Which compound decolourises bromine water at room temperature?', o: ['Cyclohexene', 'Cyclohexane', 'Hexane', 'Ethanol'], a: 0, e: 'Only the C=C in cyclohexene undergoes addition.' },
  { t: 'pol', q: 'Which is the repeating unit of poly(propene)?', o: ['–CH₂–CH(CH₃)–', '–CH₂–CH₂–CH₂–', '–CH=CH(CH₃)–', '–CH₂–CH₂–'], a: 0, e: 'The C=C opens up; the methyl group becomes a side chain.' }
 ];
 
 /* ===================== Paper 2 structured questions ===================== */
 const EXAM = [
- { title: 'Spectroscopic detective', stem: 'Compound X has the molecular formula C₃H₆O₂. Its IR spectrum shows a very broad absorption at 2500–3000 cm⁻¹ and a strong absorption at 1715 cm⁻¹. Its ¹H NMR spectrum has three signals: δ 1.1 (3H), δ 2.4 (2H) and δ 11.7 (1H). Its mass spectrum has peaks at m/z 74, 45 and 29.',
+ { title: 'Formulas, naming and isomers', stem: 'Pentane, 2-methylbutane and 2,2-dimethylpropane all have the formula C₅H₁₂.',
    parts: [
-    { q: 'Calculate the index of hydrogen deficiency of X.', m: 1, ms: ['IHD = (2×3 + 2 − 6) ÷ 2 = 1'] },
-    { q: 'Identify the functional group shown by the IR data. Refer to both absorptions.', m: 2, ms: ['Very broad 2500–3000 cm⁻¹ = O–H of a carboxylic acid', '1715 cm⁻¹ = C=O, so the group is carboxyl (–COOH)'] },
-    { q: 'Explain what the ¹H NMR data tell you about the hydrogen atoms in X.', m: 2, ms: ['Three signals, so three different hydrogen environments', 'In the ratio 3 : 2 : 1; the signal at 11.7 ppm is the –COOH proton'] },
-    { q: 'Deduce the structure and name of X.', m: 2, ms: ['CH₃CH₂COOH', 'Propanoic acid'] },
-    { q: 'Identify the species responsible for the peaks at m/z 45 and 29.', m: 2, ms: ['m/z 45: COOH⁺', 'm/z 29: C₂H₅⁺ (positive charges required)'] }
+    { q: 'State the empirical formula of pentane.', m: 1, ms: ['C₅H₁₂ (it cannot be simplified)'] },
+    { q: 'State the type of isomerism shown.', m: 1, ms: ['Structural isomerism: straight-chain and branched (chain) isomers'] },
+    { q: 'Draw the skeletal formula of 2-methylbutane.', m: 1, ms: ['A four-carbon zig-zag with a branch on the second carbon'] },
+    { q: 'Explain why hexane has a higher boiling point than pentane.', m: 2, ms: ['Hexane has more electrons and a larger surface area', 'so its London (dispersion) forces are stronger and need more energy to overcome'] },
+    { q: 'Name CH₂=CHCH₂CH₂OH.', m: 1, ms: ['But-3-en-1-ol'] }
    ] },
  { title: 'Alcohols and oxidation', stem: 'Three isomers of C₄H₁₀O are butan-1-ol, butan-2-ol and 2-methylpropan-2-ol.',
    parts: [
     { q: 'Classify each alcohol as primary, secondary or tertiary.', m: 2, ms: ['Butan-1-ol primary; butan-2-ol secondary', '2-methylpropan-2-ol tertiary'] },
-    { q: 'State the reagents and conditions to oxidise butan-1-ol to butanal.', m: 2, ms: ['Acidified potassium dichromate(VI) (K₂Cr₂O₇/H⁺)', 'Heat and distil off the aldehyde as it forms'] },
-    { q: 'State the colour change you would see.', m: 1, ms: ['Orange to green'] },
-    { q: 'Write an equation, using [O], for the oxidation of butan-2-ol and name the organic product.', m: 2, ms: ['CH₃CH(OH)CH₂CH₃ + [O] → CH₃COCH₂CH₃ + H₂O', 'Butanone (butan-2-one)'] },
-    { q: 'Explain why 2-methylpropan-2-ol is not oxidised.', m: 1, ms: ['There is no hydrogen on the carbon bonded to the –OH group'] },
-    { q: 'Explain why butan-1-ol has a higher boiling point than butanal.', m: 2, ms: ['Butan-1-ol forms hydrogen bonds between its molecules', 'Butanal has no O–H, so it has only weaker dipole–dipole and London forces'] }
+    { q: 'Write two equations, using [O], for the oxidation of butan-1-ol to butanoic acid.', m: 2, ms: ['CH₃CH₂CH₂CH₂OH + [O] → CH₃CH₂CH₂CHO + H₂O', 'CH₃CH₂CH₂CHO + [O] → CH₃CH₂CH₂COOH'] },
+    { q: 'State how the conditions differ when butanal is the desired product, and explain why.', m: 2, ms: ['Distil the product off as it forms (instead of reflux)', 'Butanal has the lowest boiling point, so it is removed before it can be oxidised further'] },
+    { q: 'Write an equation, using [O], for the oxidation of butan-2-ol and name the product.', m: 2, ms: ['CH₃CH(OH)CH₂CH₃ + [O] → CH₃COCH₂CH₃ + H₂O', 'Butanone (butan-2-one)'] },
+    { q: 'Explain why 2-methylpropan-2-ol is not oxidised.', m: 1, ms: ['There is no H on the carbon bonded to the –OH (carbon would need five bonds)'] },
+    { q: 'Write an equation, using [H], for the reduction of butanone.', m: 1, ms: ['CH₃COCH₂CH₃ + 2[H] → CH₃CH(OH)CH₂CH₃'] }
    ] },
  { title: 'Radical substitution', stem: 'Ethane reacts with chlorine in the presence of ultraviolet light.',
    parts: [
-    { q: 'State the type of reaction.', m: 1, ms: ['(Free-)radical substitution'] },
-    { q: 'Explain the role of UV light, naming the type of bond fission.', m: 2, ms: ['Provides energy to break the Cl–Cl bond', 'by homolytic fission, forming two Cl• radicals'] },
-    { q: 'Write equations for the two propagation steps.', m: 2, ms: ['C₂H₆ + Cl• → •C₂H₅ + HCl', '•C₂H₅ + Cl₂ → C₂H₅Cl + Cl•'] },
-    { q: 'Write an equation for a termination step that forms an organic product.', m: 1, ms: ['•C₂H₅ + Cl• → C₂H₅Cl (or •C₂H₅ + •C₂H₅ → C₄H₁₀)'] },
-    { q: 'Suggest why the product is a mixture of compounds.', m: 1, ms: ['Further substitution of H atoms occurs (e.g. C₂H₄Cl₂ forms), and termination can give C₄H₁₀'] }
+    { q: 'Define the term radical.', m: 1, ms: ['A species with an unpaired electron'] },
+    { q: 'Explain the role of UV light, naming the type of bond fission.', m: 2, ms: ['Provides the energy to break the Cl–Cl bond', 'by homolytic fission, forming two •Cl radicals'] },
+    { q: 'Write equations for the two propagation steps.', m: 2, ms: ['C₂H₆ + •Cl → •C₂H₅ + HCl', '•C₂H₅ + Cl₂ → C₂H₅Cl + •Cl'] },
+    { q: 'Write an equation for a termination step that forms butane.', m: 1, ms: ['•C₂H₅ + •C₂H₅ → C₄H₁₀'] },
+    { q: 'Explain why ethane does not react with chlorine in the dark.', m: 2, ms: ['C–C and C–H bonds are strong / non-polar', 'No radicals form without UV light to break Cl–Cl'] }
    ] },
- { title: 'Alkenes', stem: 'Ethene and propene are important feedstocks in the chemical industry.',
+ { title: 'Nucleophiles and heterolytic fission', stem: 'Bromoethane reacts with warm aqueous sodium hydroxide.',
    parts: [
-    { q: 'Describe a test to show that ethene is unsaturated, giving the result.', m: 2, ms: ['Add bromine water', 'It changes from orange-brown to colourless'] },
-    { q: 'Write an equation for the reaction of ethene with hydrogen bromide and name the product.', m: 2, ms: ['CH₂=CH₂ + HBr → CH₃CH₂Br', 'Bromoethane'] },
-    { q: 'State the conditions for making ethanol from ethene.', m: 2, ms: ['Steam with a phosphoric acid (H₃PO₄) catalyst', 'High temperature (about 300 °C) and high pressure'] },
-    { q: 'Explain why alkenes react with electrophiles.', m: 1, ms: ['The C=C double bond (π bond) is a region of high electron density'] },
-    { q: 'Draw the repeating unit of poly(propene).', m: 2, ms: ['–CH₂–CH(CH₃)– with the CH₃ as a side group', 'Brackets with continuation bonds through them, and n'] }
+    { q: 'Write an equation for the reaction.', m: 1, ms: ['CH₃CH₂Br + OH⁻ → CH₃CH₂OH + Br⁻'] },
+    { q: 'Define the term nucleophile and identify the nucleophile here.', m: 2, ms: ['An electron-rich species that donates a pair of electrons to form a covalent bond', 'OH⁻'] },
+    { q: 'Draw curly arrows to show the movement of electron pairs.', m: 3, ms: ['Arrow from a lone pair on the O of OH⁻ to the δ+ carbon', 'Arrow from the C–Br bond to Br', 'Products CH₃CH₂OH and Br⁻ shown'] },
+    { q: 'Explain why the C–Br bond breaks heterolytically and identify the leaving group.', m: 2, ms: ['Br is more electronegative, so it takes both bonding electrons', 'Leaving group: Br⁻'] }
    ] },
- { title: 'Halogenoalkanes', stem: 'Bromoethane reacts with warm aqueous sodium hydroxide.',
+ { title: 'Alkenes and electrophiles', stem: 'Ethene is an important feedstock in the chemical industry.',
    parts: [
-    { q: 'State the type of reaction.', m: 1, ms: ['Nucleophilic substitution'] },
-    { q: 'Define the term nucleophile.', m: 1, ms: ['An electron-pair donor'] },
-    { q: 'Draw curly arrows to show the movement of electron pairs in this reaction.', m: 3, ms: ['Arrow from a lone pair on the O of OH⁻ to the δ+ carbon', 'Arrow from the C–Br bond to Br', 'Products CH₃CH₂OH and Br⁻ shown'] },
-    { q: 'Identify the leaving group and the type of bond fission.', m: 2, ms: ['Br⁻ (bromide ion)', 'Heterolytic fission: both electrons go to Br'] }
+    { q: 'Define the term electrophile.', m: 1, ms: ['An electron-deficient species that accepts a pair of electrons'] },
+    { q: 'Explain why alkenes react with electrophiles.', m: 1, ms: ['The C=C double bond is a region of high electron density'] },
+    { q: 'Describe a test to show that ethene is unsaturated, giving the result.', m: 2, ms: ['Add bromine water', 'It changes from brown (orange-brown) to colourless'] },
+    { q: 'Write equations for ethene reacting with (i) HBr and (ii) water, naming each organic product.', m: 3, ms: ['C₂H₄ + HBr → C₂H₅Br, bromoethane', 'C₂H₄ + H₂O → C₂H₅OH, ethanol', 'Sulfuric acid catalyst for hydration'] },
+    { q: 'State the conditions for converting ethene into ethane.', m: 1, ms: ['H₂ with a nickel catalyst at high temperature and pressure'] }
    ] },
- { title: 'Naming, isomers and combustion', stem: 'Pentane, 2-methylbutane and 2,2-dimethylpropane all have the formula C₅H₁₂.',
+ { title: 'Polymers and plastics', stem: 'Poly(chloroethene), PVC, is made from chloroethene, CH₂=CHCl.',
    parts: [
-    { q: 'State the type of isomerism shown.', m: 1, ms: ['Structural (chain) isomerism'] },
-    { q: 'Draw the skeletal formula of 2-methylbutane.', m: 1, ms: ['A four-carbon zig-zag with a branch on the second carbon'] },
-    { q: 'Explain why pentane has a higher boiling point than 2,2-dimethylpropane.', m: 2, ms: ['Pentane is unbranched, so its molecules have greater surface contact', 'so London (dispersion) forces are stronger and need more energy to overcome'] },
-    { q: 'Write a balanced equation for the complete combustion of pentane.', m: 2, ms: ['Correct formulas: C₅H₁₂ + O₂ → CO₂ + H₂O', 'Balanced: C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O'] },
-    { q: 'State one hazard of incomplete combustion of pentane.', m: 1, ms: ['Carbon monoxide forms, which is toxic (binds to haemoglobin); or soot causes breathing problems'] }
+    { q: 'Draw the repeating unit of PVC.', m: 2, ms: ['–CH₂–CHCl– with Cl as a side group', 'Brackets with continuation bonds through them, and n'] },
+    { q: 'State the type of polymerisation.', m: 1, ms: ['Addition polymerisation'] },
+    { q: 'State three properties of plastics.', m: 2, ms: ['Any three of: flexible, durable, easily moulded, lightweight, good electrical/thermal insulator (two correct = 1 mark)', 'All three correct'] },
+    { q: 'Deduce the monomer of –[CF₂–CF₂]ₙ–.', m: 1, ms: ['Tetrafluoroethene, CF₂=CF₂'] },
+    { q: 'Give two examples of natural polymers.', m: 1, ms: ['Any two of: cellulose, starch, proteins, DNA, spider silk'] }
    ] }
 ];
 
@@ -993,95 +927,96 @@ const EXAM = [
 const PAIRS = [['R–OH', 'Alcohol'], ['R–CHO', 'Aldehyde'], ['R–CO–R′', 'Ketone'], ['R–COOH', 'Carboxylic acid'], ['R–COO–R′', 'Ester'], ['R–O–R′', 'Ether'], ['R–NH₂', 'Amine'], ['R–CONH₂', 'Amide'], ['R–X', 'Halogenoalkane'], ['C=C', 'Alkene'], ['C≡C', 'Alkyne'], ['C₆H₅–', 'Phenyl']];
 
 const NUCEL = [
- ['OH⁻', 0, 'Lone pairs and a negative charge: a classic nucleophile.'], ['CN⁻', 0, 'The lone pair on carbon makes it a strong nucleophile.'], ['NH₃', 0, 'The lone pair on N can be donated.'], ['H₂O', 0, 'Lone pairs on O: a weak nucleophile.'], ['Cl⁻', 0, 'A halide ion with lone pairs to donate.'],
- ['H⁺', 1, 'No electrons at all: it can only accept a pair.'], ['NO₂⁺', 1, 'Positive and electron-deficient: an electrophile.'], ['CH₃CH₂⁺ (a carbocation)', 1, 'Positive carbon, hungry for an electron pair.'], ['The δ+ H in H–Br', 1, 'It accepts the π electrons of an alkene.'], ['Br₂ near a C=C', 1, 'It becomes polarised and its δ+ end accepts electrons.'],
- ['Cl•', 2, 'An unpaired electron: a radical.'], ['•CH₃', 2, 'A methyl radical, made in propagation.'], ['Br•', 2, 'Made when UV light splits Br₂ homolytically.']
+ ['OH⁻', 0, 'Lone pairs and a negative charge: a classic nucleophile.'], ['CN⁻', 0, 'The cyanide ion has a lone pair to donate.'], ['NH₃', 0, 'The lone pair on N can be donated.'], ['H₂O', 0, 'Lone pairs on O: a neutral nucleophile.'], ['Cl⁻', 0, 'A chloride ion with lone pairs to donate.'], ['CH₃OH', 0, 'Methanol has lone pairs on its O atom.'],
+ ['CH₃⁺ (a carbocation)', 1, 'A positive carbon, hungry for an electron pair.'], ['The δ+ H in H–Br', 1, 'It is attracted to the electron-rich C=C of an alkene.'], ['BF₃', 1, 'Boron has an incomplete octet, so it accepts a pair.'], ['AlCl₃', 1, 'Aluminium has an incomplete octet: a neutral electrophile.'], ['BH₃', 1, 'Another incomplete octet: an electron-pair acceptor.'],
+ ['•Cl', 2, 'An unpaired electron: a radical.'], ['•CH₃', 2, 'A methyl radical, made in propagation.'], ['•OH', 2, 'The hydroxyl radical (not the hydroxide ion!).'], ['•O₂⁻', 2, 'Superoxide: a radical that is also an anion.']
 ].map(([s, a, e]) => ({ q: `<div class="formula">${s}</div>Nucleophile, electrophile or radical?`, o: ['Nucleophile', 'Electrophile', 'Radical'], a, e, keep: true }));
 
-const SIGNALS = [
- ['CH₃CH₂OH', 3, 'CH₃, CH₂ and OH: three environments.'], ['CH₃COCH₃', 1, 'Both CH₃ groups are equivalent.'], ['CH₃CHO', 2, 'CH₃ and CHO.'], ['(CH₃)₂CHOH', 3, 'Two equivalent CH₃, the CH and the OH.'],
- ['CH₃COOH', 2, 'CH₃ and COOH.'], ['CH₃CH₂CH₃', 2, 'Two equivalent CH₃ groups and the CH₂.'], ['CH₃OCH₃', 1, 'Symmetrical: all six H are equivalent.'], ['CH₃CH₂COOCH₃', 3, 'CH₃ (ethyl), CH₂ and OCH₃.'],
- ['(CH₃)₃COH', 2, 'Nine equivalent H and the OH.'], ['CH₃CH₂CH₂OH', 4, 'CH₃, CH₂, CH₂ and OH: four environments.'], ['ClCH₂CH₂Cl', 1, 'Symmetrical: all four H are equivalent.'], ['CH₃COOCH₂CH₃', 3, 'CH₃CO, OCH₂ and CH₃.'],
- ['C₆H₆ (benzene)', 1, 'All six H are equivalent.'], ['CH₃CH₂CH₂CH₃', 2, 'Two CH₃ and two CH₂, each pair equivalent.'], ['HCOOH', 2, 'The H on C and the H on O are different.'], ['CH₃CH(CH₃)CH₂CH₃', 4, 'Two equivalent CH₃ on C2, the CH, the CH₂ and the end CH₃.']
-].map(([f, n, e]) => ({ q: `<div class="formula">${f}</div>How many signals in the ¹H NMR spectrum?`, o: ['1', '2', '3', '4', '5'], a: n - 1, e, keep: true }));
+const STEPS = [
+ ['Cl₂ → 2•Cl', 0, 'Radicals are made from a molecule: initiation.'], ['Br₂ → 2•Br', 0, 'UV light splits Br₂ homolytically: initiation.'],
+ ['CH₄ + •Cl → •CH₃ + HCl', 1, 'One radical in, one radical out.'], ['•CH₃ + Cl₂ → CH₃Cl + •Cl', 1, 'One radical in, one radical out.'],
+ ['C₂H₆ + •Br → •C₂H₅ + HBr', 1, 'The bromine radical removes an H: propagation.'], ['•C₂H₅ + Br₂ → C₂H₅Br + •Br', 1, 'A new radical is made, so the chain continues.'],
+ ['•Cl + •Cl → Cl₂', 2, 'Two radicals pair up: termination.'], ['•CH₃ + •Cl → CH₃Cl', 2, 'Two radicals in, none out.'], ['•CH₃ + •CH₃ → C₂H₆', 2, 'Two methyl radicals join to make ethane.'],
+ ['•C₂H₅ + •C₂H₅ → C₄H₁₀', 2, 'Two ethyl radicals join to make butane.'], ['CH₄ + •Br → •CH₃ + HBr', 1, 'One radical in, one radical out.'], ['•C₂H₅ + •Br → C₂H₅Br', 2, 'Two radicals in, none out.']
+].map(([s, a, e]) => ({ q: `<div class="formula" style="font-size:clamp(1.2rem,3.5vw,1.8rem)">${s}</div>Which step is this?`, o: ['Initiation', 'Propagation', 'Termination'], a, e, keep: true }));
+
+const CLASSIFY = [
+ ['Butan-2-ol, CH₃CH(OH)CH₂CH₃', 1, 'The C–OH carbon has two carbons attached.'], ['2-methylpropan-2-ol, (CH₃)₃COH', 2, 'Three carbons on the C–OH carbon.'], ['Ethanol, CH₃CH₂OH', 0, 'One carbon on the C–OH carbon.'],
+ ['1-bromopropane, CH₃CH₂CH₂Br', 0, 'One carbon on the C–Br carbon.'], ['2-bromopropane, CH₃CHBrCH₃', 1, 'Two carbons on the C–Br carbon.'], ['2-chloro-2-methylpropane, (CH₃)₃CCl', 2, 'Three carbons on the C–Cl carbon.'],
+ ['Methylamine, CH₃NH₂', 0, 'One H of NH₃ replaced by an alkyl group.'], ['Dimethylamine, (CH₃)₂NH', 1, 'Two H replaced.'], ['Trimethylamine, (CH₃)₃N', 2, 'All three H replaced.'],
+ ['Pentan-3-ol, CH₃CH₂CH(OH)CH₂CH₃', 1, 'The C–OH carbon has two carbons attached.'], ['2-methylpropan-1-ol, (CH₃)₂CHCH₂OH', 0, 'Branched, but the C–OH carbon has only one carbon attached.'], ['2-methylbutan-2-ol', 2, 'The C–OH carbon carries a CH₃, another CH₃ and a C₂H₅.']
+].map(([s, a, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${s}</p>Primary, secondary or tertiary?`, o: ['Primary (1°)', 'Secondary (2°)', 'Tertiary (3°)'], a, e, keep: true }));
 
 const NAMES = [
  ['CH₃CH(OH)CH₃', ['propan-2-ol', 'propan-1-ol', 'propanal', 'propan-2-one']], ['CH₃CH₂CHO', ['propanal', 'propanone', 'propan-1-ol', 'propanoic acid']],
- ['CH₃COCH₂CH₃', ['butanone', 'butanal', 'butan-2-ol', 'propanone']], ['CH₃CH₂COOH', ['propanoic acid', 'ethanoic acid', 'propanal', 'methyl ethanoate']],
- ['HCOOCH₂CH₃', ['ethyl methanoate', 'methyl ethanoate', 'propanoic acid', 'ethyl ethanoate']], ['CH₃CH₂NH₂', ['ethanamine', 'ethanamide', 'methanamine', 'aminoethane acid']],
- ['CH₃CONH₂', ['ethanamide', 'ethanamine', 'methanamide', 'ethanoic acid']], ['CH₃OCH₂CH₃', ['methoxyethane', 'ethoxymethane', 'propan-1-ol', 'methyl ethanoate']],
+ ['CH₃COCH₂CH₃', ['butanone', 'butanal', 'butan-2-ol', 'propanone']], ['CH₃CH₂COOH', ['propanoic acid', 'ethanoic acid', 'propanal', 'propan-1-oic acid']],
  ['(CH₃)₃COH', ['2-methylpropan-2-ol', 'butan-2-ol', '2-methylpropan-1-ol', 'tertiary butanol-1']], ['CH₂=CHCH₂CH₃', ['but-1-ene', 'but-2-ene', 'but-3-ene', 'butane']],
  ['CH₃C≡CH', ['propyne', 'propene', 'prop-2-yne', 'ethyne']], ['CH₃CHClCH₃', ['2-chloropropane', '1-chloropropane', '2-chloropropene', 'chloropropan-2-ol']],
- ['CH₃CH₂CH(CH₃)CH₃', ['2-methylbutane', '3-methylbutane', 'pentane', '2-ethylpropane']], ['CH₃CHBrCH₂Cl', ['2-bromo-1-chloropropane', '1-chloro-2-bromopropane', '2-bromo-3-chloropropane', '1-bromo-2-chloropropane']]
+ ['CH₃CH₂CH(CH₃)CH₃', ['2-methylbutane', '3-methylbutane', 'pentane', '2-ethylpropane']], ['CH₃CH(OH)CH₂CH(CH₃)CH₃', ['4-methylpentan-2-ol', '2-methylpentan-4-ol', '4-methylpentan-4-ol', '2-methylhexan-2-ol']],
+ ['CH₂=CHCH₂OH', ['prop-2-en-1-ol', 'prop-1-en-3-ol', 'propenal', 'propan-1-ol']], ['CH₂=CHCOOH', ['propenoic acid', 'prop-2-enoic acid-1', 'propanoic acid', 'ethenoic acid']],
+ ['CH₂=CHCOCH₃', ['but-3-en-2-one', 'but-1-en-3-one', 'butanone', 'but-3-en-2-al']], ['CH₂=CHCl', ['chloroethene', '1-chloroethene', 'chloroethane', 'vinyl chloride-1']],
+ ['CCl₃CH₃', ['1,1,1-trichloroethane', '2,2,2-trichloroethane', 'trichloroethane-1', '1,1,1-chloroethane']]
 ].map(([f, o]) => ({ q: `<div class="formula">${f}</div>What is its IUPAC name?`, o, a: 0, e: `${f} is ${o[0]}.` }));
 
 const POLY = [
  { q: 'Which is the repeating unit of poly(ethene)?', o: ['–[CH₂–CH₂]–', '–[CH₂=CH₂]–', '–[CH₃–CH₃]–', '–[CH–CH]–'], a: 0, e: 'The C=C opens up, so the repeating unit is saturated.' },
  { q: 'Which is the monomer of –[CH₂–CHCl]ₙ–?', o: ['Chloroethene', 'Chloroethane', '1,2-dichloroethene', 'Ethene'], a: 0, e: 'Put a C=C between the two backbone carbons: CH₂=CHCl, used to make PVC.' },
  { q: 'Which is the repeating unit of poly(propene)?', o: ['–[CH₂–CH(CH₃)]–', '–[CH₂–CH₂–CH₂]–', '–[CH=CH(CH₃)]–', '–[CH(CH₃)–CH(CH₃)]–'], a: 0, e: 'The CH₃ is a side group, never in the backbone.' },
- { q: 'PTFE (non-stick coating) is made from…', o: ['Tetrafluoroethene, CF₂=CF₂', 'Fluoroethene, CH₂=CHF', 'Tetrafluoroethane, CF₂HCF₂H', 'Ethene and fluorine'], a: 0, e: 'n CF₂=CF₂ → –[CF₂–CF₂]ₙ–.' },
- { q: 'What else forms during addition polymerisation?', o: ['Nothing: the polymer is the only product', 'Water', 'Hydrogen chloride', 'Carbon dioxide'], a: 0, e: 'Addition polymerisation has 100% atom economy.' },
+ { q: 'PTFE (non-stick coating) is made from…', o: ['Tetrafluoroethene, CF₂=CF₂', 'Fluoroethene, CH₂=CHF', 'Tetrafluoroethane', 'Ethene and fluorine'], a: 0, e: 'n CF₂=CF₂ → –[CF₂–CF₂]ₙ–.' },
+ { q: 'Which is NOT a typical property of plastics?', o: ['Good electrical conductor', 'Lightweight', 'Durable', 'Easily moulded'], a: 0, e: 'Plastics are good electrical and thermal insulators.' },
+ { q: 'Which is a natural polymer?', o: ['Cellulose', 'Poly(ethene)', 'PVC', 'Polystyrene'], a: 0, e: 'Cellulose is found in wood and plants. The others are synthetic.' },
  { q: 'The monomer of –[CH(CH₃)–CH(CH₃)]ₙ– is…', o: ['But-2-ene', 'But-1-ene', 'Propene', 'Butane'], a: 0, e: 'Put the double bond between the backbone carbons: CH₃CH=CHCH₃.' },
- { q: 'Why don’t poly(alkenes) biodegrade easily?', o: ['They are saturated and unreactive', 'They contain C=C bonds', 'They dissolve in water', 'They are ionic'], a: 0, e: 'Strong, non-polar C–C and C–H bonds; microbes can’t break them down.' },
  { q: 'Which molecule could NOT form an addition polymer?', o: ['Ethane', 'Ethene', 'Propene', 'Chloroethene'], a: 0, e: 'Ethane has no C=C to open up.' },
- { q: 'The monomer of –[CH₂–CH(C₆H₅)]ₙ– is…', o: ['Phenylethene (styrene)', 'Benzene', 'Methylbenzene', 'Phenylethane'], a: 0, e: 'CH₂=CHC₆H₅; the phenyl group is a side group.' }
-];
-
-const IRSPEC = [
- { name: 'Ethanol', peaks: [[3350, 160, .65], [2970, 40, .55], [1050, 30, .6], [1380, 25, .25]] },
- { name: 'Ethanoic acid', peaks: [[3000, 320, .55], [1715, 25, .85], [1250, 30, .55], [2950, 30, .3]] },
- { name: 'Propanone', peaks: [[1715, 25, .85], [2970, 30, .4], [1360, 25, .5], [1220, 25, .45]] },
- { name: 'Ethyl ethanoate', peaks: [[1740, 25, .85], [1240, 35, .75], [2980, 30, .35], [1050, 25, .45]] },
- { name: 'Hex-1-ene', peaks: [[2930, 40, .7], [3080, 15, .3], [1640, 20, .45], [910, 20, .5]] }
+ { q: 'The monomer of polystyrene, –[CH₂–CH(C₆H₅)]ₙ–, is…', o: ['Phenylethene', 'Benzene', 'Methylbenzene', 'Phenylethane'], a: 0, e: 'CH₂=CHC₆H₅; the phenyl group is a side group.' },
+ { q: 'What are the repeating subunits of a protein?', o: ['Amino acids', 'Glucose molecules', 'Ethene molecules', 'Nucleotides only'], a: 0, e: 'Proteins are natural polymers of amino acids.' }
 ];
 
 const SYNTH = [
  { start: 'Ethene', target: 'Ethanoic acid', steps: [
-   { product: 'Ethanol', o: ['Steam, H₃PO₄ catalyst, heat', 'H₂, Ni catalyst, 150 °C', 'HBr, room temperature', 'NaBH₄'], a: 0, e: 'Hydration: electrophilic addition of water.' },
-   { product: 'Ethanoic acid', o: ['Excess acidified K₂Cr₂O₇, reflux', 'Acidified K₂Cr₂O₇, distil immediately', 'LiAlH₄ in dry ether', 'Cl₂, UV light'], a: 0, e: 'Reflux to oxidise fully past the aldehyde.' } ] },
+   { product: 'Ethanol', o: ['H₂O, sulfuric acid catalyst', 'H₂, Ni catalyst', 'HBr', '[H]'], a: 0, e: 'Hydration: addition of water across the C=C.' },
+   { product: 'Ethanoic acid', o: ['Excess [O], heat under reflux', '[O], distil immediately', '[H]', 'Cl₂, UV light'], a: 0, e: 'Reflux to oxidise fully past the aldehyde.' } ] },
  { start: 'Propan-2-ol', target: 'Propanone', steps: [
-   { product: 'Propanone', o: ['Acidified K₂Cr₂O₇, reflux', 'NaBH₄', 'Steam, H₃PO₄', 'NaOH(aq), warm'], a: 0, e: 'A secondary alcohol oxidises to a ketone.' } ] },
+   { product: 'Propanone', o: ['[O], heat under reflux', '[H]', 'H₂O, sulfuric acid', 'NaOH(aq), warm'], a: 0, e: 'A secondary alcohol oxidises to a ketone.' } ] },
  { start: 'Ethane', target: 'Ethanol', steps: [
    { product: 'Chloroethane', o: ['Cl₂, UV light', 'HCl, room temperature', 'NaCl(aq)', 'Cl₂ in the dark'], a: 0, e: 'Radical substitution needs UV light.' },
-   { product: 'Ethanol', o: ['NaOH(aq), warm', 'H₂, Ni catalyst', 'Acidified K₂Cr₂O₇', 'Steam, H₃PO₄'], a: 0, e: 'Nucleophilic substitution by OH⁻.' } ] },
+   { product: 'Ethanol', o: ['NaOH(aq), warm', 'H₂, Ni catalyst', '[O], reflux', 'Br₂ water'], a: 0, e: 'Nucleophilic substitution by OH⁻.' } ] },
  { start: '1-bromopropane', target: 'Propanal', steps: [
    { product: 'Propan-1-ol', o: ['NaOH(aq), warm', 'Br₂ water', 'H₂, Ni catalyst', 'UV light'], a: 0, e: 'OH⁻ replaces Br.' },
-   { product: 'Propanal', o: ['Acidified K₂Cr₂O₇, heat, distil off as formed', 'Excess acidified K₂Cr₂O₇, reflux', 'NaBH₄', 'LiAlH₄'], a: 0, e: 'Distilling stops further oxidation to the acid.' } ] },
+   { product: 'Propanal', o: ['[O], heat, distil off as formed', 'Excess [O], reflux', '[H]', 'H₂O, sulfuric acid'], a: 0, e: 'Distilling stops further oxidation to the acid.' } ] },
  { start: 'Butanoic acid', target: 'Butanal', steps: [
-   { product: 'Butan-1-ol', o: ['LiAlH₄ in dry ether', 'NaBH₄ in water', 'Acidified K₂Cr₂O₇', 'Steam, H₃PO₄'], a: 0, e: 'Only LiAlH₄ reduces carboxylic acids.' },
-   { product: 'Butanal', o: ['Acidified K₂Cr₂O₇, heat, distil off as formed', 'Excess acidified K₂Cr₂O₇, reflux', 'H₂, Ni', 'Br₂, UV light'], a: 0, e: 'Partial oxidation of a primary alcohol.' } ] },
+   { product: 'Butan-1-ol', o: ['[H] (reduction, via the aldehyde)', '[O], reflux', 'H₂O, sulfuric acid', 'Br₂, UV light'], a: 0, e: 'Reduction of the acid gives the primary alcohol.' },
+   { product: 'Butanal', o: ['[O], heat, distil off as formed', 'Excess [O], reflux', 'H₂, Ni', '[H]'], a: 0, e: 'Partial oxidation of a primary alcohol.' } ] },
  { start: 'Propyne', target: 'Propane', steps: [
-   { product: 'Propene', o: ['H₂ (1 mol), Ni catalyst', 'HBr', 'Steam, H₃PO₄', 'NaOH(aq)'], a: 0, e: 'Hydrogen adds across one π bond.' },
-   { product: 'Propane', o: ['H₂, Ni catalyst, 150 °C', 'Br₂ water', 'Acidified K₂Cr₂O₇', 'UV light'], a: 0, e: 'Hydrogenation of the alkene.' } ] },
+   { product: 'Propene', o: ['H₂ (1 mol), Ni catalyst', 'HBr', 'H₂O, sulfuric acid', 'NaOH(aq)'], a: 0, e: 'Hydrogen adds across one bond of the triple bond.' },
+   { product: 'Propane', o: ['H₂, Ni catalyst, heat and pressure', 'Br₂ water', '[O], reflux', 'UV light'], a: 0, e: 'Hydrogenation of the alkene.' } ] },
  { start: 'Ethene', target: 'Bromoethane', steps: [
-   { product: 'Bromoethane', o: ['HBr, room temperature', 'Br₂, room temperature', 'NaBr(aq)', 'Br₂, UV light'], a: 0, e: 'Electrophilic addition of HBr. Br₂ would give 1,2-dibromoethane.' } ] },
- { start: 'Propanone', target: 'Propan-2-ol', steps: [
-   { product: 'Propan-2-ol', o: ['NaBH₄', 'Acidified K₂Cr₂O₇', 'Steam, H₃PO₄', 'NaOH(aq)'], a: 0, e: 'Reduction of a ketone gives a secondary alcohol.' } ] }
+   { product: 'Bromoethane', o: ['HBr', 'Br₂', 'NaBr(aq)', 'Br₂, UV light'], a: 0, e: 'Addition of HBr. Br₂ would give 1,2-dibromoethane.' } ] },
+ { start: 'Pentan-2-one', target: 'Pentan-2-ol', steps: [
+   { product: 'Pentan-2-ol', o: ['[H] (reduction)', '[O], reflux', 'H₂O, sulfuric acid', 'NaOH(aq)'], a: 0, e: 'Reduction of a ketone gives a secondary alcohol.' } ] }
 ];
 
 /* ===================== reaction map ===================== */
 const MAPNODES = {
- alkyne: [100, 70, 'Alkyne'], alkane: [400, 70, 'Alkane'], burn: [700, 70, 'CO₂ + H₂O'], alkene: [100, 270, 'Alkene'],
+ alkyne: [100, 70, 'Alkyne'], alkane: [400, 70, 'Alkane'], alkene: [100, 270, 'Alkene'],
  halo: [400, 200, 'Halogenoalkane'], alc1: [650, 200, '1° alcohol'], ald: [870, 200, 'Aldehyde'], acid: [870, 360, 'Carboxylic acid'],
  alc2: [650, 480, '2° alcohol'], ket: [870, 480, 'Ketone'], dihalo: [330, 480, 'Dihalogenoalkane'], polymer: [100, 480, 'Addition polymer']
 };
 const MAPEDGES = [
- ['alkyne', 'alkene', 0, 'H₂ (one mole), Ni, Pd or Pt catalyst', 'Addition (hydrogenation, reduction)', 'R3.2', 'Hydrogen adds across one of the two π bonds.'],
- ['alkene', 'alkane', 0, 'H₂, Ni catalyst, about 150 °C', 'Electrophilic addition (hydrogenation)', 'R3.4', 'Used to harden vegetable oils into margarine.'],
- ['alkane', 'burn', 0, 'Excess O₂, ignite', 'Complete combustion', 'R1.3', 'Limited O₂ also gives CO and soot (incomplete combustion).'],
+ ['alkyne', 'alkene', 0, 'H₂, Ni catalyst', 'Addition of hydrogen (reduction)', 'R3.2', 'Hydrogen adds across one bond of the triple bond.'],
+ ['alkene', 'alkane', 0, 'H₂, Ni catalyst, high temperature and pressure', 'Hydrogenation (addition)', 'R3.2', 'The product is a saturated hydrocarbon.'],
  ['alkane', 'halo', 0, 'Cl₂ or Br₂, UV light', 'Radical substitution', 'R3.3', 'Homolytic fission; initiation, propagation and termination steps.'],
- ['alkene', 'halo', 0, 'HBr, HCl or HI, room temperature', 'Electrophilic addition', 'R3.4', 'Ethene + HBr → bromoethane.'],
- ['alkene', 'dihalo', 0, 'Br₂ or Cl₂, room temperature', 'Electrophilic addition', 'R3.4', 'Bromine water turns orange-brown → colourless: the test for C=C.'],
- ['alkene', 'alc1', 40, 'Steam, H₃PO₄ catalyst, high T and P', 'Electrophilic addition (hydration)', 'R3.4', 'Ethene gives ethanol, a primary alcohol.'],
- ['alkene', 'alc2', 0, 'Steam, H₃PO₄ catalyst, high T and P', 'Electrophilic addition (hydration)', 'R3.4', 'Propene gives mainly propan-2-ol (the reason is HL: Markovnikov’s rule).'],
- ['alkene', 'polymer', 0, 'Many monomers join (high pressure, catalyst)', 'Addition polymerisation', 'S2.4', 'The C=C opens up; no other product forms.'],
- ['halo', 'alc1', 0, 'NaOH(aq), warm', 'Nucleophilic substitution', 'R3.4', 'OH⁻ is the nucleophile; the halide ion is the leaving group.'],
- ['alc1', 'ald', -30, 'Acidified K₂Cr₂O₇, heat, distil as formed', 'Oxidation', 'R3.2', 'Orange to green. Distil so the aldehyde escapes before it is oxidised further.'],
- ['ald', 'alc1', -30, 'NaBH₄ (or LiAlH₄)', 'Reduction', 'R3.2', 'Aldehyde → primary alcohol.'],
- ['ald', 'acid', 0, 'Excess acidified K₂Cr₂O₇, reflux', 'Oxidation', 'R3.2', 'Reflux keeps the aldehyde in the flask until it is fully oxidised.'],
- ['acid', 'alc1', 60, 'LiAlH₄ in dry ether, then dilute acid', 'Reduction', 'R3.2', 'Goes via an aldehyde that cannot be isolated. NaBH₄ is too weak.'],
- ['alc2', 'ket', -30, 'Acidified K₂Cr₂O₇, reflux', 'Oxidation', 'R3.2', 'Secondary alcohols oxidise only as far as ketones. Tertiary alcohols don’t react.'],
- ['ket', 'alc2', -30, 'NaBH₄ (or LiAlH₄)', 'Reduction', 'R3.2', 'Ketone → secondary alcohol.']
+ ['alkene', 'halo', 0, 'HCl, HBr or HI', 'Electrophilic addition', 'R3.4', 'Ethene + HCl → chloroethane.'],
+ ['alkene', 'dihalo', 0, 'Br₂ or Cl₂, room temperature', 'Electrophilic addition', 'R3.4', 'Bromine water turns brown → colourless: the test for C=C.'],
+ ['alkene', 'alc1', 40, 'H₂O, sulfuric acid catalyst', 'Electrophilic addition (hydration)', 'R3.4', 'Ethene gives ethanol.'],
+ ['alkene', 'polymer', 0, 'Many monomers join', 'Addition polymerisation', 'S2.4', 'The C=C opens up; no other product forms.'],
+ ['halo', 'alc1', 0, 'NaOH(aq) (OH⁻) or water, warm', 'Nucleophilic substitution', 'R3.4', 'OH⁻ (or H₂O) is the nucleophile; the halide ion is the leaving group.'],
+ ['halo', 'alc2', 0, 'NaOH(aq) (OH⁻), warm', 'Nucleophilic substitution', 'R3.4', 'A secondary halogenoalkane gives a secondary alcohol, e.g. 2-bromopropane → propan-2-ol.'],
+ ['alc1', 'ald', -30, '[O], heat, distil as formed', 'Oxidation', 'R3.2', 'The aldehyde has the lowest boiling point, so it distils off before it is oxidised further.'],
+ ['ald', 'alc1', -30, '[H]', 'Reduction', 'R3.2', 'Aldehyde → primary alcohol.'],
+ ['ald', 'acid', 0, 'Excess [O], heat under reflux', 'Oxidation', 'R3.2', 'Reflux keeps the aldehyde in the flask until it is fully oxidised.'],
+ ['acid', 'alc1', 60, '[H]', 'Reduction', 'R3.2', 'Goes via the aldehyde.'],
+ ['alc2', 'ket', -30, '[O], heat under reflux', 'Oxidation', 'R3.2', 'Secondary alcohols oxidise only as far as ketones. Tertiary alcohols don’t react.'],
+ ['ket', 'alc2', -30, '[H]', 'Reduction', 'R3.2', 'Ketone → secondary alcohol.']
 ];
 
 (function () {
@@ -1147,7 +1082,7 @@ function renderHome() {
   let box = $('#t20box');
   if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
   box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">SL syllabus checklist</h3>
-    <p class="lead" style="margin-bottom:.8em">Key understandings from the IB guide (first assessment 2025). Tick each one when you can do it without looking, or open the matching notes.</p>
+    <p class="lead" style="margin-bottom:.8em">The learning statements from your Topic 10 organic chemistry notes. Tick each one when you can do it without looking, or open the matching notes.</p>
     ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
       <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
       <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
@@ -1272,15 +1207,6 @@ function renderNote() {
   if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
   $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
   $$('[data-mech]', p).forEach(mountMech);
-  const ihd = $$('[data-ihd]', p);
-  if (ihd.length) {
-    const calc = () => {
-      const [c, h, n, x] = ihd.map(i => Math.max(0, parseInt(i.value, 10) || 0)), v = (2 * c + 2 + n - h - x) / 2;
-      $('#ihdOut').innerHTML = (v < 0 || !Number.isInteger(v)) ? 'That formula isn’t possible. Check the number of H atoms.' :
-        `IHD = <b>${v}</b>. ` + (v === 0 ? 'Saturated and acyclic: no rings or multiple bonds.' : v === 1 ? 'One ring or one double bond (C=C or C=O).' : v === 2 ? 'Two rings or double bonds, or one triple bond.' : v >= 4 ? 'Four or more: think about a benzene ring.' : 'Three rings or multiple bonds in total.');
-    };
-    ihd.forEach(i => i.addEventListener('input', calc)); calc();
-  }
 }
 function mountMech(el) {
   const m = MECH[el.dataset.mech]; let i = 0, timer = null;
@@ -1388,9 +1314,9 @@ const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
 const GAMES = [
  { id: 'match', name: 'Group Therapy', desc: 'Memory match: pair each functional group with its class.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
  { id: 'nucel', name: 'Who Wants Electrons?', desc: 'Nucleophile, electrophile or radical? Sort the species.', icon: ICON('<circle cx="14" cy="22" r="11" fill="#E5383B"/><circle cx="30" cy="22" r="11" fill="#2F6FED" opacity=".85"/>'), run: () => roundGame({ key: 'nucel', title: 'Who Wants Electrons?', intro: 'Pair donors are nucleophiles, pair acceptors are electrophiles, and anything with a lonely unpaired electron is a radical.', items: NUCEL }) },
- { id: 'signals', name: 'Signal Count', desc: '60-second ¹H NMR speedrun: how many environments?', icon: ICON('<path d="M6,38 V24 M14,38 V10 M22,38 V10 M30,38 V24" stroke="#169C5B" stroke-width="4"/><path d="M4,40 H40" stroke="currentColor" stroke-width="2"/>'), run: () => roundGame({ key: 'signals', title: 'Signal Count', intro: 'How many signals in the ¹H NMR spectrum? Look for symmetry. You have 60 seconds: go!', items: SIGNALS, timed: 60 }) },
+ { id: 'steps', name: 'Chain Gang', desc: '60-second radical speedrun: initiation, propagation or termination?', icon: ICON('<path d="M6,38 V24 M14,38 V10 M22,38 V10 M30,38 V24" stroke="#169C5B" stroke-width="4"/><path d="M4,40 H40" stroke="currentColor" stroke-width="2"/>'), run: () => roundGame({ key: 'steps', title: 'Chain Gang', intro: 'Count the radicals: 0 → 2 is initiation, 1 → 1 is propagation, 2 → 0 is termination. You have 60 seconds: go!', items: STEPS, timed: 60 }) },
+{ id: 'classify', name: 'Pecking Order', desc: 'Primary, secondary or tertiary? Count the carbon friends.', icon: ICON('<text x="22" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">1° 2° 3°</text>'), run: () => roundGame({ key: 'classify', title: 'Pecking Order', intro: 'Alcohols and halogenoalkanes: count the carbons on the C–OH or C–X carbon. Amines: count the alkyl groups on N.', items: CLASSIFY }) },
 { id: 'name', name: 'Name That Molecule', desc: 'Pick the correct IUPAC name. No partial credit for “that one with the OH”.', icon: ICON('<rect x="4" y="10" width="36" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10,22 h24" stroke="#E5383B" stroke-width="4"/>'), run: () => roundGame({ key: 'name', title: 'Name That Molecule', intro: 'Longest chain, lowest locant, alphabetical prefixes, suffix last.', items: NAMES }) },
- { id: 'ir', name: 'IR Detective', desc: 'Read the spectrum, name the suspect.', icon: ICON('<path d="M2,10 H10 Q14,34 18,10 H24 L26,30 L28,10 H42" fill="none" stroke="#2F6FED" stroke-width="3"/>'), run: () => gameIR() },
  { id: 'synth', name: 'Synthesis Escape Room', desc: 'Pick the right reagent at each step to escape.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() },
  { id: 'poly', name: 'Polymer Builder', desc: 'Monomers and repeating units of addition polymers.', icon: ICON('<circle cx="8" cy="22" r="6" fill="#2F6FED"/><circle cx="22" cy="22" r="6" fill="#169C5B"/><circle cx="36" cy="22" r="6" fill="#2F6FED"/><path d="M14,22 h2 M28,22 h2" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'poly', title: 'Polymer Builder', intro: 'Open the C=C, join the chain, keep the side groups on the side.', items: POLY }) }
 ];
@@ -1409,7 +1335,7 @@ function saveBest(key, score, higherBetter = true) {
   renderGameMenuBest(); return better;
 }
 function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
-const cheers = ['Nailed it!', 'Covalently correct!', 'You’re on fire (complete combustion)!', 'Bond, James Bond.', 'Stable as a tertiary carbocation!'];
+const cheers = ['Nailed it!', 'Covalently correct!', 'Radical result!', 'Bond, James Bond.', 'Fully saturated with success!'];
 const groans = ['Not quite.', 'That one went off on a tangent.', 'Close, but no carbocation.', 'Heterolytic heartbreak.'];
 
 function roundGame(cfg) {
