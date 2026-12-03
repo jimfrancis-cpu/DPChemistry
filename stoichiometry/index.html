@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mole Patrol · Stoichiometric Relationships Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --hex:rgba(23,35,59,.06);
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2388a0c0' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 18s linear infinite;transform-origin:75px 75px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* study path */
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+/* syllabus grid */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+/* panels */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+/* notes */
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:22px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol line,.mol path.b,.mol polygon,.mol circle.ring{stroke:var(--ink);stroke-width:2.2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .arrow{stroke:var(--oxygen);stroke-width:2.4;fill:none}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .lp{fill:var(--ink)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.formula{font-size:clamp(1.5rem,4vw,2.3rem);font-family:var(--display);font-weight:600;letter-spacing:.02em;margin:8px 0 18px}
+.formula mark{background:var(--sulfur);color:#17233B;border-radius:6px;padding:0 4px}
+.spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.spec svg{min-width:520px;width:100%;display:block}
+.spec text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.spec .trace{stroke:var(--nitrogen);stroke-width:2;fill:none}
+.spec .axis{stroke:var(--muted);stroke-width:1}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+/* test */
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+/* exam */
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:760px;width:100%;display:block}
+.mapsvg .node rect{fill:var(--paper2);stroke:var(--ink);stroke-width:2;rx:12}
+.mapsvg .node text{fill:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapsvg .node{cursor:pointer}
+.mapsvg .node:hover rect,.mapsvg .node.sel rect{fill:var(--sulfur);}
+.mapsvg .node.sel text,.mapsvg .node:hover text{fill:#17233B}
+.mapsvg .edge path{stroke:var(--muted);stroke-width:2.2;fill:none}
+.mapsvg .edge.sel path{stroke:var(--oxygen);stroke-width:3.5}
+.mapsvg .edge circle{fill:var(--paper);stroke:var(--ink);stroke-width:2;cursor:pointer}
+.mapsvg .edge.sel circle,.mapsvg .edge:hover circle{fill:var(--oxygen);stroke:var(--oxygen)}
+.mapsvg .edge text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--body)}
+.mapsvg .edge.sel text,.mapsvg .edge:hover text{fill:#fff}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="mapah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+  <marker id="mapahsel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Mole Patrol home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="18" r="2.5" fill="currentColor"/><circle cx="26" cy="18" r="2.5" fill="currentColor"/><ellipse cx="20" cy="26" rx="4.5" ry="3.5" fill="#E5383B"/></svg>
+      Mole Patrol
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#map">Mole map</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All DP Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Stoichiometry, one mole at a time.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#E5383B" stroke-width="4" stroke-linejoin="round"/></svg>
+      </h1>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025): separating mixtures, states of matter, the mole, formulas, concentration, reacting quantities, titrations and gases. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Molly, a cartoon mole wearing safety goggles">
+        <ellipse cx="75" cy="92" rx="52" ry="50" fill="#8A6A55" stroke="#17233B" stroke-width="5"/>
+        <ellipse cx="75" cy="108" rx="30" ry="26" fill="#C9A78E"/>
+        <ellipse cx="30" cy="132" rx="16" ry="9" fill="#F4A6B8" stroke="#17233B" stroke-width="4"/><ellipse cx="120" cy="132" rx="16" ry="9" fill="#F4A6B8" stroke="#17233B" stroke-width="4"/>
+        <path d="M30,64 Q75,56 120,64" stroke="#2F6FED" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="58" cy="70" r="15" fill="#DDEBFF" stroke="#2F6FED" stroke-width="5"/><circle cx="92" cy="70" r="15" fill="#DDEBFF" stroke="#2F6FED" stroke-width="5"/>
+        <circle cx="58" cy="71" r="4.5" fill="#17233B"/><circle cx="92" cy="71" r="4.5" fill="#17233B"/>
+        <ellipse cx="75" cy="94" rx="10" ry="7.5" fill="#E5383B" stroke="#17233B" stroke-width="3"/>
+        <path d="M62,104 q13,12 26,0" stroke="#17233B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <rect x="70" y="108" width="10" height="9" rx="2" fill="#fff" stroke="#17233B" stroke-width="2"/>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. Everything here is core content for both SL and HL (S1.1, S1.4, S1.5 and R2.1).</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-map">
+  <h2>Mole map</h2>
+  <p class="lead">Every stoichiometry calculation is a trip through moles. Select a numbered circle for the formula and how to use it, or a box to see where you can go from there.</p>
+  <div class="mapwrap">
+    <div class="mapsvg" id="mapSvg"></div>
+    <div class="panel mapinfo" id="mapInfo"></div>
+  </div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Twenty-four multiple-choice questions in the style of Paper 1A. Paper 1A has no calculator, so most numbers here are friendly; keep a calculator handy for the rest. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Mole Patrol is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025). It is not produced or endorsed by the IBO. Relative atomic masses are data booklet values to two decimal places; always check against your own data booklet.</div>
+</footer>
+<script>
+/* ===================== helpers for drawings ===================== */
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
+
+
+
+
+
+/* ===================== drawings for Topic 1 ===================== */
+const PAPER = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>`;
+const SPOT = (x, y, c) => `<circle cx="${x}" cy="${y}" r="9" style="fill:${c};stroke:var(--ink);stroke-width:1"/>`;
+const chromFrame = (front, spots, measure) => SV(560, 270,
+  `<rect x="150" y="${front}" width="160" height="${238 - front}" style="fill:var(--nitrogen);opacity:.10"/>` +
+  `<path class="b" d="M120,170 V262 H340 V170"/>` + `<rect x="122" y="222" width="216" height="38" style="fill:var(--nitrogen);opacity:.25"/>` +
+  PAPER(150, 20, 160, 225) + `<line x1="150" y1="20" x2="150" y2="245" style="stroke:var(--ink);stroke-width:2"/>` +
+  L(160, 205, 300, 205, 'dash') + T(20, 210, 'pencil line', 'tiny') +
+  (front < 200 ? L(150, front, 310, front) + T(316, front + 5, 'solvent front', 'tiny') : '') +
+  spots.map(s => SPOT(s[0], s[1], s[2])).join('') + T(352, 252, 'solvent (mobile phase)', 'tiny') + T(20, 40, 'paper =', 'tiny') + T(20, 58, 'stationary phase', 'tiny') +
+  (measure ? `<path d="M240,205 V${front + 2}" style="stroke:var(--chlorine);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>` + T(320, 130, 'solvent: 7.5 cm', 'tiny green') +
+    `<path d="M200,205 V91" style="stroke:var(--oxygen);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>` + T(30, 100, 'yellow: 6.0 cm', 'tiny red') +
+    `<path d="M176,205 V149" style="stroke:var(--oxygen);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>` + T(30, 160, 'purple: 3.0 cm', 'tiny red') : ''),
+  'Paper chromatography');
+
+const burette = (level, flask, drops) => SV(560, 270,
+  `<rect x="262" y="14" width="26" height="150" rx="3" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>` +
+  `<rect x="264" y="${14 + level}" width="22" height="${148 - level}" style="fill:var(--nitrogen);opacity:.25"/>` +
+  `<path class="b" d="M262,164 L272,182 V196 M288,164 L278,182 V196"/>` + `<rect x="252" y="170" width="46" height="8" rx="3" style="fill:var(--ink)"/>` +
+  (drops ? `<circle cx="275" cy="206" r="3" style="fill:var(--nitrogen);opacity:.6"/>` : '') +
+  `<path d="M262,214 V228 L226,258 H324 L288,228 V214" style="fill:${flask};stroke:var(--ink);stroke-width:2"/>` +
+  T(300, 40, 'burette: standard', 'tiny') + T(300, 56, 'NaOH(aq)', 'tiny') + T(336, 246, 'conical flask: 25.0 cm³', 'tiny') + T(336, 262, 'HCl(aq) + indicator', 'tiny'),
+  'Titration');
+
+const heatSVG = SV(560, 270,
+  L(60, 240, 540, 240) + L(60, 240, 60, 20) + T(300, 264, 'energy added (time of heating) →', 'tiny', 'middle') +
+  `<text x="20" y="140" class="tiny" transform="rotate(-90 20 140)" text-anchor="middle">temperature / °C</text>` +
+  `<path d="M60,220 L110,190 L210,190 L300,90 L440,90 L520,40" style="fill:none;stroke:var(--oxygen);stroke-width:3.5;stroke-linejoin:round"/>` +
+  T(54, 194, '0', 'tiny', 'end') + T(54, 94, '100', 'tiny', 'end') +
+  T(160, 182, 'melting', 'tiny', 'middle') + T(160, 210, 's ⇌ l', 'tiny', 'middle') + T(370, 82, 'boiling', 'tiny', 'middle') + T(370, 110, 'l ⇌ g', 'tiny', 'middle') +
+  T(66, 236, 'solid', 'tiny') + T(196, 140, 'liquid', 'tiny') + T(476, 52, 'gas', 'tiny') +
+  T(300, 160, 'flat sections: energy breaks', 'tiny') + T(300, 176, 'intermolecular forces, so', 'tiny') + T(300, 192, 'the temperature stays constant', 'tiny'),
+  'Heating curve for water');
+
+const kelvinSVG = SV(560, 230,
+  L(160, 30, 160, 200) + L(400, 30, 400, 200) + T(160, 20, 'Celsius / °C', 'small', 'middle') + T(400, 20, 'Kelvin / K', 'small', 'middle') +
+  [[50, '100', '373', 'water boils'], [110, '25', '298', 'room temperature'], [130, '0', '273', 'water freezes'], [196, '−273', '0', 'absolute zero']].map(r =>
+    L(150, r[0], 170, r[0]) + L(390, r[0], 410, r[0]) + T(140, r[0] + 5, r[1], 'tiny', 'end') + T(420, r[0] + 5, r[2], 'tiny') + `<line x1="170" y1="${r[0]}" x2="390" y2="${r[0]}" style="stroke:var(--line);stroke-dasharray:4 4"/>` + T(280, r[0] - 4, r[3], 'tiny', 'middle')).join('') +
+  T(280, 224, 'K = °C + 273.  One kelvin step = one Celsius degree.', 'tiny', 'middle'), 'Kelvin and Celsius scales');
+
+const triangle = (top, bl, br, x, label) => `<g transform="translate(${x},0)"><path d="M90,14 L170,150 H10 Z" style="fill:var(--paper2);stroke:var(--ink);stroke-width:2.2"/>` +
+  L(46, 92, 134, 92) + L(90, 92, 90, 150) + T(90, 76, top, '', 'middle') + T(56, 132, bl, '', 'middle') + T(124, 132, br, '', 'middle') + T(90, 176, label, 'tiny', 'middle') + `</g>`;
+const triSVG = SV(560, 190, triangle('m', 'n', 'M', 20, 'n = m ÷ M,  m = n × M') + triangle('n', 'c', 'V', 200, 'n = c × V,  c = n ÷ V') + triangle('N', 'n', 'Nᴀ', 380, 'N = n × Nᴀ'), 'Formula triangles');
+
+const gasGraph = (x, title, xl, yl, path) => `<g transform="translate(${x},0)">` + L(30, 170, 170, 170) + L(30, 170, 30, 20) + `<path d="${path}" style="fill:none;stroke:var(--nitrogen);stroke-width:3"/>` +
+  T(100, 190, xl, 'tiny', 'middle') + `<text x="14" y="95" class="tiny" text-anchor="middle" transform="rotate(-90 14 95)">${yl}</text>` + T(100, 14, title, 'tiny', 'middle') + `</g>`;
+const gasSVG = SV(560, 200,
+  gasGraph(0, 'constant T', 'V', 'P', 'M44,30 Q60,150 165,160') + gasGraph(185, 'constant P', 'T / K', 'V', 'M30,170 L165,40') + gasGraph(370, 'constant V', 'T / K', 'P', 'M30,170 L165,50'),
+  'Gas law graphs');
+
+const aeSVG = SV(560, 150,
+  `<rect x="20" y="40" width="520" height="40" rx="8" style="fill:var(--line)"/>` + `<rect x="20" y="40" width="${520 * 0.56}" height="40" rx="8" style="fill:var(--chlorine)"/>` +
+  T(30, 66, 'CaO (desired): 56.08', 'small') + T(316, 66, 'CO₂ (waste): 44.01', 'small') + T(20, 26, 'CaCO₃ → CaO + CO₂    M(CaCO₃) = 100.09 g mol⁻¹', 'tiny') +
+  T(20, 112, 'atom economy = 56.08 ÷ 100.09 × 100 = 56.0 %', 'small') + T(20, 136, 'so 44.0 % of the reactant mass ends up as waste', 'tiny'), 'Atom economy bar');
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  chrom: { title: 'Paper chromatography and Rꜰ values', frames: [
+    { svg: chromFrame(222, [[200, 205, '#7B3FE4']], false), cap: 'Draw a <b>pencil</b> line (ink would run) and put a small spot of the mixture on it. Dip the paper in the solvent, keeping the solvent level <b>below</b> the line so the spot does not just dissolve into the solvent.' },
+    { svg: chromFrame(60, [[200, 91, '#F2B705'], [176, 149, '#7B3FE4']], false), cap: 'The solvent (mobile phase) moves up the paper (stationary phase). Each component spends time in both phases. The yellow dye is more attracted to the mobile phase so it travels further; the purple dye is held back by stronger intermolecular forces with the stationary phase.' },
+    { svg: chromFrame(60, [[200, 91, '#F2B705'], [176, 149, '#7B3FE4']], true), cap: 'Mark the solvent front, then measure from the pencil line to the <b>centre</b> of each spot. Rꜰ = distance moved by spot ÷ distance moved by solvent. Yellow: 6.0 ÷ 7.5 = <b>0.80</b>. Purple: 3.0 ÷ 7.5 = <b>0.40</b>. Rꜰ has no units and is always between 0 and 1.' }
+  ] },
+  limit: { title: 'Finding the limiting reactant', frames: [
+    { svg: SV(560, 200, T(30, 50, 'Sandwich “equation”:', 'small') + T(30, 90, '2 bread + 1 cheese → 1 sandwich') + T(30, 140, 'You have 10 slices of bread and 3 slices of cheese.', 'tiny') + T(30, 164, 'How many sandwiches can you make?', 'tiny'), 'Sandwich analogy'),
+      cap: 'A limiting reactant problem is just a sandwich problem. The coefficients are the recipe; the amounts in moles are what is in the fridge.' },
+    { svg: SV(560, 200, T(30, 60, 'bread:   10 ÷ 2 = 5 sandwiches') + T(30, 110, 'cheese:   3 ÷ 1 = 3 sandwiches') + T(30, 160, 'Cheese runs out first: it is the limiting reactant.', 'small green') + T(30, 186, '4 slices of bread are left over (in excess).', 'tiny'), 'Divide by coefficients'),
+      cap: 'Divide each amount by its coefficient. The <b>smallest</b> answer is the limiting reactant. It decides how much product forms; the other reactant is in excess.' },
+    { svg: SV(560, 220, T(20, 34, '2Al(s) + 3CuSO₄(aq) → 3Cu(s) + Al₂(SO₄)₃(aq)', 'small') + T(20, 74, 'n(Al) = 50.0 ÷ 26.98 = 1.853 mol;  1.853 ÷ 2 = 0.927', 'tiny') + T(20, 98, 'n(CuSO₄) = 1.50 × 2.00 = 3.00 mol;  3.00 ÷ 3 = 1.00', 'tiny') +
+      T(20, 130, 'Al is limiting (0.927 < 1.00)', 'small green') + T(20, 164, 'n(Cu) = 1.853 × 3/2 = 2.78 mol → m = 2.78 × 63.55 = 177 g', 'tiny') + T(20, 190, 'CuSO₄ left over = 3.00 − 2.78 = 0.22 mol', 'tiny'), 'Limiting reactant calculation'),
+      cap: 'The same method with chemicals (the example from your notes). Use the <b>original</b> amount of the limiting reactant, not the divided value, in the mole ratio for the product.' }
+  ] },
+  titr: { title: 'An acid–base titration', frames: [
+    { svg: burette(10, 'rgba(136,160,192,.18)', false), cap: 'Pipette 25.0 cm³ of the acid (rinse the pipette with the acid first) into a conical flask and add a few drops of indicator, e.g. phenolphthalein. Rinse the burette with the standard NaOH(aq), fill it and read the initial volume to ±0.05 cm³.' },
+    { svg: burette(70, 'rgba(240,140,190,.25)', true), cap: 'Add the alkali while swirling. Near the end point a pink flash appears and disappears: slow down and add dropwise.' },
+    { svg: burette(80, 'rgba(240,120,180,.6)', false), cap: 'The <b>end point</b> is the first permanent colour change: the acid and alkali have reacted in the mole ratio of the equation. Read the final volume. Titre = final − initial. Repeat until you have <b>concordant</b> titres (within 0.10 cm³) and average only those.' },
+    { svg: SV(560, 220, T(20, 40, 'NaOH + HCl → NaCl + H₂O', 'small') + T(20, 84, 'n(NaOH) = 0.0150 × 0.01855 = 2.78 × 10⁻⁴ mol', 'tiny') + T(20, 114, 'ratio 1 : 1 → n(HCl) = 2.78 × 10⁻⁴ mol', 'tiny') + T(20, 144, 'c(HCl) = 2.78 × 10⁻⁴ ÷ 0.0250 = 0.0111 mol dm⁻³', 'small green') + T(20, 184, 'Always convert cm³ to dm³ (÷ 1000).', 'tiny'), 'Titration calculation'),
+      cap: 'Calculation (your notes’ Example 1): moles of the standard solution → mole ratio → moles of the unknown → concentration = n ÷ V.' }
+  ] },
+  heat: { title: 'Heating curve of water', frames: [
+    { svg: heatSVG, cap: 'Sloping parts: the energy raises the average kinetic energy of the particles, so the temperature rises. Flat parts: the energy is used to overcome intermolecular forces during melting and boiling, so the temperature stays constant. A cooling curve is the same graph run backwards.' }
+  ] }
+};
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'mat', code: 'S1.1', level: 'SL and HL', color: 'var(--chlorine)', title: 'Elements, compounds, mixtures and separation', blurb: 'Pure substances vs mixtures; filtration, evaporation, distillation, recrystallisation, chromatography and Rꜰ.',
+  quick: `<ul>
+<li><b>Elements</b> are the primary constituents of matter: they cannot be chemically broken down into simpler substances.</li>
+<li><b>Compounds</b> are atoms of different elements chemically bonded in a <b>fixed ratio</b>. Their properties are different from the elements that make them.</li>
+<li><b>Mixtures</b> contain more than one element or compound in <b>no fixed ratio</b>, not chemically bonded, so they keep their own properties and can be separated by <b>physical methods</b>.</li>
+<li><b>Homogeneous</b> mixture: uniform composition and one phase, e.g. salt water, air, an alloy. <b>Heterogeneous</b> mixture: non-uniform, visibly different parts, e.g. sand and water.</li>
+<li><b>Solvation (dissolving)</b>: separates two solids when one is soluble and the other is not; the solvent surrounds the soluble particles. Then filter and evaporate.</li>
+<li><b>Filtration</b>: insoluble solid from a liquid. The solid left behind is the <b>residue</b>; the liquid that passes through is the <b>filtrate</b>.</li>
+<li><b>Evaporation</b>: a dissolved solute from its solvent (salt from salt water).</li>
+<li><b>Distillation</b>: liquids with different boiling points (volatility), e.g. ethanol (78 °C) from water (100 °C). The vapour is condensed and collected.</li>
+<li><b>Recrystallisation</b>: purifies a solid. Dissolve in the minimum volume of hot solvent, filter off insoluble impurities, cool so the product crystallises, filter again; soluble impurities stay in solution.</li>
+<li><b>Paper chromatography</b>: separates solutes by their relative attraction (intermolecular forces) to the <b>mobile phase</b> (solvent) and the <b>stationary phase</b> (water held in the paper). Rꜰ = distance moved by spot ÷ distance moved by solvent front.</li></ul>`,
+  visual: `<div data-mech="chrom"></div><div class="tablewrap"><table><tr><th>Technique</th><th>Separates</th><th>Based on</th><th>Example</th></tr>
+<tr><td>Solvation</td><td>two solids</td><td>solubility</td><td>salt from sand</td></tr><tr><td>Filtration</td><td>insoluble solid from liquid</td><td>particle size</td><td>sand from water</td></tr>
+<tr><td>Evaporation</td><td>solute from solvent</td><td>volatility</td><td>salt from salt water</td></tr><tr><td>Distillation</td><td>liquid from a solution or liquid mixture</td><td>boiling point</td><td>ethanol from water</td></tr>
+<tr><td>Recrystallisation</td><td>impurities from a solid</td><td>solubility changes with temperature</td><td>purifying sugar or a drug</td></tr><tr><td>Paper chromatography</td><td>dissolved solutes</td><td>attraction to mobile vs stationary phase</td><td>dyes in an ink</td></tr></table></div>`,
+  simple: `A compound is a married couple: they are bonded, they have a fixed ratio and it takes a chemical reaction (a divorce lawyer) to split them. A mixture is a group of friends at a party: any number can turn up, they keep their own personalities, and you can separate them physically by sending some home in a taxi. Chromatography is a race: the solvent is the running track and the paper keeps grabbing at the runners. The ones it grabs least win, and get the biggest Rꜰ.`,
+  hooks: ['<b>Filtrate</b> goes <b>through</b> the filter. <b>Residue</b> <b>remains</b>.', 'Rꜰ = <b>“spot over solvent”</b>: the spot can never beat the solvent, so Rꜰ is never more than 1.', 'Pencil, not pen: “<b>Ink runs, graphite stays put.</b>”', 'Joke: why did the mixture refuse to get married? It didn’t want a <b>fixed ratio</b>.'],
+  traps: ['Measure to the <b>centre</b> of the spot and from the <b>pencil line</b>, not from the bottom of the paper.', 'Rꜰ has <b>no units</b>.', 'An alloy is a <b>mixture</b>, even though it has metallic bonding: its composition can vary.', 'Evaporation keeps the solute; distillation keeps the solvent (as well).', 'Adsorption (sticks to a surface) is not absorption (soaks in).'],
+  practice: [['A spot moves 2.4 cm while the solvent moves 8.0 cm. Calculate Rꜰ.', '2.4 ÷ 8.0 = 0.30 (no units).'], ['Describe how to obtain pure salt from a mixture of salt and sand.', 'Add water and stir to dissolve the salt (solvation); filter to remove the sand (residue); evaporate the water from the filtrate to leave salt crystals.'], ['Explain why a component with a low Rꜰ value travels a short distance.', 'It has stronger intermolecular forces (greater attraction) with the stationary phase than with the mobile phase, so it spends more time adsorbed on the paper.'], ['How does chromatography show that a substance is pure?', 'A pure substance gives only one spot; an impure one gives two or more.']],
+  summary: 'Elements and compounds are pure substances; mixtures have no fixed ratio and are separated by physical methods. Choose the technique from the property that differs. Rꜰ = spot distance ÷ solvent distance, from 0 to 1.' },
+
+{ id: 'kmt', code: 'S1.1', level: 'SL and HL', color: 'var(--oxygen)', title: 'States of matter and kinetic theory', blurb: 'Kinetic molecular theory, changes of state, state symbols, kelvin, heating curves.',
+  quick: `<ul>
+<li>The <b>kinetic molecular theory</b> is a model that explains the properties of solids, liquids and gases in terms of the arrangement and motion of their particles.</li>
+<li><b>Solid</b>: particles close together in a fixed arrangement, vibrating about fixed positions; fixed shape and volume. <b>Liquid</b>: close together but able to move past each other; fixed volume, takes the shape of its container. <b>Gas</b>: far apart, moving fast and randomly; fills its container.</li>
+<li><b>Changes of state</b>: melting (s → l), freezing (l → s), vaporization (l → g, either evaporation at the surface or boiling throughout), condensation (g → l), sublimation (s → g), deposition (g → s).</li>
+<li>Melting, vaporization and sublimation are <b>endothermic</b> (energy absorbed to overcome intermolecular forces). Freezing, condensation and deposition are <b>exothermic</b>.</li>
+<li><b>State symbols</b>: (s) solid, (l) liquid, (g) gas, (aq) dissolved in water. (aq) is not the same as (l).</li>
+<li>The <b>kelvin (K)</b> is the SI unit of temperature. K = °C + 273. One kelvin is the same size step as one Celsius degree. 0 K is absolute zero, where particles have minimum kinetic energy.</li>
+<li>The temperature in kelvin is <b>proportional to the average kinetic energy</b> of the particles.</li>
+<li>On a <b>heating curve</b> the temperature stays constant during a change of state because the energy is used to overcome intermolecular forces, not to increase kinetic energy.</li></ul>`,
+  visual: `<div data-mech="heat"></div><div class="figure">${kelvinSVG}<figcaption>Converting: add 273 to go from °C to K; subtract 273 to go back. 25 °C = 298 K; 386 K = 113 °C.</figcaption></div>
+<div class="tablewrap"><table><tr><th>Change</th><th>From → to</th><th>Energy</th></tr><tr><td>Melting</td><td>s → l</td><td>absorbed (endothermic)</td></tr><tr><td>Freezing</td><td>l → s</td><td>released (exothermic)</td></tr>
+<tr><td>Vaporization (evaporation, boiling)</td><td>l → g</td><td>absorbed</td></tr><tr><td>Condensation</td><td>g → l</td><td>released</td></tr><tr><td>Sublimation</td><td>s → g</td><td>absorbed</td></tr><tr><td>Deposition</td><td>g → s</td><td>released</td></tr></table></div>`,
+  simple: `Solids are a school assembly: everyone in rows, fidgeting but staying put. Liquids are the corridor at lunchtime: close together but sliding past each other. Gases are the last day of term: everyone sprinting in every direction. Heating gives the particles more energy, and at a change of state all the extra energy goes into breaking up the crowd rather than making anyone run faster.`,
+  hooks: ['<b>Sublimation</b> skips the liquid; so does <b>deposition</b> on the way back (think frost).', 'Going “up” the states (s → l → g) takes energy in: <b>endo</b>. Coming down gives it out: <b>exo</b>.', 'Kelvin: “<b>K is °C plus 273, every day</b>.”', 'Joke: never trust a kelvin thermometer. It has <b>absolutely zero</b> sense of humour.'],
+  traps: ['No degree sign with kelvin: write 298 K, not 298 °K.', 'Boiling happens throughout the liquid at one temperature; evaporation happens at the surface at any temperature.', 'During melting the temperature is constant but energy is still being absorbed.', 'Write (aq) for a solution in water and (l) only for a pure liquid.'],
+  practice: [['Convert −40 °C and 500 K.', '−40 °C = 233 K; 500 K = 227 °C.'], ['Explain why the temperature stays constant while water boils.', 'The energy supplied is used to overcome the intermolecular forces (hydrogen bonds) between water molecules, not to increase their average kinetic energy.'], ['Name the change of state when frost forms on a car window and say whether it is endothermic or exothermic.', 'Deposition (gas → solid); exothermic.'], ['Add state symbols: NaCl dissolved in water reacting with silver nitrate solution to give a precipitate of AgCl.', 'NaCl(aq) + AgNO₃(aq) → AgCl(s) + NaNO₃(aq).']],
+  summary: 'Particle arrangement and motion explain the three states. Changes of state upwards are endothermic, downwards exothermic. K = °C + 273, and kelvin temperature is proportional to average kinetic energy. Plateaus on a heating curve are changes of state.' },
+
+{ id: 'mole', code: 'S1.4', level: 'SL and HL', color: 'var(--nitrogen)', title: 'The mole and molar mass', blurb: 'Avogadro constant, relative masses, molar mass, n = m/M and n = N/Nᴀ.',
+  quick: `<ul>
+<li>The <b>mole (mol)</b> is the SI unit of <b>amount of substance</b>. One mole contains exactly the <b>Avogadro constant</b>, Nᴀ = 6.02 × 10²³ mol⁻¹, of elementary entities.</li>
+<li>An <b>elementary entity</b> can be an atom, molecule, ion, electron or a specified group of particles. Always say which: 1 mol of O₂ molecules contains 2 mol of O atoms.</li>
+<li>Convert between amount and number of particles: <b>N = n × Nᴀ</b> and <b>n = N ÷ Nᴀ</b>.</li>
+<li><b>Relative atomic mass, Aᵣ</b>: the weighted average mass of an element’s atoms (isotopes) relative to 1/12 of the mass of a carbon-12 atom. No units.</li>
+<li><b>Relative formula mass, Mᵣ</b>: the sum of the Aᵣ values in the formula. No units. Use the Aᵣ values to two decimal places from the data booklet.</li>
+<li><b>Molar mass, M</b>: the mass of one mole, in <b>g mol⁻¹</b>. Same number as Mᵣ: Mᵣ(H₂O) = 18.02, M(H₂O) = 18.02 g mol⁻¹.</li>
+<li><b>n = m ÷ M</b> (in the data booklet). Rearrange to m = n × M and M = m ÷ n.</li>
+<li>Answers: keep full calculator values during the working; give the final answer to an appropriate number of significant figures (usually 3) with units.</li></ul>`,
+  visual: `<div class="figure">${triSVG}<figcaption>Cover the quantity you want: the triangle shows whether to multiply or divide.</figcaption></div>
+<div class="tablewrap"><table><tr><th>Worked example (your notes)</th><th>Working</th><th>Answer</th></tr>
+<tr><td>Moles in 10.0 g CuSO₄</td><td>M = 63.55 + 32.07 + 4(16.00) = 159.62 g mol⁻¹; n = 10.0 ÷ 159.62</td><td>0.0626 mol</td></tr>
+<tr><td>Mass of 0.250 mol CuSO₄</td><td>m = 0.250 × 159.62</td><td>39.9 g</td></tr>
+<tr><td>Molecules in 3.0 × 10²² H₂O</td><td>n = 3.0 × 10²² ÷ 6.02 × 10²³</td><td>0.050 mol</td></tr>
+<tr><td>Atoms in 1.0 mol H₂O</td><td>3 atoms per molecule × 6.02 × 10²³</td><td>1.8 × 10²⁴ atoms</td></tr></table></div>`,
+  simple: `A mole is just a chemist’s dozen, only much bigger: 602 000 000 000 000 000 000 000. We can’t count atoms one by one, so we weigh them, like a bank weighing a bag of coins instead of counting them. The molar mass tells you how much one “bag” of 6.02 × 10²³ particles weighs.`,
+  hooks: ['Dozen = 12, century = 100, <b>mole = 6.02 × 10²³</b>.', '“<b>Mass Never Moves</b>”: m on top, n × M on the bottom of the triangle.', 'Aᵣ and Mᵣ: <b>R</b> for <b>R</b>elative, no units. M: has units, g mol⁻¹.', 'Joke: Avogadro’s favourite way to start a joke? “A mole walks into a bar…” It was a big night: 6.02 × 10²³ of them.'],
+  traps: ['Say which particle: 1 mol of CO₂ has 1 mol of molecules but 3 mol of atoms.', 'Mass must be in grams; 1.50 kg = 1500 g.', 'For a hydrate, include the water: M(CuSO₄·5H₂O) = 249.72 g mol⁻¹, not 159.62.', 'Don’t round Mᵣ to whole numbers; use the data booklet values (H = 1.01, C = 12.01, O = 16.00).'],
+  practice: [['Calculate Mᵣ of Al₂(SO₄)₃.', '2(26.98) + 3(32.07) + 12(16.00) = 342.17.'], ['How many moles are in 5.00 g of Ca(OH)₂?', 'M = 74.10 g mol⁻¹; n = 5.00 ÷ 74.10 = 0.0675 mol.'], ['How many oxygen atoms are in 1.00 g of vitamin C, C₆H₈O₆?', 'n = 1.00 ÷ 176.14 = 5.68 × 10⁻³ mol; O atoms = 5.68 × 10⁻³ × 6 × 6.02 × 10²³ = 2.05 × 10²².'], ['0.950 mol of an element has a mass of 112.75 g. Identify it.', 'M = 112.75 ÷ 0.950 = 118.7 g mol⁻¹: tin, Sn.']],
+  summary: 'One mole is 6.02 × 10²³ entities. Aᵣ and Mᵣ are relative (no units); molar mass M has units g mol⁻¹. Use n = m ÷ M and N = n × Nᴀ, and always state which particle you mean.' },
+
+{ id: 'ef', code: 'S1.4', level: 'SL and HL', color: 'var(--sulfur)', title: 'Empirical and molecular formulas', blurb: 'Percentage composition, empirical formula, molecular formula, hydrates and combustion analysis.',
+  quick: `<ul>
+<li>The <b>empirical formula</b> is the simplest whole-number ratio of atoms of each element in a compound. The <b>molecular formula</b> is the actual number of atoms of each element in a molecule, a whole-number multiple of the empirical formula.</li>
+<li><b>Method</b> (mass or %): for each element, divide by Aᵣ to get moles; divide every answer by the smallest; round to whole numbers (if you get x.5, ×2; x.33 or x.67, ×3).</li>
+<li><b>Molecular formula</b>: x = molar mass ÷ empirical formula mass; multiply every subscript by x.</li>
+<li><b>Hydrated salts</b> (e.g. CuSO₄·5H₂O) contain <b>water of crystallisation</b>; <b>anhydrous</b> salts have none. Heat in a crucible to constant mass. m(water) = hydrated mass − anhydrous mass. Treat the salt and the water as two “elements”: n(salt) : n(H₂O) = 1 : x.</li>
+<li><b>Combustion analysis</b> of a compound of C, H (and O): all the C ends up in CO₂ and all the H in H₂O. n(C) = n(CO₂); n(H) = 2 × n(H₂O). Mass of O = sample mass − mass of C − mass of H.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Worked example: Na 19.3 %, S 26.9 %, O 53.8 %, M = 238 g mol⁻¹</th><th>Na</th><th>S</th><th>O</th></tr>
+<tr><td>mass in 100 g / g</td><td>19.3</td><td>26.9</td><td>53.8</td></tr><tr><td>÷ Aᵣ = n / mol</td><td>0.839</td><td>0.839</td><td>3.36</td></tr>
+<tr><td>÷ smallest</td><td>1</td><td>1</td><td>4.0</td></tr><tr><td colspan="4">Empirical formula NaSO₄ (mass 119.1). x = 238 ÷ 119.1 = 2. Molecular formula <b>Na₂S₂O₈</b>.</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Empirical</th><th>Molecular</th></tr><tr><td>HO</td><td>H₂O₂</td></tr><tr><td>CH₂</td><td>C₂H₄</td></tr><tr><td>CH</td><td>C₂H₂ and C₆H₆</td></tr><tr><td>NO₂</td><td>N₂O₄</td></tr></table></div>
+<div class="figure"><b>Hydrate example (your notes):</b> NiCl₂·xH₂O. m(NiCl₂) = 23.05 − 21.53 = 1.52 g; m(H₂O) = 24.09 − 23.05 = 1.04 g. n(NiCl₂) = 1.52 ÷ 129.59 = 0.0117 mol; n(H₂O) = 1.04 ÷ 18.02 = 0.0577 mol. Ratio 1 : 4.92 ≈ 1 : 5, so the formula is <b>NiCl₂·5H₂O</b>.</div>`,
+  simple: `The empirical formula is the recipe for one serving; the molecular formula is the whole party pack. Glucose, C₆H₁₂O₆, is six servings of CH₂O. To find the recipe from percentages, you turn masses into moles (so you are counting atoms, not grams) and then scale down to the smallest whole numbers.`,
+  hooks: ['“<b>Percent to mass, mass to mole, divide by small, multiply till whole.</b>”', 'Hydrates: <b>salt is one, water is x</b>.', 'Combustion: <b>C hides in CO₂, H hides in H₂O (two per water)</b>, O is whatever is left.', 'Joke: the empirical formula went to therapy. It had trouble with its <b>ratios</b>.'],
+  traps: ['Divide by the <b>atomic</b> mass of the element (O = 16.00), not by M(O₂).', 'Don’t round 1.5 to 2: multiply everything by 2 instead.', 'n(H) = <b>2</b> × n(H₂O), because each water contains two H atoms.', 'Heat a hydrate to constant mass, or some water is still there and x comes out too small.'],
+  practice: [['Determine the empirical formula: 40 % S, 60 % O.', 'S: 40 ÷ 32.07 = 1.25; O: 60 ÷ 16.00 = 3.75; ratio 1 : 3, so SO₃.'], ['A compound has empirical formula CH₂O and M = 90 g mol⁻¹. Find the molecular formula.', 'Empirical mass 30.03; x = 3; C₃H₆O₃.'], ['Write the empirical formulas of C₈H₁₈ and C₂H₄O₂.', 'C₄H₉ and CH₂O.'], ['0.255 g of an alcohol (C, H, O) burns to give 0.561 g CO₂ and 0.306 g H₂O. Find its empirical formula.', 'n(C) = 0.01275, m = 0.1531 g; n(H) = 0.03396, m = 0.0343 g; m(O) = 0.0676 g, n = 0.00423. Ratio 3 : 8 : 1, so C₃H₈O.']],
+  summary: 'Moles of each element, divide by the smallest, make whole numbers: empirical formula. Multiply by M ÷ empirical mass for the molecular formula. Hydrates and combustion analysis use the same method.' },
+
+{ id: 'conc', code: 'S1.4', level: 'SL and HL', color: 'var(--bromine)', title: 'Concentration and solutions', blurb: 'Molar concentration, n = cV, standard solutions and dilution.',
+  quick: `<ul>
+<li><b>Molar concentration</b> = amount of solute ÷ volume of solution: <b>c = n ÷ V</b>, units <b>mol dm⁻³</b> (the same as mol L⁻¹, which your notes also use).</li>
+<li>Concentration can also be given in <b>g dm⁻³</b>: mass of solute ÷ volume. Convert with M: c(g dm⁻³) = c(mol dm⁻³) × M.</li>
+<li><b>Always convert the volume to dm³</b>: 1 dm³ = 1000 cm³ = 1 L, so divide cm³ by 1000. 25.0 cm³ = 0.0250 dm³.</li>
+<li><b>Two-step problems</b> link the triangles through n: mass → n → concentration, or concentration → n → mass.</li>
+<li>A <b>standard solution</b> has an accurately known concentration. To make one: weigh the pure solid accurately, dissolve in a little deionised water, transfer (with rinsings) to a volumetric flask, make up to the mark, stopper and invert to mix.</li>
+<li><b>Dilution</b>: adding water does not change the number of moles of solute, so <b>c₁V₁ = c₂V₂</b>.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Question (your notes)</th><th>Working</th><th>Answer</th></tr>
+<tr><td>0.00400 mol NaCl in 20.0 cm³</td><td>c = 0.00400 ÷ 0.0200</td><td>0.200 mol dm⁻³</td></tr>
+<tr><td>Moles of CuSO₄ in 14.0 cm³ of 0.450 mol dm⁻³</td><td>n = 0.450 × 0.0140</td><td>6.30 × 10⁻³ mol</td></tr>
+<tr><td>Mass of CuSO₄·5H₂O for 5.00 dm³ of 3.95 × 10⁻³ mol dm⁻³</td><td>n = 0.01975 mol; m = 0.01975 × 249.72</td><td>4.93 g</td></tr>
+<tr><td>10.5 g CuSO₄ made up to 50.0 cm³</td><td>n = 10.5 ÷ 159.62 = 0.0658 mol; c = 0.0658 ÷ 0.0500</td><td>1.32 mol dm⁻³</td></tr>
+<tr><td>Dilute 20.0 cm³ of 7.63 mol dm⁻³ HCl to 5.00 mol dm⁻³</td><td>V₂ = 7.63 × 20.0 ÷ 5.00</td><td>30.5 cm³</td></tr></table></div>`,
+  simple: `Concentration is how crowded a swimming pool is: the number of swimmers (moles) divided by the size of the pool (volume). Diluting is opening up a bigger pool: the same swimmers, more room, so it is less crowded. That is why c₁V₁ = c₂V₂.`,
+  hooks: ['<b>“New Car Vroom”</b>: n = c × V (your notes’ triangle).', '<b>cm³ ÷ 1000 = dm³</b>. Say it before every calculation.', 'Dilution: <b>moles in = moles out</b>.', 'Joke: a dilute solution walks into a bar. The barman says, “Why the long face?” It says, “I’m not as concentrated as I used to be.”'],
+  traps: ['Forgetting to convert cm³ to dm³ makes your answer 1000 times too small (or big).', 'The volume is of the <b>solution</b>, not of the water added.', 'Fill a volumetric flask so the bottom of the meniscus is on the mark.', 'In c₁V₁ = c₂V₂, V₂ is the final total volume, not the volume of water added.'],
+  practice: [['Calculate the concentration of 10.6 g of Na₂CO₃ in 100.0 cm³ of solution.', 'n = 10.6 ÷ 105.99 = 0.100 mol; c = 0.100 ÷ 0.1000 = 1.00 mol dm⁻³.'], ['What mass of NaCl is needed for 250 cm³ of 0.132 mol dm⁻³ solution?', 'n = 0.132 × 0.250 = 0.0330 mol; m = 0.0330 × 58.44 = 1.93 g.'], ['2.00 cm³ of 0.125 mol dm⁻³ solution is diluted to 1000 cm³. New concentration?', 'c₂ = 0.125 × 2.00 ÷ 1000 = 2.50 × 10⁻⁴ mol dm⁻³.'], ['Convert 0.200 mol dm⁻³ NaOH into g dm⁻³.', '0.200 × 40.00 = 8.00 g dm⁻³.']],
+  summary: 'c = n ÷ V with V in dm³. Link to mass through n = m ÷ M. A standard solution has an accurately known concentration. On dilution the moles stay the same: c₁V₁ = c₂V₂.' },
+
+{ id: 'stoich', code: 'R2.1', level: 'SL and HL', color: 'var(--carbon)', title: 'Reacting quantities and yield', blurb: 'Balanced equations, mole ratios, limiting reactant, percentage yield and atom economy.',
+  quick: `<ul>
+<li>Mass is conserved in a reaction, so equations must be <b>balanced</b>. The coefficients give the <b>mole ratio</b> of reactants and products.</li>
+<li><b>Method</b>: (1) balanced equation; (2) convert what you know into moles (n = m ÷ M or n = cV); (3) use the mole ratio: n(unknown) = n(known) × unknown coefficient ÷ known coefficient; (4) convert to the units asked for.</li>
+<li><b>Limiting reactant</b>: if amounts of two reactants are given, divide each by its coefficient. The smallest answer is limiting: it runs out first and decides the <b>theoretical yield</b>. The other is in <b>excess</b>.</li>
+<li><b>Theoretical yield</b>: the mass of product calculated from the limiting reactant. <b>Experimental yield</b>: what you actually get.</li>
+<li><b>Percentage yield = experimental yield ÷ theoretical yield × 100</b>. Lower than 100 %: incomplete reaction, side reactions, product lost during transfer or purification. Higher than 100 %: product still wet or impure.</li>
+<li><b>Atom economy = molar mass of desired product ÷ total molar mass of all reactants × 100</b> (data booklet). It measures how efficiently atoms end up in the product: a green chemistry measure. Atom economy and waste are <b>inversely</b> related.</li>
+<li>Neither measure includes energy use, cost, safety or the hazards of by-products, which also matter when judging a process.</li></ul>`,
+  visual: `<div data-mech="limit"></div><div class="figure">${aeSVG}<figcaption>Atom economy uses the coefficients of the balanced equation. Iron extraction (your notes): 3CO + Fe₂O₃ → 3CO₂ + 2Fe gives 2(55.85) ÷ [3(28.01) + 159.70] × 100 = 45.9 %.</figcaption></div>`,
+  simple: `A balanced equation is a recipe. If the recipe says two eggs per cake and you have ten eggs, you can make five cakes, unless you run out of flour first. The ingredient that runs out is the limiting reactant. Percentage yield is how many cakes you actually got out of the oven compared with how many the recipe promised; atom economy is how much of what you bought ended up in the cake rather than in the compost.`,
+  hooks: ['<b>Mass → moles → ratio → moles → mass.</b> Never jump from grams to grams.', 'Limiting: <b>divide by the coefficient, the smallest one stops the party</b>.', '% yield: <b>“actual over ideal”</b>.', 'Joke: I tried to make a reaction with 100 % yield. Then I spilled it. Now I have a <b>loss of interest</b>.'],
+  traps: ['Use moles in the ratio, never masses.', 'After deciding the limiting reactant, use its <b>original</b> amount, not the amount divided by the coefficient.', 'Atom economy uses the molar masses multiplied by the coefficients.', 'A percentage yield over 100 % is not good news: the product is impure or still wet.'],
+  practice: [['How many moles of CO₂ form from 4.5 mol of CH₄ burning completely? CH₄ + 2O₂ → CO₂ + 2H₂O', '1 : 1 ratio, so 4.5 mol.'], ['What mass of MgCO₃ is needed to make 100 g of MgO? MgCO₃ → MgO + CO₂', 'n(MgO) = 100 ÷ 40.31 = 2.48 mol; m(MgCO₃) = 2.48 × 84.32 = 209 g.'], ['80.0 g of CH₄ reacts with 100.0 g of O₂. Identify the limiting reactant and the mass of CO₂ formed.', 'n(CH₄) = 4.98 mol (÷1 = 4.98); n(O₂) = 3.125 mol (÷2 = 1.56). O₂ is limiting; n(CO₂) = 1.56 mol; m = 68.8 g.'], ['Theoretical yield 51.12 g, experimental 45.00 g. Percentage yield?', '45.00 ÷ 51.12 × 100 = 88.03 %.']],
+  summary: 'Convert to moles, use the mole ratio, convert back. The limiting reactant sets the theoretical yield. % yield = experimental ÷ theoretical × 100; atom economy = M(desired) ÷ M(all reactants) × 100.' },
+
+{ id: 'titr', code: 'R2.1', level: 'SL and HL', color: 'var(--hl)', title: 'Titrations and back titrations', blurb: 'Volumetric analysis: method, concordant titres, calculations, back titration.',
+  quick: `<ul>
+<li><b>Volumetric analysis</b> uses volumes and concentrations of solutions; <b>gravimetric analysis</b> uses masses.</li>
+<li>In an <b>acid–base titration</b> a solution of known concentration (the standard solution) is used to find the concentration of the other reactant.</li>
+<li><b>Apparatus</b>: a <b>pipette</b> delivers an exact volume (the aliquot); a <b>burette</b> measures the volume added (read to ±0.05 cm³). Rinse each with the solution it will hold; rinse the conical flask with deionised water.</li>
+<li>The <b>end point</b> is when the indicator changes colour permanently (e.g. phenolphthalein colourless → pink). The volume added is the <b>titre</b>.</li>
+<li>Repeat until you have <b>concordant titres</b> (within 0.10 cm³). Average only the concordant ones; the first rough titre is usually left out.</li>
+<li><b>Calculation</b>: n(standard) = c × V → mole ratio → n(unknown) → c = n ÷ V.</li>
+<li><b>Back titration</b>: used when a substance is insoluble or reacts slowly (e.g. CaCO₃, impure Ca(OH)₂). Add a known <b>excess</b> of acid, then titrate the acid left over. Acid reacted = acid added − acid left over. Useful for finding % purity.</li></ul>`,
+  visual: `<div data-mech="titr"></div><div class="figure"><b>Back titration (your notes):</b> 0.5214 g of impure Ca(OH)₂ + 50.00 cm³ of 0.2500 mol dm⁻³ HCl; excess acid needs 33.64 cm³ of 0.1108 mol dm⁻³ NaOH.<br>
+n(HCl) added = 0.2500 × 0.05000 = 0.01250 mol. n(HCl) left = n(NaOH) = 0.1108 × 0.03364 = 3.727 × 10⁻³ mol.<br>
+n(HCl) reacted = 8.773 × 10⁻³ mol; n(Ca(OH)₂) = ½ × 8.773 × 10⁻³ = 4.386 × 10⁻³ mol; m = 4.386 × 10⁻³ × 74.10 = 0.3250 g.<br>
+% Ca(OH)₂ = 0.3250 ÷ 0.5214 × 100 = <b>62.34 %</b>.</div>`,
+  simple: `A titration is like filling a bath to exactly the right level: you open the tap fast at first, then drip, drip, drip until the indicator changes colour. A back titration is for when you can’t measure something directly: you give it more acid than it can possibly eat, then measure the leftovers to work out how much it ate.`,
+  hooks: ['<b>Pipette = precise volume in; burette = measured volume out.</b>', 'Concordant = “<b>agrees with its friends</b>” (within 0.10 cm³).', 'Back titration: <b>added − left over = reacted</b>.', 'Joke: titrations are like relationships. You add a little at a time and stop as soon as things turn pink.'],
+  traps: ['Rinse the burette with the solution, not water, or you dilute it.', 'Read the burette at the bottom of the meniscus, at eye level.', 'Check the mole ratio: H₂SO₄ needs 2 NaOH; Na₂CO₃ needs 2 HCl.', 'Don’t include the rough titre in the average.'],
+  practice: [['10.0 cm³ of 0.120 mol dm⁻³ Na₂CO₃ needs titres of 20.3, 20.2, 20.2 and 20.2 cm³ of HCl. Find c(HCl).', 'Mean of concordant = 20.2 cm³. n(Na₂CO₃) = 1.20 × 10⁻³ mol; n(HCl) = 2.40 × 10⁻³ mol; c = 2.40 × 10⁻³ ÷ 0.0202 = 0.119 mol dm⁻³.'], ['25.0 cm³ of 0.0500 mol dm⁻³ NaOH is neutralised by 21.52 cm³ of H₂SO₄. Find c(H₂SO₄).', 'n(NaOH) = 1.25 × 10⁻³; n(H₂SO₄) = 6.25 × 10⁻⁴; c = 6.25 × 10⁻⁴ ÷ 0.02152 = 0.0290 mol dm⁻³.'], ['Why use a back titration for marble chips?', 'CaCO₃ is insoluble and reacts slowly, so a direct titration end point would not be sharp.']],
+  summary: 'Pipette the unknown, titrate with the standard to a permanent colour change, average concordant titres. n = cV → mole ratio → c = n ÷ V. Back titration: acid reacted = acid added − acid left over.' },
+
+{ id: 'gas', code: 'S1.5', level: 'SL and HL', color: 'var(--sulfur)', title: 'Gases: ideal gas model and gas laws', blurb: 'Ideal vs real gases, P–V–T graphs, combined gas law, PV = nRT, molar volume and Avogadro’s law.',
+  quick: `<ul>
+<li>The <b>ideal gas model</b> assumes: particles are in constant random motion with elastic collisions; particles have <b>negligible volume</b>; there are <b>no intermolecular forces</b>; average kinetic energy is proportional to the temperature in kelvin.</li>
+<li><b>Real gases</b> deviate from ideal behaviour, especially at <b>low temperature and high pressure</b>: particles are close together, so their own volume and the attractions between them matter. Gases with stronger intermolecular forces (e.g. NH₃, H₂O) deviate more. (No maths needed.)</li>
+<li>For a fixed mass of gas: at constant T, <b>P ∝ 1/V</b>; at constant P, <b>V ∝ T</b>; at constant V, <b>P ∝ T</b> (T in kelvin). You won’t be asked the names of the laws.</li>
+<li><b>Combined gas law</b>: P₁V₁/T₁ = P₂V₂/T₂ (data booklet).</li>
+<li><b>Avogadro’s law</b>: equal volumes of gases at the same temperature and pressure contain equal numbers of particles. So gas volumes react in the same ratio as the coefficients.</li>
+<li><b>Molar volume</b> of an ideal gas at STP (273 K, 100 kPa) = <b>22.7 dm³ mol⁻¹</b> (data booklet). n = V ÷ 22.7. (Older books use 22.4 dm³ mol⁻¹ at 101.3 kPa; the IB uses 22.7.)</li>
+<li><b>Ideal gas equation PV = nRT</b>, R = 8.31 J K⁻¹ mol⁻¹. SI units: P in Pa, V in m³, T in K. (kPa with dm³ gives the same answer.)</li>
+<li>Molar mass of a gas from experiment: find n = PV ÷ RT, then M = m ÷ n.</li></ul>`,
+  visual: `<div class="figure">${gasSVG}<figcaption>P against V is a curve (inverse proportion). V or P against temperature in kelvin is a straight line through the origin; against °C the line would cut the axis at −273 °C.</figcaption></div>
+<div class="tablewrap"><table><tr><th>Quantity</th><th>SI unit</th><th>Conversions</th></tr><tr><td>P</td><td>Pa</td><td>1 kPa = 1000 Pa; 100 kPa = 1.00 × 10⁵ Pa</td></tr>
+<tr><td>V</td><td>m³</td><td>1 dm³ = 10⁻³ m³; 1 cm³ = 10⁻⁶ m³</td></tr><tr><td>T</td><td>K</td><td>K = °C + 273</td></tr><tr><td>R</td><td>J K⁻¹ mol⁻¹</td><td>8.31</td></tr></table></div>`,
+  simple: `Imagine gas particles as bouncy balls in a dark room. Squash the room (smaller volume) and they hit the walls more often: higher pressure. Heat them up and they bounce harder and faster: higher pressure, or the room has to grow. The ideal gas model pretends the balls are infinitely tiny and ignore each other; that only stops being true when they are squashed close together and moving slowly.`,
+  hooks: ['<b>PV = nRT</b>: “<b>P</b>iV = <b>n</b>ice <b>R</b>ed <b>T</b>omatoes.”', 'Real gases are least ideal when they are “<b>cold and crowded</b>”.', 'Always <b>kelvin</b> for gases: double the °C does not double the volume.', 'Joke: why do ideal gases make great friends? They have <b>no attractions</b> to anyone else, so there’s never any drama.'],
+  traps: ['T must be in kelvin in every gas calculation.', 'Units in PV = nRT: Pa with m³ (or kPa with dm³). Mixing kPa with m³ is out by 1000.', 'Use 22.7 dm³ mol⁻¹ only at STP; otherwise use PV = nRT.', 'Gas volumes follow the mole ratio only when T and P are the same for every gas.'],
+  practice: [['A syringe holds 50 cm³ of gas at 100 kPa and 20 °C. Find the volume at 100 °C and 500 kPa.', 'V₂ = 50 × 100 × 373 ÷ (293 × 500) = 12.7 cm³.'], ['How many moles of O₂ are in 5.00 dm³ at STP?', '5.00 ÷ 22.7 = 0.220 mol.'], ['0.150 g of a vapour occupies 0.0337 dm³ at 150 °C and 100.2 kPa. Find M.', 'n = 100.2 × 0.0337 ÷ (8.31 × 423) = 9.61 × 10⁻⁴ mol; M = 0.150 ÷ 9.61 × 10⁻⁴ = 156 g mol⁻¹.'], ['10 cm³ of C₂H₂ reacts with 50 cm³ of H₂: C₂H₂ + 2H₂ → C₂H₆. Final gas volume and composition?', 'C₂H₂ is limiting: uses 20 cm³ H₂ and makes 10 cm³ C₂H₆. Left: 30 cm³ H₂ + 10 cm³ C₂H₆ = 40 cm³.']],
+  summary: 'Ideal gases: negligible particle volume, no attractions. Real gases deviate when cold and crowded. P ∝ 1/V, V ∝ T, P ∝ T (kelvin). Use P₁V₁/T₁ = P₂V₂/T₂, PV = nRT (SI units) and 22.7 dm³ mol⁻¹ at STP.' }
+];
+
+/* Understandings and skills listed in your Topic 1 notes (IB guide, first assessment 2025) */
+const T20 = [
+  ['S1.1.1', 'Distinguish between the properties of elements, compounds and mixtures; homogeneous and heterogeneous mixtures.', 'mat'],
+  ['S1.1.1', 'Describe solvation, filtration, recrystallisation, evaporation, distillation and paper chromatography.', 'mat'],
+  ['S2.2.10', 'Explain, calculate and interpret retardation factor (Rꜰ) values in chromatography.', 'mat'],
+  ['S1.1.2', 'Distinguish the states of matter using the kinetic molecular theory and use state symbols (s), (l), (g) and (aq).', 'kmt'],
+  ['S1.1.2', 'Name the changes of state: melting, freezing, vaporization (evaporation and boiling), condensation, sublimation and deposition.', 'kmt'],
+  ['S1.1.3', 'Convert between °C and K, and relate kelvin temperature to the average kinetic energy of particles.', 'kmt'],
+  ['S1.4.1', 'Convert the amount of substance, n, to the number of specified elementary entities.', 'mole'],
+  ['S1.4.2', 'Determine relative formula masses Mᵣ from relative atomic masses Aᵣ.', 'mole'],
+  ['S1.4.3', 'Solve problems involving the relationships between number of particles, amount in moles and mass in grams.', 'mole'],
+  ['S1.4.4', 'Determine empirical and molecular formulas from composition, hydrate and combustion data.', 'ef'],
+  ['S1.4.5', 'Solve problems involving molar concentration, amount of solute and volume of solution, including standard solutions and dilution.', 'conc'],
+  ['R2.1.2', 'Calculate reacting masses, concentrations and volumes using the mole ratio from balanced equations.', 'stoich'],
+  ['R2.1.3', 'Identify the limiting and excess reactants; distinguish theoretical yield and experimental yield.', 'stoich'],
+  ['R2.1.4', 'Calculate the percentage yield and explain why it may be higher or lower than 100 %.', 'stoich'],
+  ['R2.1.5', 'Calculate atom economy and discuss its inverse relationship with waste.', 'stoich'],
+  ['R2.1', 'Use titration and back titration data to calculate concentrations and percentage purity.', 'titr'],
+  ['S1.5.1', 'Recall the assumptions of the ideal gas model.', 'gas'],
+  ['S1.5.2', 'Explain the limitations of the ideal gas model (deviation at low temperature and high pressure).', 'gas'],
+  ['S1.5.3', 'Use the molar volume of a gas at STP and Avogadro’s law; analyse graphs relating P, V and T.', 'gas'],
+  ['S1.5.4', 'Solve problems with PV = nRT and P₁V₁/T₁ = P₂V₂/T₂, including finding the molar mass of a gas.', 'gas']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['mat', 'Define element.', 'A primary constituent of matter that cannot be chemically broken down into simpler substances.'],
+ ['mat', 'Define compound.', 'Atoms of different elements chemically bonded together in a fixed ratio.'],
+ ['mat', 'Define mixture.', 'More than one element or compound in no fixed ratio, not chemically bonded, separable by physical methods.'],
+ ['mat', 'Homogeneous vs heterogeneous mixture?', 'Homogeneous: uniform composition, one phase (salt water). Heterogeneous: non-uniform, visibly different parts (sand and water).'],
+ ['mat', 'Filtrate vs residue?', 'Filtrate: the liquid that passes through the filter paper. Residue: the solid left on the paper.'],
+ ['mat', 'What does distillation separate, and on what basis?', 'Liquids (or a solvent from a solution) with different boiling points / volatility, e.g. ethanol from water.'],
+ ['mat', 'Steps of recrystallisation?', 'Dissolve in minimum hot solvent; filter off insoluble impurities; cool to crystallise; filter; soluble impurities stay in solution.'],
+ ['mat', 'Mobile and stationary phase in paper chromatography?', 'Mobile: the solvent that moves. Stationary: the paper (water held in its fibres).'],
+ ['mat', 'Formula for Rꜰ?', 'Distance moved by the spot ÷ distance moved by the solvent front (no units, 0 to 1).'],
+ ['mat', 'Why use pencil for the start line?', 'Graphite does not dissolve in the solvent; ink would separate and run.'],
+ ['mat', 'Why is an alloy a mixture?', 'Its composition can vary; the metals are not combined in a fixed ratio.'],
+ ['kmt', 'What does the kinetic molecular theory explain?', 'The physical properties of solids, liquids and gases and changes of state, in terms of particle arrangement and motion.'],
+ ['kmt', 'Name the six changes of state.', 'Melting, freezing, vaporization (evaporation and boiling), condensation, sublimation, deposition.'],
+ ['kmt', 'Which changes of state are exothermic?', 'Freezing, condensation and deposition.'],
+ ['kmt', 'What does (aq) mean?', 'Dissolved in water (an aqueous solution), not the same as (l).'],
+ ['kmt', 'Convert 25 °C to kelvin.', '298 K.'],
+ ['kmt', 'What is absolute zero?', '0 K (−273 °C), where particles have minimum kinetic energy.'],
+ ['kmt', 'Why is temperature constant during melting?', 'Energy is used to overcome intermolecular forces rather than to increase the average kinetic energy.'],
+ ['mole', 'Define the mole.', 'The SI unit of amount of substance; one mole contains exactly 6.02 × 10²³ elementary entities.'],
+ ['mole', 'Value and units of the Avogadro constant?', '6.02 × 10²³ mol⁻¹.'],
+ ['mole', 'Define relative atomic mass.', 'The weighted average mass of an element’s atoms relative to 1/12 of the mass of a carbon-12 atom (no units).'],
+ ['mole', 'Mᵣ vs molar mass?', 'Same number; Mᵣ has no units, molar mass M has units g mol⁻¹.'],
+ ['mole', 'Equation linking n, m and M?', 'n = m ÷ M.'],
+ ['mole', 'Equation linking N, n and Nᴀ?', 'N = n × Nᴀ.'],
+ ['mole', 'Molar mass of CuSO₄·5H₂O?', '249.72 g mol⁻¹.'],
+ ['mole', 'Atoms in 1.0 mol of H₂O?', '3 × 6.02 × 10²³ = 1.8 × 10²⁴ atoms.'],
+ ['ef', 'Define empirical formula.', 'The simplest whole-number ratio of atoms of each element in a compound.'],
+ ['ef', 'Define molecular formula.', 'The actual number of atoms of each element in a molecule.'],
+ ['ef', 'Steps for an empirical formula from percentages?', 'Treat % as grams, divide by Aᵣ, divide by the smallest, make whole numbers.'],
+ ['ef', 'How do you get the molecular formula from the empirical formula?', 'x = molar mass ÷ empirical formula mass; multiply each subscript by x.'],
+ ['ef', 'Anhydrous vs hydrated?', 'Anhydrous: no water of crystallisation (CuSO₄). Hydrated: contains it (CuSO₄·5H₂O).'],
+ ['ef', 'Why heat a hydrate to constant mass?', 'To make sure all the water of crystallisation has been removed.'],
+ ['ef', 'Combustion analysis: how do you find n(C) and n(H)?', 'n(C) = n(CO₂); n(H) = 2 × n(H₂O).'],
+ ['ef', 'Empirical formula of glucose, C₆H₁₂O₆?', 'CH₂O.'],
+ ['conc', 'Formula for molar concentration?', 'c = n ÷ V, in mol dm⁻³ with V in dm³.'],
+ ['conc', 'How many cm³ in 1 dm³?', '1000 cm³ (1 dm³ = 1 L).'],
+ ['conc', 'Define standard solution.', 'A solution whose concentration is known accurately.'],
+ ['conc', 'How do you make a standard solution?', 'Weigh the pure solid accurately, dissolve in a little deionised water, transfer with rinsings to a volumetric flask, make up to the mark, stopper and invert.'],
+ ['conc', 'Dilution equation?', 'c₁V₁ = c₂V₂ (moles of solute stay the same).'],
+ ['conc', 'Convert mol dm⁻³ to g dm⁻³.', 'Multiply by the molar mass.'],
+ ['stoich', 'What do the coefficients in a balanced equation give?', 'The mole ratio of reactants and products.'],
+ ['stoich', 'Four steps of a reacting-mass calculation?', 'Balanced equation; known → moles; mole ratio; moles → required unit.'],
+ ['stoich', 'How do you find the limiting reactant?', 'Divide the moles of each reactant by its coefficient; the smallest value is limiting.'],
+ ['stoich', 'Define theoretical yield.', 'The mass of product calculated from the limiting reactant, assuming complete reaction.'],
+ ['stoich', 'Percentage yield formula?', 'Experimental yield ÷ theoretical yield × 100.'],
+ ['stoich', 'Atom economy formula?', 'Molar mass of desired product ÷ total molar mass of all reactants × 100.'],
+ ['stoich', 'Relationship between atom economy and waste?', 'Inverse: higher atom economy means less waste.'],
+ ['stoich', 'Two reasons a yield may be under 100 %?', 'Any two: incomplete reaction, side reactions, loss during transfer, filtration or purification.'],
+ ['titr', 'What is an end point?', 'The first permanent colour change of the indicator.'],
+ ['titr', 'What are concordant titres?', 'Titres that agree within 0.10 cm³.'],
+ ['titr', 'What should a burette be rinsed with?', 'The solution it will be filled with.'],
+ ['titr', 'When is a back titration used?', 'When a substance is insoluble or reacts slowly, so it can’t be titrated directly.'],
+ ['titr', 'Back titration: how do you find the acid that reacted?', 'Acid added − acid left over (found by titration).'],
+ ['gas', 'Assumptions of the ideal gas model?', 'Random motion and elastic collisions; negligible particle volume; no intermolecular forces; KE ∝ T(K).'],
+ ['gas', 'When do real gases deviate most?', 'At low temperature and high pressure.'],
+ ['gas', 'Why does NH₃ deviate more than He?', 'NH₃ has stronger intermolecular forces (hydrogen bonding) and larger particles.'],
+ ['gas', 'Molar volume at STP?', '22.7 dm³ mol⁻¹ (273 K, 100 kPa).'],
+ ['gas', 'State Avogadro’s law.', 'Equal volumes of gases at the same T and P contain equal numbers of particles.'],
+ ['gas', 'SI units in PV = nRT?', 'P in Pa, V in m³, T in K, R = 8.31 J K⁻¹ mol⁻¹.'],
+ ['gas', 'Combined gas law?', 'P₁V₁/T₁ = P₂V₂/T₂.'],
+ ['gas', 'Shape of a V against T (K) graph at constant P?', 'A straight line through the origin.']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'What did the mole say after a bad day? “I’m just going to <b>react</b> to it later.”',
+ 'Avogadro’s number walks into a bar. The barman says, “Sorry, we can’t serve that many.”',
+ 'Why are chemists great at solving problems? They have all the <b>solutions</b>.',
+ 'I told a joke about a limiting reactant. Nobody laughed. I <b>ran out</b> of material.',
+ 'How much does Avogadro charge for an exterminator job? <b>A mole a mole.</b>',
+ 'Never trust an atom. They make up everything.',
+ 'Why did the gas refuse to be ideal? Too much <b>pressure</b>.',
+ 'What do you call a tooth in a glass of water? <b>One molar solution.</b>',
+ 'Titrations are like relationships: add a little at a time and stop as soon as things turn pink.',
+ 'Kelvin never lies about the temperature. He’s an <b>absolute</b> legend.',
+ 'Why did the hydrate feel lighter after the holiday? It finally let go of its <b>water of crystallisation</b>.',
+ 'My percentage yield was 120 %. My teacher said I was all <b>wet</b>.',
+ 'Chromatography: the only race where the slowest runners are the most <b>attached</b> to their friends.',
+ 'I’d tell you a gas joke, but it would just <b>expand</b> to fill the room.'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'mat', q: 'Which is a compound?', o: ['Sodium chloride', 'Air', 'Brass', 'Oxygen'], a: 0, e: 'NaCl contains two elements chemically bonded in a fixed ratio. Air and brass are mixtures; oxygen is an element.' },
+ { t: 'mat', q: 'A spot moves 3.0 cm and the solvent front moves 7.5 cm. What is Rꜰ?', o: ['0.40', '2.5', '0.30', '4.5'], a: 0, e: '3.0 ÷ 7.5 = 0.40. Rꜰ can never be greater than 1.' },
+ { t: 'mat', q: 'Which method collects pure water from sea water?', o: ['Distillation', 'Filtration', 'Evaporation', 'Paper chromatography'], a: 0, e: 'Evaporation leaves the salt but loses the water; distillation condenses and collects it.' },
+ { t: 'kmt', q: 'What is 25 °C in kelvin?', o: ['298 K', '248 K', '−248 K', '25 K'], a: 0, e: 'Add 273.' },
+ { t: 'kmt', q: 'Why does the temperature stay constant while ice melts?', o: ['Energy is used to overcome intermolecular forces', 'The particles stop moving', 'Heat is lost to the surroundings', 'Covalent bonds in water molecules break'], a: 0, e: 'The energy goes into separating the molecules, not into increasing their kinetic energy.' },
+ { t: 'kmt', q: 'Which change of state is exothermic?', o: ['Condensation', 'Melting', 'Vaporization', 'Sublimation'], a: 0, e: 'Gas → liquid releases energy as intermolecular forces form.' },
+ { t: 'mole', q: 'What is the Mᵣ of CuSO₄·5H₂O?', o: ['249.72', '159.62', '177.64', '231.70'], a: 0, e: '159.62 + 5 × 18.02 = 249.72.' },
+ { t: 'mole', q: 'How many moles are in 9.01 g of water?', o: ['0.500 mol', '2.00 mol', '162 mol', '0.0500 mol'], a: 0, e: 'n = 9.01 ÷ 18.02 = 0.500 mol.' },
+ { t: 'mole', q: 'How many hydrogen atoms are in 1.0 mol of H₂O?', o: ['1.2 × 10²⁴', '6.0 × 10²³', '3.0 × 10²³', '1.8 × 10²⁴'], a: 0, e: '2 × 6.02 × 10²³ = 1.2 × 10²⁴.' },
+ { t: 'ef', q: 'What is the empirical formula of glucose, C₆H₁₂O₆?', o: ['CH₂O', 'C₆H₁₂O₆', 'C₃H₆O₃', 'CHO'], a: 0, e: 'Divide every subscript by 6.' },
+ { t: 'ef', q: 'A hydrocarbon is 75 % C and 25 % H by mass. What is its empirical formula?', o: ['CH₄', 'C₃H', 'CH₃', 'C₂H₆'], a: 0, e: 'C: 75 ÷ 12.01 = 6.24; H: 25 ÷ 1.01 = 24.8. Ratio 1 : 4.' },
+ { t: 'ef', q: 'A compound has empirical formula CH₂ and M = 56.12 g mol⁻¹. What is its molecular formula?', o: ['C₄H₈', 'C₂H₄', 'CH₂', 'C₅H₁₀'], a: 0, e: '56.12 ÷ 14.03 = 4.' },
+ { t: 'conc', q: 'What is the concentration of 0.250 mol of solute in 500 cm³ of solution?', o: ['0.500 mol dm⁻³', '0.125 mol dm⁻³', '125 mol dm⁻³', '2.00 mol dm⁻³'], a: 0, e: '0.250 ÷ 0.500 dm³.' },
+ { t: 'conc', q: '25.0 cm³ of 2.00 mol dm⁻³ HCl is diluted to 250 cm³. What is the new concentration?', o: ['0.200 mol dm⁻³', '20.0 mol dm⁻³', '0.500 mol dm⁻³', '2.00 mol dm⁻³'], a: 0, e: 'c₂ = 2.00 × 25.0 ÷ 250.' },
+ { t: 'conc', q: 'How many moles of NaOH are in 20.0 cm³ of 0.100 mol dm⁻³ solution?', o: ['2.00 × 10⁻³ mol', '2.00 mol', '5.00 × 10⁻³ mol', '0.200 mol'], a: 0, e: '0.100 × 0.0200 dm³.' },
+ { t: 'stoich', q: '2H₂ + O₂ → 2H₂O. 4 mol H₂ reacts with 3 mol O₂. Which statement is correct?', o: ['H₂ is limiting; 1 mol O₂ is left over', 'O₂ is limiting; 2 mol H₂ is left over', 'Neither is in excess', 'H₂ is limiting; 3 mol O₂ is left over'], a: 0, e: 'H₂: 4 ÷ 2 = 2; O₂: 3 ÷ 1 = 3. H₂ runs out after using 2 mol O₂.' },
+ { t: 'stoich', q: 'The theoretical yield is 12.0 g and 9.0 g is obtained. What is the percentage yield?', o: ['75 %', '133 %', '25 %', '3.0 %'], a: 0, e: '9.0 ÷ 12.0 × 100.' },
+ { t: 'stoich', q: 'What is the atom economy for making CaO by CaCO₃ → CaO + CO₂?', o: ['56.0 %', '44.0 %', '100 %', '78.6 %'], a: 0, e: '56.08 ÷ 100.09 × 100.' },
+ { t: 'stoich', q: 'What mass of CO₂ forms when 1.00 mol of CH₄ burns completely?', o: ['44.0 g', '22.0 g', '88.0 g', '16.0 g'], a: 0, e: '1 : 1 ratio, so 1.00 mol × 44.01 g mol⁻¹.' },
+ { t: 'titr', q: '25.0 cm³ of HCl is neutralised by 20.0 cm³ of 0.100 mol dm⁻³ NaOH. What is c(HCl)?', o: ['0.0800 mol dm⁻³', '0.125 mol dm⁻³', '0.100 mol dm⁻³', '0.0500 mol dm⁻³'], a: 0, e: 'n = 2.00 × 10⁻³ mol; c = 2.00 × 10⁻³ ÷ 0.0250.' },
+ { t: 'titr', q: 'Titres of 20.30, 20.15, 20.10 and 20.12 cm³ are recorded. Which should be averaged?', o: ['20.15, 20.10 and 20.12', 'All four', '20.30 and 20.15', '20.10 and 20.12 only'], a: 0, e: 'These three agree within 0.10 cm³; 20.30 is the rough titre.' },
+ { t: 'gas', q: 'What is the volume of 0.500 mol of an ideal gas at STP?', o: ['11.4 dm³', '22.7 dm³', '45.4 dm³', '0.0220 dm³'], a: 0, e: '0.500 × 22.7 dm³ mol⁻¹.' },
+ { t: 'gas', q: 'Under which conditions does a real gas deviate most from ideal behaviour?', o: ['Low temperature and high pressure', 'High temperature and low pressure', 'High temperature and high pressure', 'Low temperature and low pressure'], a: 0, e: 'Cold and crowded: particle volume and attractions matter.' },
+ { t: 'gas', q: 'The pressure and the kelvin temperature of a fixed mass of gas are both doubled. What happens to the volume?', o: ['It stays the same', 'It doubles', 'It halves', 'It quadruples'], a: 0, e: 'V ∝ T ÷ P, so 2 ÷ 2 = 1.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'Separation and chromatography', stem: 'A food dye was analysed by paper chromatography. The solvent front moved 8.0 cm. Two spots moved 2.0 cm and 5.6 cm.',
+   parts: [
+    { q: 'Identify the mobile phase and the stationary phase.', m: 2, ms: ['Mobile phase: the solvent', 'Stationary phase: the paper (water held in the paper)'] },
+    { q: 'Calculate the Rꜰ value of each spot.', m: 2, ms: ['2.0 ÷ 8.0 = 0.25', '5.6 ÷ 8.0 = 0.70'] },
+    { q: 'Explain why the spot with Rꜰ = 0.25 travelled less far.', m: 1, ms: ['Stronger attraction (intermolecular forces) to the stationary phase than to the mobile phase'] },
+    { q: 'State why the start line is drawn in pencil.', m: 1, ms: ['Graphite does not dissolve in / move with the solvent (ink would)'] },
+    { q: 'Describe how to obtain pure salt from a mixture of salt and sand.', m: 2, ms: ['Dissolve in water and filter off the sand', 'Evaporate the water from the filtrate'] }
+   ] },
+ { title: 'Empirical formula by combustion', stem: 'Complete combustion of 0.255 g of an alcohol containing only C, H and O produced 0.561 g of CO₂ and 0.306 g of H₂O.',
+   parts: [
+    { q: 'Calculate the amount of carbon atoms in the sample.', m: 1, ms: ['n(C) = n(CO₂) = 0.561 ÷ 44.01 = 0.0127 mol'] },
+    { q: 'Calculate the amount of hydrogen atoms in the sample.', m: 1, ms: ['n(H) = 2 × 0.306 ÷ 18.02 = 0.0340 mol'] },
+    { q: 'Calculate the mass and amount of oxygen in the sample.', m: 1, ms: ['m(O) = 0.255 − 0.1531 − 0.0343 = 0.0676 g; n(O) = 0.00423 mol'] },
+    { q: 'Determine the empirical formula.', m: 1, ms: ['Ratio 3.02 : 8.04 : 1, so C₃H₈O'] },
+    { q: 'The molar mass is 60.11 g mol⁻¹. Deduce the molecular formula.', m: 1, ms: ['Empirical mass = 60.11, so x = 1; molecular formula C₃H₈O'] }
+   ] },
+ { title: 'Water of crystallisation', stem: 'Hydrated nickel chloride, NiCl₂·xH₂O, was heated in a crucible. Crucible and lid: 21.53 g. With hydrated salt: 24.09 g. With anhydrous salt after heating: 23.05 g.',
+   parts: [
+    { q: 'Calculate the masses of anhydrous NiCl₂ and of water.', m: 1, ms: ['m(NiCl₂) = 1.52 g and m(H₂O) = 1.04 g'] },
+    { q: 'Calculate the amounts, in mol, of NiCl₂ and of H₂O.', m: 2, ms: ['n(NiCl₂) = 1.52 ÷ 129.59 = 0.0117 mol', 'n(H₂O) = 1.04 ÷ 18.02 = 0.0577 mol'] },
+    { q: 'Determine the value of x.', m: 1, ms: ['0.0577 ÷ 0.0117 = 4.92, so x = 5'] },
+    { q: 'Explain why the crucible should be heated to constant mass.', m: 1, ms: ['To make sure all the water of crystallisation has been removed'] }
+   ] },
+ { title: 'Reacting masses, limiting reactant and yield', stem: '5.00 g of aluminium was added to 100.0 cm³ of 1.00 mol dm⁻³ copper(II) sulfate solution. 2Al(s) + 3CuSO₄(aq) → 3Cu(s) + Al₂(SO₄)₃(aq)',
+   parts: [
+    { q: 'Calculate the amount of each reactant.', m: 2, ms: ['n(Al) = 5.00 ÷ 26.98 = 0.185 mol', 'n(CuSO₄) = 1.00 × 0.1000 = 0.100 mol'] },
+    { q: 'Identify the limiting reactant, giving a reason.', m: 1, ms: ['CuSO₄: 0.100 ÷ 3 = 0.0333 is smaller than 0.185 ÷ 2 = 0.0927'] },
+    { q: 'Calculate the theoretical yield of copper.', m: 2, ms: ['n(Cu) = n(CuSO₄) = 0.100 mol', 'm = 0.100 × 63.55 = 6.36 g'] },
+    { q: '5.40 g of copper was obtained. Calculate the percentage yield.', m: 1, ms: ['5.40 ÷ 6.355 × 100 = 85.0 %'] },
+    { q: 'Calculate the mass of aluminium left over.', m: 2, ms: ['n(Al) reacted = 0.100 × 2/3 = 0.0667 mol; left = 0.185 − 0.0667 = 0.119 mol', 'm = 0.119 × 26.98 = 3.20 g'] },
+    { q: 'Suggest one reason why the yield was less than 100 %.', m: 1, ms: ['Any one: copper lost in filtering/transfer, reaction incomplete (oxide layer on Al), side reaction'] }
+   ] },
+ { title: 'Titration', stem: '10.0 cm³ portions of a standard 0.120 mol dm⁻³ sodium carbonate solution were titrated with hydrochloric acid using methyl orange. Titres: 20.3, 20.2, 20.2 and 20.2 cm³.',
+   parts: [
+    { q: 'Write a balanced equation for the reaction.', m: 1, ms: ['Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂'] },
+    { q: 'Determine the mean titre to use.', m: 1, ms: ['20.2 cm³ (average of the concordant titres)'] },
+    { q: 'Calculate the concentration of the hydrochloric acid.', m: 3, ms: ['n(Na₂CO₃) = 0.120 × 0.0100 = 1.20 × 10⁻³ mol', 'n(HCl) = 2 × 1.20 × 10⁻³ = 2.40 × 10⁻³ mol', 'c = 2.40 × 10⁻³ ÷ 0.0202 = 0.119 mol dm⁻³'] },
+    { q: 'Describe how the standard sodium carbonate solution is prepared.', m: 2, ms: ['Weigh the solid accurately and dissolve in a little deionised water', 'Transfer with rinsings to a volumetric flask, make up to the mark and mix'] },
+    { q: 'State why the burette is rinsed with the acid before filling.', m: 1, ms: ['To avoid diluting the acid with water left in the burette'] }
+   ] },
+ { title: 'Gases', stem: 'Menthol vapour behaves as an ideal gas under the conditions below.',
+   parts: [
+    { q: 'State two assumptions of the ideal gas model.', m: 2, ms: ['Particles have negligible volume', 'No intermolecular forces (also accept: random motion, elastic collisions, KE ∝ T)'] },
+    { q: 'Explain why real gases deviate from ideal behaviour at high pressure and low temperature.', m: 2, ms: ['Particles are close together so their volume is no longer negligible', 'Intermolecular attractions become significant (particles move slowly)'] },
+    { q: '0.150 g of menthol occupies 0.0337 dm³ at 150 °C and 100.2 kPa. Calculate its molar mass.', m: 2, ms: ['T = 423 K; n = PV ÷ RT = (100.2 × 0.0337) ÷ (8.31 × 423) = 9.61 × 10⁻⁴ mol', 'M = 0.150 ÷ 9.61 × 10⁻⁴ = 156 g mol⁻¹'] },
+    { q: 'A syringe contains 50 cm³ of gas at 100 kPa and 20 °C. Calculate the volume at 100 °C and 500 kPa.', m: 2, ms: ['Temperatures in kelvin: 293 K and 373 K', 'V₂ = 50 × 100 × 373 ÷ (293 × 500) = 12.7 cm³'] },
+    { q: 'Calculate the volume of CO₂ at STP made by heating 10.0 g of CaCO₃. CaCO₃ → CaO + CO₂', m: 2, ms: ['n(CO₂) = n(CaCO₃) = 10.0 ÷ 100.09 = 0.0999 mol', 'V = 0.0999 × 22.7 = 2.27 dm³'] }
+   ] }
+];
+
+/* ===================== games data ===================== */
+const PAIRS = [['n = m ÷ M', 'Moles from mass'], ['N = n × Nᴀ', 'Particles from moles'], ['c = n ÷ V', 'Concentration'], ['PV = nRT', 'Ideal gas equation'], ['spot ÷ solvent', 'Rꜰ value'], ['P₁V₁/T₁ = P₂V₂/T₂', 'Combined gas law'], ['22.7 dm³ mol⁻¹', 'Molar volume at STP'], ['6.02 × 10²³ mol⁻¹', 'Avogadro constant'], ['8.31 J K⁻¹ mol⁻¹', 'Gas constant R'], ['°C + 273', 'Temperature in K'], ['c₁V₁ = c₂V₂', 'Dilution'], ['actual ÷ theoretical × 100', 'Percentage yield']];
+
+const SORT = [
+ ['Copper, Cu', 0, 'One type of atom.'], ['Oxygen gas, O₂', 0, 'Only one element, even though it is diatomic.'], ['Ozone, O₃', 0, 'Still only oxygen atoms.'], ['Diamond', 0, 'Pure carbon.'], ['Helium', 0, 'A noble gas element.'],
+ ['Water, H₂O', 1, 'H and O bonded in a fixed 2 : 1 ratio.'], ['Sodium chloride', 1, 'Na⁺ and Cl⁻ in a fixed 1 : 1 ratio.'], ['Carbon dioxide', 1, 'C and O bonded in a fixed ratio.'], ['Glucose', 1, 'C₆H₁₂O₆: a fixed ratio.'],
+ ['Air', 2, 'N₂, O₂, Ar, CO₂… in no fixed ratio.'], ['Sea water', 2, 'Salts dissolved in water: a homogeneous mixture.'], ['Brass', 2, 'An alloy of copper and zinc: a mixture.'], ['Crude oil', 2, 'Many hydrocarbons in no fixed ratio.'], ['Sand and water', 2, 'A heterogeneous mixture.'], ['Steel', 2, 'An alloy: iron with carbon and other elements.']
+].map(([s, a, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${s}</p>Element, compound or mixture?`, o: ['Element', 'Compound', 'Mixture'], a, e, keep: true }));
+
+const SEP = [
+ ['Get solid salt from salt water.', ['Evaporation', 'Filtration', 'Distillation', 'Paper chromatography'], 'The water evaporates and the salt is left behind.'],
+ ['Collect pure water from sea water.', ['Distillation', 'Evaporation', 'Filtration', 'Recrystallisation'], 'The water boils, condenses and is collected.'],
+ ['Separate sand from water.', ['Filtration', 'Distillation', 'Paper chromatography', 'Evaporation'], 'Sand is insoluble, so it stays on the filter paper as the residue.'],
+ ['Separate the coloured dyes in an ink.', ['Paper chromatography', 'Filtration', 'Distillation', 'Recrystallisation'], 'The dyes have different attractions to the mobile and stationary phases.'],
+ ['Purify an impure solid product from a synthesis.', ['Recrystallisation', 'Distillation', 'Filtration only', 'Paper chromatography'], 'Dissolve in minimum hot solvent, cool, and the pure crystals form.'],
+ ['Separate ethanol (78 °C) from water (100 °C).', ['Distillation', 'Filtration', 'Evaporation', 'Recrystallisation'], 'Different boiling points.'],
+ ['Separate salt from sand.', ['Solvation, then filtration, then evaporation', 'Distillation', 'Paper chromatography', 'Filtration only'], 'Dissolve the salt, filter off the sand, evaporate the filtrate.'],
+ ['Check whether a food colouring is a single pure dye.', ['Paper chromatography', 'Filtration', 'Evaporation', 'Distillation'], 'One spot means pure; several spots mean a mixture.'],
+ ['Get sugar crystals from sugar cane juice.', ['Recrystallisation', 'Filtration', 'Paper chromatography', 'Distillation'], 'Your notes’ example: recrystallisation purifies the sugar.'],
+ ['Remove chalk (insoluble) from chalky water.', ['Filtration', 'Evaporation', 'Distillation', 'Paper chromatography'], 'Insoluble solid from a liquid: filter.']
+].map(([q, o, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>Which method?`, o, a: 0, e }));
+
+const SPEED = [
+ ['Moles in 36.04 g of H₂O (M = 18.02)?', ['2.000 mol', '0.500 mol', '649 mol', '18.02 mol']], ['Mass of 0.500 mol of NaCl (M = 58.44)?', ['29.22 g', '116.9 g', '0.00856 g', '58.44 g']],
+ ['100 °C in kelvin?', ['373 K', '173 K', '−173 K', '100 K']], ['300 K in °C?', ['27 °C', '573 °C', '−27 °C', '300 °C']],
+ ['Moles in 250 cm³ of 2.0 mol dm⁻³ solution?', ['0.50 mol', '500 mol', '8.0 mol', '0.125 mol']], ['Volume of 2.00 mol of gas at STP?', ['45.4 dm³', '22.7 dm³', '11.4 dm³', '0.0881 dm³']],
+ ['Particles in 2.0 mol?', ['1.2 × 10²⁴', '3.0 × 10²³', '6.0 × 10²³', '1.2 × 10²³']], ['Empirical formula of C₂H₆?', ['CH₃', 'C₂H₆', 'CH₂', 'C₂H₃']],
+ ['Empirical formula of N₂O₄?', ['NO₂', 'N₂O₄', 'NO', 'N₂O']], ['Mᵣ of CO₂?', ['44.01', '28.01', '60.01', '32.00']],
+ ['Mᵣ of H₂SO₄?', ['98.09', '97.08', '96.07', '50.09']], ['Rꜰ: spot 4.0 cm, solvent 10.0 cm?', ['0.40', '2.5', '0.60', '14']],
+ ['250 cm³ in dm³?', ['0.250 dm³', '250 dm³', '2.50 dm³', '0.0250 dm³']], ['Concentration of 0.10 mol in 0.50 dm³?', ['0.20 mol dm⁻³', '0.050 mol dm⁻³', '5.0 mol dm⁻³', '0.60 mol dm⁻³']],
+ ['Moles of O atoms in 1 mol of CO₂?', ['2 mol', '1 mol', '3 mol', '0.5 mol']], ['Moles of ions in 1 mol of CaCl₂?', ['3 mol', '1 mol', '2 mol', '4 mol']],
+ ['% yield: 8.0 g obtained, 10.0 g theoretical?', ['80 %', '125 %', '20 %', '18 %']], ['Moles of gas in 4.54 dm³ at STP?', ['0.200 mol', '5.00 mol', '103 mol', '0.454 mol']]
+].map(([q, o]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e: `Answer: ${o[0]}.` }));
+
+const STATES = [
+ ['Solid → liquid', ['Melting', 'Freezing', 'Sublimation', 'Condensation'], 'Melting is endothermic.'],
+ ['Liquid → solid', ['Freezing', 'Melting', 'Deposition', 'Condensation'], 'Freezing is exothermic.'],
+ ['Liquid → gas', ['Vaporization', 'Condensation', 'Sublimation', 'Deposition'], 'Vaporization covers both evaporation and boiling.'],
+ ['Gas → liquid', ['Condensation', 'Vaporization', 'Deposition', 'Freezing'], 'Condensation is exothermic.'],
+ ['Solid → gas, skipping the liquid', ['Sublimation', 'Deposition', 'Vaporization', 'Melting'], 'E.g. dry ice (solid CO₂) or iodine.'],
+ ['Gas → solid, skipping the liquid', ['Deposition', 'Sublimation', 'Condensation', 'Freezing'], 'E.g. frost forming.'],
+ ['Frost forming on a cold window', ['Deposition', 'Freezing', 'Condensation', 'Sublimation'], 'Water vapour turns straight into ice.'],
+ ['Dry ice “smoking” at a party', ['Sublimation', 'Melting', 'Boiling', 'Deposition'], 'Solid CO₂ turns straight into gas.'],
+ ['Droplets forming on a cold can', ['Condensation', 'Deposition', 'Evaporation', 'Melting'], 'Water vapour from the air turns to liquid.'],
+ ['A puddle drying on a warm day', ['Evaporation', 'Boiling', 'Sublimation', 'Condensation'], 'Vaporization at the surface, below the boiling point.'],
+ ['Is melting endothermic or exothermic?', ['Endothermic', 'Exothermic', 'Neither', 'It depends on the substance'], 'Energy is absorbed to overcome intermolecular forces.'],
+ ['Is condensation endothermic or exothermic?', ['Exothermic', 'Endothermic', 'Neither', 'It depends on the substance'], 'Energy is released as intermolecular forces form.'],
+ ['State symbol for salt dissolved in water?', ['(aq)', '(l)', '(s)', '(g)'], '(aq) means aqueous: dissolved in water.'],
+ ['State symbol for pure liquid ethanol?', ['(l)', '(aq)', '(g)', '(s)'], '(l) is a pure liquid.']
+].map(([q, o, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e }));
+
+const GASQ = [
+ { q: 'Fixed mass at constant temperature: the volume halves. The pressure…', o: ['Doubles', 'Halves', 'Stays the same', 'Quadruples'], a: 0, e: 'P ∝ 1/V.' },
+ { q: 'Constant pressure: T rises from 200 K to 400 K. The volume…', o: ['Doubles', 'Halves', 'Stays the same', 'Increases by 200 cm³'], a: 0, e: 'V ∝ T (in kelvin).' },
+ { q: 'Constant pressure: T rises from 100 °C to 200 °C. The volume…', o: ['Increases by about 27 %', 'Doubles', 'Halves', 'Stays the same'], a: 0, e: '473 K ÷ 373 K = 1.27. Always convert to kelvin.' },
+ { q: 'A graph of P against V at constant T is…', o: ['A curve (inverse proportion)', 'A straight line through the origin', 'A horizontal line', 'A straight line with positive intercept'], a: 0, e: 'P ∝ 1/V gives a curve.' },
+ { q: 'A graph of V against T (in K) at constant P is…', o: ['A straight line through the origin', 'A curve', 'A horizontal line', 'A line that meets the T axis at 273 K'], a: 0, e: 'V ∝ T.' },
+ { q: 'A graph of P against 1/V at constant T is…', o: ['A straight line through the origin', 'A curve', 'A horizontal line', 'A vertical line'], a: 0, e: 'P ∝ 1/V, so P against 1/V is linear.' },
+ { q: 'Which gas deviates most from ideal behaviour?', o: ['NH₃', 'He', 'H₂', 'Ne'], a: 0, e: 'NH₃ has hydrogen bonding: strong intermolecular forces.' },
+ { q: 'The ideal gas model assumes the particles…', o: ['Have negligible volume and no intermolecular forces', 'Attract each other strongly', 'Are stationary', 'Have the same mass'], a: 0, e: 'Plus random motion, elastic collisions and KE ∝ T.' },
+ { q: 'Real gases behave most ideally at…', o: ['High temperature and low pressure', 'Low temperature and high pressure', 'Low temperature and low pressure', 'High temperature and high pressure'], a: 0, e: 'Particles far apart and moving fast.' },
+ { q: 'Equal volumes of different gases at the same T and P contain…', o: ['Equal numbers of particles', 'Equal masses', 'Equal numbers of atoms', 'Different numbers of particles'], a: 0, e: 'Avogadro’s law.' },
+ { q: 'N₂ + 3H₂ → 2NH₃. What volume of NH₃ forms from 4 dm³ N₂ and 9 dm³ H₂?', o: ['6 dm³', '8 dm³', '13 dm³', '2 dm³'], a: 0, e: 'H₂ is limiting (9 ÷ 3 = 3 < 4); 9 dm³ H₂ gives 6 dm³ NH₃.' },
+ { q: 'In PV = nRT, the SI unit of pressure is…', o: ['Pa', 'kPa', 'atm', 'mmHg'], a: 0, e: 'SI units: Pa, m³, K.' },
+ { q: 'What is 250 cm³ in m³?', o: ['2.50 × 10⁻⁴ m³', '0.250 m³', '2.50 × 10⁻¹ m³', '250 000 m³'], a: 0, e: '1 cm³ = 10⁻⁶ m³.' },
+ { q: 'Molar volume of an ideal gas at STP (IB data booklet)?', o: ['22.7 dm³ mol⁻¹', '24.0 dm³ mol⁻¹', '22.4 m³ mol⁻¹', '8.31 dm³ mol⁻¹'], a: 0, e: 'At 273 K and 100 kPa.' }
+];
+
+/* calculation escape rooms */
+const SYNTH = [
+ { start: '10.0 g CaCO₃', target: 'volume of CO₂ at STP', steps: [
+   { product: 'n(CaCO₃) = 0.0999 mol', o: ['10.0 ÷ 100.09', '10.0 × 100.09', '100.09 ÷ 10.0', '10.0 ÷ 22.7'], a: 0, e: 'n = m ÷ M.' },
+   { product: 'n(CO₂) = 0.0999 mol', o: ['1 : 1 mole ratio', '1 : 2 mole ratio', '2 : 1 mole ratio', 'Divide by 44.01'], a: 0, e: 'CaCO₃ → CaO + CO₂.' },
+   { product: '2.27 dm³ CO₂', o: ['0.0999 × 22.7', '0.0999 ÷ 22.7', '22.7 ÷ 0.0999', '0.0999 × 8.31'], a: 0, e: 'V = n × molar volume.' } ] },
+ { start: '5.00 g Al + excess CuSO₄(aq)', target: 'mass of Cu', steps: [
+   { product: 'n(Al) = 0.185 mol', o: ['5.00 ÷ 26.98', '5.00 × 26.98', '5.00 ÷ 63.55', '26.98 ÷ 5.00'], a: 0, e: 'n = m ÷ M.' },
+   { product: 'n(Cu) = 0.278 mol', o: ['0.185 × 3/2', '0.185 × 2/3', '0.185 × 1', '0.185 × 3'], a: 0, e: '2Al : 3Cu.' },
+   { product: '17.7 g Cu', o: ['0.278 × 63.55', '0.278 ÷ 63.55', '0.278 × 26.98', '63.55 ÷ 0.278'], a: 0, e: 'm = n × M.' } ] },
+ { start: '25.0 cm³ NaOH; titre 22.50 cm³ of 0.100 mol dm⁻³ HCl', target: 'c(NaOH)', steps: [
+   { product: 'n(HCl) = 2.25 × 10⁻³ mol', o: ['0.100 × 0.02250', '0.100 × 22.50', '0.100 ÷ 0.02250', '22.50 ÷ 0.100'], a: 0, e: 'n = c × V with V in dm³.' },
+   { product: 'n(NaOH) = 2.25 × 10⁻³ mol', o: ['1 : 1 ratio', '1 : 2 ratio', '2 : 1 ratio', 'Subtract from 25.0'], a: 0, e: 'NaOH + HCl → NaCl + H₂O.' },
+   { product: '0.0900 mol dm⁻³', o: ['2.25 × 10⁻³ ÷ 0.0250', '2.25 × 10⁻³ × 0.0250', '2.25 × 10⁻³ ÷ 25.0', '0.0250 ÷ 2.25 × 10⁻³'], a: 0, e: 'c = n ÷ V.' } ] },
+ { start: '2.50 g CuSO₄·xH₂O heated to 1.60 g CuSO₄', target: 'x', steps: [
+   { product: 'm(H₂O) = 0.90 g', o: ['2.50 − 1.60', '2.50 + 1.60', '1.60 ÷ 2.50', '2.50 × 1.60'], a: 0, e: 'Mass lost = water.' },
+   { product: 'n(CuSO₄) = 0.0100 mol; n(H₂O) = 0.0499 mol', o: ['Divide each mass by its molar mass', 'Multiply each mass by its molar mass', 'Divide each mass by 22.7', 'Multiply by the Avogadro constant'], a: 0, e: '1.60 ÷ 159.62 and 0.90 ÷ 18.02.' },
+   { product: 'x = 5', o: ['0.0499 ÷ 0.0100', '0.90 ÷ 1.60', '0.0100 ÷ 0.0499', '0.0499 + 0.0100'], a: 0, e: 'Divide by the smaller amount: CuSO₄·5H₂O.' } ] },
+ { start: '80.0 g CH₄ + 100.0 g O₂', target: 'mass of CO₂', steps: [
+   { product: 'n(CH₄) = 4.98 mol; n(O₂) = 3.125 mol', o: ['n = m ÷ M for each', 'n = m × M for each', 'n = c × V for each', 'n = V ÷ 22.7 for each'], a: 0, e: 'M(CH₄) = 16.05; M(O₂) = 32.00.' },
+   { product: 'O₂ is limiting', o: ['Divide by coefficients: 4.98 ÷ 1 vs 3.125 ÷ 2', 'The smaller mass is limiting', 'The smaller number of moles is limiting', 'The first reactant is limiting'], a: 0, e: '1.56 < 4.98, so O₂ runs out first.' },
+   { product: 'n(CO₂) = 1.56 mol', o: ['3.125 × 1/2', '4.98 × 1/1', '3.125 × 2', '4.98 × 2'], a: 0, e: '2O₂ : 1CO₂, using the limiting reactant.' },
+   { product: '68.8 g CO₂', o: ['1.5625 × 44.01', '1.5625 ÷ 44.01', '1.5625 × 22.7', '44.01 ÷ 1.5625'], a: 0, e: 'm = n × M.' } ] },
+ { start: '0.200 g of gas in 100 cm³ at 100 kPa and 25 °C', target: 'molar mass', steps: [
+   { product: 'T = 298 K; P = 1.00 × 10⁵ Pa; V = 1.00 × 10⁻⁴ m³', o: ['Add 273; kPa → Pa; cm³ → m³', 'Use 25 °C as it is', 'Convert cm³ to dm³ only', 'Subtract 273'], a: 0, e: 'SI units for PV = nRT.' },
+   { product: 'n = 4.04 × 10⁻³ mol', o: ['n = PV ÷ RT', 'n = RT ÷ PV', 'n = PVRT', 'n = V ÷ 22.7'], a: 0, e: '(1.00 × 10⁵ × 1.00 × 10⁻⁴) ÷ (8.31 × 298).' },
+   { product: 'M = 49.5 g mol⁻¹', o: ['M = m ÷ n', 'M = n ÷ m', 'M = m × n', 'M = n × 22.7'], a: 0, e: '0.200 ÷ 4.04 × 10⁻³.' } ] },
+ { start: '20.0 cm³ of 7.63 mol dm⁻³ HCl', target: 'volume to make 5.00 mol dm⁻³', steps: [
+   { product: 'n(HCl) = 0.153 mol', o: ['7.63 × 0.0200', '7.63 ÷ 0.0200', '7.63 × 20.0', '0.0200 ÷ 7.63'], a: 0, e: 'n = c × V.' },
+   { product: 'V = 30.5 cm³', o: ['0.1526 ÷ 5.00 = 0.0305 dm³', '5.00 ÷ 0.1526', '0.1526 × 5.00', '7.63 ÷ 5.00'], a: 0, e: 'V = n ÷ c; same as c₁V₁ = c₂V₂.' } ] },
+ { start: '0.5214 g impure Ca(OH)₂ + 50.00 cm³ of 0.2500 mol dm⁻³ HCl; back titration 33.64 cm³ of 0.1108 mol dm⁻³ NaOH', target: '% Ca(OH)₂', steps: [
+   { product: 'n(HCl) added = 0.01250 mol', o: ['0.2500 × 0.05000', '0.2500 ÷ 0.05000', '0.2500 × 50.00', '0.1108 × 0.03364'], a: 0, e: 'Total acid added.' },
+   { product: 'n(HCl) left = 3.727 × 10⁻³ mol', o: ['= n(NaOH) = 0.1108 × 0.03364', '0.1108 ÷ 0.03364', '0.2500 × 0.03364', '0.01250 ÷ 2'], a: 0, e: 'NaOH + HCl is 1 : 1.' },
+   { product: 'n(HCl) reacted = 8.773 × 10⁻³ mol', o: ['0.01250 − 0.003727', '0.01250 + 0.003727', '0.01250 × 0.003727', '0.003727 ÷ 0.01250'], a: 0, e: 'Added − left over.' },
+   { product: 'n(Ca(OH)₂) = 4.386 × 10⁻³ mol', o: ['8.773 × 10⁻³ ÷ 2', '8.773 × 10⁻³ × 2', '8.773 × 10⁻³ × 1', '8.773 × 10⁻³ ÷ 74.10'], a: 0, e: 'Ca(OH)₂ + 2HCl.' },
+   { product: '62.3 % Ca(OH)₂', o: ['4.386 × 10⁻³ × 74.10 ÷ 0.5214 × 100', '0.5214 ÷ (4.386 × 10⁻³ × 74.10) × 100', '4.386 × 10⁻³ ÷ 0.5214 × 100', '74.10 ÷ 0.5214'], a: 0, e: 'm = 0.3250 g of 0.5214 g.' } ] }
+];
+
+/* ===================== mole map ===================== */
+const MAPNODES = {
+ massA: [120, 90, 'Mass of A (g)'], partA: [120, 280, 'Particles of A'], gasA: [120, 470, 'Gas A at STP'],
+ solA: [400, 90, 'Solution A (c, V)'], molA: [400, 280, 'Moles of A'], pvtA: [400, 470, 'Gas A (P, V, T)'],
+ molB: [640, 280, 'Moles of B'], massB: [860, 90, 'Mass of B (g)'], solB: [860, 280, 'Solution B (c, V)'], gasB: [860, 470, 'Gas B at STP']
+};
+const MAPEDGES = [
+ ['massA', 'molA', 30, 'Divide by the molar mass', 'n = m ÷ M', 'S1.4.3', 'Mass in grams; M from the Aᵣ values in the data booklet (g mol⁻¹).'],
+ ['molA', 'massA', 30, 'Multiply by the molar mass', 'm = n × M', 'S1.4.3', 'E.g. 0.250 mol CuSO₄ × 159.62 g mol⁻¹ = 39.9 g.'],
+ ['partA', 'molA', 30, 'Divide by the Avogadro constant', 'n = N ÷ Nᴀ', 'S1.4.1', 'E.g. 1.2 × 10²⁴ ions ÷ 6.02 × 10²³ = 2.0 mol.'],
+ ['molA', 'partA', 30, 'Multiply by the Avogadro constant', 'N = n × Nᴀ', 'S1.4.1', 'Nᴀ = 6.02 × 10²³ mol⁻¹. Say which particle: molecules, atoms or ions.'],
+ ['gasA', 'molA', 0, 'Divide by the molar volume (STP only)', 'n = V ÷ 22.7', 'S1.5.3', 'V in dm³ at 273 K and 100 kPa. Not at STP? Use PV = nRT.'],
+ ['solA', 'molA', 0, 'Multiply concentration by volume', 'n = c × V', 'S1.4.5', 'V in dm³: divide cm³ by 1000.'],
+ ['pvtA', 'molA', 0, 'Use the ideal gas equation', 'n = PV ÷ RT', 'S1.5.4', 'P in Pa, V in m³, T in K, R = 8.31 J K⁻¹ mol⁻¹.'],
+ ['molA', 'molB', 0, 'Use the mole ratio from the balanced equation', 'n(B) = n(A) × coefficient B ÷ coefficient A', 'R2.1.2', 'If two reactant amounts are given, find the limiting reactant first and use it here.'],
+ ['molB', 'massB', 0, 'Multiply by the molar mass', 'm = n × M', 'S1.4.3', 'This is the theoretical yield. % yield = experimental ÷ theoretical × 100.'],
+ ['molB', 'solB', 0, 'Divide by the volume of solution', 'c = n ÷ V', 'S1.4.5', 'The usual last step of a titration calculation.'],
+ ['molB', 'gasB', 0, 'Multiply by the molar volume (STP)', 'V = n × 22.7', 'S1.5.3', 'At other conditions use V = nRT ÷ P.']
+];
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('mp_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mp_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s).replace(/SN([12])/g, 'S<sub>N</sub>$1');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'map', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, map: renderMap, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Molly says: revise a little every day. Your future self will thank you.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>checklist statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge">${t.level}</span>
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Stoichiometry syllabus checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The understandings and skills from your Topic 1 notes and the IB guide. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* turn a small piece of HTML (b, i, sub, sup) into Word runs */
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(fmt(c[1]), { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(fmt(c[2]))))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Mole Patrol · Stoichiometric Relationships revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${fmt(t.title)}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(fmt(t.summary)))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+/* save: inside the Claude artifact viewer use its downloads capability; on an ordinary website (GitHub Pages) use a normal link */
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').replace(/[⦵]/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'mat', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge">${t.code} · ${t.level}</span></div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-Stoichiometry-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3200);
+  };
+  draw();
+}
+
+/* ---------- reaction map ---------- */
+function renderMap() {
+  const W = 960, H = 560, hw = 74, hh = 22;
+  const edgeEnd = (c, toward) => { const dx = toward[0] - c[0], dy = toward[1] - c[1]; const t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6)); return [c[0] + dx * t, c[1] + dy * t]; };
+  let edges = '', nodes = '';
+  MAPEDGES.forEach((e, i) => {
+    const a = MAPNODES[e[0]], b = MAPNODES[e[1]], off = e[2];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = mx - dy / len * off, cy = my + dx / len * off;
+    const s = edgeEnd(a, [cx, cy]), t = edgeEnd(b, [cx, cy]);
+    const bx = .25 * s[0] + .5 * cx + .25 * t[0], by = .25 * s[1] + .5 * cy + .25 * t[1];
+    edges += `<g class="edge" data-e="${i}" tabindex="0" role="button" aria-label="Conversion ${i + 1}"><path d="M${s[0]},${s[1]} Q${cx},${cy} ${t[0]},${t[1]}" marker-end="url(#mapah)"/><circle cx="${bx}" cy="${by}" r="13"/><text x="${bx}" y="${by + 1}">${i + 1}</text></g>`;
+  });
+  Object.entries(MAPNODES).forEach(([k, n]) => { nodes += `<g class="node" data-n="${k}" tabindex="0" role="button" aria-label="${n[2]}"><rect x="${n[0] - hw}" y="${n[1] - hh}" width="${hw * 2}" height="${hh * 2}"/><text x="${n[0]}" y="${n[1] + 1}">${n[2]}</text></g>`; });
+  $('#mapSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mole map">${edges}${nodes}</svg>`;
+  const info = $('#mapInfo');
+  const selEdge = i => {
+    const e = MAPEDGES[i];
+    $$('#mapSvg .edge').forEach(g => { const on = +g.dataset.e === i; g.classList.toggle('sel', on); $('path', g).setAttribute('marker-end', on ? 'url(#mapahsel)' : 'url(#mapah)'); });
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === e[0] || g.dataset.n === e[1]));
+    info.innerHTML = `<span class="badge">${e[5]}</span><h3 style="margin-top:8px">${i + 1}. ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]}</h3>
+      <p><b>How to convert</b><br>${e[3]}</p><p><b>Formula</b><br>${e[4]}</p><p>${e[6]}</p>`;
+  };
+  const selNode = k => {
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === k));
+    $$('#mapSvg .edge').forEach(g => { g.classList.remove('sel'); $('path', g).setAttribute('marker-end', 'url(#mapah)'); });
+    const out = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[0] === k), inn = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[1] === k);
+    const li = arr => arr.length ? '<ul>' + arr.map(([e, i]) => `<li><a href="#map" data-go="${i}">${i + 1}</a>: ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]} (${e[3]})</li>`).join('') + '</ul>' : '<p>None on this map.</p>';
+    info.innerHTML = `<h3>${MAPNODES[k][2]}</h3><p><b>Converts to</b></p>${li(out)}<p><b>Comes from</b></p>${li(inn)}`;
+    $$('[data-go]', info).forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); selEdge(+a.dataset.go); }));
+  };
+  $$('#mapSvg .edge').forEach(g => { const f = () => selEdge(+g.dataset.e); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#mapSvg .node').forEach(g => { const f = () => selNode(g.dataset.n); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  info.innerHTML = `<h3>How to use the map</h3><p>Select a numbered circle to see the formula for that step.</p><p>Select a box to list where you can go from it and how you get there.</p><p>Challenge: cover this panel and say the formula for each number aloud. Every route goes through moles.</p>`;
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Superb work!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Formula Frenzy', desc: 'Memory match: pair each equation or constant with its meaning.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+{ id: 'sort', name: 'Pure or Not?', desc: 'Element, compound or mixture? Sort the substances.', icon: ICON('<circle cx="12" cy="14" r="7" fill="#2F6FED"/><circle cx="32" cy="14" r="7" fill="#E5383B"/><circle cx="22" cy="32" r="7" fill="#169C5B"/>'), run: () => roundGame({ key: 'sort', title: 'Pure or Not?', intro: 'One type of atom: element. Bonded in a fixed ratio: compound. No fixed ratio: mixture.', items: SORT }) },
+{ id: 'sep', name: 'Separation Station', desc: 'Pick the best method to separate each mixture.', icon: ICON('<path d="M6,8 H38 L24,26 V38 H20 V26 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="16" r="3" fill="#F2B705"/>'), run: () => roundGame({ key: 'sep', title: 'Separation Station', intro: 'Choose the property that differs: solubility, particle size, boiling point or attraction to a stationary phase.', items: SEP }) },
+{ id: 'speed', name: 'Mole Sprint', desc: '60-second mental maths: moles, masses, kelvin and more.', icon: ICON('<circle cx="22" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V14 M22,24 L29,28" stroke="#E5383B" stroke-width="3"/><path d="M18,5 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'speed', title: 'Mole Sprint', intro: 'Quick-fire calculations. You have 60 seconds: go!', items: SPEED, timed: 60 }) },
+{ id: 'state', name: 'State of Mind', desc: 'Name the change of state, the energy change and the state symbol.', icon: ICON('<rect x="4" y="26" width="10" height="10" fill="#2F6FED"/><path d="M18,36 q4,-10 8,0 z" fill="#2F6FED" opacity=".6"/><circle cx="34" cy="14" r="3" fill="#2F6FED" opacity=".4"/><circle cx="38" cy="24" r="3" fill="#2F6FED" opacity=".4"/><circle cx="30" cy="6" r="3" fill="#2F6FED" opacity=".4"/>'), run: () => roundGame({ key: 'state', title: 'State of Mind', intro: 'Going up from solid to gas takes energy in; coming down gives it out.', items: STATES }) },
+ { id: 'synth', name: 'Calculation Escape Room', desc: 'Pick the right step of working to unlock each door.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() },
+{ id: 'gas', name: 'Gas Station', desc: 'Pressure, volume, temperature and ideal vs real gases.', icon: ICON('<path d="M8,38 V10 Q8,6 12,6 H24 Q28,6 28,10 V38 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28,16 H34 V30 Q34,34 38,32" fill="none" stroke="#E5383B" stroke-width="3"/><rect x="12" y="10" width="12" height="8" fill="#F2B705"/>'), run: () => roundGame({ key: 'gas', title: 'Gas Station', intro: 'Remember: kelvin, always kelvin. Real gases misbehave when cold and crowded.', items: GASQ }) }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Nailed it!', 'Avogadro would be proud!', 'Mole-tastic!', 'Concordant with the answer!', '100 % yield!'];
+const groans = ['Not quite.', 'That one went off on a tangent.', 'Close, but you forgot to convert cm³ to dm³.', 'Check your mole ratio.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  const mix = it => { if (it.keep) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  let items = shuffle(cfg.items).map(mix), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items).map(mix)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Formula Frenzy</h3><p class="lead">Turn over two cards at a time. Match each formula or value to what it means in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">⬡</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Formulas are like socks: they only make sense in pairs.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">⬡</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.product : '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Calculation Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Get from <b>${room.start}</b> to <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> choose the working that gives <b>${st.product}</b>.</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right step of working opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That working wouldn’t give the value you need. Try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { if (/^\d+$/.test(it.o[0])) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+
+</script>
+</body>
+</html>
