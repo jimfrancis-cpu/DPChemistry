@@ -411,7 +411,7 @@ footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);f
 
 <section class="view" id="v-test">
   <h2>Quiz</h2>
-  <p class="lead">Twenty-four multiple-choice questions in the style of Paper 1A. No calculator, data booklet allowed. Each answer is explained straight away.</p>
+  <p class="lead">Twenty-four multiple-choice questions in the style of Paper 1A. Have your data booklet and calculator ready, as in the real paper. Each answer is explained straight away.</p>
   <div class="panel" id="testStage"></div>
 </section>
 
@@ -535,7 +535,7 @@ const MECH = {
     { svg: eLineSVG([['Cu²⁺/Cu  +0.34 V (cathode)', 0.34, 'green'], ['Zn²⁺/Zn  −0.76 V (anode)', -0.76, 'red']], -1, 1, [-0.76, 0.34, '1.10 V']), cap: 'Step 3: E⦵<sub>cell</sub> = E⦵(reduction) − E⦵(oxidation) = +0.34 − (−0.76) = <b>+1.10 V</b>. It is positive, so Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s) is spontaneous. On the number line, E⦵<sub>cell</sub> is simply the gap between the two points.' }
   ] },
   brine: { title: 'Electrolysis of concentrated NaCl(aq) (brine)', frames: [
-    { svg: electroSVG({ L: { style: GR, name: 'cathode (−)', prod: '?' }, R: { style: GR, name: 'anode (+)', prod: '?' }, solLabel: 'Na⁺(aq), Cl⁻(aq), H₂O(l)', ions: [['Na⁺ →', 250, 200], ['← Cl⁻', 350, 200]] }), cap: 'List what is present: Na⁺, Cl⁻ and lots of H₂O. (H⁺ and OH⁻ from water are at tiny concentrations, so your notes ignore them.) Cations drift to the negative cathode, anions to the positive anode, and water is everywhere.' },
+    { svg: electroSVG({ L: { style: GR, name: 'cathode (−)', prod: '?' }, R: { style: GR, name: 'anode (+)', prod: '?' }, solLabel: 'Na⁺(aq), Cl⁻(aq), H₂O(l)', ions: [['← Na⁺', 260, 200], ['Cl⁻ →', 340, 200]] }), cap: 'List what is present: Na⁺, Cl⁻ and lots of H₂O. (H⁺ and OH⁻ from water are at tiny concentrations, so your notes ignore them.) Cations drift to the negative cathode, anions to the positive anode, and water is everywhere.' },
     { svg: compSVG('At the cathode: who is reduced?', ['Na⁺ + e⁻ → Na', '−2.71 V', 'very negative'], ['2H₂O + 2e⁻ → H₂ + 2OH⁻', '−0.83 V', 'less negative'], 1, 'The less negative (more positive) E⦵ is reduced, so water wins.'), cap: 'Cathode: compare Na⁺ (−2.71 V) with H₂O (−0.83 V). Water has the less negative E⦵, so it is the stronger oxidising agent and is reduced. Hydrogen gas bubbles off; sodium is never formed from an aqueous solution.' },
     { svg: compSVG('At the anode: who is oxidised?', ['2Cl⁻ → Cl₂ + 2e⁻', '+1.36 V', 'but very concentrated'], ['H₂O → ½O₂ + 2H⁺ + 2e⁻', '+1.23 V', 'slightly easier on paper'], 0, 'Concentration tips the balance: high [Cl⁻] means Cl₂ is produced.'), cap: 'Anode: on E⦵ alone, water (+1.23 V) should be oxidised before Cl⁻ (+1.36 V). The values are close, so concentration decides. In <b>concentrated</b> brine, chloride ions are oxidised and chlorine gas forms. In <b>dilute</b> NaCl(aq), water is oxidised and oxygen forms instead.' },
     { svg: electroSVG({ L: { style: GR, name: 'cathode (−)', prod: 'H₂(g)', gas: 1 }, R: { style: GR, name: 'anode (+)', prod: 'Cl₂(g)', gas: 1 }, sol: GREENISH, solLabel: 'Na⁺(aq) + OH⁻(aq) left behind', e: 1 }), cap: 'Products: H₂ at the cathode, Cl₂ at the anode and NaOH(aq) left in solution. Overall: 2H₂O + 2Cl⁻ → H₂ + Cl₂ + 2OH⁻. The chlor-alkali industry sells all three products.' }

@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
-  --goldtext:#9A6B00; --red:#E5383B; --blue:#2F6FED; --green:#169C5B; --gold:#F2B705; --purple:#7B3FE4;
+  --goldtext:#9A6B00; --red:#E5383B; --blue:#2F6FED; --green:#169C5B; --gold:#F2B705; --purple:#7B3FE4; --rust:#C4622D;
   --hex:rgba(23,35,59,.06);
   --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
@@ -20,13 +20,13 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
-    --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF;
+    --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C;
     --hex:rgba(232,238,248,.05); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
-  --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF;
+  --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C;
   --hex:rgba(232,238,248,.05); color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -93,6 +93,14 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 40px}
       <p>Functional groups, stereoisomers, spectroscopy and the HL mechanisms.</p>
       <ul class="feat"><li>Notes</li><li>Cornell notes (Word)</li><li>Reaction map</li><li>Flashcards</li><li>Games</li><li>Quiz</li><li>Paper 2</li></ul>
       <span class="go">Open Carbon Club →</span>
+    </a>
+    <a class="card" href="sl-redox/" style="--c:var(--rust)">
+      <span class="tag">SL and HL · Topic 9</span>
+      <h3>Oxidation Station</h3>
+      <p class="sub">SL Redox</p>
+      <p>Oxidation states, half-equations, reactivity of metals and halogens, voltaic and rechargeable cells, molten electrolysis and fuel cells.</p>
+      <ul class="feat"><li>Notes</li><li>Cornell notes (Word)</li><li>Redox map</li><li>Flashcards</li><li>Games</li><li>Quiz</li><li>Paper 2</li></ul>
+      <span class="go">Open Oxidation Station →</span>
     </a>
     <a class="card" href="hl-redox/" style="--c:var(--purple)">
       <span class="tag">HL · Reactivity 3.2</span>
