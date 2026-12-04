@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Licence to Bond · HL Bonding Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --hex:rgba(23,35,59,.06);
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2388a0c0' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 18s linear infinite;transform-origin:75px 75px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* study path */
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+/* syllabus grid */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+/* panels */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+/* notes */
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:22px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol line,.mol path.b,.mol polygon,.mol circle.ring{stroke:var(--ink);stroke-width:2.2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .arrow{stroke:var(--oxygen);stroke-width:2.4;fill:none}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .lp{fill:var(--ink)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.formula{font-size:clamp(1.5rem,4vw,2.3rem);font-family:var(--display);font-weight:600;letter-spacing:.02em;margin:8px 0 18px}
+.formula mark{background:var(--sulfur);color:#17233B;border-radius:6px;padding:0 4px}
+.spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.spec svg{min-width:520px;width:100%;display:block}
+.spec text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.spec .trace{stroke:var(--nitrogen);stroke-width:2;fill:none}
+.spec .axis{stroke:var(--muted);stroke-width:1}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+/* test */
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+/* exam */
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:760px;width:100%;display:block}
+.mapsvg .node rect{fill:var(--paper2);stroke:var(--ink);stroke-width:2;rx:12}
+.mapsvg .node text{fill:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapsvg .node{cursor:pointer}
+.mapsvg .node:hover rect,.mapsvg .node.sel rect{fill:var(--sulfur);}
+.mapsvg .node.sel text,.mapsvg .node:hover text{fill:#17233B}
+.mapsvg .edge path{stroke:var(--muted);stroke-width:2.2;fill:none}
+.mapsvg .edge.sel path{stroke:var(--oxygen);stroke-width:3.5}
+.mapsvg .edge circle{fill:var(--paper);stroke:var(--ink);stroke-width:2;cursor:pointer}
+.mapsvg .edge.sel circle,.mapsvg .edge:hover circle{fill:var(--oxygen);stroke:var(--oxygen)}
+.mapsvg .edge text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--body)}
+.mapsvg .edge.sel text,.mapsvg .edge:hover text{fill:#fff}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="mapah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+  <marker id="mapahsel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#169C5B"/></marker>
+</defs></svg>
+<style>.shapegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}.shapegrid .figure{margin:0;padding:6px}.shapegrid svg{width:100%;height:auto;display:block}.mech .stage .pairrow svg{min-width:0;width:100%}.mech .stage .solo svg{min-width:0;max-width:400px;margin:0 auto}</style>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Licence to Bond home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="27" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17,20 H23" stroke="#0E8C8C" stroke-width="4"/><text x="20" y="38" text-anchor="middle" font-size="8" font-weight="800" fill="#E5383B" font-family="Bricolage Grotesque, sans-serif">007</text></svg>
+      Licence to Bond
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#map">Shape map</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All DP Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>HL Bonding. Covalent Bond.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#0E8C8C" stroke-width="4" stroke-linejoin="round"/></svg>
+      </h1>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025), Structure 2.2 additional higher level: expanded octets and the shapes of molecules with five and six electron domains, formal charge, sigma and pi bonds, hybridization, resonance and delocalization, and benzene. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Agent Sulfur, a cartoon atom in a bow tie and dark glasses">
+        <g class="ring"><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#2F6FED" stroke-width="4"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#E5383B" stroke-width="4" transform="rotate(60 75 75)"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#169C5B" stroke-width="4" transform="rotate(120 75 75)"/><circle cx="143" cy="75" r="6" fill="#17233B"/></g>
+        <circle cx="75" cy="75" r="36" fill="#FFD34D" stroke="#17233B" stroke-width="5"/>
+        <rect x="52" y="62" width="20" height="11" rx="4" fill="#17233B"/><rect x="78" y="62" width="20" height="11" rx="4" fill="#17233B"/><path d="M72,66 H78" stroke="#17233B" stroke-width="3"/>
+        <path d="M63,86 q12,8 24,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M63,104 L75,110 L63,116 Z M87,104 L75,110 L87,116 Z" fill="#E5383B" stroke="#17233B" stroke-width="2" stroke-linejoin="round"/>
+        <text x="75" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#17233B" font-family="Bricolage Grotesque, sans-serif">S</text>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. HL marks additional higher level content; the Lewis formula topic is the SL foundation it all builds on. Organic reactions of benzene are in the <a href="../carbon-club/">Carbon Club</a> site.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-map">
+  <h2>Shape map</h2>
+  <p class="lead">Every shape you need, on one page. Hybridization and expanded octets sit on the left, electron domain geometries in the middle, and molecular shapes on the right. Select a numbered circle for the AXE type, an example and the bond angle, or a box to see everything connected to it.</p>
+  <div class="mapwrap">
+    <div class="mapsvg" id="mapSvg"></div>
+    <div class="panel mapinfo" id="mapInfo"></div>
+  </div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Multiple-choice questions in the style of Paper 1A. Have your data booklet and calculator ready, as in the real paper. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Licence to Bond is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025), built from the Topic 14 HL Bonding notes. It is not produced or endorsed by the IBO. Bond angles marked “&lt;” are smaller than the ideal angle because of lone-pair repulsion; exact values are not required.</div>
+</footer>
+<script>
+
+/* ===================== helpers for drawings ===================== */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mixOpts = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
+const R = (x, y, w, h, style) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="${style}"/>`;
+const ZN = 'fill:#9AA5B5;stroke:var(--ink);stroke-width:2', CU = 'fill:#C77B4A;stroke:var(--ink);stroke-width:2', GR = 'fill:#3A3F47;stroke:var(--ink);stroke-width:2', AG = 'fill:#D9DEE6;stroke:var(--ink);stroke-width:2', PT = 'fill:#B8BEC8;stroke:var(--ink);stroke-width:2';
+const BLUE = 'fill:#2F6FED;opacity:.22', CLEAR = 'fill:#88A0C0;opacity:.14', GREENISH = 'fill:#169C5B;opacity:.12';
+
+
+const SIGN = v => v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0';
+
+/* ===================== 3-D shape drawings ===================== */
+/* named positions around a central atom at (150,125): [x, y, p = in plane | w = wedge (towards you) | d = dash (away from you)] */
+const SP = {
+  up: [150, 30, 'p'], down: [150, 220, 'p'], left: [50, 125, 'p'], right: [250, 125, 'p'],
+  eqR: [248, 128, 'p'], eqW: [96, 186, 'w'], eqD: [92, 78, 'd'],
+  octW: [92, 182, 'w'], octD: [208, 68, 'd'],
+  tpL: [68, 172, 'p'], tpR: [232, 172, 'p'],
+  thL: [68, 176, 'p'], thW: [200, 198, 'w'], thD: [232, 142, 'd']
+};
+function bondTo(p) {
+  const [x, y, k] = p, cx = 150, cy = 125, dx = x - cx, dy = y - cy, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, ex = cx + dx * .8, ey = cy + dy * .8;
+  if (k === 'p') return `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" style="stroke:var(--ink);stroke-width:3"/>`;
+  if (k === 'w') return `<polygon points="${cx},${cy} ${ex + nx * 8},${ey + ny * 8} ${ex - nx * 8},${ey - ny * 8}" style="fill:var(--ink);stroke:none"/>`;
+  let s = '';
+  for (let i = 1; i <= 7; i++) { const t = i / 8, px = cx + dx * .8 * t, py = cy + dy * .8 * t, w = 1.5 + 6.5 * t; s += `<line x1="${px + nx * w}" y1="${py + ny * w}" x2="${px - nx * w}" y2="${py - ny * w}" style="stroke:var(--ink);stroke-width:2"/>`; }
+  return s;
+}
+function lonePair(p) {
+  const [x, y] = p, cx = 150, cy = 125, dx = x - cx, dy = y - cy, a = Math.atan2(dy, dx) * 180 / Math.PI, mx = cx + dx * .52, my = cy + dy * .52;
+  return `<g transform="rotate(${a.toFixed(1)} ${mx} ${my})"><ellipse cx="${mx}" cy="${my}" rx="34" ry="15" style="fill:var(--nitrogen);opacity:.2;stroke:var(--nitrogen);stroke-width:1.5"/><circle cx="${mx}" cy="${my - 5}" r="3" class="lp"/><circle cx="${mx}" cy="${my + 5}" r="3" class="lp"/></g>`;
+}
+function shapeSVG(c, x, atoms, lps, name, ang) {
+  let b = lps.map(k => lonePair(SP[k])).join('') + atoms.map(k => bondTo(SP[k])).join('');
+  atoms.forEach(k => { const [px, py] = SP[k]; b += `<circle cx="${px}" cy="${py}" r="17" style="fill:var(--paper);stroke:var(--chlorine);stroke-width:2"/>` + T(px, py + 6, x, 'small', 'middle'); });
+  b += `<circle cx="150" cy="125" r="21" style="fill:var(--sulfur);stroke:var(--ink);stroke-width:2"/>` + T(150, 131, c, 'small', 'middle');
+  b += T(150, 260, name, 'small', 'middle') + (ang ? T(150, 280, ang, 'tiny', 'middle') : '');
+  return SV(300, 290, b, name);
+}
+const SHAPES = {
+  lin2: ['Be', 'Cl', ['left', 'right'], [], 'Linear', '180°'],
+  tp: ['B', 'F', ['up', 'tpL', 'tpR'], [], 'Trigonal planar', '120°'],
+  bent3: ['S', 'O', ['tpL', 'tpR'], ['up'], 'Bent (V-shaped)', '≈117° (less than 120°)'],
+  td: ['C', 'H', ['up', 'thL', 'thW', 'thD'], [], 'Tetrahedral', '109.5°'],
+  tpy: ['N', 'H', ['thL', 'thW', 'thD'], ['up'], 'Trigonal pyramidal', '≈107°'],
+  bent4: ['O', 'H', ['thL', 'thW'], ['up', 'thD'], 'Bent (V-shaped)', '≈104.5°'],
+  tbp: ['P', 'Cl', ['up', 'down', 'eqR', 'eqW', 'eqD'], [], 'Trigonal bipyramidal', '90°, 120° and 180°'],
+  see: ['S', 'F', ['up', 'down', 'eqW', 'eqD'], ['eqR'], 'Seesaw', 'less than 90° and less than 120°'],
+  tsh: ['Cl', 'F', ['up', 'down', 'eqR'], ['eqW', 'eqD'], 'T-shaped', 'less than 90°'],
+  lin5: ['Xe', 'F', ['up', 'down'], ['eqR', 'eqW', 'eqD'], 'Linear', '180°'],
+  oct: ['S', 'F', ['up', 'down', 'left', 'right', 'octW', 'octD'], [], 'Octahedral', '90°'],
+  sqp: ['Br', 'F', ['up', 'left', 'right', 'octW', 'octD'], ['down'], 'Square pyramidal', 'less than 90°'],
+  sqpl: ['Xe', 'F', ['left', 'right', 'octW', 'octD'], ['up', 'down'], 'Square planar', '90°']
+};
+const shp = k => shapeSVG(...SHAPES[k]);
+const solo = s => `<div class="solo">${s}</div>`;
+const gallery = keys => `<div class="shapegrid">${keys.map(k => `<div class="figure">${shp(k)}</div>`).join('')}</div>`;
+
+/* ===================== orbital overlap ===================== */
+const ORB = 'fill:#E5383B;opacity:.3;stroke:#E5383B;stroke-width:1.5', ORB2 = 'fill:#2F6FED;opacity:.3;stroke:#2F6FED;stroke-width:1.5', PIC = 'fill:#7B3FE4;opacity:.22';
+const EL = (cx, cy, rx, ry, st) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" style="${st}"/>`;
+const NUC = (x, y) => `<circle cx="${x}" cy="${y}" r="4" class="lp"/>`;
+const AX = L(20, 90, 280, 90, 'dash');
+const overlapGrid = `<div class="shapegrid">` + [
+  SV(300, 200, AX + EL(115, 90, 52, 52, ORB) + EL(185, 90, 52, 52, ORB2) + NUC(115, 90) + NUC(185, 90) + T(150, 185, 's + s, end-on → σ', 'small', 'middle'), 's s overlap'),
+  SV(300, 200, AX + EL(90, 90, 44, 44, ORB) + EL(160, 90, 38, 24, ORB2) + EL(236, 90, 38, 24, ORB2) + NUC(90, 90) + NUC(198, 90) + T(150, 185, 's + p, end-on → σ', 'small', 'middle'), 's p overlap'),
+  SV(300, 200, AX + EL(62, 90, 38, 24, ORB) + EL(138, 90, 38, 24, ORB) + EL(162, 90, 38, 24, ORB2) + EL(238, 90, 38, 24, ORB2) + NUC(100, 90) + NUC(200, 90) + T(150, 185, 'p + p, end-on → σ', 'small', 'middle'), 'p p end-on overlap'),
+  SV(300, 200, AX + EL(150, 46, 52, 22, PIC) + EL(150, 134, 52, 22, PIC) + EL(122, 50, 20, 38, ORB) + EL(122, 130, 20, 38, ORB) + EL(178, 50, 20, 38, ORB2) + EL(178, 130, 20, 38, ORB2) + NUC(122, 90) + NUC(178, 90) + T(150, 185, 'p + p, sideways → π', 'small', 'middle'), 'p p sideways overlap')
+].map(s => `<div class="figure">${s}</div>`).join('') + `</div><p style="font-size:.92rem;color:var(--muted)">The dashed line is the internuclear axis. σ density lies <b>on</b> the axis; π density lies <b>above and below</b> it.</p>`;
+
+/* ===================== orbital box diagrams ===================== */
+function boxRow(x, y, arr, lab, note) {
+  let s = T(x - 14, y + 23, lab, 'small', 'end');
+  arr.forEach((a, i) => { s += `<rect x="${x + i * 40}" y="${y}" width="40" height="34" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>` + (a ? T(x + i * 40 + 20, y + 25, a === 'u' ? '↑' : '↑↓', 'small', 'middle') : ''); });
+  if (note) s += T(x + arr.length * 40 + 14, y + 23, note, 'tiny');
+  return s;
+}
+const hybSVG = (rows, title) => SV(600, 250, `<path d="M40,225 V25" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#ah)"/><text x="26" y="130" class="tiny" text-anchor="middle" transform="rotate(-90 26 130)">energy</text>` + rows.map(r => boxRow(200, r[0], r[1], r[2], r[3])).join('') + T(330, 245, title, 'tiny', 'middle'), title);
+
+/* ===================== Lewis structures for resonance ===================== */
+const POS3 = { up: [150, 34], ll: [72, 168], lr: [228, 168] };
+function bondLine(a, b, o) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+  const x1 = a[0] + ux * 20, y1 = a[1] + uy * 20, x2 = b[0] - ux * 20, y2 = b[1] - uy * 20;
+  const ln = (o1, st) => `<line x1="${x1 + nx * o1}" y1="${y1 + ny * o1}" x2="${x2 + nx * o1}" y2="${y2 + ny * o1}" style="stroke:var(--ink);stroke-width:2.6${st || ''}"/>`;
+  if (o === 2) return ln(-4) + ln(4);
+  if (o === 'p') return ln(-4) + ln(4, ';stroke-dasharray:5 4');
+  return ln(0);
+}
+function lewis3(c, cch, outer, label) { /* outer = [[posKey, atom, order, charge]] */
+  const C = [150, 118];
+  let b = outer.map(o => bondLine(C, POS3[o[0]], o[2])).join('');
+  outer.forEach(o => { const p = POS3[o[0]]; b += T(p[0], p[1] + 8, o[1], '', 'middle') + (o[3] ? T(p[0] + (p[0] < 150 ? -18 : 18), p[1] - 10, o[3], 'small red', 'middle') : ''); });
+  b += T(C[0], C[1] + 8, c, '', 'middle') + (cch ? T(C[0] + 18, C[1] - 12, cch, 'small red', 'middle') : '') + (label ? T(150, 214, label, 'tiny', 'middle') : '');
+  return SV(300, 224, b, label || 'Lewis structure');
+}
+const CO3 = d => lewis3('C', '', [['up', 'O', d === 0 ? 2 : 1, d === 0 ? '' : '−'], ['ll', 'O', d === 1 ? 2 : 1, d === 1 ? '' : '−'], ['lr', 'O', d === 2 ? 2 : 1, d === 2 ? '' : '−']], 'lone pairs not shown');
+const CO3H = lewis3('C', '', [['up', 'O', 'p', '−⅔'], ['ll', 'O', 'p', '−⅔'], ['lr', 'O', 'p', '−⅔']], 'resonance hybrid: three identical bonds');
+const O3 = d => lewis3('O', '+', [['ll', 'O', d === 0 ? 2 : 1, d === 0 ? '' : '−'], ['lr', 'O', d === 1 ? 2 : 1, d === 1 ? '' : '−']], 'ozone (lone pairs not shown)').replace('viewBox="0 0 300 224"', 'viewBox="0 90 300 134"');
+const pair = (a, b, arrow) => `<div class="pairrow" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center">${a.map((s, i) => `<div style="flex:1 1 170px;max-width:260px">${s}</div>${i < a.length - 1 ? `<div style="font-size:1.6rem;color:var(--oxygen)">${arrow || '⟷'}</div>` : ''}`).join('')}</div>`;
+
+/* ===================== benzene ===================== */
+function benzSVG(mode) {
+  const cx = 150, cy = 108, r = 72, V = [...Array(6)].map((_, i) => [cx + r * Math.cos((i * 60 - 90) * Math.PI / 180), cy + r * Math.sin((i * 60 - 90) * Math.PI / 180)]);
+  let b = `<polygon points="${V.map(v => v.join(',')).join(' ')}" style="fill:none;stroke:var(--ink);stroke-width:3"/>`;
+  if (mode === 2) b += `<circle cx="${cx}" cy="${cy}" r="44" style="fill:none;stroke:var(--oxygen);stroke-width:3"/>`;
+  else [0, 2, 4].map(i => (i + mode) % 6).forEach(i => { const a = V[i], c = V[(i + 1) % 6], k = .78;
+    const p = v => [cx + (v[0] - cx) * k, cy + (v[1] - cy) * k]; const a2 = p(a), c2 = p(c);
+    b += `<line x1="${a2[0] * .9 + c2[0] * .1}" y1="${a2[1] * .9 + c2[1] * .1}" x2="${a2[0] * .1 + c2[0] * .9}" y2="${a2[1] * .1 + c2[1] * .9}" style="stroke:var(--ink);stroke-width:3"/>`; });
+  b += T(150, 212, mode === 2 ? 'delocalised: all C–C bonds 0.140 nm' : 'Kekulé structure', 'tiny', 'middle');
+  return SV(300, 222, b, mode === 2 ? 'Benzene with delocalised ring' : 'Kekulé structure of benzene');
+}
+const hydSVG = (() => {
+  const y = e => 296 - e * 0.62;
+  const lev = (x1, x2, e, lab, cls) => `<line x1="${x1}" y1="${y(e)}" x2="${x2}" y2="${y(e)}" style="stroke:var(--ink);stroke-width:3"/>` + T((x1 + x2) / 2, y(e) - 8, lab, cls || 'small', 'middle');
+  return SV(600, 320, lev(40, 250, 360, '“cyclohexa-1,3,5-triene” + 3H₂') + lev(350, 560, 208, 'benzene + 3H₂') + lev(150, 450, 0, 'cyclohexane, C₆H₁₂') +
+    `<path d="M145,${y(360) + 4} V${y(0) - 6}" style="stroke:var(--muted);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>` + T(135, y(180), 'predicted', 'tiny', 'end') + T(135, y(180) + 18, '3 × −120 = −360', 'tiny', 'end') +
+    `<path d="M455,${y(208) + 4} V${y(0) - 6}" style="stroke:var(--oxygen);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>` + T(465, y(104), 'measured', 'tiny') + T(465, y(104) + 18, '−208 kJ mol⁻¹', 'tiny') +
+    `<path d="M300,${y(360)} V${y(208)}" style="stroke:var(--chlorine);stroke-width:3;fill:none" marker-end="url(#ahg)" marker-start="url(#ahg)"/>` + T(310, y(284), '152 kJ mol⁻¹ more stable:', 'tiny green') + T(310, y(284) + 16, 'delocalisation energy', 'tiny green') +
+    T(20, 16, 'enthalpy (not to scale)', 'tiny'), 'Enthalpy of hydrogenation of benzene');
+})();
+const resEnergySVG = SV(560, 200, `<line x1="60" y1="60" x2="250" y2="60" style="stroke:var(--ink);stroke-width:3"/>` + T(155, 48, 'any single resonance structure', 'small', 'middle') +
+  `<line x1="310" y1="150" x2="500" y2="150" style="stroke:var(--ink);stroke-width:3"/>` + T(405, 138, 'resonance hybrid (real ion)', 'small', 'middle') +
+  `<path d="M280,64 V146" style="stroke:var(--chlorine);stroke-width:3;fill:none" marker-end="url(#ahg)" marker-start="url(#ahg)"/>` + T(272, 110, 'resonance energy', 'tiny green', 'end') + T(20, 18, 'energy', 'tiny'), 'Resonance energy');
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  five: { title: 'Five electron domains: where do the lone pairs go?', frames: [
+    { svg: solo(shp('tbp')), cap: '<b>PCl₅</b>, AX₅: five bonding domains, no lone pairs. <b>Trigonal bipyramidal</b>. Three equatorial bonds at 120°, two axial bonds at 90° to them and 180° to each other.' },
+    { svg: solo(shp('see')), cap: '<b>SF₄</b>, AX₄E: one lone pair. Lone pairs go <b>equatorial</b>, where they have only two neighbours at 90° (an axial site has three). The shape is <b>seesaw</b>, with angles squeezed below 90° and 120°.' },
+    { svg: solo(shp('tsh')), cap: '<b>ClF₃</b>, AX₃E₂: two lone pairs, both equatorial. The three F atoms make a <b>T-shape</b>; the F–Cl–F angles close up to a little under 90°.' },
+    { svg: solo(shp('lin5')), cap: '<b>XeF₂</b>, AX₂E₃: three lone pairs fill the whole equator. The two F atoms are axial, so the molecule is <b>linear</b>, 180°. The lone pairs cancel each other’s pushes.' }
+  ] },
+  six: { title: 'Six electron domains: where do the lone pairs go?', frames: [
+    { svg: solo(shp('oct')), cap: '<b>SF₆</b>, AX₆: six bonding domains, no lone pairs. <b>Octahedral</b>: every bond angle is 90° (opposite bonds are 180°).' },
+    { svg: solo(shp('sqp')), cap: '<b>BrF₅</b>, AX₅E: one lone pair takes any position (they are all the same). The five F atoms form a <b>square pyramid</b>; the lone pair pushes the four base F atoms up, so angles are a little under 90°.' },
+    { svg: solo(shp('sqpl')), cap: '<b>XeF₄</b>, AX₄E₂: the second lone pair goes <b>opposite</b> the first (180° apart) to keep them as far apart as possible. The four F atoms are left in a flat <b>square planar</b> arrangement at 90°.' }
+  ] },
+  hyb: { title: 'Hybridization of carbon', frames: [
+    { svg: hybSVG([[40, ['u', 'u', ''], '2p'], [110, ['ud'], '2s'], [180, ['ud'], '1s']], 'ground state: 1s² 2s² 2p²'), cap: 'Ground-state carbon has only <b>two</b> unpaired electrons, so it should form only two bonds. But carbon forms four equal bonds in CH₄.' },
+    { svg: hybSVG([[40, ['u', 'u', 'u'], '2p'], [110, ['u'], '2s'], [180, ['ud'], '1s']], 'excited state: one 2s electron promoted'), cap: '<b>Promotion</b>: one 2s electron moves into the empty 2p orbital. Now there are four unpaired electrons, but one is in an s orbital and three in p orbitals: they are not identical.' },
+    { svg: hybSVG([[75, ['u', 'u', 'u', 'u'], 'sp³', '4 identical hybrid orbitals'], [180, ['ud'], '1s']], 'sp³: 2s + three 2p mix'), cap: '<b>sp³</b>: the 2s and all three 2p orbitals mix into four identical sp³ orbitals, 109.5° apart. Four σ bonds: CH₄, and any atom with <b>4 electron domains</b>.' },
+    { svg: hybSVG([[40, ['u'], '2p', 'unhybridised p: forms the π bond'], [110, ['u', 'u', 'u'], 'sp²'], [180, ['ud'], '1s']], 'sp²: 2s + two 2p mix'), cap: '<b>sp²</b>: the 2s mixes with two 2p orbitals, giving three sp² orbitals at 120° in a plane. One p orbital is left over, at right angles, to make a π bond. Ethene; <b>3 electron domains</b>.' },
+    { svg: hybSVG([[40, ['u', 'u'], '2p', 'two unhybridised p: two π bonds'], [110, ['u', 'u'], 'sp'], [180, ['ud'], '1s']], 'sp: 2s + one 2p mix'), cap: '<b>sp</b>: the 2s mixes with one 2p orbital, giving two sp orbitals at 180°. Two p orbitals are left over for two π bonds. Ethyne, CO₂, HCN; <b>2 electron domains</b>.' }
+  ] },
+  carb: { title: 'Resonance in the carbonate ion, CO₃²⁻', frames: [
+    { svg: solo(CO3(0)), cap: 'One valid Lewis formula: one C=O and two C–O⁻. But which oxygen gets the double bond? There is no reason to pick this one.' },
+    { svg: pair([CO3(0), CO3(1), CO3(2)]), cap: 'There are <b>three equivalent resonance structures</b>, joined by double-headed arrows. Only the electrons move; the atoms stay put.' },
+    { svg: solo(CO3H), cap: 'The real ion is the <b>resonance hybrid</b>: one π bond delocalised over all three C–O bonds. Every bond is identical, with bond order 1⅓, and each O carries a charge of −⅔.' },
+    { svg: resEnergySVG, cap: 'The hybrid is lower in energy than any single resonance structure. The difference is the <b>resonance (delocalisation) energy</b>, which is why delocalised species are extra stable.' }
+  ] },
+  benz: { title: 'From Kekulé to delocalised benzene', frames: [
+    { svg: solo(benzSVG(0)), cap: 'Kekulé suggested a ring of alternating single and double bonds: cyclohexa-1,3,5-triene. If that were true, there would be short C=C (0.134 nm) and long C–C (0.154 nm) bonds.' },
+    { svg: pair([benzSVG(0), benzSVG(1)]), cap: 'Two equivalent Kekulé structures can be drawn. They are resonance structures, not two molecules flipping back and forth.' },
+    { svg: solo(benzSVG(2)), cap: 'The real molecule: each carbon is <b>sp²</b>, with one unhybridised p orbital. The six p orbitals overlap sideways all round the ring, making a <b>delocalised π system</b> of six electrons above and below the plane. All six C–C bonds are 0.140 nm.' },
+    { svg: hydSVG, cap: 'Thermochemical evidence: hydrogenating cyclohexene releases 120 kJ mol⁻¹, so three C=C should release 360. Benzene releases only <b>208 kJ mol⁻¹</b>: it is <b>152 kJ mol⁻¹ more stable</b> than the Kekulé structure.' }
+  ] }
+};
+
+/* ===================== visuals ===================== */
+const lewisRules = `<div class="figure"><b>Drawing a Lewis formula</b><ol style="margin:.5em 0 0;padding-left:1.3em">
+<li>Count the total valence electrons. Add one per negative charge; subtract one per positive charge.</li>
+<li>Choose the central atom: usually the least electronegative one (never H).</li>
+<li>Put one bonding pair between the central atom and each outer atom.</li>
+<li>Complete the octets of the outer atoms (H needs only 2).</li>
+<li>Put any electrons left over on the central atom as lone pairs. This is where an <b>expanded octet</b> appears.</li>
+<li>If the central atom is short of an octet, turn an outer lone pair into a double or triple bond (unless it is B or Be, which are happy with fewer).</li></ol></div>`;
+
+const axeTable = `<div class="tablewrap"><table><tr><th>Domains</th><th>Bonding</th><th>Lone pairs</th><th>AXE</th><th>Shape</th><th>Angle</th><th>Example</th></tr>
+<tr><td>5</td><td>5</td><td>0</td><td>AX₅</td><td>Trigonal bipyramidal</td><td>90°, 120°, 180°</td><td>PCl₅, PF₅</td></tr>
+<tr><td>5</td><td>4</td><td>1</td><td>AX₄E</td><td>Seesaw</td><td>&lt;90°, &lt;120°</td><td>SF₄</td></tr>
+<tr><td>5</td><td>3</td><td>2</td><td>AX₃E₂</td><td>T-shaped</td><td>&lt;90°</td><td>ClF₃, IF₃</td></tr>
+<tr><td>5</td><td>2</td><td>3</td><td>AX₂E₃</td><td>Linear</td><td>180°</td><td>XeF₂, I₃⁻</td></tr>
+<tr><td>6</td><td>6</td><td>0</td><td>AX₆</td><td>Octahedral</td><td>90°</td><td>SF₆, PF₆⁻</td></tr>
+<tr><td>6</td><td>5</td><td>1</td><td>AX₅E</td><td>Square pyramidal</td><td>&lt;90°</td><td>BrF₅, IF₅</td></tr>
+<tr><td>6</td><td>4</td><td>2</td><td>AX₄E₂</td><td>Square planar</td><td>90°</td><td>XeF₄, ICl₄⁻</td></tr></table></div>`;
+
+const recapTable = `<div class="tablewrap"><table><tr><th>Species</th><th>Valence e⁻</th><th>Domains</th><th>Bonding / lone</th><th>Shape</th><th>Angle</th></tr>
+<tr><td>BeH₂</td><td>4</td><td>2</td><td>2 / 0</td><td>Linear</td><td>180°</td></tr>
+<tr><td>BCl₃</td><td>24</td><td>3</td><td>3 / 0</td><td>Trigonal planar</td><td>120°</td></tr>
+<tr><td>SnCl₂</td><td>18</td><td>3</td><td>2 / 1</td><td>Bent</td><td>&lt;120°</td></tr>
+<tr><td>CH₄, NH₄⁺</td><td>8</td><td>4</td><td>4 / 0</td><td>Tetrahedral</td><td>109.5°</td></tr>
+<tr><td>H₃O⁺</td><td>8</td><td>4</td><td>3 / 1</td><td>Trigonal pyramidal</td><td>≈107°</td></tr>
+<tr><td>PCl₅</td><td>40</td><td>5</td><td>5 / 0</td><td>Trigonal bipyramidal</td><td>90°, 120°</td></tr>
+<tr><td>SF₄</td><td>34</td><td>5</td><td>4 / 1</td><td>Seesaw</td><td>&lt;90°, &lt;120°</td></tr>
+<tr><td>ClF₃</td><td>28</td><td>5</td><td>3 / 2</td><td>T-shaped</td><td>&lt;90°</td></tr>
+<tr><td>XeF₂</td><td>22</td><td>5</td><td>2 / 3</td><td>Linear</td><td>180°</td></tr>
+<tr><td>SF₆</td><td>48</td><td>6</td><td>6 / 0</td><td>Octahedral</td><td>90°</td></tr>
+<tr><td>BrF₅</td><td>42</td><td>6</td><td>5 / 1</td><td>Square pyramidal</td><td>&lt;90°</td></tr>
+<tr><td>XeF₄</td><td>36</td><td>6</td><td>4 / 2</td><td>Square planar</td><td>90°</td></tr></table></div>`;
+
+const fcFormula = `<div class="figure" style="text-align:center"><div class="formula" style="font-size:clamp(1.05rem,2.4vw,1.45rem);margin:6px 0">FC = valence e⁻ − ½(bonding e⁻) − non-bonding e⁻</div><p style="margin:0;color:var(--muted)">Quick version: FC = valence electrons − (number of bonds) − (number of lone-pair electrons).</p></div>
+<div class="figure"><b>Choosing the preferred Lewis formula</b><ol style="margin:.5em 0 0;padding-left:1.3em"><li>Work out the FC on every atom. The FCs must add up to the overall charge.</li><li>Prefer the structure whose FCs are <b>closest to zero</b> (smallest ΔFC = FC<sub>max</sub> − FC<sub>min</sub>).</li><li>If there is a tie, prefer the one with any <b>negative FC on the most electronegative atom</b>.</li></ol></div>`;
+
+const n2oTable = `<div class="tablewrap"><table><tr><th>N₂O structure</th><th>FC (N)</th><th>FC (central N)</th><th>FC (O)</th><th>ΔFC</th><th>Verdict</th></tr>
+<tr><td>:N≡N–Ö: (O has 3 lone pairs)</td><td>5 − 3 − 2 = 0</td><td>5 − 4 − 0 = +1</td><td>6 − 1 − 6 = −1</td><td>2</td><td><b>Preferred</b>: −1 on O, the most electronegative atom</td></tr>
+<tr><td>N=N=O (2 lone pairs on each end)</td><td>5 − 2 − 4 = −1</td><td>+1</td><td>6 − 2 − 4 = 0</td><td>2</td><td>Ties on ΔFC, but −1 is on N</td></tr>
+<tr><td>:N–N≡O: (N has 3 lone pairs)</td><td>5 − 1 − 6 = −2</td><td>+1</td><td>6 − 3 − 2 = +1</td><td>3</td><td>Least likely</td></tr></table></div>`;
+
+const ocnTable = `<div class="tablewrap"><table><tr><th>OCN⁻ structure</th><th>FC (O)</th><th>FC (C)</th><th>FC (N)</th><th>ΔFC</th><th>Verdict</th></tr>
+<tr><td>[O=C=N]⁻</td><td>0</td><td>0</td><td>−1</td><td>1</td><td>Close second</td></tr>
+<tr><td>[O–C≡N]⁻</td><td>−1</td><td>0</td><td>0</td><td>1</td><td><b>Preferred</b>: −1 on O (more electronegative than N)</td></tr>
+<tr><td>[O≡C–N]⁻</td><td>+1</td><td>0</td><td>−2</td><td>3</td><td>Least likely</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>SO₄²⁻ structure</th><th>FC (S)</th><th>FC (O)</th><th>ΔFC</th><th>Verdict</th></tr>
+<tr><td>Four S–O single bonds (octet)</td><td>+2</td><td>−1 on each O</td><td>3</td><td>Higher FCs</td></tr>
+<tr><td>Two S=O and two S–O⁻ (expanded octet)</td><td>0</td><td>0, 0, −1, −1</td><td>1</td><td><b>Preferred</b> by formal charge</td></tr></table></div>`;
+
+const sigpiTable = `<div class="tablewrap"><table><tr><th></th><th>σ (sigma) bond</th><th>π (pi) bond</th></tr>
+<tr><td>Overlap</td><td>End-on (axial): s–s, s–p, p–p or hybrid orbitals</td><td>Sideways overlap of parallel, unhybridised p orbitals</td></tr>
+<tr><td>Electron density</td><td>On the internuclear axis, between the nuclei</td><td>Above and below the internuclear axis</td></tr>
+<tr><td>Exists alone?</td><td>Yes: every single bond</td><td>No: only alongside a σ bond</td></tr>
+<tr><td>Rotation</td><td>Free rotation about the bond</td><td>No rotation: twisting would break the overlap</td></tr>
+<tr><td>Strength</td><td>Stronger (more overlap)</td><td>Weaker (density further from the nuclei)</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Bond</th><th>σ</th><th>π</th></tr><tr><td>Single</td><td>1</td><td>0</td></tr><tr><td>Double</td><td>1</td><td>1</td></tr><tr><td>Triple</td><td>1</td><td>2</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Molecule</th><th>σ bonds</th><th>π bonds</th></tr>
+<tr><td>C₂H₄ (ethene)</td><td>5</td><td>1</td></tr><tr><td>C₂H₂ (ethyne)</td><td>3</td><td>2</td></tr><tr><td>CO₂</td><td>2</td><td>2</td></tr><tr><td>N₂</td><td>1</td><td>2</td></tr><tr><td>HCN</td><td>2</td><td>2</td></tr><tr><td>H₂CO (methanal)</td><td>3</td><td>1</td></tr><tr><td>(NH₂)₂CO (urea)</td><td>7</td><td>1</td></tr></table></div>`;
+
+const hybTable = `<div class="tablewrap"><table><tr><th>Electron domains</th><th>Hybridization</th><th>Domain geometry</th><th>Angle</th><th>Unhybridised p left</th><th>Examples (atom in bold)</th></tr>
+<tr><td>2</td><td>sp</td><td>Linear</td><td>180°</td><td>2</td><td><b>C</b>O₂, H<b>C</b>N, <b>C</b>₂H₂, <b>N</b>₂</td></tr>
+<tr><td>3</td><td>sp²</td><td>Trigonal planar</td><td>120°</td><td>1</td><td><b>B</b>F₃, <b>C</b>₂H₄, <b>S</b>O₂, H₂<b>C</b>O, benzene <b>C</b></td></tr>
+<tr><td>4</td><td>sp³</td><td>Tetrahedral</td><td>109.5°</td><td>0</td><td><b>C</b>H₄, <b>N</b>H₃, H₂<b>O</b>, diamond</td></tr></table></div>
+<div class="figure"><b>Urea, (NH₂)₂CO</b>: the carbon has 3 domains (C=O and two C–N), so it is <b>sp²</b> with angles of about 120°. Each nitrogen has 4 domains (three bonds and a lone pair), so by domain counting it is <b>sp³</b> with angles of about 107°. (In reality the N lone pairs are partly delocalised into the C=O, which flattens the nitrogens, but domain counting is what IB questions expect.)</div>`;
+
+const resTable = `<div class="tablewrap"><table><tr><th>Species</th><th>Resonance structures</th><th>Bond order</th><th>Hybridization of central atom</th><th>σ / π</th></tr>
+<tr><td>O₃</td><td>2</td><td>1½</td><td>sp² (bent)</td><td>2 σ, 1 π (delocalised)</td></tr>
+<tr><td>NO₂⁻</td><td>2</td><td>1½</td><td>sp² (bent)</td><td>2 σ, 1 π</td></tr>
+<tr><td>NO₃⁻</td><td>3</td><td>1⅓</td><td>sp² (trigonal planar)</td><td>3 σ, 1 π</td></tr>
+<tr><td>CO₃²⁻</td><td>3</td><td>1⅓</td><td>sp² (trigonal planar)</td><td>3 σ, 1 π</td></tr>
+<tr><td>CH₃COO⁻ (the C–O bonds)</td><td>2</td><td>1½</td><td>sp² (COO carbon)</td><td>6 σ, 1 π</td></tr>
+<tr><td>C₆H₆</td><td>2</td><td>1½</td><td>sp² (every C)</td><td>12 σ, 3 π (delocalised)</td></tr></table></div>
+<p style="font-size:.92rem;color:var(--muted)">Evidence for resonance: bond lengths are all equal and lie between those of the single and double bonds. In O₃ both O–O bonds are 0.128 nm, between O–O (0.148 nm) and O=O (0.121 nm).</p>`;
+
+const benzEvidence = `<div class="tablewrap"><table><tr><th>Evidence</th><th>Kekulé (alternating) prediction</th><th>What is observed</th></tr>
+<tr><td>Bond lengths (X-ray diffraction)</td><td>Three at 0.134 nm and three at 0.154 nm</td><td>All six are 0.140 nm: a regular hexagon</td></tr>
+<tr><td>Enthalpy of hydrogenation</td><td>3 × −120 = −360 kJ mol⁻¹</td><td>−208 kJ mol⁻¹: 152 kJ mol⁻¹ more stable</td></tr>
+<tr><td>Isomers of C₆H₄X₂ (1,2-disubstituted)</td><td>Two (X atoms joined by C–C or by C=C)</td><td>Only one</td></tr>
+<tr><td>Reactions</td><td>Addition, like alkenes (decolourises bromine water quickly)</td><td>Substitution preferred; does not decolourise bromine water readily, so the delocalised ring is kept</td></tr></table></div>`;
+
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'lewis', code: 'S2.2', level: 'SL+HL', color: 'var(--carbon)', title: 'Lewis formulas and expanded octets', blurb: 'Counting electrons, incomplete and expanded octets, and why period 2 can’t expand.',
+  quick: `<ul>
+<li>A <b>Lewis formula</b> shows every valence electron: bonding pairs as lines and lone pairs as dots.</li>
+<li>Start by counting the <b>total valence electrons</b>, adjusting for charge (+1 for each negative charge, −1 for each positive).</li>
+<li>An <b>electron domain</b> is any region of electron density around the central atom: a lone pair, a single bond, a double bond or a triple bond each count as <b>one</b> domain.</li>
+<li><b>Incomplete octets</b>: Be and B are stable with fewer than eight electrons (BeH₂ has 4, BF₃ has 6).</li>
+<li><b>Expanded octets</b>: atoms in <b>period 3 and below</b> (P, S, Cl, Br, I, Xe…) can have more than eight electrons around them, giving <b>five or six electron domains</b> (PCl₅, SF₆, XeF₄).</li>
+<li>Traditionally this is explained by the empty <b>d sublevel</b> (n = 3 or higher) being available. Period 2 atoms have no 2d sublevel, so N forms NF₃ but never NF₅, while P forms both PF₃ and PF₅.</li>
+<li>VSEPR still works: domains repel each other to get as far apart as possible, and lone pairs repel more than bonding pairs.</li></ul>`,
+  visual: `${lewisRules}${gallery(['lin2', 'tp', 'bent3', 'td', 'tpy', 'bent4'])}${recapTable}`,
+  simple: `Think of the central atom as a table and the electron domains as guests who can’t stand each other, so they sit as far apart as they can. Small period 2 atoms have a table with room for only four guests. Bigger atoms from period 3 down have extra leaves that fold out, so they can seat five or six. Lone pairs are the guests who spread their elbows the widest, so everyone else gets squeezed a little closer together.`,
+  hooks: ['<b>Count first, draw second</b>: total valence electrons, adjusted for charge.', '<b>A domain is a domain</b>: single, double, triple or lone pair, each counts as one.', '<b>Period 2? No more than 8.</b> Period 3 and down can go to 10 or 12.', '<b>B and Be are the bees that don’t need a full hive</b>: incomplete octets.'],
+  traps: ['Forgetting to add the extra electrons for an anion, or remove them for a cation.', 'Counting a double bond as two domains. It is one domain.', 'Putting lone pairs on outer atoms but forgetting the leftover electrons belong on the central atom.', 'Saying nitrogen can form NF₅: period 2 atoms cannot expand their octet.', 'Drawing H as the central atom: hydrogen can only form one bond.'],
+  practice: [['How many valence electrons are in XeF₄?', '8 + 4 × 7 = 36.'], ['How many electron domains are around Xe in XeF₄?', '6: four Xe–F bonds use 8 electrons and the lone pairs on F use 24, leaving 4 electrons as two lone pairs on Xe. 4 bonds + 2 lone pairs = 6 domains.'], ['Explain why phosphorus forms PCl₅ but nitrogen does not form NCl₅.', 'Phosphorus is in period 3 and can expand its octet (d orbitals available); nitrogen is in period 2 with no 2d sublevel, so it is limited to eight electrons.'], ['How many electron domains are around C in CO₂?', 'Two: each C=O double bond counts as one domain.'], ['Give an example of an incomplete octet.', 'BF₃ (6 electrons around B) or BeCl₂ (4 around Be).']],
+  summary: 'Count valence electrons, then place bonds and lone pairs. Each bond or lone pair is one electron domain. Be and B can have incomplete octets; period 3 and heavier atoms can expand to five or six domains.' },
+
+{ id: 'five', code: 'S2.2.13', level: 'HL', color: 'var(--nitrogen)', title: 'Five electron domains', blurb: 'Trigonal bipyramidal, seesaw, T-shaped and linear.',
+  quick: `<ul>
+<li>Five electron domains arrange themselves in a <b>trigonal bipyramid</b>: three <b>equatorial</b> positions at 120° in a triangle, and two <b>axial</b> positions above and below at 90°.</li>
+<li><b>AX₅</b>, 0 lone pairs: <b>trigonal bipyramidal</b> (PCl₅, PF₅): 90°, 120° and 180°.</li>
+<li><b>AX₄E</b>, 1 lone pair: <b>seesaw</b> (SF₄): angles less than 90° and less than 120°.</li>
+<li><b>AX₃E₂</b>, 2 lone pairs: <b>T-shaped</b> (ClF₃, IF₃): angles less than 90°.</li>
+<li><b>AX₂E₃</b>, 3 lone pairs: <b>linear</b> (XeF₂, I₃⁻): 180°.</li>
+<li>Lone pairs always go in the <b>equatorial</b> positions. An equatorial site has two neighbours at 90°; an axial site has three. Lone pairs repel the most, so they take the roomier seats.</li>
+<li>The equatorial and axial positions are <b>not</b> equivalent. The six-domain octahedron has all positions equivalent.</li></ul>`,
+  visual: `<div data-mech="five"></div>${axeTable}`,
+  simple: `Picture a spinning top with a belt round its middle. Three seats are on the belt, 120° apart, and two seats are on the poles. A pole seat is crowded: three belt neighbours all at right angles. A belt seat only has the two poles at right angles. Lone pairs are the biggest, grumpiest passengers, so they always grab belt seats first. Fill the belt with one, two or three lone pairs and the atoms left over make a seesaw, a T or a straight line.`,
+  hooks: ['<b>“Lone pairs love the equator”</b>: they always go equatorial in a trigonal bipyramid.', '<b>5-4-3-2: Bi-pyramid, See-saw, T, Line</b>.', '<b>XeF₂ is a line, not a bend</b>: three lone pairs round the waist cancel out.', 'Seesaw looks like a playground seesaw on its side; T-shaped looks like a capital T.'],
+  traps: ['Putting lone pairs axial. That gives the wrong shape name (e.g. trigonal pyramidal instead of seesaw).', 'Calling XeF₂ bent. It has three equatorial lone pairs, so the two F atoms are 180° apart.', 'Saying all angles in PCl₅ are 90°. There are 90°, 120° and 180° angles.', 'Naming the electron domain geometry when asked for the molecular shape. SF₄’s domain geometry is trigonal bipyramidal; its shape is seesaw.'],
+  practice: [['Deduce the shape of SF₄ and state its bond angles.', 'Seesaw (5 domains, 1 lone pair); less than 90° and less than 120°.'], ['Deduce the shape of IF₃.', '5 domains (3 bonds, 2 lone pairs): T-shaped, less than 90°.'], ['Deduce the shape of I₃⁻.', '22 valence electrons; central I has 2 bonds and 3 lone pairs: linear, 180°.'], ['Why do lone pairs occupy equatorial positions?', 'An equatorial position has only two neighbours at 90°, an axial one has three, so equatorial lone pairs cause less repulsion.'], ['State the bond angles in PCl₅.', '120° (equatorial–equatorial), 90° (axial–equatorial) and 180° (axial–axial).']],
+  summary: 'Five domains give a trigonal bipyramid. Lone pairs go equatorial: 0, 1, 2 and 3 lone pairs give trigonal bipyramidal, seesaw, T-shaped and linear shapes.' },
+
+{ id: 'six', code: 'S2.2.13', level: 'HL', color: 'var(--chlorine)', title: 'Six electron domains', blurb: 'Octahedral, square pyramidal and square planar.',
+  quick: `<ul>
+<li>Six electron domains point to the corners of an <b>octahedron</b>. All six positions are equivalent and every adjacent angle is 90°.</li>
+<li><b>AX₆</b>, 0 lone pairs: <b>octahedral</b> (SF₆, PF₆⁻): 90°.</li>
+<li><b>AX₅E</b>, 1 lone pair: <b>square pyramidal</b> (BrF₅, IF₅): angles a little less than 90°.</li>
+<li><b>AX₄E₂</b>, 2 lone pairs: <b>square planar</b> (XeF₄, ICl₄⁻): 90°.</li>
+<li>With two lone pairs, they sit <b>opposite</b> each other (180° apart) to minimise repulsion, which leaves a flat square of atoms.</li>
+<li>SF₆ and XeF₄ are <b>non-polar</b> because their shapes are symmetrical, even though the bonds are polar. BrF₅ is polar.</li></ul>`,
+  visual: `<div data-mech="six"></div>${axeTable}`,
+  simple: `Imagine a central atom with six arms pointing up, down, left, right, forward and back, like the corners of a dice seen from the middle. Every position is the same, so one lone pair can go anywhere: the atoms left make a pyramid with a square base. A second lone pair wants to be as far from the first as possible, so it goes straight opposite. What is left is a flat square, like a cross on a page.`,
+  hooks: ['<b>6-5-4: Oct, Square Pyramid, Square Plane</b>.', '<b>Two lone pairs? Opposite corners</b>: that flattens XeF₄ into a square.', '<b>All 90°</b> in an octahedron: no 120° anywhere.', 'Square pyramidal = a pyramid on a <b>square</b> base, not the triangular-based trigonal pyramid.'],
+  traps: ['Confusing square pyramidal (6 domains, 1 lone pair) with trigonal pyramidal (4 domains, 1 lone pair).', 'Calling XeF₄ tetrahedral. It has 6 domains: the shape is square planar.', 'Putting the two lone pairs of XeF₄ next to each other (90° apart). They go opposite.', 'Giving 109.5° for any six-domain species. The ideal angle is 90°.'],
+  practice: [['Deduce the shape of XeF₄ and its bond angle.', '36 valence electrons; 4 bonds and 2 lone pairs on Xe: square planar, 90°.'], ['Deduce the shape of BrF₅.', '42 valence electrons; 5 bonds and 1 lone pair: square pyramidal, slightly less than 90°.'], ['Deduce the shape of PF₆⁻.', '48 valence electrons; 6 bonds, no lone pairs: octahedral, 90°.'], ['Is XeF₄ polar? Explain.', 'No. The polar Xe–F bonds are arranged symmetrically in a square, so their dipoles cancel.'], ['Explain why the lone pairs in XeF₄ are 180° apart.', 'Lone pairs repel most strongly; opposite positions put them as far apart as possible.']],
+  summary: 'Six domains give an octahedron with all angles 90°. One lone pair gives a square pyramid; two lone pairs sit opposite each other, leaving a square planar shape.' },
+
+{ id: 'fc', code: 'S2.2.14', level: 'HL', color: 'var(--oxygen)', title: 'Formal charge', blurb: 'Choosing the preferred Lewis formula when there are several.',
+  quick: `<ul>
+<li><b>Formal charge (FC)</b> is the charge an atom would have if every bonding pair were shared equally. It is used to decide which of several possible Lewis formulas is preferred.</li>
+<li><b>FC = valence electrons − ½(bonding electrons) − non-bonding electrons</b>. Equivalently: valence electrons − number of bonds − lone-pair electrons.</li>
+<li>The FCs of all atoms add up to the <b>overall charge</b> of the molecule or ion.</li>
+<li>The preferred structure has FCs <b>closest to zero</b>: the smallest ΔFC = FC<sub>max</sub> − FC<sub>min</sub>.</li>
+<li>If there is a tie, choose the structure with the <b>negative FC on the most electronegative atom</b>.</li>
+<li>Example: CCl₄. FC(C) = 4 − ½(8) − 0 = 0; FC(Cl) = 7 − ½(2) − 6 = 0. ΔFC = 0.</li>
+<li>FC often favours expanded-octet structures for ions like SO₄²⁻ and PO₄³⁻. Formal charge is a bookkeeping tool, not the real charge on an atom.</li></ul>`,
+  visual: `${fcFormula}${n2oTable}${ocnTable}`,
+  simple: `Formal charge is a fairness check. Each atom brings its own valence electrons to the party. Count what it ends up “owning” in the structure: all its lone-pair electrons, plus half of every shared pair. If it owns the same number it brought, its formal charge is zero and it is happy. The best Lewis structure is the one where everyone is as close to happy as possible, and any unhappiness (a negative charge) lands on the atom that likes electrons most.`,
+  hooks: ['<b>“Brought minus owned”</b>: FC = valence electrons − (lone electrons + bonds).', '<b>Zero is the hero</b>: FCs closest to zero win.', '<b>Negative goes to the greedy</b>: on a tie, put −1 on the most electronegative atom.', '<b>The FCs add up to the charge</b>: a built-in self-check.'],
+  traps: ['Using the number of bonding <b>electrons</b> without halving it (or forgetting a double bond has 4 bonding electrons).', 'Confusing formal charge with oxidation state. Oxidation states assume the more electronegative atom takes all the bonding electrons; FC shares them equally.', 'Forgetting that the FCs must add up to the overall charge of the ion.', 'Choosing a structure with −1 on a less electronegative atom when an equal-ΔFC structure puts it on O.'],
+  practice: [['Calculate the formal charge on each atom in HCN (H–C≡N:).', 'H: 1 − 1 − 0 = 0; C: 4 − 4 − 0 = 0; N: 5 − 3 − 2 = 0.'], ['Calculate the FC on oxygen in H₃O⁺.', '6 − 3 − 2 = +1.'], ['Which Lewis formula of N₂O is preferred, and why?', ':N≡N–O: with FCs 0, +1, −1. It ties with N=N=O on ΔFC (2), but puts the −1 on oxygen, the most electronegative atom.'], ['Which Lewis formula of OCN⁻ is preferred?', '[O–C≡N]⁻: FCs −1, 0, 0, with the negative charge on oxygen.'], ['Calculate the FC on S in SO₄²⁻ with four single bonds, and with two double bonds.', 'Four single bonds: 6 − 4 − 0 = +2. Two double and two single bonds: 6 − 6 − 0 = 0, so the expanded-octet structure is preferred by FC.']],
+  summary: 'FC = valence electrons − ½ bonding electrons − lone-pair electrons. Prefer the Lewis formula with FCs closest to zero, and on a tie, the one with negative FC on the most electronegative atom.' },
+
+{ id: 'sigpi', code: 'S2.2.15', level: 'HL', color: 'var(--hl)', title: 'Sigma and pi bonds', blurb: 'End-on vs sideways overlap, and counting σ and π bonds.',
+  quick: `<ul>
+<li>A covalent bond forms when two atomic orbitals, each holding one electron, <b>overlap</b> to make a molecular orbital of lower energy.</li>
+<li>A <b>σ (sigma) bond</b> forms by <b>end-on (axial) overlap</b>: s–s, s–p, p–p or hybrid orbitals. The electron density lies <b>on the internuclear axis</b>.</li>
+<li>A <b>π (pi) bond</b> forms by <b>sideways overlap</b> of two parallel, unhybridised p orbitals. The electron density lies <b>above and below</b> the internuclear axis.</li>
+<li>Every single bond is σ. A double bond is <b>1 σ + 1 π</b>. A triple bond is <b>1 σ + 2 π</b>. The first bond between two atoms is always σ.</li>
+<li>π bonds are <b>weaker</b> than σ bonds: less overlap, density further from the nuclei. So a double bond is stronger than a single bond but not twice as strong.</li>
+<li>There is <b>free rotation</b> about a σ bond but <b>no rotation</b> about a π bond, which is why cis–trans isomers exist.</li></ul>`,
+  visual: `${overlapGrid}${sigpiTable}`,
+  simple: `A sigma bond is a handshake: two hands meet head on, right between the two people. A pi bond is two people linking arms side by side, above and below the line between them. You can always shake hands first, and only once you are holding hands can you also link arms. You can spin around while shaking hands, but try spinning while your arms are linked and the link breaks.`,
+  hooks: ['<b>Sigma = Single = Straight on</b>.', '<b>Pi = Parallel p orbitals</b>, side by side.', '<b>Double = 1σ + 1π; triple = 1σ + 2π</b>.', '<b>Count σ = count every bond line once</b>; then count π as the extra lines in double and triple bonds.'],
+  traps: ['Saying a double bond is two σ bonds. It is one σ and one π.', 'Forgetting the C–H bonds when counting σ bonds in organic molecules.', 'Describing π electron density as “between the nuclei”. It is above and below the axis.', 'Saying π bonds are stronger. They are weaker than σ bonds.', 'Saying a π bond can form from hybrid orbitals. It forms from unhybridised p orbitals.'],
+  practice: [['How many σ and π bonds are in ethene, C₂H₄?', '5 σ (one C–C and four C–H) and 1 π.'], ['How many σ and π bonds are in HCN?', '2 σ and 2 π.'], ['How many σ and π bonds are in urea, (NH₂)₂CO?', '7 σ (C=O σ, two C–N, four N–H) and 1 π.'], ['Describe how a π bond is formed.', 'By sideways overlap of two parallel unhybridised p orbitals, giving electron density above and below the internuclear axis.'], ['Why is there no free rotation about a C=C bond?', 'Rotation would twist the p orbitals out of line and break the π bond.']],
+  summary: 'σ bonds come from end-on overlap with density on the axis; π bonds from sideways overlap of p orbitals with density above and below. Single = σ, double = σ + π, triple = σ + 2π.' },
+
+{ id: 'hyb', code: 'S2.2.16', level: 'HL', color: 'var(--sulfur)', title: 'Hybridization', blurb: 'sp³, sp² and sp: linking Lewis formulas, domains, shapes and bonding.',
+  quick: `<ul>
+<li><b>Hybridization</b> is the mixing of atomic orbitals on one atom to form new, identical <b>hybrid orbitals</b>. They have different energies, shapes and orientations from the parent orbitals and overlap better, giving stronger bonds.</li>
+<li>Carbon’s ground state (2s² 2p²) has only two unpaired electrons. Promoting a 2s electron to 2p and then mixing explains four equal bonds in CH₄.</li>
+<li><b>4 electron domains → sp³</b> (one s + three p): tetrahedral, 109.5°. No unhybridised p orbitals left.</li>
+<li><b>3 electron domains → sp²</b> (one s + two p): trigonal planar, 120°. One unhybridised p orbital left, which forms a π bond.</li>
+<li><b>2 electron domains → sp</b> (one s + one p): linear, 180°. Two unhybridised p orbitals left, forming two π bonds.</li>
+<li>Shortcut: count the electron domains (bonds of any order and lone pairs) around the atom, then read off the hybridization. It works the other way too: sp² means a trigonal planar arrangement.</li>
+<li>Hybrid orbitals form <b>σ bonds</b> (or hold lone pairs); unhybridised p orbitals form <b>π bonds</b>.</li></ul>`,
+  visual: `<div data-mech="hyb"></div>${hybTable}`,
+  simple: `Carbon starts with one round s orbital and some dumbbell-shaped p orbitals, like having one tennis ball and three rugby balls. To make four identical bonds it melts them down and remoulds them into four identical new balls: that’s sp³. If it only needs three identical ones, it remoulds the tennis ball with two rugby balls and keeps one rugby ball spare for a π bond: sp². Keep two spare and you get sp.`,
+  hooks: ['<b>Count the domains, add up the letters</b>: 2 domains = s + p (sp); 3 = s + p + p (sp²); 4 = s + p + p + p (sp³).', 'The superscripts add to <b>domains − 1</b>.', '<b>Hybrids make σ; leftover p makes π</b>.', '<b>sp³ 109.5°, sp² 120°, sp 180°</b>: the same as the VSEPR domain geometry.'],
+  traps: ['Counting atoms instead of domains: the O in H₂O has 2 atoms attached but 4 domains, so it is sp³.', 'Counting a double bond as two domains (C in CO₂ is sp, not sp³).', 'Forgetting lone pairs when counting domains (N in NH₃ is sp³).', 'Saying hybrid orbitals form π bonds. Only unhybridised p orbitals do.', 'Applying sp³d or sp³d² to 5 and 6 domains: the IB course only asks for sp, sp² and sp³.'],
+  practice: [['State the hybridization of C in CH₄, C₂H₄ and C₂H₂.', 'sp³, sp² and sp.'], ['State the hybridization of N in NH₃ and in N₂.', 'NH₃: 4 domains, sp³. N₂: 2 domains (triple bond + lone pair), sp.'], ['State the hybridization and bond angle of C in methanal, H₂CO.', 'sp², 120°.'], ['What is the hybridization and bond angle around C and N in urea, (NH₂)₂CO?', 'C: 3 domains, sp², about 120°. N: 4 domains, sp³, about 107°.'], ['Describe the bonding in ethene in terms of hybrid orbitals.', 'Each C is sp². sp²–sp² overlap gives the C–C σ bond; sp²–1s overlap gives the C–H σ bonds; the unhybridised p orbitals overlap sideways to give the π bond.']],
+  summary: 'Count electron domains: 4 → sp³ (109.5°), 3 → sp² (120°, one p left for a π bond), 2 → sp (180°, two p left). Hybrid orbitals form σ bonds; unhybridised p orbitals form π bonds.' },
+
+{ id: 'res', code: 'S2.2.11', level: 'HL', color: 'var(--bromine)', title: 'Resonance and delocalization', blurb: 'Resonance structures, hybrids, bond order and resonance energy.',
+  quick: `<ul>
+<li><b>Delocalization</b>: π electrons are shared over <b>more than two atoms</b>, instead of being localised between one pair.</li>
+<li>It happens when a double bond could be drawn in <b>more than one position</b>. Each possible Lewis formula is a <b>resonance structure</b>, joined by double-headed arrows (⟷).</li>
+<li>The real species is the <b>resonance hybrid</b>: an average of the resonance structures. It does <b>not</b> flip between them.</li>
+<li>Evidence: equal bond lengths, intermediate between single and double bonds. In O₃, both O–O bonds are the same length.</li>
+<li><b>Bond order</b> = total bonds shared over the positions: CO₃²⁻ and NO₃⁻ 1⅓; O₃, NO₂⁻, carboxylate ions and benzene 1½.</li>
+<li>The hybrid is more stable than any single resonance structure. The energy difference is the <b>resonance energy</b>.</li>
+<li>Equivalent structures (same energy) contribute equally; lower-energy structures contribute more.</li></ul>`,
+  visual: `<div data-mech="carb"></div><div class="figure"><b>Ozone: two equivalent resonance structures</b>${pair([O3(0), O3(1)])}</div>${resTable}`,
+  simple: `A mule is a cross between a donkey and a horse. It isn’t a donkey one minute and a horse the next: it’s permanently something in between. Resonance structures are the donkey and the horse, the drawings we are forced to use. The resonance hybrid is the mule, the real thing, with every bond the same in-between length.`,
+  hooks: ['<b>The mule</b>: a hybrid is a permanent blend, not a flip-flop.', '<b>⟷ means resonance</b>; ⇌ means equilibrium. Don’t swap them.', '<b>Bond order = bonds ÷ positions</b>: carbonate has 4 bonds over 3 positions = 1⅓.', '<b>Only electrons move</b> between resonance structures; atoms never do.'],
+  traps: ['Saying the molecule switches rapidly between resonance structures.', 'Moving atoms (or H) when drawing resonance structures: only lone pairs and π electrons move.', 'Using an equilibrium arrow (⇌) instead of ⟷.', 'Forgetting to show the formal charges and the overall charge in square brackets for ions.', 'Saying the bonds alternate in length. In the hybrid they are all identical.'],
+  practice: [['Draw the resonance structures of NO₃⁻. How many are there?', 'Three equivalent structures, each with one N=O and two N–O⁻ (N carries +1).'], ['State the C–O bond order in CO₃²⁻.', '1⅓ (four bonds shared over three positions).'], ['How many σ and π bonds are in CO₃²⁻, and what is the hybridization of C?', '3 σ and 1 π (delocalised); sp².'], ['What evidence shows that ozone has resonance?', 'Both O–O bonds are the same length, between the length of an O–O single and an O=O double bond.'], ['What is resonance energy?', 'The difference in energy between the resonance hybrid and the most stable single resonance structure: the extra stability from delocalisation.']],
+  summary: 'When a π bond could sit in more than one place, the real species is a resonance hybrid with delocalised electrons, equal intermediate bond lengths and extra stability (resonance energy).' },
+
+{ id: 'benz', code: 'S2.2.12', level: 'HL', color: 'var(--carbon)', title: 'Benzene', blurb: 'Delocalised structure and the physical and chemical evidence for it.',
+  quick: `<ul>
+<li>Benzene, C₆H₆, is a planar hexagonal ring. Each carbon is <b>sp²</b> hybridized, forming three σ bonds (two C–C and one C–H) at 120°.</li>
+<li>Each carbon has one <b>unhybridised p orbital</b> at right angles to the ring. The six p orbitals overlap sideways all the way round, forming a <b>delocalised π system</b> of six electrons above and below the plane.</li>
+<li>It is drawn as a hexagon with a <b>circle</b> inside, or as either of two <b>Kekulé resonance structures</b>.</li>
+<li><b>Bond length evidence</b>: all six C–C bonds are 0.140 nm, between C–C (0.154 nm) and C=C (0.134 nm).</li>
+<li><b>Enthalpy evidence</b>: hydrogenation releases 208 kJ mol⁻¹, not the 3 × 120 = 360 kJ mol⁻¹ predicted for three C=C bonds. Benzene is about <b>152 kJ mol⁻¹</b> more stable.</li>
+<li><b>Isomer evidence</b>: there is only one 1,2-disubstituted isomer, C₆H₄X₂.</li>
+<li><b>Chemical evidence</b>: benzene prefers <b>substitution</b> to addition and does not readily decolourise bromine water, because addition would destroy the stable delocalised ring.</li></ul>`,
+  visual: `<div data-mech="benz"></div>${benzEvidence}`,
+  simple: `Imagine six friends in a circle, each holding one ball. If they paired off and passed their balls only to one neighbour, you would get three separate pairs: that’s Kekulé’s idea. Instead, all six balls are passed round the whole circle so nobody owns them. Sharing like that makes the group far more stable, and they won’t break the circle to let a newcomer join. That’s why benzene swaps a hydrogen for a newcomer (substitution) rather than adding one.`,
+  hooks: ['<b>Six p orbitals, six electrons, one ring</b>.', '<b>0.154, 0.140, 0.134</b>: single, benzene, double. Benzene is in the middle.', '<b>360 expected, 208 found</b>: 152 kJ mol⁻¹ of delocalisation stability.', '<b>Benzene would rather swap than add</b>: substitution keeps the ring intact.'],
+  traps: ['Saying benzene has three double and three single bonds. All the bonds are identical.', 'Describing the delocalised electrons as being in the plane of the ring. They are above and below it.', 'Getting the hydrogenation numbers backwards: benzene releases less energy than expected because it is more stable.', 'Saying the carbons are sp³. Each has three domains, so they are sp².', 'Saying benzene undergoes addition like alkenes.'],
+  practice: [['State the hybridization of carbon in benzene.', 'sp².'], ['How many σ bonds are in benzene?', '12: six C–C and six C–H.'], ['Explain how X-ray diffraction data supports the delocalised structure.', 'All six C–C bonds are the same length (0.140 nm), between a single and a double bond; Kekulé predicts two different lengths.'], ['Explain how enthalpy of hydrogenation data supports delocalisation.', 'Benzene releases 208 kJ mol⁻¹ instead of the 360 kJ mol⁻¹ expected for three C=C bonds, so it is about 152 kJ mol⁻¹ more stable than the Kekulé structure.'], ['Why does benzene undergo substitution rather than addition?', 'Addition would destroy the delocalised π system and lose its extra stability; substitution keeps the ring intact.']],
+  summary: 'Benzene has sp² carbons and a delocalised ring of six π electrons above and below the plane. Equal bond lengths, a lower-than-expected enthalpy of hydrogenation, one 1,2-isomer and a preference for substitution all support this.' }
+];
+
+/* Topic 14 checklist (the headings in the uploaded notes, written as learning outcomes) */
+const T20 = [
+  ['S2.2.13', 'Construct Lewis formulas for species with expanded octets, and explain why period 2 atoms cannot expand their octet.', 'lewis'],
+  ['S2.2.13', 'Predict the electron domain geometry and molecular shape of species with five electron domains.', 'five'],
+  ['S2.2.13', 'Predict the electron domain geometry and molecular shape of species with six electron domains.', 'six'],
+  ['S2.2.14', 'Apply formal charge to determine the preferred Lewis formula from several possible formulas.', 'fc'],
+  ['S2.2.15', 'Describe σ and π bonds in terms of orbital overlap and deduce the number of each in a molecule or ion.', 'sigpi'],
+  ['S2.2.16', 'Explain hybridization in terms of mixing atomic orbitals to form sp³, sp² and sp hybrid orbitals.', 'hyb'],
+  ['S2.2.16', 'Relate Lewis formulas, electron domains, molecular geometry and type of hybridization.', 'hyb'],
+  ['S2.2.11', 'Deduce resonance structures of molecules and ions, and explain delocalization and resonance energy.', 'res'],
+  ['S2.2.12', 'Discuss the structure of benzene using physical and chemical evidence.', 'benz']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['lewis', 'What counts as one electron domain?', 'Any lone pair, single bond, double bond or triple bond around the central atom.'],
+ ['lewis', 'Which atoms can expand their octet?', 'Atoms in period 3 and below (e.g. P, S, Cl, Xe).'],
+ ['lewis', 'Why can’t nitrogen form NF₅?', 'It is in period 2: there is no 2d sublevel, so it cannot hold more than 8 valence electrons.'],
+ ['lewis', 'Give two atoms that form incomplete octets.', 'Be (e.g. BeH₂, 4 electrons) and B (e.g. BF₃, 6 electrons).'],
+ ['lewis', 'How many valence electrons in SF₄?', '6 + 4 × 7 = 34.'],
+ ['lewis', 'Which repel more: lone pairs or bonding pairs?', 'Lone pairs.'],
+ ['five', 'Shape: 5 domains, 0 lone pairs?', 'Trigonal bipyramidal (PCl₅): 90°, 120°, 180°.'],
+ ['five', 'Shape: 5 domains, 1 lone pair?', 'Seesaw (SF₄): less than 90° and 120°.'],
+ ['five', 'Shape: 5 domains, 2 lone pairs?', 'T-shaped (ClF₃): less than 90°.'],
+ ['five', 'Shape: 5 domains, 3 lone pairs?', 'Linear (XeF₂): 180°.'],
+ ['five', 'Where do lone pairs go in a trigonal bipyramid?', 'Equatorial positions: fewer neighbours at 90°.'],
+ ['five', 'Shape of I₃⁻?', 'Linear (2 bonds, 3 lone pairs on the central I).'],
+ ['six', 'Shape: 6 domains, 0 lone pairs?', 'Octahedral (SF₆): 90°.'],
+ ['six', 'Shape: 6 domains, 1 lone pair?', 'Square pyramidal (BrF₅): less than 90°.'],
+ ['six', 'Shape: 6 domains, 2 lone pairs?', 'Square planar (XeF₄): 90°.'],
+ ['six', 'Where are the two lone pairs in XeF₄?', 'Opposite each other, 180° apart.'],
+ ['six', 'Is SF₆ polar?', 'No: the polar bonds are symmetrical, so the dipoles cancel.'],
+ ['fc', 'Formula for formal charge?', 'FC = valence e⁻ − ½(bonding e⁻) − non-bonding e⁻.'],
+ ['fc', 'What must the formal charges add up to?', 'The overall charge of the molecule or ion.'],
+ ['fc', 'Which Lewis formula is preferred?', 'The one with FCs closest to zero (smallest ΔFC).'],
+ ['fc', 'Tie-break rule for formal charge?', 'Prefer the negative FC on the most electronegative atom.'],
+ ['fc', 'FC of O in H₃O⁺?', '6 − 3 − 2 = +1.'],
+ ['fc', 'Preferred Lewis formula for N₂O?', ':N≡N–O: (FCs 0, +1, −1: −1 on oxygen).'],
+ ['sigpi', 'How is a σ bond formed?', 'End-on (axial) overlap of orbitals; density on the internuclear axis.'],
+ ['sigpi', 'How is a π bond formed?', 'Sideways overlap of parallel unhybridised p orbitals; density above and below the axis.'],
+ ['sigpi', 'σ and π in a triple bond?', '1 σ and 2 π.'],
+ ['sigpi', 'Which is stronger, σ or π?', 'σ: greater overlap, density closer to the nuclei.'],
+ ['sigpi', 'σ and π bonds in C₂H₄?', '5 σ, 1 π.'],
+ ['sigpi', 'Why is there no rotation about a double bond?', 'Rotating would break the sideways overlap of the π bond.'],
+ ['hyb', 'Define hybridization.', 'Mixing atomic orbitals on one atom to form new, identical hybrid orbitals.'],
+ ['hyb', 'Hybridization for 4 electron domains?', 'sp³: tetrahedral, 109.5°.'],
+ ['hyb', 'Hybridization for 3 electron domains?', 'sp²: trigonal planar, 120°, one unhybridised p orbital.'],
+ ['hyb', 'Hybridization for 2 electron domains?', 'sp: linear, 180°, two unhybridised p orbitals.'],
+ ['hyb', 'Hybridization of O in H₂O?', 'sp³ (4 domains: 2 bonds and 2 lone pairs).'],
+ ['hyb', 'Which orbitals form π bonds?', 'Unhybridised p orbitals.'],
+ ['hyb', 'Why is carbon promoted before hybridizing?', 'Ground-state C has only 2 unpaired electrons; promotion gives 4 to form 4 bonds.'],
+ ['res', 'What is delocalization?', 'Sharing of π electrons over more than two atoms.'],
+ ['res', 'What is a resonance hybrid?', 'The real structure: an average of the resonance structures, with equal intermediate bonds.'],
+ ['res', 'Bond order in CO₃²⁻?', '1⅓.'],
+ ['res', 'Bond order in O₃?', '1½.'],
+ ['res', 'What is resonance energy?', 'The extra stability of the hybrid compared with any single resonance structure.'],
+ ['res', 'Evidence for resonance in ozone?', 'Both O–O bonds are equal in length, between single and double bond lengths.'],
+ ['benz', 'Hybridization of C in benzene?', 'sp².'],
+ ['benz', 'C–C bond length in benzene?', '0.140 nm, between C–C (0.154 nm) and C=C (0.134 nm).'],
+ ['benz', 'Enthalpy of hydrogenation: expected vs actual?', 'Expected −360 kJ mol⁻¹; actual −208 kJ mol⁻¹. About 152 kJ mol⁻¹ more stable.'],
+ ['benz', 'Where are benzene’s delocalised electrons?', 'In a ring of π density above and below the plane of the carbon atoms.'],
+ ['benz', 'Why does benzene prefer substitution to addition?', 'Substitution keeps the stable delocalised ring intact.'],
+ ['benz', 'How many 1,2-disubstituted isomers of benzene exist?', 'One, which is evidence that all C–C bonds are identical.']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'The name’s Bond. <b>Covalent</b> Bond. Shaken, not <b>stirred</b>, and definitely sp³-hybridised.',
+ 'Why did XeF₄ refuse to go to the party? It’s a bit too <b>square</b>.',
+ 'Pi bonds never travel alone. They always need a <b>sigma</b> to show them the way.',
+ 'Benzene has trust issues. It never commits to <b>one</b> structure.',
+ 'A mule walks into a chemistry lab. “Finally,” says the teacher, “a real <b>resonance hybrid</b>.”',
+ 'Why can’t nitrogen expand its octet? It has <b>no d</b>-sire to.',
+ 'Lone pairs are like teenagers: they take up the most space and always want the best <b>seat</b>.',
+ 'SF₄ was asked if it was having fun. It said, “It’s been a bit of a <b>seesaw</b> day.”',
+ 'Formal charge is like splitting the restaurant bill <b>equally</b>. Nobody is happy, but everyone’s close to zero.',
+ 'Carbon walked into a gym with a 2s² 2p² configuration and walked out <b>sp³</b>. Total transformation.',
+ 'Why is benzene so calm? It has <b>delocalised</b> its stress over six carbons.',
+ 'Agent Sulfur here. I can handle six bonds at once. They call me <b>Double-Oh-Hexa</b>.',
+ 'Ozone’s bonds walk into a ruler shop. “One and a half, please.” Bond order: <b>1½</b>.'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'lewis', q: 'Which molecule has a central atom with an expanded octet?', o: ['NF₃', 'BF₃', 'PF₅', 'CF₄'], a: 2, e: 'P has five bonding pairs: 10 electrons.' },
+ { t: 'lewis', q: 'Why can phosphorus form PCl₅ but nitrogen cannot form NCl₅?', o: ['N is more electronegative than P.', 'N has no available d orbitals in its valence shell.', 'P has more valence electrons than N.', 'N–Cl bonds are too weak.'], a: 1, e: 'Period 2 atoms have only 2s and 2p orbitals; there is no 2d sublevel.' },
+ { t: 'lewis', q: 'How many electron domains surround the central atom in SF₄?', o: ['4', '5', '6', '3'], a: 1, e: 'Four bonding pairs and one lone pair.' },
+ { t: 'five', q: 'What is the shape of SF₄?', o: ['Tetrahedral', 'Square planar', 'Seesaw', 'Trigonal pyramidal'], a: 2, e: '5 domains with 1 equatorial lone pair.' },
+ { t: 'five', q: 'What is the shape of ClF₃?', o: ['Trigonal planar', 'T-shaped', 'Trigonal pyramidal', 'Seesaw'], a: 1, e: '5 domains, 2 lone pairs, both equatorial.' },
+ { t: 'five', q: 'What is the shape of XeF₂?', o: ['Bent', 'Linear', 'T-shaped', 'Trigonal planar'], a: 1, e: 'Three equatorial lone pairs leave the F atoms 180° apart.' },
+ { t: 'five', q: 'Which bond angles are present in PCl₅?', o: ['90° only', '109.5° only', '90°, 120° and 180°', '120° only'], a: 2, e: 'Equatorial 120°, axial–equatorial 90°, axial–axial 180°.' },
+ { t: 'six', q: 'What is the shape of XeF₄?', o: ['Tetrahedral', 'Square planar', 'Seesaw', 'Square pyramidal'], a: 1, e: '6 domains; the two lone pairs are opposite each other.' },
+ { t: 'six', q: 'What is the shape of BrF₅?', o: ['Trigonal bipyramidal', 'Square pyramidal', 'Octahedral', 'Pentagonal planar'], a: 1, e: '6 domains, 1 lone pair.' },
+ { t: 'six', q: 'Which species is octahedral?', o: ['PCl₅', 'XeF₄', 'PF₆⁻', 'SF₄'], a: 2, e: 'P has six bonding pairs and no lone pairs.' },
+ { t: 'fc', q: 'What is the formal charge on nitrogen in NH₄⁺?', o: ['−1', '0', '+1', '+4'], a: 2, e: '5 − 4 − 0 = +1.' },
+ { t: 'fc', q: 'What is the formal charge on carbon in :C≡O:?', o: ['−1', '0', '+1', '+2'], a: 0, e: '4 − 3 − 2 = −1 (and O is +1).' },
+ { t: 'fc', q: 'Which Lewis formula of OCN⁻ is preferred on formal-charge grounds?', o: ['[O=C=N]⁻', '[O–C≡N]⁻', '[O≡C–N]⁻', 'All are equally preferred'], a: 1, e: 'ΔFC = 1 with the −1 on oxygen, the most electronegative atom.' },
+ { t: 'fc', q: 'The formal charges in a polyatomic ion always add up to…', o: ['zero', 'the charge on the ion', 'the number of lone pairs', 'the number of bonds'], a: 1, e: 'This is a useful self-check.' },
+ { t: 'sigpi', q: 'How many σ and π bonds are in HCN?', o: ['2 σ, 2 π', '3 σ, 1 π', '1 σ, 3 π', '2 σ, 1 π'], a: 0, e: 'H–C is σ; C≡N is 1 σ + 2 π.' },
+ { t: 'sigpi', q: 'How many σ bonds are in ethene, C₂H₄?', o: ['4', '5', '6', '2'], a: 1, e: 'One C–C σ and four C–H σ (plus one π).' },
+ { t: 'sigpi', q: 'Which describes a π bond?', o: ['End-on overlap of s orbitals', 'Sideways overlap of p orbitals', 'End-on overlap of hybrid orbitals', 'Overlap of an s and a p orbital'], a: 1, e: 'Density above and below the internuclear axis.' },
+ { t: 'sigpi', q: 'Which statement is correct?', o: ['A π bond is stronger than a σ bond.', 'A double bond contains two σ bonds.', 'There is free rotation about a σ bond.', 'π bonds can exist without σ bonds.'], a: 2, e: 'Rotating about a σ bond does not reduce its end-on overlap.' },
+ { t: 'hyb', q: 'What is the hybridization of carbon in CO₂?', o: ['sp', 'sp²', 'sp³', 'Not hybridized'], a: 0, e: 'Two domains (two C=O bonds).' },
+ { t: 'hyb', q: 'What is the hybridization of oxygen in H₂O?', o: ['sp', 'sp²', 'sp³', 'Not hybridized'], a: 2, e: 'Four domains: two bonds and two lone pairs.' },
+ { t: 'hyb', q: 'Which molecule contains an sp²-hybridized carbon atom?', o: ['CH₄', 'C₂H₂', 'CH₃OH', 'H₂CO'], a: 3, e: 'The carbon in methanal has three domains.' },
+ { t: 'hyb', q: 'What are the hybridizations of C and N in urea, (NH₂)₂CO, by domain counting?', o: ['C sp², N sp³', 'C sp³, N sp³', 'C sp, N sp²', 'C sp², N sp²'], a: 0, e: 'C has 3 domains; each N has 3 bonds and a lone pair.' },
+ { t: 'res', q: 'Which species does <b>not</b> show resonance?', o: ['O₃', 'CO₃²⁻', 'NO₃⁻', 'CH₄'], a: 3, e: 'CH₄ has only single bonds and no alternative positions for a π bond.' },
+ { t: 'res', q: 'What is the bond order of the C–O bonds in CO₃²⁻?', o: ['1', '1⅓', '1½', '2'], a: 1, e: 'Four bonds shared over three positions.' },
+ { t: 'res', q: 'Which statement about resonance is correct?', o: ['The molecule switches rapidly between structures.', 'Atoms move between the structures.', 'The real structure is a hybrid of the resonance structures.', 'Resonance makes a species less stable.'], a: 2, e: 'The hybrid is a permanent blend and is more stable.' },
+ { t: 'benz', q: 'What is the hybridization of each carbon in benzene?', o: ['sp', 'sp²', 'sp³', 'A mixture of sp² and sp³'], a: 1, e: 'Each carbon has three σ bonds and one unhybridised p orbital.' },
+ { t: 'benz', q: 'Which observation supports a delocalised structure for benzene?', o: ['It decolourises bromine water rapidly.', 'All its C–C bonds are the same length.', 'It has two 1,2-disubstituted isomers.', 'Its enthalpy of hydrogenation is −360 kJ mol⁻¹.'], a: 1, e: 'All C–C bonds are 0.140 nm.' },
+ { t: 'benz', q: 'The enthalpy of hydrogenation of benzene is −208 kJ mol⁻¹ and of cyclohexene −120 kJ mol⁻¹. What is the delocalisation energy?', o: ['88 kJ mol⁻¹', '152 kJ mol⁻¹', '208 kJ mol⁻¹', '328 kJ mol⁻¹'], a: 1, e: '3 × 120 − 208 = 152 kJ mol⁻¹.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'Expanded octets and shapes', stem: 'Xenon and sulfur both form fluorides with expanded octets.',
+   parts: [
+    { q: 'Draw the Lewis formula of XeF₄.', m: 1, ms: ['Xe with four Xe–F bonds, two lone pairs on Xe and three lone pairs on each F'] },
+    { q: 'Deduce the electron domain geometry and molecular shape of XeF₄, and state the bond angle.', m: 3, ms: ['Octahedral electron domain geometry', 'Square planar molecular shape', '90°'] },
+    { q: 'Deduce the molecular shape of SF₄ and state the bond angles.', m: 2, ms: ['Seesaw', 'Less than 90° and less than 120° (accept about 87° and 102°)'] },
+    { q: 'Explain why the lone pair in SF₄ occupies an equatorial position.', m: 2, ms: ['An equatorial position has fewer (two) neighbouring domains at 90° than an axial one (three)', 'So lone pair–bond pair repulsion is minimised'] },
+    { q: 'Explain why oxygen cannot form OF₄ even though sulfur forms SF₄.', m: 1, ms: ['O is in period 2 and has no d orbitals available / cannot expand its octet'] }
+   ] },
+ { title: 'Five and six electron domains', stem: 'Consider the species ClF₃, XeF₂, BrF₅ and PF₆⁻.',
+   parts: [
+    { q: 'Deduce the number of electron domains and lone pairs around the central atom in ClF₃, and its shape.', m: 2, ms: ['5 domains, 2 lone pairs', 'T-shaped'] },
+    { q: 'Deduce the shape of XeF₂ and explain why it is not bent.', m: 2, ms: ['Linear', 'The three lone pairs occupy the equatorial positions, leaving the two F atoms axial, 180° apart'] },
+    { q: 'Deduce the shape of BrF₅ and state whether it is polar.', m: 2, ms: ['Square pyramidal', 'Polar: the bond dipoles do not cancel (asymmetric)'] },
+    { q: 'State the shape of PF₆⁻ and its F–P–F bond angle.', m: 2, ms: ['Octahedral', '90° (and 180°)'] }
+   ] },
+ { title: 'Formal charge', stem: 'Three Lewis formulas can be drawn for dinitrogen monoxide: :N≡N–O:, N=N=O and :N–N≡O: (with lone pairs completing each octet).',
+   parts: [
+    { q: 'Calculate the formal charge on each atom in :N≡N–O: (O has three lone pairs).', m: 2, ms: ['Terminal N 0, central N +1', 'O −1'] },
+    { q: 'Calculate the formal charge on each atom in N=N=O.', m: 1, ms: ['−1, +1, 0'] },
+    { q: 'Deduce, with a reason, the preferred Lewis formula.', m: 2, ms: [':N≡N–O:', 'ΔFC equals that of N=N=O but the negative FC is on oxygen, the most electronegative atom'] },
+    { q: 'Calculate the formal charge on sulfur in SO₄²⁻ when it is drawn with four S–O single bonds.', m: 1, ms: ['6 − 4 − 0 = +2'] },
+    { q: 'Suggest why a structure with two S=O bonds is preferred on formal-charge grounds.', m: 1, ms: ['S has FC 0 and the FCs are closer to zero overall (ΔFC 1 instead of 3)'] }
+   ] },
+ { title: 'Sigma, pi and hybridization', stem: 'Methanal, H₂CO, and hydrogen cyanide, HCN, both contain multiple bonds.',
+   parts: [
+    { q: 'State the number of σ and π bonds in H₂CO and in HCN.', m: 2, ms: ['H₂CO: 3 σ and 1 π', 'HCN: 2 σ and 2 π'] },
+    { q: 'Describe how a σ bond and a π bond are formed.', m: 2, ms: ['σ: end-on (axial) overlap of orbitals; electron density on the internuclear axis', 'π: sideways overlap of p orbitals; electron density above and below the axis'] },
+    { q: 'State the hybridization of the carbon atom in H₂CO and in HCN.', m: 2, ms: ['H₂CO: sp²', 'HCN: sp'] },
+    { q: 'Explain, with reference to orbitals, why carbon can form four equivalent bonds in CH₄.', m: 2, ms: ['A 2s electron is promoted to the empty 2p orbital, giving four unpaired electrons', 'The 2s and three 2p orbitals mix (hybridize) to form four identical sp³ orbitals'] },
+    { q: 'State the hybridization of carbon and nitrogen in urea, (NH₂)₂CO.', m: 2, ms: ['C: sp²', 'N: sp³'] }
+   ] },
+ { title: 'Resonance and delocalization', stem: 'The nitrate ion, NO₃⁻, and ozone, O₃, both show resonance.',
+   parts: [
+    { q: 'Draw the resonance structures of NO₃⁻, showing formal charges.', m: 2, ms: ['Three structures, each with one N=O and two N–O bonds, joined by ⟷', 'N +1 and −1 on each singly bonded O; overall charge shown'] },
+    { q: 'State the N–O bond order in NO₃⁻ and the hybridization of nitrogen.', m: 2, ms: ['1⅓', 'sp²'] },
+    { q: 'Explain what is meant by delocalization of electrons.', m: 1, ms: ['π electrons are shared over more than two atoms rather than between one pair'] },
+    { q: 'Describe how bond length data provides evidence for resonance in ozone.', m: 2, ms: ['Both O–O bonds are the same length', 'Intermediate between an O–O single and an O=O double bond'] },
+    { q: 'State what is meant by resonance energy.', m: 1, ms: ['The difference in energy between the resonance hybrid and the most stable resonance structure (extra stability from delocalisation)'] }
+   ] },
+ { title: 'The structure of benzene', stem: 'Kekulé proposed that benzene is cyclohexa-1,3,5-triene. The enthalpy of hydrogenation of cyclohexene is −120 kJ mol⁻¹; that of benzene is −208 kJ mol⁻¹.',
+   parts: [
+    { q: 'Describe the bonding in benzene in terms of hybridization and delocalization.', m: 3, ms: ['Each C is sp² hybridized, forming three σ bonds at 120°', 'Each C has an unhybridised p orbital perpendicular to the ring', 'Sideways overlap gives a delocalised π system of six electrons above and below the plane'] },
+    { q: 'Calculate the delocalisation (resonance) energy of benzene.', m: 1, ms: ['3 × 120 − 208 = 152 kJ mol⁻¹'] },
+    { q: 'State how C–C bond lengths support the delocalised structure.', m: 1, ms: ['All six are equal (0.140 nm), between C–C and C=C, rather than alternating'] },
+    { q: 'Explain why benzene undergoes substitution rather than addition reactions.', m: 2, ms: ['Addition would disrupt the delocalised π system', 'Losing its stability (152 kJ mol⁻¹); substitution keeps the ring intact'] },
+    { q: 'State the number of σ bonds in a benzene molecule.', m: 1, ms: ['12'] }
+   ] }
+];
+
+
+/* ===================== games data ===================== */
+const PAIRS = [['AX₄E', 'Seesaw'], ['AX₃E₂', 'T-shaped'], ['AX₂E₃', 'Linear (XeF₂)'], ['AX₅E', 'Square pyramidal'], ['AX₄E₂', 'Square planar'], ['AX₅', 'Trigonal bipyramidal'], ['AX₆', 'Octahedral'], ['sp³', '109.5°'], ['sp²', '120°'], ['sp', '180°'], ['π bond', 'Sideways p overlap'], ['σ bond', 'End-on overlap'], ['Triple bond', '1 σ + 2 π'], ['CO₃²⁻ bond order', '1⅓'], ['Benzene C–C', '0.140 nm'], ['Formal charge', 'Valence − bonds − lone e⁻']];
+
+/* [formula, shape, angle, domains, lone pairs] */
+const SHAPEDATA = [
+ ['BeCl₂', 'Linear', '180°', 2, 0], ['CO₂', 'Linear', '180°', 2, 0], ['HCN', 'Linear', '180°', 2, 0], ['BF₃', 'Trigonal planar', '120°', 3, 0], ['SO₃', 'Trigonal planar', '120°', 3, 0],
+ ['SO₂', 'Bent', 'about 117°', 3, 1], ['SnCl₂', 'Bent', 'less than 120°', 3, 1], ['CH₄', 'Tetrahedral', '109.5°', 4, 0], ['NH₄⁺', 'Tetrahedral', '109.5°', 4, 0], ['NH₃', 'Trigonal pyramidal', 'about 107°', 4, 1],
+ ['H₃O⁺', 'Trigonal pyramidal', 'about 107°', 4, 1], ['H₂O', 'Bent', 'about 104.5°', 4, 2], ['PCl₅', 'Trigonal bipyramidal', '90°, 120° and 180°', 5, 0], ['PF₅', 'Trigonal bipyramidal', '90°, 120° and 180°', 5, 0],
+ ['SF₄', 'Seesaw', 'less than 90° and less than 120°', 5, 1], ['ClF₃', 'T-shaped', 'less than 90°', 5, 2], ['IF₃', 'T-shaped', 'less than 90°', 5, 2], ['XeF₂', 'Linear', '180°', 5, 3], ['I₃⁻', 'Linear', '180°', 5, 3],
+ ['SF₆', 'Octahedral', '90°', 6, 0], ['PF₆⁻', 'Octahedral', '90°', 6, 0], ['BrF₅', 'Square pyramidal', 'less than 90°', 6, 1], ['IF₅', 'Square pyramidal', 'less than 90°', 6, 1], ['XeF₄', 'Square planar', '90°', 6, 2], ['ICl₄⁻', 'Square planar', '90°', 6, 2]
+];
+const SHAPENAMES = ['Linear', 'Bent', 'Trigonal planar', 'Tetrahedral', 'Trigonal pyramidal', 'Trigonal bipyramidal', 'Seesaw', 'T-shaped', 'Octahedral', 'Square pyramidal', 'Square planar'];
+const SHAPEQ = SHAPEDATA.map(([f, s, ang, d, lp]) => mixOpts({ q: `<div class="formula">${f}</div>Molecular shape?`, o: [s].concat(shuffle(SHAPENAMES.filter(n => n !== s)).slice(0, 3)), a: 0, e: `${d} domains, ${lp} lone pair${lp === 1 ? '' : 's'}: ${s.toLowerCase()}, ${ang}.` }));
+const ANGLES = ['180°', '120°', 'about 117°', 'less than 120°', '109.5°', 'about 107°', 'about 104.5°', '90°, 120° and 180°', 'less than 90° and less than 120°', 'less than 90°', '90°'];
+const ANGLEQ = SHAPEDATA.map(([f, s, ang, d, lp]) => mixOpts({ q: `<div class="formula">${f}</div>Bond angle(s)?`, o: [ang].concat(shuffle(ANGLES.filter(n => n !== ang && !(['about 117°', 'less than 120°'].includes(n) && ['about 117°', 'less than 120°'].includes(ang)))).slice(0, 3)), a: 0, e: `${s}: ${d} domains with ${lp} lone pair${lp === 1 ? '' : 's'}, so ${ang}.` }));
+
+/* formal charge: [structure, atom, value, working] */
+const FCDATA = [
+ ['H₃O⁺', 'O', 1, '6 − 3 bonds − 2 lone e⁻'], ['NH₄⁺', 'N', 1, '5 − 4 − 0'], ['BF₄⁻', 'B', -1, '3 − 4 − 0'], [':C≡O:', 'C', -1, '4 − 3 − 2'], [':C≡O:', 'O', 1, '6 − 3 − 2'],
+ ['[:C≡N:]⁻', 'C', -1, '4 − 3 − 2'], ['[:C≡N:]⁻', 'N', 0, '5 − 3 − 2'], ['O=C=O', 'C', 0, '4 − 4 − 0'], ['H–C≡N:', 'N', 0, '5 − 3 − 2'], ['CCl₄', 'Cl', 0, '7 − 1 − 6'],
+ ['O₃ (O=O–O), central O', 'central O', 1, '6 − 3 − 2'], ['O₃ (O=O–O), single-bonded O', 'single-bonded O', -1, '6 − 1 − 6'], [':N≡N–O: (O with 3 lone pairs)', 'O', -1, '6 − 1 − 6'],
+ [':N≡N–O:', 'central N', 1, '5 − 4 − 0'], ['N=N=O', 'terminal N', -1, '5 − 2 − 4'], ['SO₄²⁻ with four S–O bonds', 'S', 2, '6 − 4 − 0'], ['SO₄²⁻ with two S=O bonds', 'S', 0, '6 − 6 − 0'],
+ ['NO₃⁻ (one N=O)', 'N', 1, '5 − 4 − 0'], ['NO₃⁻ (one N=O)', 'single-bonded O', -1, '6 − 1 − 6'], ['[O–C≡N]⁻', 'N', 0, '5 − 3 − 2'], ['[O=C=N]⁻', 'N', -1, '5 − 2 − 4'], ['NO⁺, [:N≡O:]⁺', 'O', 1, '6 − 3 − 2']
+];
+const FCQ = FCDATA.map(([s, at, v, w]) => {
+  const pool = [v + 1, v - 1, v + 2, v - 2, -v].filter((x, i, a) => x !== v && a.indexOf(x) === i && x >= -3 && x <= 3);
+  return mixOpts({ q: `<div class="formula" style="font-size:clamp(1.2rem,3vw,1.7rem)">${s}</div>Formal charge on <b>${at}</b>?`, o: [v].concat(shuffle(pool).slice(0, 3)).map(SIGN), a: 0, e: `FC = ${w} = ${SIGN(v)}.` });
+});
+
+/* sigma and pi counter: [molecule, sigma, pi] */
+const SPDATA = [['H₂', 1, 0], ['N₂', 1, 2], ['O₂', 1, 1], ['CO₂', 2, 2], ['HCN', 2, 2], ['C₂H₄', 5, 1], ['C₂H₂', 3, 2], ['H₂CO', 3, 1], ['CH₃CHO', 6, 1], ['CH₃COOH', 7, 1], ['(NH₂)₂CO, urea', 7, 1], ['C₆H₆ (Kekulé)', 12, 3], ['C₃H₆, propene', 8, 1], ['CH₂=CH–CH=CH₂', 9, 2], ['C₂H₆', 7, 0], ['HC≡C–CH₃', 6, 2]];
+const SPQ = SPDATA.map(([m, s, p]) => {
+  const lab = (a, b) => `${a} σ, ${b} π`, opts = [lab(s, p)];
+  [[s + p, 0], [s - 1, p + 1], [s + 1, p], [s, p + 1], [s - p, p]].forEach(([a, b]) => { const l = lab(a, b); if (a > 0 && b >= 0 && !opts.includes(l) && opts.length < 4) opts.push(l); });
+  return mixOpts({ q: `<div class="formula">${m}</div>How many σ and π bonds?`, o: opts, a: 0, e: `Every bond has one σ; each double bond adds one π and each triple bond adds two. Total: ${lab(s, p)}.` });
+});
+
+/* hybridization: [atom in molecule, hybridization, reason] */
+const HYBDATA = [['C in CH₄', 'sp³', '4 σ bonds'], ['C in C₂H₄', 'sp²', '3 domains (one C=C)'], ['C in C₂H₂', 'sp', '2 domains (one C≡C)'], ['C in CO₂', 'sp', '2 double bonds = 2 domains'], ['O in H₂O', 'sp³', '2 bonds + 2 lone pairs'],
+ ['N in NH₃', 'sp³', '3 bonds + 1 lone pair'], ['N in N₂', 'sp', 'triple bond + lone pair = 2 domains'], ['C in HCN', 'sp', '2 domains'], ['B in BF₃', 'sp²', '3 bonds, no lone pairs'], ['C in H₂CO', 'sp²', '3 domains'],
+ ['O in H₂CO', 'sp²', 'double bond + 2 lone pairs'], ['C in benzene', 'sp²', '3 σ bonds'], ['C in diamond', 'sp³', '4 σ bonds'], ['C in graphite', 'sp²', '3 σ bonds'], ['C in urea', 'sp²', '3 domains'],
+ ['N in urea', 'sp³', '3 bonds + 1 lone pair (by domain counting)'], ['S in SO₂', 'sp²', '3 domains (2 bonds + 1 lone pair)'], ['CH₃ carbon in CH₃COOH', 'sp³', '4 σ bonds'], ['COOH carbon in CH₃COOH', 'sp²', '3 domains'], ['N in NH₄⁺', 'sp³', '4 bonds']];
+const HYBQ = HYBDATA.map(([q, h, r]) => ({ q: `<div class="formula" style="font-size:clamp(1.2rem,3vw,1.8rem)">${q}</div>Hybridization?`, o: ['sp', 'sp²', 'sp³'], a: ['sp', 'sp²', 'sp³'].indexOf(h), e: `${r}: ${h}.` }));
+
+/* escape room */
+const SYNTH = [
+ { start: 'XeF₄', target: 'shape and angle', steps: [
+   { product: 'valence e⁻', ask: 'Total valence electrons?', o: ['36', '32', '34', '28'], a: 0, e: '8 + 4 × 7.' },
+   { product: 'domains', ask: 'Electron domains around Xe?', o: ['6', '4', '5', '8'], a: 0, e: '4 bonds + 2 lone pairs.' },
+   { product: 'shape', ask: 'Molecular shape?', o: ['Square planar', 'Tetrahedral', 'Seesaw', 'Square pyramidal'], a: 0, e: 'The two lone pairs sit opposite each other.' },
+   { product: 'angle', ask: 'F–Xe–F bond angle?', o: ['90°', '109.5°', '120°', '180° only'], a: 0, e: 'Square planar: 90°.' } ] },
+ { start: 'SF₄', target: 'lone pair position', steps: [
+   { product: 'valence e⁻', ask: 'Total valence electrons?', o: ['34', '32', '36', '30'], a: 0, e: '6 + 4 × 7.' },
+   { product: 'domains', ask: 'Electron domains around S?', o: ['5', '4', '6', '3'], a: 0, e: '4 bonds + 1 lone pair.' },
+   { product: 'shape', ask: 'Molecular shape?', o: ['Seesaw', 'Tetrahedral', 'Trigonal pyramidal', 'Square planar'], a: 0, e: 'AX₄E.' },
+   { product: 'lone pair', ask: 'Where does the lone pair sit?', o: ['Equatorial', 'Axial', 'Either: they are equivalent', 'Between two bonds'], a: 0, e: 'Fewer 90° neighbours.' } ] },
+ { start: 'N₂O', target: 'preferred structure', steps: [
+   { product: 'FC of O', ask: 'In :N≡N–O: (O has 3 lone pairs), FC of O?', o: ['−1', '0', '+1', '−2'], a: 0, e: '6 − 1 − 6.' },
+   { product: 'ΔFC', ask: 'ΔFC for :N≡N–O: (FCs 0, +1, −1)?', o: ['2', '1', '0', '3'], a: 0, e: '+1 − (−1).' },
+   { product: 'winner', ask: 'Preferred structure?', o: [':N≡N–O:', 'N=N=O', ':N–N≡O:', 'All equal'], a: 0, e: 'Same ΔFC as N=N=O, but −1 sits on oxygen.' } ] },
+ { start: 'CO₃²⁻', target: 'bond order', steps: [
+   { product: 'structures', ask: 'How many resonance structures?', o: ['3', '2', '1', '4'], a: 0, e: 'The double bond can go to any of the three O atoms.' },
+   { product: 'hybridization', ask: 'Hybridization of C?', o: ['sp²', 'sp³', 'sp', 'None'], a: 0, e: 'Three domains.' },
+   { product: 'shape', ask: 'Shape of the ion?', o: ['Trigonal planar', 'Trigonal pyramidal', 'Tetrahedral', 'Bent'], a: 0, e: 'No lone pair on C.' },
+   { product: 'bond order', ask: 'C–O bond order?', o: ['1⅓', '1½', '1', '2'], a: 0, e: '4 bonds over 3 positions.' } ] },
+ { start: 'Ethene', target: 'no rotation', steps: [
+   { product: 'hybridization', ask: 'Hybridization of each C?', o: ['sp²', 'sp³', 'sp', 'Unhybridised'], a: 0, e: 'Three domains.' },
+   { product: 'σ', ask: 'Number of σ bonds?', o: ['5', '4', '6', '3'], a: 0, e: '1 C–C + 4 C–H.' },
+   { product: 'π', ask: 'Number of π bonds?', o: ['1', '2', '0', '3'], a: 0, e: 'The second bond in C=C.' },
+   { product: 'rotation', ask: 'Why no rotation about C=C?', o: ['It would break the π overlap', 'The σ bond is too strong', 'The H atoms collide', 'Carbon is too heavy'], a: 0, e: 'The p orbitals must stay parallel.' } ] },
+ { start: 'Benzene', target: 'stability', steps: [
+   { product: 'bond length', ask: 'C–C bond lengths in benzene?', o: ['All 0.140 nm', '0.134 and 0.154 nm alternating', 'All 0.154 nm', 'All 0.134 nm'], a: 0, e: 'Between single and double.' },
+   { product: 'ΔH expected', ask: 'Expected ΔH of hydrogenation for three C=C (cyclohexene −120)?', o: ['−360 kJ mol⁻¹', '−120 kJ mol⁻¹', '−208 kJ mol⁻¹', '−240 kJ mol⁻¹'], a: 0, e: '3 × −120.' },
+   { product: 'stability', ask: 'Measured value is −208. Delocalisation energy?', o: ['152 kJ mol⁻¹', '208 kJ mol⁻¹', '88 kJ mol⁻¹', '568 kJ mol⁻¹'], a: 0, e: '360 − 208.' },
+   { product: 'reaction', ask: 'So benzene prefers…?', o: ['Substitution', 'Addition', 'Elimination', 'No reactions at all'], a: 0, e: 'Keeps the delocalised ring.' } ] },
+ { start: 'HCN', target: 'bond angle', steps: [
+   { product: 'σ/π', ask: 'σ and π bonds?', o: ['2 σ, 2 π', '3 σ, 1 π', '1 σ, 3 π', '2 σ, 1 π'], a: 0, e: 'C≡N is 1 σ + 2 π.' },
+   { product: 'hybridization', ask: 'Hybridization of C?', o: ['sp', 'sp²', 'sp³', 'None'], a: 0, e: 'Two domains.' },
+   { product: 'angle', ask: 'H–C–N bond angle?', o: ['180°', '120°', '109.5°', '90°'], a: 0, e: 'Linear.' } ] },
+ { start: 'ClF₃', target: 'shape', steps: [
+   { product: 'valence e⁻', ask: 'Total valence electrons?', o: ['28', '26', '30', '24'], a: 0, e: '7 + 3 × 7.' },
+   { product: 'lone pairs', ask: 'Lone pairs on Cl?', o: ['2', '1', '3', '0'], a: 0, e: '28 − 6 (bonds) − 18 (F lone pairs) = 4 electrons.' },
+   { product: 'shape', ask: 'Shape?', o: ['T-shaped', 'Trigonal planar', 'Trigonal pyramidal', 'Seesaw'], a: 0, e: 'AX₃E₂, both lone pairs equatorial.' } ] }
+];
+
+/* ===================== shape map ===================== */
+const MAPNODES = {
+ sp: [110, 40, 'sp'], sp2: [110, 122, 'sp²'], sp3: [110, 260, 'sp³'], ex5: [110, 452, 'Expanded octet: 5'], ex6: [110, 645, 'Expanded octet: 6'],
+ g2: [480, 40, 'Linear (2 domains)'], g3: [480, 122, 'Trigonal planar (3)'], g4: [480, 260, 'Tetrahedral (4)'], g5: [480, 452, 'Trig. bipyramidal (5)'], g6: [480, 645, 'Octahedral (6)'],
+ s_lin: [850, 40, 'Linear'], s_tp: [850, 95, 'Trigonal planar'], s_b3: [850, 150, 'Bent (<120°)'], s_td: [850, 205, 'Tetrahedral'], s_tpy: [850, 260, 'Trigonal pyramidal'], s_b4: [850, 315, 'Bent (104.5°)'],
+ s_tbp: [850, 370, 'Trigonal bipyramidal'], s_see: [850, 425, 'Seesaw'], s_t: [850, 480, 'T-shaped'], s_lin5: [850, 535, 'Linear (XeF₂)'], s_oct: [850, 590, 'Octahedral'], s_sqp: [850, 645, 'Square pyramidal'], s_sqpl: [850, 700, 'Square planar']
+};
+const MAPEDGES = [
+ ['sp', 'g2', 0, 'One s + one p orbital mix', '180°', 'Hybridization', 'Two sp orbitals point opposite ways; two unhybridised p orbitals are left for π bonds.'],
+ ['sp2', 'g3', 0, 'One s + two p orbitals mix', '120°', 'Hybridization', 'Three sp² orbitals in a plane; one p orbital is left at right angles for a π bond.'],
+ ['sp3', 'g4', 0, 'One s + three p orbitals mix', '109.5°', 'Hybridization', 'Four identical sp³ orbitals point to the corners of a tetrahedron.'],
+ ['ex5', 'g5', 0, 'Period 3+ central atom, 10 electrons', '90°, 120°, 180°', 'Expanded octet', 'Only atoms from period 3 down (P, S, Cl, Xe…) can hold five electron domains.'],
+ ['ex6', 'g6', 0, 'Period 3+ central atom, 12 electrons', '90°', 'Expanded octet', 'Six domains point to the corners of an octahedron; all positions are equivalent.'],
+ ['g2', 's_lin', 0, 'AX₂ · e.g. CO₂, BeCl₂, HCN', '180°', '0 lone pairs', 'Two domains as far apart as possible.'],
+ ['g3', 's_tp', 0, 'AX₃ · e.g. BF₃, SO₃, CO₃²⁻', '120°', '0 lone pairs', 'Three bonding domains in a flat triangle.'],
+ ['g3', 's_b3', 0, 'AX₂E · e.g. SO₂, O₃, SnCl₂', 'about 117° (less than 120°)', '1 lone pair', 'The lone pair repels more strongly and squeezes the bond angle.'],
+ ['g4', 's_td', 0, 'AX₄ · e.g. CH₄, NH₄⁺', '109.5°', '0 lone pairs', 'Four bonding domains at the corners of a tetrahedron.'],
+ ['g4', 's_tpy', 0, 'AX₃E · e.g. NH₃, H₃O⁺', 'about 107°', '1 lone pair', 'One lone pair pushes the three bonds closer together.'],
+ ['g4', 's_b4', 0, 'AX₂E₂ · e.g. H₂O', 'about 104.5°', '2 lone pairs', 'Two lone pairs squeeze the angle even more.'],
+ ['g5', 's_tbp', 0, 'AX₅ · e.g. PCl₅, PF₅', '90°, 120° and 180°', '0 lone pairs', 'Three equatorial and two axial positions.'],
+ ['g5', 's_see', 0, 'AX₄E · e.g. SF₄', 'less than 90° and less than 120°', '1 lone pair', 'The lone pair goes equatorial, where it has only two 90° neighbours.'],
+ ['g5', 's_t', 0, 'AX₃E₂ · e.g. ClF₃, IF₃', 'less than 90°', '2 lone pairs', 'Both lone pairs are equatorial; the three atoms form a T.'],
+ ['g5', 's_lin5', 0, 'AX₂E₃ · e.g. XeF₂, I₃⁻', '180°', '3 lone pairs', 'Three lone pairs fill the equator, leaving the two atoms axial.'],
+ ['g6', 's_oct', 0, 'AX₆ · e.g. SF₆, PF₆⁻', '90°', '0 lone pairs', 'All six positions are equivalent.'],
+ ['g6', 's_sqp', 0, 'AX₅E · e.g. BrF₅, IF₅', 'less than 90°', '1 lone pair', 'One lone pair at any vertex; the rest form a square-based pyramid.'],
+ ['g6', 's_sqpl', 0, 'AX₄E₂ · e.g. XeF₄, ICl₄⁻', '90°', '2 lone pairs', 'The two lone pairs sit opposite each other, leaving a flat square.']
+];
+
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('lb_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('lb_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s).replace(/SN([12])/g, 'S<sub>N</sub>$1');
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'map', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, map: renderMap, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Agent Sulfur says: kia kaha! Revise a little every day. That’s an order.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>Topic 14 statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">Topic 14</span>' : ''}
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Topic 14 checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The learning outcomes behind the headings in your Topic 14 notes. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* turn a small piece of HTML (b, i, sub, sup) into Word runs */
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(c[1], { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(c[2])))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Licence to Bond · HL Bonding revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${t.title}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(t.summary))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+/* save: inside the Claude artifact viewer use its downloads capability; on an ordinary website (GitHub Pages) use a normal link */
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').replace(/[⦵]/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'lewis', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">In your Topic 14 notes</span>' : ''}</div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-HL-Bonding-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3200);
+  };
+  draw();
+}
+
+/* ---------- reaction map ---------- */
+function renderMap() {
+  const W = 960, H = 740, hw = 100, hh = 22;
+  const edgeEnd = (c, toward) => { const dx = toward[0] - c[0], dy = toward[1] - c[1]; const t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6)); return [c[0] + dx * t, c[1] + dy * t]; };
+  let edges = '', nodes = '';
+  MAPEDGES.forEach((e, i) => {
+    const a = MAPNODES[e[0]], b = MAPNODES[e[1]], off = e[2];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = mx - dy / len * off, cy = my + dx / len * off;
+    const s = edgeEnd(a, [cx, cy]), t = edgeEnd(b, [cx, cy]);
+    const bx = .25 * s[0] + .5 * cx + .25 * t[0], by = .25 * s[1] + .5 * cy + .25 * t[1];
+    edges += `<g class="edge" data-e="${i}" tabindex="0" role="button" aria-label="Reaction ${i + 1}"><path d="M${s[0]},${s[1]} Q${cx},${cy} ${t[0]},${t[1]}" marker-end="url(#mapah)"/><circle cx="${bx}" cy="${by}" r="13"/><text x="${bx}" y="${by + 1}">${i + 1}</text></g>`;
+  });
+  Object.entries(MAPNODES).forEach(([k, n]) => { nodes += `<g class="node" data-n="${k}" tabindex="0" role="button" aria-label="${n[2]}"><rect x="${n[0] - hw}" y="${n[1] - hh}" width="${hw * 2}" height="${hh * 2}"/><text x="${n[0]}" y="${n[1] + 1}">${n[2]}</text></g>`; });
+  $('#mapSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Molecular shape map">${edges}${nodes}</svg>`;
+  const info = $('#mapInfo');
+  const selEdge = i => {
+    const e = MAPEDGES[i];
+    $$('#mapSvg .edge').forEach(g => { const on = +g.dataset.e === i; g.classList.toggle('sel', on); $('path', g).setAttribute('marker-end', on ? 'url(#mapahsel)' : 'url(#mapah)'); });
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === e[0] || g.dataset.n === e[1]));
+    info.innerHTML = `<span class="badge">${e[5]}</span><h3 style="margin-top:8px">${i + 1}. ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]}</h3>
+      <p><b>Type and example</b><br>${e[3]}</p><p><b>Bond angle(s)</b><br>${e[4]}</p><p><b>Why</b><br>${e[6]}</p>`;
+  };
+  const selNode = k => {
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === k));
+    $$('#mapSvg .edge').forEach(g => { g.classList.remove('sel'); $('path', g).setAttribute('marker-end', 'url(#mapah)'); });
+    const out = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[0] === k), inn = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[1] === k);
+    const li = arr => arr.length ? '<ul>' + arr.map(([e, i]) => `<li><a href="#map" data-go="${i}">${i + 1}</a>: ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]} (${e[3]})</li>`).join('') + '</ul>' : '<p>None on this map.</p>';
+    info.innerHTML = `<h3>${MAPNODES[k][2]}</h3>${out.length ? '<p><b>Leads to</b></p>' + li(out) : ''}${inn.length ? '<p><b>Comes from</b></p>' + li(inn) : ''}`;
+    $$('[data-go]', info).forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); selEdge(+a.dataset.go); }));
+  };
+  $$('#mapSvg .edge').forEach(g => { const f = () => selEdge(+g.dataset.e); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#mapSvg .node').forEach(g => { const f = () => selNode(g.dataset.n); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  info.innerHTML = `<h3>How to use the map</h3><p>Select a numbered circle to see the AXE type, an example, the bond angle and why that shape forms.</p><p>Select a domain geometry to see every shape it leads to, or a shape to see where it comes from.</p><p>Challenge: cover this panel and name an example and the bond angle for each number aloud.</p>`;
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Superb work!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Couples Therapy', desc: 'Memory match: pair each bonding term with its partner.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'shape', name: 'Shape Shifter', desc: '60 seconds: name the molecular shape.', icon: ICON('<circle cx="22" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V13 M22,24 L30,28" stroke="#E5383B" stroke-width="3" stroke-linecap="round"/><path d="M18,4 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'shape', title: 'Shape Shifter', intro: 'Count the domains, count the lone pairs, name the shape. Lone pairs go equatorial in five-domain shapes. 60 seconds: go!', items: SHAPEQ, timed: 60 }) },
+ { id: 'angle', name: 'Angle Grinder', desc: 'Predict the bond angles, lone pairs and all.', icon: ICON('<path d="M8,36 L36,36 M8,36 L30,10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22,36 A14,14 0 0 0 18,25" stroke="#E5383B" stroke-width="3" fill="none"/>'), run: () => roundGame({ key: 'angle', title: 'Angle Grinder', intro: 'Ideal angles: 180°, 120°, 109.5°, 90°. Each lone pair squeezes the bonds a little closer.', items: ANGLEQ }) },
+ { id: 'fc', name: 'Charge It!', desc: 'Formal charge on the named atom.', icon: ICON('<text x="22" y="30" text-anchor="middle" font-size="20" font-weight="800" fill="#E5383B">FC</text>'), run: () => roundGame({ key: 'fc', title: 'Charge It!', intro: 'FC = valence electrons − number of bonds − lone-pair electrons.', items: FCQ }) },
+ { id: 'sigpi', name: 'Sigma Pi Counter', desc: 'Count the σ and π bonds.', icon: ICON('<text x="22" y="30" text-anchor="middle" font-size="20" font-weight="800" fill="#7B3FE4">σπ</text>'), run: () => roundGame({ key: 'sigpi', title: 'Sigma Pi Counter', intro: 'Every bond line has one σ. Double bonds add one π; triple bonds add two. Don’t forget the C–H bonds!', items: SPQ }) },
+ { id: 'hyb', name: 'Hybrid Theory', desc: 'sp, sp² or sp³?', icon: ICON('<ellipse cx="15" cy="22" rx="10" ry="16" fill="#2F6FED" opacity=".6"/><ellipse cx="29" cy="22" rx="10" ry="16" fill="#E5383B" opacity=".6"/>'), run: () => roundGame({ key: 'hyb', title: 'Hybrid Theory', intro: 'Count electron domains around the atom: 2 = sp, 3 = sp², 4 = sp³. Lone pairs count; a double bond counts once.', items: HYBQ }) },
+ { id: 'synth', name: 'Bonding Escape Room', desc: 'Answer each step correctly to escape.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Nailed it!', 'Licence renewed!', 'Shaken, not stirred!', 'Perfectly hybridised!', 'Bond-tastic!', 'Mission accomplished!'];
+const groans = ['Not quite.', 'Cover blown!', 'That bond just broke.', 'Lone pair in the wrong seat.', 'Mission failed, agent.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  let items = shuffle(cfg.items), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Couples Therapy</h3><p class="lead">Turn over two cards at a time. Match each term to its partner in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">007</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Every redox couple needs a partner. Find them.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">007</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.o[x.a] : x.product + '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Bonding Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Start: <b>${room.start}</b>. Escape with: <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> ${st.ask}</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right answer opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That’s not it. Count your electron domains and try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { if (/^\d+$/.test(it.o[0])) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+
+</script>
+</body>
+</html>
