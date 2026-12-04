@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>d-Block Party · HL Periodicity Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --hex:rgba(23,35,59,.06);
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2388a0c0' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 18s linear infinite;transform-origin:75px 75px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* study path */
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+/* syllabus grid */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+/* panels */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+/* notes */
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:22px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol line,.mol path.b,.mol polygon,.mol circle.ring{stroke:var(--ink);stroke-width:2.2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .arrow{stroke:var(--oxygen);stroke-width:2.4;fill:none}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .lp{fill:var(--ink)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.formula{font-size:clamp(1.5rem,4vw,2.3rem);font-family:var(--display);font-weight:600;letter-spacing:.02em;margin:8px 0 18px}
+.formula mark{background:var(--sulfur);color:#17233B;border-radius:6px;padding:0 4px}
+.spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.spec svg{min-width:520px;width:100%;display:block}
+.spec text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.spec .trace{stroke:var(--nitrogen);stroke-width:2;fill:none}
+.spec .axis{stroke:var(--muted);stroke-width:1}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+/* test */
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+/* exam */
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:760px;width:100%;display:block}
+.mapsvg .node rect{fill:var(--paper2);stroke:var(--ink);stroke-width:2;rx:12}
+.mapsvg .node text{fill:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapsvg .node{cursor:pointer}
+.mapsvg .node:hover rect,.mapsvg .node.sel rect{fill:var(--sulfur);}
+.mapsvg .node.sel text,.mapsvg .node:hover text{fill:#17233B}
+.mapsvg .edge path{stroke:var(--muted);stroke-width:2.2;fill:none}
+.mapsvg .edge.sel path{stroke:var(--oxygen);stroke-width:3.5}
+.mapsvg .edge circle{fill:var(--paper);stroke:var(--ink);stroke-width:2;cursor:pointer}
+.mapsvg .edge.sel circle,.mapsvg .edge:hover circle{fill:var(--oxygen);stroke:var(--oxygen)}
+.mapsvg .edge text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--body)}
+.mapsvg .edge.sel text,.mapsvg .edge:hover text{fill:#fff}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="mapah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+  <marker id="mapahsel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#169C5B"/></marker>
+</defs></svg>
+<style>.shapegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}.shapegrid .figure{margin:0;padding:6px}.shapegrid svg{width:100%;height:auto;display:block}.mech .stage .pairrow svg{min-width:0;width:100%}.mech .stage .solo svg{min-width:0;max-width:400px;margin:0 auto}</style>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="d-Block Party home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="7" height="16" rx="1.5" fill="#2F6FED"/><rect x="13" y="12" width="7" height="16" rx="1.5" fill="#169C5B"/><rect x="22" y="12" width="7" height="16" rx="1.5" fill="#F2B705"/><rect x="31" y="12" width="7" height="16" rx="1.5" fill="#E5383B"/><path d="M4,8 H38" stroke="currentColor" stroke-width="2.5"/></svg>
+      d-Block Party
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#map">Property map</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All DP Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>HL Periodicity: welcome to the d-block party.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#7B3FE4" stroke-width="4" stroke-linejoin="round"/></svg>
+      </h1>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025), additional higher level: discontinuities in first ionization energy (S3.1.7), transition elements and their properties (S3.1.8, S2.3.3), variable oxidation states (S3.1.9), complex ions and coordination bonds (R3.4.8), and why complexes are coloured (S3.1.10). Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Copper, a cartoon copper ion wearing a party hat">
+        <g class="ring"><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#2F6FED" stroke-width="4"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#E5383B" stroke-width="4" transform="rotate(60 75 75)"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#169C5B" stroke-width="4" transform="rotate(120 75 75)"/><circle cx="143" cy="75" r="6" fill="#17233B"/></g>
+        <circle cx="75" cy="80" r="34" fill="#4DABF7" stroke="#17233B" stroke-width="5"/>
+        <path d="M58,50 L75,14 L92,50 Z" fill="#F2B705" stroke="#17233B" stroke-width="4" stroke-linejoin="round"/><circle cx="75" cy="13" r="5" fill="#E5383B" stroke="#17233B" stroke-width="2"/>
+        <circle cx="63" cy="76" r="5" fill="#17233B"/><circle cx="87" cy="76" r="5" fill="#17233B"/>
+        <path d="M62,90 q13,12 26,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="75" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#17233B" font-family="Bricolage Grotesque, sans-serif">Cu²⁺</text>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. Everything here is additional higher level content. Magnetism is included as an extra because it is in your notes, but it is not in the 2025 syllabus, so it is left out of the quiz and Paper 2.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-map">
+  <h2>Property map</h2>
+  <p class="lead">Why transition elements behave as they do. Causes sit on the left, the characteristic <b>properties</b> in the middle, and <b>examples</b> on the right. Select a numbered circle for the explanation and an exam-ready sentence, or a box to see everything connected to it.</p>
+  <div class="mapwrap">
+    <div class="mapsvg" id="mapSvg"></div>
+    <div class="panel mapinfo" id="mapInfo"></div>
+  </div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Multiple-choice questions in the style of Paper 1A. Have your data booklet and calculator ready, as in the real paper. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">d-Block Party is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025), built from the Topic 13 HL Periodicity notes. It is not produced or endorsed by the IBO. Ionization energies and the spectrochemical series are as in the IB data booklet; always check against your own copy.</div>
+</footer>
+<script>
+
+/* ===================== helpers for drawings ===================== */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mixOpts = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
+const R = (x, y, w, h, style) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="${style}"/>`;
+const ZN = 'fill:#9AA5B5;stroke:var(--ink);stroke-width:2', CU = 'fill:#C77B4A;stroke:var(--ink);stroke-width:2', GR = 'fill:#3A3F47;stroke:var(--ink);stroke-width:2', AG = 'fill:#D9DEE6;stroke:var(--ink);stroke-width:2', PT = 'fill:#B8BEC8;stroke:var(--ink);stroke-width:2';
+const BLUE = 'fill:#2F6FED;opacity:.22', CLEAR = 'fill:#88A0C0;opacity:.14', GREENISH = 'fill:#169C5B;opacity:.12';
+
+/* ===================== 3-D shape drawings ===================== */
+/* named positions around a central atom at (150,125): [x, y, p = in plane | w = wedge (towards you) | d = dash (away from you)] */
+const SP = {
+  up: [150, 30, 'p'], down: [150, 220, 'p'], left: [50, 125, 'p'], right: [250, 125, 'p'],
+  eqR: [248, 128, 'p'], eqW: [96, 186, 'w'], eqD: [92, 78, 'd'],
+  octW: [92, 182, 'w'], octD: [208, 68, 'd'],
+  tpL: [68, 172, 'p'], tpR: [232, 172, 'p'],
+  thL: [68, 176, 'p'], thW: [200, 198, 'w'], thD: [232, 142, 'd']
+};
+function bondTo(p) {
+  const [x, y, k] = p, cx = 150, cy = 125, dx = x - cx, dy = y - cy, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, ex = cx + dx * .8, ey = cy + dy * .8;
+  if (k === 'p') return `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" style="stroke:var(--ink);stroke-width:3"/>`;
+  if (k === 'w') return `<polygon points="${cx},${cy} ${ex + nx * 8},${ey + ny * 8} ${ex - nx * 8},${ey - ny * 8}" style="fill:var(--ink);stroke:none"/>`;
+  let s = '';
+  for (let i = 1; i <= 7; i++) { const t = i / 8, px = cx + dx * .8 * t, py = cy + dy * .8 * t, w = 1.5 + 6.5 * t; s += `<line x1="${px + nx * w}" y1="${py + ny * w}" x2="${px - nx * w}" y2="${py - ny * w}" style="stroke:var(--ink);stroke-width:2"/>`; }
+  return s;
+}
+function lonePair(p) {
+  const [x, y] = p, cx = 150, cy = 125, dx = x - cx, dy = y - cy, a = Math.atan2(dy, dx) * 180 / Math.PI, mx = cx + dx * .52, my = cy + dy * .52;
+  return `<g transform="rotate(${a.toFixed(1)} ${mx} ${my})"><ellipse cx="${mx}" cy="${my}" rx="34" ry="15" style="fill:var(--nitrogen);opacity:.2;stroke:var(--nitrogen);stroke-width:1.5"/><circle cx="${mx}" cy="${my - 5}" r="3" class="lp"/><circle cx="${mx}" cy="${my + 5}" r="3" class="lp"/></g>`;
+}
+function shapeSVG(c, x, atoms, lps, name, ang) {
+  let b = lps.map(k => lonePair(SP[k])).join('') + atoms.map(k => bondTo(SP[k])).join('');
+  atoms.forEach(k => { const [px, py] = SP[k]; b += `<circle cx="${px}" cy="${py}" r="17" style="fill:var(--paper);stroke:var(--chlorine);stroke-width:2"/>` + T(px, py + 6, x, 'small', 'middle'); });
+  b += `<circle cx="150" cy="125" r="21" style="fill:var(--sulfur);stroke:var(--ink);stroke-width:2"/>` + T(150, 131, c, 'small', 'middle');
+  b += T(150, 260, name, 'small', 'middle') + (ang ? T(150, 280, ang, 'tiny', 'middle') : '');
+  return SV(300, 290, b, name);
+}
+const SHAPES = {
+  lin2: ['Be', 'Cl', ['left', 'right'], [], 'Linear', '180°'],
+  tp: ['B', 'F', ['up', 'tpL', 'tpR'], [], 'Trigonal planar', '120°'],
+  bent3: ['S', 'O', ['tpL', 'tpR'], ['up'], 'Bent (V-shaped)', '≈117° (less than 120°)'],
+  td: ['C', 'H', ['up', 'thL', 'thW', 'thD'], [], 'Tetrahedral', '109.5°'],
+  tpy: ['N', 'H', ['thL', 'thW', 'thD'], ['up'], 'Trigonal pyramidal', '≈107°'],
+  bent4: ['O', 'H', ['thL', 'thW'], ['up', 'thD'], 'Bent (V-shaped)', '≈104.5°'],
+  tbp: ['P', 'Cl', ['up', 'down', 'eqR', 'eqW', 'eqD'], [], 'Trigonal bipyramidal', '90°, 120° and 180°'],
+  see: ['S', 'F', ['up', 'down', 'eqW', 'eqD'], ['eqR'], 'Seesaw', 'less than 90° and less than 120°'],
+  tsh: ['Cl', 'F', ['up', 'down', 'eqR'], ['eqW', 'eqD'], 'T-shaped', 'less than 90°'],
+  lin5: ['Xe', 'F', ['up', 'down'], ['eqR', 'eqW', 'eqD'], 'Linear', '180°'],
+  oct: ['S', 'F', ['up', 'down', 'left', 'right', 'octW', 'octD'], [], 'Octahedral', '90°'],
+  sqp: ['Br', 'F', ['up', 'left', 'right', 'octW', 'octD'], ['down'], 'Square pyramidal', 'less than 90°'],
+  sqpl: ['Xe', 'F', ['left', 'right', 'octW', 'octD'], ['up', 'down'], 'Square planar', '90°']
+};
+const shp = k => shapeSVG(...SHAPES[k]);
+const solo = s => `<div class="solo">${s}</div>`;
+const gallery = keys => `<div class="shapegrid">${keys.map(k => `<div class="figure">${shp(k)}</div>`).join('')}</div>`;
+
+
+const W_ = t => t.replace('<text ', '<text style="fill:#fff" ');
+const SIGN = v => v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0';
+function boxRow(x, y, arr, lab, note) {
+  let s = lab ? T(x - 14, y + 23, lab, 'small', 'end') : '';
+  arr.forEach((a, i) => { s += `<rect x="${x + i * 40}" y="${y}" width="40" height="34" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>` + (a ? T(x + i * 40 + 20, y + 25, a === 'u' ? '↑' : a === 'U' ? '<tspan style="fill:#E5383B">↑</tspan>' : a === 'uU' ? '↑<tspan style="fill:#E5383B">↓</tspan>' : '↑↓', 'small', 'middle') : ''); });
+  if (note) s += T(x + arr.length * 40 + 14, y + 23, note, 'tiny');
+  return s;
+}
+
+/* ===================== first ionization energy chart ===================== */
+const IE2 = [['Li', 520], ['Be', 900], ['B', 801], ['C', 1086], ['N', 1402], ['O', 1314], ['F', 1681], ['Ne', 2081]];
+const IE3 = [['Na', 496], ['Mg', 738], ['Al', 578], ['Si', 787], ['P', 1012], ['S', 1000], ['Cl', 1251], ['Ar', 1521]];
+const ieChart = (() => {
+  const X = i => 90 + i * 66, Y = v => 300 - v * 0.115, GRP = ['1', '2', '13', '14', '15', '16', '17', '18'];
+  let b = '';
+  [0, 500, 1000, 1500, 2000].forEach(v => b += `<line x1="70" y1="${Y(v)}" x2="566" y2="${Y(v)}" style="stroke:var(--line);stroke-width:1"/>` + T(62, Y(v) + 5, String(v), 'tiny', 'end'));
+  GRP.forEach((g, i) => b += T(X(i), 322, g, 'tiny', 'middle'));
+  b += T(318, 344, 'group', 'tiny', 'middle') + `<text x="20" y="175" class="tiny" text-anchor="middle" transform="rotate(-90 20 175)">first IE / kJ mol⁻¹</text>`;
+  [[IE2, '--nitrogen', -1], [IE3, '--oxygen', 1]].forEach(([d, c, side]) => {
+    b += `<polyline points="${d.map((p, i) => `${X(i)},${Y(p[1])}`).join(' ')}" style="fill:none;stroke:var(${c});stroke-width:2"/>`;
+    d.forEach((p, i) => b += `<g><title>${p[0]}: ${p[1]} kJ mol⁻¹</title><circle cx="${X(i)}" cy="${Y(p[1])}" r="9" style="fill:transparent"/><circle cx="${X(i)}" cy="${Y(p[1])}" r="4.5" style="fill:var(${c});stroke:var(--paper);stroke-width:2"/></g>` + T(X(i) + (side < 0 ? -9 : 9), Y(p[1]) + (side < 0 ? -9 : 18), p[0], 'tiny', side < 0 ? 'end' : 'start'));
+  });
+  b += `<circle cx="${X(2)}" cy="${Y(801)}" r="13" style="fill:none;stroke:var(--sulfur);stroke-width:2.5"/><circle cx="${X(5)}" cy="${Y(1314)}" r="13" style="fill:none;stroke:var(--sulfur);stroke-width:2.5"/>` +
+    `<circle cx="${X(2)}" cy="${Y(578)}" r="15" style="fill:none;stroke:var(--sulfur);stroke-width:2.5"/><circle cx="${X(5)}" cy="${Y(1000)}" r="15" style="fill:none;stroke:var(--sulfur);stroke-width:2.5"/>`;
+  b += `<line x1="90" y1="22" x2="114" y2="22" style="stroke:var(--nitrogen);stroke-width:2"/><circle cx="102" cy="22" r="4.5" style="fill:var(--nitrogen)"/>` + T(122, 27, 'Period 2 (Li–Ne)', 'tiny') +
+    `<line x1="260" y1="22" x2="284" y2="22" style="stroke:var(--oxygen);stroke-width:2"/><circle cx="272" cy="22" r="4.5" style="fill:var(--oxygen)"/>` + T(292, 27, 'Period 3 (Na–Ar)', 'tiny') +
+    `<circle cx="440" cy="22" r="8" style="fill:none;stroke:var(--sulfur);stroke-width:2.5"/>` + T(454, 27, 'discontinuities', 'tiny');
+  return SV(600, 352, b, 'First ionization energies of periods 2 and 3');
+})();
+const ieTable = `<div class="tablewrap"><table><tr><th>Element</th><th>Li</th><th>Be</th><th>B</th><th>C</th><th>N</th><th>O</th><th>F</th><th>Ne</th></tr>
+<tr><td>First IE / kJ mol⁻¹</td><td>520</td><td>900</td><td>801</td><td>1086</td><td>1402</td><td>1314</td><td>1681</td><td>2081</td></tr>
+<tr><th>Element</th><th>Na</th><th>Mg</th><th>Al</th><th>Si</th><th>P</th><th>S</th><th>Cl</th><th>Ar</th></tr>
+<tr><td>First IE / kJ mol⁻¹</td><td>496</td><td>738</td><td>578</td><td>787</td><td>1012</td><td>1000</td><td>1251</td><td>1521</td></tr></table></div><p style="font-size:.92rem;color:var(--muted)">Table view of the chart. Values from the IB data booklet.</p>`;
+
+function dipSVG(step) {
+  const rows = [
+    [['3p', ['', '', ''], ''], ['3s', ['ud'], 'Mg: electron removed from 3s']],
+    [['3p', ['U', '', ''], 'Al: electron removed from 3p'], ['3s', ['ud'], '']],
+    [['3p', ['u', 'u', 'u'], 'P: every 3p electron unpaired'], ['3s', ['ud'], '']],
+    [['3p', ['uU', 'u', 'u'], 'S: removed from a paired 3p orbital'], ['3s', ['ud'], '']]
+  ][step];
+  return SV(600, 200, `<path d="M40,185 V20" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#ah)"/><text x="26" y="110" class="tiny" text-anchor="middle" transform="rotate(-90 26 110)">energy</text>` +
+    boxRow(150, 40, rows[0][1], rows[0][0], rows[0][2]) + boxRow(150, 130, rows[1][1], rows[1][0], rows[1][2]) + T(330, 196, ['Mg 1s² 2s² 2p⁶ 3s²', 'Al … 3s² 3p¹', 'P … 3s² 3p³', 'S … 3s² 3p⁴'][step], 'tiny', 'middle'), 'Orbital diagram');
+}
+
+/* ===================== successive ionization energies: Ca vs Mn ===================== */
+const SIE = { Ca: [590, 1145, 4912, 6491, 8153], Mn: [717, 1509, 3248, 4940, 6990] };
+const sieChart = (() => {
+  const Y = v => 280 - v * 0.03, base = i => 100 + i * 96;
+  let b = '';
+  [0, 2000, 4000, 6000, 8000].forEach(v => b += `<line x1="70" y1="${Y(v)}" x2="580" y2="${Y(v)}" style="stroke:var(--line);stroke-width:1"/>` + T(62, Y(v) + 5, String(v), 'tiny', 'end'));
+  [0, 1, 2, 3, 4].forEach(i => {
+    [['Ca', '--nitrogen', 0], ['Mn', '--oxygen', 1]].forEach(([el, c, k]) => {
+      const v = SIE[el][i], x = base(i) + k * 34, h = 280 - Y(v);
+      b += `<g><title>${el}, IE ${i + 1}: ${v} kJ mol⁻¹</title><path d="M${x},280 V${Y(v) + 4} q0,-4 4,-4 h24 q4,0 4,4 V280 Z" style="fill:var(${c})"/></g>`;
+    });
+    b += T(base(i) + 32, 300, ['1st', '2nd', '3rd', '4th', '5th'][i], 'tiny', 'middle');
+  });
+  b += T(base(2) + 15, Y(4912) - 26, 'big jump: Ca’s 3rd', 'tiny', 'middle') + T(base(2) + 15, Y(4912) - 10, 'electron is from 3p', 'tiny', 'middle');
+  b += `<rect x="90" y="14" width="14" height="14" rx="3" style="fill:var(--nitrogen)"/>` + T(110, 26, 'Ca ([Ar]4s²)', 'tiny') + `<rect x="230" y="14" width="14" height="14" rx="3" style="fill:var(--oxygen)"/>` + T(250, 26, 'Mn ([Ar]3d⁵4s²)', 'tiny') +
+    `<text x="20" y="160" class="tiny" text-anchor="middle" transform="rotate(-90 20 160)">IE / kJ mol⁻¹</text>`;
+  return SV(600, 312, b, 'Successive ionization energies of calcium and manganese');
+})();
+const sieTable = `<div class="tablewrap"><table><tr><th>IE / kJ mol⁻¹</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr>
+<tr><td>Ca</td><td>590</td><td>1145</td><td>4912</td><td>6491</td><td>8153</td></tr><tr><td>Mn</td><td>717</td><td>1509</td><td>3248</td><td>4940</td><td>6990</td></tr></table></div>
+<p style="font-size:.92rem;color:var(--muted)">Calcium’s third electron comes from the full 3p sublevel (a lower, inner shell), so there is a huge jump: Ca only forms Ca²⁺. Manganese’s 4s and 3d electrons are close in energy, so its successive IEs rise steadily and it can lose 2, 3, 4, 6 or 7 electrons.</p>`;
+
+/* ===================== d-block strip ===================== */
+const DB = [['Sc', '3d¹', '4s²'], ['Ti', '3d²', '4s²'], ['V', '3d³', '4s²'], ['Cr', '3d⁵', '4s¹'], ['Mn', '3d⁵', '4s²'], ['Fe', '3d⁶', '4s²'], ['Co', '3d⁷', '4s²'], ['Ni', '3d⁸', '4s²'], ['Cu', '3d¹⁰', '4s¹'], ['Zn', '3d¹⁰', '4s²']];
+const dStrip = SV(600, 190, DB.map(([s, d, f], i) => {
+  const x = 10 + i * 58, odd = s === 'Cr' || s === 'Cu', no = s === 'Sc' || s === 'Zn';
+  return `<rect x="${x}" y="30" width="54" height="96" rx="6" style="fill:${no ? 'var(--paper2)' : 'var(--paper)'};stroke:${odd ? 'var(--sulfur)' : 'var(--ink)'};stroke-width:${odd ? 4 : 2}"/>` + T(x + 27, 66, s, '', 'middle') + T(x + 27, 92, d, 'tiny', 'middle') + T(x + 27, 112, f, 'tiny', 'middle');
+}).join('') + T(300, 20, 'all [Ar] core; first row of the d-block', 'tiny', 'middle') + T(300, 152, 'yellow border: Cr and Cu take one 4s electron into 3d (half-full and full 3d)', 'tiny', 'middle') + T(300, 172, 'grey: Sc and Zn are d-block but not transition elements', 'tiny', 'middle'), 'First row d-block electron configurations');
+const tmProps = `<div class="tablewrap"><table><tr><th>Characteristic property</th><th>Why (link to the incomplete d sublevel)</th></tr>
+<tr><td>Variable oxidation states</td><td>4s and 3d electrons are close in energy, so successive IEs rise gradually</td></tr>
+<tr><td>Form complex ions</td><td>Small, highly charged ions with empty or partly filled d orbitals accept lone pairs from ligands</td></tr>
+<tr><td>Coloured compounds</td><td>Ligands split the d orbitals; d→d electron transitions absorb visible light</td></tr>
+<tr><td>Catalytic activity</td><td>Variable oxidation states and the ability to adsorb reactants on the surface</td></tr>
+<tr><td>High melting points, hard, dense, good conductors</td><td>Strong metallic bonding: both 4s and 3d electrons are delocalised (S2.3.3)</td></tr></table></div>
+<div class="figure"><b>Why Sc and Zn are not transition elements</b><ul style="margin:.5em 0 0;padding-left:1.2em"><li>A <b>transition element</b> forms at least one stable ion with a <b>partially filled d sublevel</b>.</li><li>Scandium only forms Sc³⁺: [Ar] 3d⁰. Empty.</li><li>Zinc only forms Zn²⁺: [Ar] 3d¹⁰. Full.</li><li>So their compounds are colourless and they show only one oxidation state.</li></ul></div>`;
+
+/* ===================== oxidation states ===================== */
+const OSGRID = { Sc: [3], Ti: [2, 3, 4], V: [2, 3, 4, 5], Cr: [2, 3, 6], Mn: [2, 3, 4, 6, 7], Fe: [2, 3], Co: [2, 3], Ni: [2], Cu: [1, 2], Zn: [2] };
+const COMMON = { Sc: [3], Ti: [4], V: [5, 4], Cr: [3, 6], Mn: [2, 7, 4], Fe: [2, 3], Co: [2], Ni: [2], Cu: [2], Zn: [2] };
+const osTable = `<div class="tablewrap"><table><tr><th>State</th>${Object.keys(OSGRID).map(k => `<th>${k}</th>`).join('')}</tr>${[7, 6, 5, 4, 3, 2, 1].map(n => `<tr><td>+${n}</td>${Object.keys(OSGRID).map(k => `<td style="text-align:center">${OSGRID[k].includes(n) ? (COMMON[k].includes(n) ? '<b>●</b>' : '○') : ''}</td>`).join('')}</tr>`).join('')}</table></div>
+<p style="font-size:.92rem;color:var(--muted)">● common, ○ also found. The maximum rises to Mn (+7, losing all 4s and 3d electrons), then falls as the nuclear charge holds the extra d electrons more tightly. All except Sc show +2 (losing the 4s² electrons).</p>`;
+const vSwatch = `<div class="figure"><b>Vanadium: four oxidation states, four colours</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${[['VO₂⁺', '+5', '#F2C12E', 'yellow'], ['VO²⁺', '+4', '#2F80ED', 'blue'], ['V³⁺', '+3', '#2E9E5B', 'green'], ['V²⁺', '+2', '#7A4FD0', 'violet']].map(([f, o, c, n]) => `<div style="flex:1 1 110px;border:1px solid var(--line);border-radius:10px;overflow:hidden"><div style="height:46px;background:${c}"></div><div style="padding:6px 8px;font-size:.9rem"><b>${f}</b> (${o})<br>${n}</div></div>`).join('')}</div><p style="font-size:.88rem;color:var(--muted);margin:.6em 0 0">Zinc and acid reduce yellow VO₂⁺ step by step through blue and green to violet V²⁺.</p></div>`;
+const ionCfg = `<div class="tablewrap"><table><tr><th>Ion</th><th>Configuration</th><th>Rule</th></tr>
+<tr><td>Fe</td><td>[Ar] 3d⁶ 4s²</td><td>Atom</td></tr><tr><td>Fe²⁺</td><td>[Ar] 3d⁶</td><td>4s electrons are lost <b>first</b></td></tr><tr><td>Fe³⁺</td><td>[Ar] 3d⁵</td><td>Then a 3d electron</td></tr>
+<tr><td>Cu⁺</td><td>[Ar] 3d¹⁰</td><td>Cu is [Ar] 3d¹⁰ 4s¹</td></tr><tr><td>Cr³⁺</td><td>[Ar] 3d³</td><td>Cr is [Ar] 3d⁵ 4s¹</td></tr><tr><td>Mn²⁺</td><td>[Ar] 3d⁵</td><td>Lose the two 4s electrons</td></tr></table></div>`;
+
+/* ===================== catalysis ===================== */
+const catSVG = SV(600, 300, `<path d="M60,270 V30" class="arrow" style="stroke:var(--muted)" marker-end="url(#ah)"/><path d="M60,270 H570" class="b"/>` +
+  `<path d="M70,190 C150,190 180,50 280,50 C380,50 410,230 560,230" style="fill:none;stroke:var(--ink);stroke-width:3"/>` +
+  `<path d="M70,190 C150,190 190,120 280,120 C370,120 410,230 560,230" style="fill:none;stroke:var(--chlorine);stroke-width:3;stroke-dasharray:8 5"/>` +
+  `<path d="M200,190 V54" style="stroke:var(--ink);stroke-width:2;fill:none" marker-end="url(#ah)"/>` + T(192, 120, 'Eₐ without', 'tiny', 'end') + T(192, 136, 'catalyst', 'tiny', 'end') +
+  `<path d="M330,190 V124" style="stroke:var(--chlorine);stroke-width:2;fill:none" marker-end="url(#ahg)"/>` + T(338, 160, 'Eₐ with catalyst', 'tiny green') + L(70, 190, 340, 190, 'dash') +
+  T(70, 180, 'reactants', 'tiny') + T(560, 222, 'products', 'tiny', 'end') + T(30, 150, 'energy', 'tiny', 'middle').replace('<text ', '<text transform="rotate(-90 30 150)" ') + T(315, 292, 'reaction progress', 'tiny', 'middle'), 'Energy profile with and without a catalyst');
+const catTable = `<div class="tablewrap"><table><tr><th>Catalyst</th><th>Type</th><th>Reaction</th></tr>
+<tr><td>Fe (s)</td><td>Heterogeneous</td><td>Haber process: N₂ + 3H₂ ⇌ 2NH₃</td></tr>
+<tr><td>V₂O₅ (s)</td><td>Heterogeneous</td><td>Contact process: 2SO₂ + O₂ ⇌ 2SO₃</td></tr>
+<tr><td>Ni (s)</td><td>Heterogeneous</td><td>Hydrogenation of alkenes (margarine)</td></tr>
+<tr><td>MnO₂ (s)</td><td>Heterogeneous</td><td>2H₂O₂ → 2H₂O + O₂</td></tr>
+<tr><td>Pt, Pd, Rh</td><td>Heterogeneous</td><td>Catalytic converters: CO, NO and hydrocarbons removed from exhaust</td></tr>
+<tr><td>Fe²⁺ / Fe³⁺ (aq)</td><td>Homogeneous</td><td>S₂O₈²⁻ + 2I⁻ → 2SO₄²⁻ + I₂ (the iron ion changes oxidation state and is regenerated)</td></tr></table></div>
+<div class="figure"><b>Transition metals in living things</b> (from your notes): Fe²⁺ at the centre of the heme group in hemoglobin binds O₂ for transport, and Co³⁺ is at the centre of vitamin B₁₂. These are complex ions; they are not usually given as examples of homogeneous catalysts.</div>
+<div class="figure"><b>Extra (not in the 2025 syllabus): magnetism</b>. Unpaired electrons make a substance <b>paramagnetic</b> (weakly attracted to a magnet; more unpaired electrons, stronger attraction). All electrons paired: <b>diamagnetic</b> (weakly repelled). Fe, Co and Ni are <b>ferromagnetic</b>: their unpaired electrons align and stay aligned after the magnet is removed.</div>`;
+
+/* ===================== complexes ===================== */
+const cplxGrid = `<div class="shapegrid">${[
+  shapeSVG('Cu²⁺', 'H₂O', ['up', 'down', 'left', 'right', 'octW', 'octD'], [], '[Cu(H₂O)₆]²⁺: octahedral', 'coordination number 6, 90°'),
+  shapeSVG('Cu²⁺', 'Cl', ['up', 'thL', 'thW', 'thD'], [], '[CuCl₄]²⁻: tetrahedral', 'coordination number 4, 109.5°'),
+  shapeSVG('Ni²⁺', 'CN', ['left', 'right', 'octW', 'octD'], [], '[Ni(CN)₄]²⁻: square planar', 'coordination number 4, 90°'),
+  shapeSVG('Ag⁺', 'NH₃', ['left', 'right'], [], '[Ag(NH₃)₂]⁺: linear', 'coordination number 2, 180°')
+].map(s => `<div class="figure">${s}</div>`).join('')}</div>`;
+const ligandTable = `<div class="tablewrap"><table><tr><th>Ligand</th><th>Formula</th><th>Denticity</th><th>Example complex</th><th>Coordination number</th><th>Shape</th></tr>
+<tr><td>Water</td><td>H₂O</td><td>Monodentate</td><td>[Fe(H₂O)₆]³⁺</td><td>6</td><td>Octahedral</td></tr>
+<tr><td>Ammonia</td><td>NH₃</td><td>Monodentate</td><td>[Cu(NH₃)₄(H₂O)₂]²⁺</td><td>6</td><td>Octahedral</td></tr>
+<tr><td>Chloride ion</td><td>Cl⁻</td><td>Monodentate</td><td>[CuCl₄]²⁻</td><td>4</td><td>Tetrahedral</td></tr>
+<tr><td>Hydroxide ion</td><td>OH⁻</td><td>Monodentate</td><td>[Cr(OH)₆]³⁻</td><td>6</td><td>Octahedral</td></tr>
+<tr><td>Cyanide ion</td><td>CN⁻</td><td>Monodentate</td><td>[Ni(CN)₄]²⁻</td><td>4</td><td>Square planar</td></tr>
+<tr><td>Ethanedioate (oxalate) ion</td><td>⁻OOC–COO⁻</td><td>Bidentate</td><td>[Mn(C₂O₄)₃]³⁻</td><td>6</td><td>Octahedral</td></tr>
+<tr><td>Ethane-1,2-diamine (en)</td><td>H₂NCH₂CH₂NH₂</td><td>Bidentate</td><td>[Co(en)₃]³⁺</td><td>6</td><td>Octahedral</td></tr>
+<tr><td>EDTA</td><td>EDTA⁴⁻</td><td>Hexadentate</td><td>[Cu(EDTA)]²⁻</td><td>6</td><td>Octahedral</td></tr></table></div>
+<p style="font-size:.92rem;color:var(--muted)">Coordination number = number of coordination bonds to the metal, not the number of ligands. Three bidentate en ligands give coordination number 6.</p>`;
+
+const EQ = (lines, note) => `<div class="figure" style="text-align:center;margin:0">${lines.map(l => `<div class="formula" style="font-size:clamp(1.05rem,2.5vw,1.5rem);margin:6px 0">${l}</div>`).join('')}${note ? `<p style="margin:8px 0 0;color:var(--muted)">${note}</p>` : ''}</div>`;
+const chargeTable = `<div class="tablewrap"><table><tr><th>Complex</th><th>Ligand charges</th><th>Working</th><th>Oxidation state of metal</th></tr>
+<tr><td>[Fe(H₂O)₆]²⁺</td><td>6 × 0</td><td>x + 0 = +2</td><td>+2</td></tr>
+<tr><td>[Ni(CN)₄]²⁻</td><td>4 × (−1)</td><td>x − 4 = −2</td><td>+2</td></tr>
+<tr><td>[Cr(OH)₆]³⁻</td><td>6 × (−1)</td><td>x − 6 = −3</td><td>+3</td></tr>
+<tr><td>[Cu(NH₃)₄(H₂O)₂]²⁺</td><td>all neutral</td><td>x + 0 = +2</td><td>+2</td></tr>
+<tr><td>[Co(NH₃)₅Cl]²⁺</td><td>5 × 0, 1 × (−1)</td><td>x − 1 = +2</td><td>+3</td></tr>
+<tr><td>[Fe(CN)₆]³⁻</td><td>6 × (−1)</td><td>x − 6 = −3</td><td>+3</td></tr>
+<tr><td>[Cu(EDTA)]²⁻</td><td>EDTA is 4−</td><td>x − 4 = −2</td><td>+2</td></tr>
+<tr><td>K₄[Fe(CN)₆]</td><td>complex ion is [Fe(CN)₆]⁴⁻</td><td>x − 6 = −4</td><td>+2</td></tr></table></div>
+<div class="figure"><b>Charges of common ligands</b>: neutral: H₂O, NH₃, CO, en. 1−: Cl⁻, OH⁻, CN⁻, SCN⁻, F⁻. 2−: C₂O₄²⁻ (ethanedioate). 4−: EDTA⁴⁻.</div>`;
+
+/* ===================== d-orbital splitting ===================== */
+function splitSVG(step) {
+  let b = `<path d="M30,250 V20" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#ah)"/><text x="18" y="140" class="tiny" text-anchor="middle" transform="rotate(-90 18 140)">energy</text>`;
+  b += boxRow(60, 120, ['ud', 'ud', 'ud', 'ud', 'u'], '') + T(160, 176, 'free Cu²⁺ ion: 3d⁹', 'tiny', 'middle') + T(160, 194, 'five d orbitals, same energy', 'tiny', 'middle');
+  if (step >= 1) {
+    const top = step >= 2 ? ['ud', 'uU'] : ['ud', 'u'], bot = step >= 2 ? ['ud', 'ud', ''] : ['ud', 'ud', 'ud'];
+    b += `<path d="M262,137 L330,57 M262,137 L320,217" style="stroke:var(--muted);stroke-width:1.5;fill:none;stroke-dasharray:4 4"/>` +
+      boxRow(340, 40, top, '', 'raised') + boxRow(320, 200, bot, '', 'lowered') +
+      `<path d="M318,80 V196" style="stroke:var(--oxygen);stroke-width:2.5;fill:none" marker-end="url(#ah)" marker-start="url(#ah)"/>` + T(310, 145, 'ΔE', 'small red', 'end');
+    if (step === 1) b += T(470, 140, 'ligand lone pairs repel', 'tiny', 'middle') + T(470, 158, 'the d orbitals unequally', 'tiny', 'middle');
+  }
+  if (step >= 2) b += `<path d="M580,250 q-12,-10 0,-20 q12,-10 0,-20 q-12,-10 0,-20 q12,-10 0,-20" style="fill:none;stroke:var(--sulfur);stroke-width:3"/>` + T(570, 268, 'visible light, energy ΔE', 'tiny', 'end') +
+    `<path d="M440,200 C470,150 470,110 445,78" style="stroke:var(--oxygen);stroke-width:2.5;fill:none;stroke-dasharray:5 4" marker-end="url(#ah)"/>` + T(482, 130, 'electron promoted', 'tiny');
+  return SV(600, 280, b, 'Splitting of d orbitals');
+}
+
+/* ===================== colour ===================== */
+const WHEEL = [['red', '#E03131', '620–750'], ['orange', '#F08C00', '590–620'], ['yellow', '#FAB005', '570–590'], ['green', '#2F9E44', '495–570'], ['blue', '#1C7ED6', '450–495'], ['violet', '#7048E8', '400–450']];
+const wheelSVG = (() => {
+  const cx = 160, cy = 150, r = 120, pt = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+  let b = '';
+  WHEEL.forEach(([n, c], i) => { const a0 = -150 + i * 60, a1 = a0 + 60, p0 = pt(a0), p1 = pt(a1), m = [cx + 78 * Math.cos((a0 + 30) * Math.PI / 180), cy + 78 * Math.sin((a0 + 30) * Math.PI / 180)];
+    b += `<path d="M${cx},${cy} L${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${r},${r} 0 0 1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)} Z" style="fill:${c};stroke:var(--paper);stroke-width:3"/>` + W_(T(m[0].toFixed(1), (m[1] + 5).toFixed(1), n, 'small', 'middle')); });
+  b += T(330, 60, 'Opposite colours are complementary:', 'tiny') + T(330, 90, 'absorbs red → looks green', 'tiny') + T(330, 114, 'absorbs orange → looks blue', 'tiny') + T(330, 138, 'absorbs yellow → looks violet', 'tiny') + T(330, 162, '…and the other way round', 'tiny') +
+    T(330, 210, 'Colour seen =', 'tiny') + T(330, 230, 'white light − colour absorbed', 'tiny');
+  return SV(600, 290, b, 'Colour wheel');
+})();
+const specSVG = (() => {
+  const X = nm => 70 + (nm - 400) * 0.83, Y = a => 250 - a * 150, g = (mu, s, h) => [...Array(61)].map((_, i) => { const nm = 400 + i * 10; return [X(nm), Y(h * Math.exp(-((nm - mu) ** 2) / (2 * s * s)))]; });
+  let b = `<defs><linearGradient id="rbw" x1="0" x2="1"><stop offset="0" stop-color="#7048E8"/><stop offset=".17" stop-color="#1C7ED6"/><stop offset=".4" stop-color="#2F9E44"/><stop offset=".57" stop-color="#FAB005"/><stop offset=".72" stop-color="#F08C00"/><stop offset="1" stop-color="#E03131"/></linearGradient></defs>`;
+  b += `<rect x="${X(400)}" y="256" width="${X(700) - X(400)}" height="12" rx="3" fill="url(#rbw)"/>` + L(70, 250, 580, 250) + L(70, 250, 70, 40);
+  [400, 500, 600, 700, 800, 900, 1000].forEach(nm => b += T(X(nm), 288, String(nm), 'tiny', 'middle'));
+  b += T(325, 306, 'wavelength / nm (visible: 400–700)', 'tiny', 'middle') + `<text x="36" y="150" class="tiny" text-anchor="middle" transform="rotate(-90 36 150)">absorbance</text>`;
+  b += `<polyline points="${g(800, 110, 1.0).map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" style="fill:none;stroke:var(--oxygen);stroke-width:2"/>` + `<polyline points="${g(600, 75, 1.0).map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" style="fill:none;stroke:var(--nitrogen);stroke-width:2"/>`;
+  b += `<line x1="90" y1="18" x2="114" y2="18" style="stroke:var(--nitrogen);stroke-width:2"/>` + T(120, 23, '[Cu(NH₃)₄(H₂O)₂]²⁺', 'tiny') + `<line x1="330" y1="18" x2="354" y2="18" style="stroke:var(--oxygen);stroke-width:2"/>` + T(360, 23, '[Cu(H₂O)₆]²⁺', 'tiny') + T(X(805), Y(1.02) - 4, '[Cu(H₂O)₆]²⁺: peak ≈ 800 nm', 'tiny', 'middle') + T(X(560), Y(1.02) - 4, '[Cu(NH₃)₄(H₂O)₂]²⁺: ≈ 600 nm', 'tiny', 'middle');
+  return SV(600, 316, b, 'Absorption spectra of two copper(II) complexes');
+})();
+const factorTable = `<div class="tablewrap"><table><tr><th>Factor</th><th>Effect on ΔE</th><th>Example</th></tr>
+<tr><td>Identity of the ligand</td><td>Ligands further right in the spectrochemical series split the d orbitals more</td><td>[Cu(H₂O)₆]²⁺ is pale blue; with NH₃ it becomes deep blue-violet (larger ΔE, absorbs shorter λ)</td></tr>
+<tr><td>Oxidation state (charge) of the metal</td><td>Higher charge pulls ligands closer: larger split</td><td>[Fe(H₂O)₆]²⁺ pale green, [Fe(H₂O)₆]³⁺ yellow-brown (the colour seen in practice is partly due to hydrolysis)</td></tr>
+<tr><td>Identity of the metal (nuclear charge)</td><td>Different number of protons and d electrons: different ΔE</td><td>[Co(H₂O)₆]²⁺ pink vs [Ni(H₂O)₆]²⁺ green</td></tr>
+<tr><td>Geometry / coordination number</td><td>Tetrahedral splitting is smaller than octahedral</td><td>[CoCl₄]²⁻ blue vs [Co(H₂O)₆]²⁺ pink</td></tr></table></div>
+<div class="figure" style="text-align:center"><b>Spectrochemical series</b> (data booklet)<div class="formula" style="font-size:clamp(.95rem,2.2vw,1.3rem);margin:8px 0">I⁻ &lt; Br⁻ &lt; S²⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; H₂O &lt; SCN⁻ &lt; NH₃ &lt; CN⁻ ≈ CO</div><div style="display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted)"><span>← small ΔE: absorbs longer λ (lower energy)</span><span>large ΔE: absorbs shorter λ →</span></div></div>`;
+const colourless = `<div class="tablewrap"><table><tr><th>Ion</th><th>d electrons</th><th>Coloured?</th><th>Why</th></tr>
+<tr><td>Sc³⁺, Ti⁴⁺</td><td>3d⁰</td><td>No</td><td>No d electrons to promote</td></tr>
+<tr><td>Zn²⁺, Cu⁺</td><td>3d¹⁰</td><td>No</td><td>Full d sublevel: nowhere to promote to</td></tr>
+<tr><td>Cu²⁺, Fe²⁺, Ni²⁺, Cr³⁺…</td><td>3d¹ to 3d⁹</td><td>Yes</td><td>Partly filled split d orbitals allow d→d transitions</td></tr></table></div>`;
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  dip: { title: 'Why first ionization energy dips at group 13 and group 16', frames: [
+    { svg: dipSVG(0), cap: '<b>Mg (738 kJ mol⁻¹)</b>: the electron removed is a 3s electron.' },
+    { svg: dipSVG(1), cap: '<b>Al (578 kJ mol⁻¹)</b>: the electron removed (red) is in a 3p orbital, which is <b>higher in energy</b> than 3s and further from the nucleus, partly shielded by the 3s electrons. Less energy is needed, even though Al has one more proton.' },
+    { svg: dipSVG(2), cap: '<b>P (1012 kJ mol⁻¹)</b>: three 3p electrons, one in each orbital.' },
+    { svg: dipSVG(3), cap: '<b>S (1000 kJ mol⁻¹)</b>: the fourth 3p electron (red) must <b>pair up</b>. Repulsion between the two electrons in the same orbital raises its energy, so it is easier to remove. Explain this with the energy of the electron removed, not “half-filled stability”.' }
+  ] },
+  split: { title: 'Why transition metal complexes are coloured', frames: [
+    { svg: splitSVG(0), cap: 'In an isolated Cu²⁺ ion (3d⁹) all five d orbitals have the same energy: they are <b>degenerate</b>.' },
+    { svg: splitSVG(1), cap: 'Six ligands approach. Their lone pairs repel the electrons in the two d orbitals that point straight at them (d<sub>x²−y²</sub>, d<sub>z²</sub>) more than the three that point between them. The d sublevel <b>splits</b> into two energy levels, separated by <b>ΔE</b>.' },
+    { svg: splitSVG(2), cap: 'When white light passes through, light whose photon energy equals ΔE (ΔE = hν) is <b>absorbed</b> and an electron is <b>promoted</b> to the higher level. For [Cu(H₂O)₆]²⁺ this is red-orange light.' },
+    { svg: wheelSVG, cap: 'The light that is not absorbed is transmitted. We see the <b>complementary colour</b> of the colour absorbed, opposite it on the colour wheel: absorbing red-orange, [Cu(H₂O)₆]²⁺ looks blue.' }
+  ] },
+  ox: { title: 'Working out the oxidation state in a complex', frames: [
+    { svg: EQ(['[Cr(NH₃)₄Cl₂]⁺'], 'Find the oxidation state of chromium.'), cap: 'Identify the metal, the ligands and the overall charge on the complex (outside the square brackets).' },
+    { svg: EQ(['NH₃: 4 × 0 = 0', 'Cl⁻: 2 × (−1) = −2'], 'Ligand charges.'), cap: 'Add up the ligand charges. NH₃ is neutral; chloride is 1−.' },
+    { svg: EQ(['x + 0 + (−2) = +1', 'x = +3'], 'Chromium is +3.'), cap: 'The metal’s oxidation state plus the ligand charges equals the overall charge. Cr is +3, so the complex contains Cr³⁺: [Ar] 3d³.' },
+    { svg: EQ(['coordination number = 4 + 2 = 6', 'octahedral'], ''), cap: 'Six monodentate ligands make six coordination bonds: coordination number 6, octahedral.' }
+  ] }
+};
+
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'ie', code: 'S3.1.7', level: 'HL', color: 'var(--nitrogen)', title: 'Discontinuities in first ionization energy', blurb: 'Why IE dips at groups 13 and 16, explained by the energy of the electron removed.',
+  quick: `<ul>
+<li><b>First ionization energy</b>: the energy needed to remove one mole of electrons from one mole of gaseous atoms: X(g) → X⁺(g) + e⁻.</li>
+<li>Across a period the general trend is an <b>increase</b>: nuclear charge rises while the electrons are added to the same shell, so shielding hardly changes and the outer electrons are held more strongly.</li>
+<li><b>Dip 1, group 2 → group 13</b> (Be → B, Mg → Al): the electron removed from B or Al is in a <b>p orbital</b>, which is <b>higher in energy</b> than the s orbital (further from the nucleus and partly shielded by the s electrons). So less energy is needed.</li>
+<li><b>Dip 2, group 15 → group 16</b> (N → O, P → S): in O and S the electron removed is in a p orbital that already holds another electron. <b>Electron–electron repulsion</b> in the paired orbital raises its energy, so it is easier to remove.</li>
+<li>The syllabus asks you to explain these with the <b>energy of the electron removed</b>, not with the “special stability” of filled or half-filled sublevels.</li>
+<li>Group 18 has the highest IE in each period; group 1 the lowest. IE also decreases down a group (outer electron further from the nucleus, more shielding).</li></ul>`,
+  visual: `${ieChart}${ieTable}<div data-mech="dip"></div>`,
+  simple: `Climbing across a period is like climbing a staircase: each step, the nucleus gets a bit stronger, so electrons are a bit harder to pull away. But there are two loose steps. At boron the new electron goes into a higher “floor” (a p orbital), so it is easier to grab. At oxygen the new electron has to share a room with another electron, and they get on each other’s nerves, which pushes it up in energy and makes it easier to remove.`,
+  hooks: ['<b>“B and O break the flow”</b>: dips at group 13 and group 16 (B, Al; O, S).', '<b>13: new sublevel</b> (p is higher than s). <b>16: new roommate</b> (pairing repulsion).', '<b>Energy of the electron removed</b>: the phrase the markscheme wants.', 'General rise across: <b>more protons, same shielding</b>.'],
+  traps: ['Explaining the O dip with “half-filled p is extra stable”. The 2025 guide wants the pairing repulsion explanation.', 'Saying Al’s IE is lower because it has fewer protons. It has more; the 3p electron is higher in energy.', 'Forgetting the general trend still increases overall.', 'Leaving out state symbols in the IE equation: X(g) → X⁺(g) + e⁻.'],
+  practice: [['Write the equation for the first ionization energy of sulfur.', 'S(g) → S⁺(g) + e⁻.'], ['Explain why the first IE of Al is lower than that of Mg.', 'The electron removed from Al is in a 3p orbital, higher in energy (further from the nucleus and shielded by 3s) than Mg’s 3s electron.'], ['Explain why the first IE of S is lower than that of P.', 'In S the electron is removed from a 3p orbital containing two electrons; repulsion between them raises its energy, so less energy is needed.'], ['Explain the general increase in first IE across period 3.', 'Nuclear charge increases while electrons go into the same shell with similar shielding, so the attraction for the outer electron increases.'], ['Which has the higher first IE: N or O?', 'N (1402 vs 1314 kJ mol⁻¹).']],
+  summary: 'First IE rises across a period but dips at group 13 (electron removed from a higher-energy p orbital) and group 16 (electron removed from a paired orbital, raised in energy by repulsion).' },
+
+{ id: 'tm', code: 'S3.1.8 · S2.3.3', level: 'HL', color: 'var(--chlorine)', title: 'Transition elements', blurb: 'Definition, electron configurations and characteristic properties.',
+  quick: `<ul>
+<li>A <b>transition element</b> has an <b>incomplete d sublevel</b> in its atom or in at least one of its common ions. Ti to Cu are the first-row transition elements.</li>
+<li><b>Sc</b> and <b>Zn</b> are in the d-block but are <b>not</b> transition elements: Sc³⁺ is 3d⁰ and Zn²⁺ is 3d¹⁰.</li>
+<li>Configurations fill 4s then 3d, with two exceptions: <b>Cr [Ar] 3d⁵ 4s¹</b> and <b>Cu [Ar] 3d¹⁰ 4s¹</b>.</li>
+<li>When forming ions, transition elements lose their <b>4s electrons first</b>: Fe²⁺ is [Ar] 3d⁶.</li>
+<li>Characteristic properties: <b>variable oxidation states</b>, <b>complex ions</b>, <b>coloured compounds</b>, <b>catalytic activity</b>, plus high melting points, high density and hardness.</li>
+<li><b>Delocalised d electrons (S2.3.3)</b>: both 4s and 3d electrons can be delocalised, so metallic bonding is strong. This gives high melting points and good electrical conductivity.</li></ul>`,
+  visual: `${dStrip}${ionCfg}${tmProps}`,
+  simple: `The d-block is like a block of flats where the 3d floor is still being moved into. Because those d rooms are partly filled, there is lots of room to rearrange: electrons can leave in different numbers (variable oxidation states), ligands can move in (complexes), and light can bump electrons between rooms (colour). Scandium’s ion has an empty floor and zinc’s is completely full, so neither can join in the fun.`,
+  hooks: ['<b>Cr and Cu cheat</b>: one 4s electron moves into 3d.', '<b>4s in first, 4s out first</b>.', '<b>Sc and Zn: d-block, not transition</b> (empty and full d in their ions).', '<b>VCCC + hot</b>: Variable oxidation states, Complexes, Colour, Catalysts, and high melting points.'],
+  traps: ['Writing Fe²⁺ as [Ar] 3d⁴ 4s²: the 4s electrons go first.', 'Writing Cr as [Ar] 3d⁴ 4s².', 'Calling zinc a transition metal.', 'Saying transition metals have high melting points because of “stronger ionic bonds”: it is metallic bonding with many delocalised electrons.'],
+  practice: [['Write the configuration of Cu and of Cu²⁺.', 'Cu [Ar] 3d¹⁰ 4s¹; Cu²⁺ [Ar] 3d⁹.'], ['Write the configuration of Cr³⁺.', '[Ar] 3d³.'], ['Explain why zinc is not a transition element.', 'Its only ion, Zn²⁺, has a full 3d¹⁰ sublevel; it has no ion with a partly filled d sublevel.'], ['State four characteristic properties of transition elements.', 'Variable oxidation states, complex ions, coloured compounds, catalytic activity (also high melting point and density).'], ['Explain why iron has a much higher melting point than calcium.', 'Iron can delocalise both its 4s and 3d electrons, so there are more delocalised electrons and stronger metallic bonding.']],
+  summary: 'Transition elements have an incomplete d sublevel in an atom or common ion (Ti–Cu; not Sc or Zn). They lose 4s electrons first and show variable oxidation states, complexes, colour, catalysis and high melting points.' },
+
+{ id: 'vos', code: 'S3.1.9', level: 'HL', color: 'var(--hl)', title: 'Variable oxidation states', blurb: 'Close successive ionization energies, common states and vanadium colours.',
+  quick: `<ul>
+<li>The 4s and 3d sublevels are <b>close in energy</b>, so the <b>successive ionization energies</b> of a transition element rise gradually, with no huge jump after the 4s electrons.</li>
+<li>So transition elements can lose different numbers of electrons and show <b>variable oxidation states</b>. Compare Ca: a huge jump after 2 electrons, so only +2.</li>
+<li>All first-row transition elements show <b>+2</b>, from losing the two 4s electrons. (Cr and Cu also show it, although their atoms have 4s¹.)</li>
+<li>States above +2 involve losing d electrons too. The maximum rises to <b>+7 for Mn</b> (all 4s and 3d electrons) and then falls, as the rising nuclear charge holds the d electrons more tightly.</li>
+<li>Higher oxidation states are usually found in <b>oxyanions</b> or oxides: MnO₄⁻ (+7), Cr₂O₇²⁻ (+6), VO₂⁺ (+5).</li>
+<li>Different oxidation states of the same element have different colours. Vanadium: VO₂⁺ yellow (+5), VO²⁺ blue (+4), V³⁺ green (+3), V²⁺ violet (+2).</li></ul>`,
+  visual: `${sieChart}${sieTable}${osTable}${vSwatch}`,
+  simple: `Pulling electrons off calcium is easy for the first two and then suddenly like pulling teeth: the next one is deep inside. Pulling them off manganese is more like peeling an onion with lots of thin, similar layers: each one is a little harder, but there is no wall. That is why manganese can stop at +2, +4 or go all the way to +7.`,
+  hooks: ['<b>No cliff, many states</b>: gradual successive IEs mean variable oxidation states.', '<b>+2 for everyone</b>: lose the 4s pair.', '<b>Mn is the max at +7</b>: in MnO₄⁻.', '<b>“You Better Get Violet”</b>: Yellow (+5), Blue (+4), Green (+3), Violet (+2) for vanadium.'],
+  traps: ['Saying variable oxidation states arise because the d orbitals are “unstable”. The key is that 4s and 3d are close in energy.', 'Forgetting that the 4s electrons are lost before 3d.', 'Thinking high oxidation states exist as simple ions (Mn⁷⁺ doesn’t; it is MnO₄⁻).', 'Using Sc or Zn as examples of variable oxidation states.'],
+  practice: [['Explain why transition elements show variable oxidation states.', 'The 4s and 3d electrons are close in energy, so successive ionization energies increase gradually and different numbers of electrons can be lost.'], ['Explain why calcium only forms Ca²⁺.', 'After the two 4s electrons, the next electron is removed from the inner 3p sublevel, which needs far more energy.'], ['State the oxidation state of Mn in MnO₄⁻ and of Cr in Cr₂O₇²⁻.', '+7 and +6.'], ['Why do all first-row transition elements show +2?', 'They all have two 4s electrons (or lose 4s¹ plus one 3d for Cr and Cu), which are lost first.'], ['Name the colours of V in +5, +4, +3 and +2.', 'Yellow, blue, green, violet.']],
+  summary: 'Close 4s and 3d energies give gradually rising successive IEs, so transition elements lose different numbers of electrons. All show +2; the maximum is +7 at Mn; different states have different colours.' },
+
+{ id: 'cat', code: 'S3.1.8', level: 'HL', color: 'var(--sulfur)', title: 'Catalysis (and magnetism)', blurb: 'Heterogeneous and homogeneous catalysts; magnetism as an extra.',
+  quick: `<ul>
+<li>A <b>catalyst</b> increases the rate of a reaction by providing an <b>alternative pathway with a lower activation energy</b>. It is not used up.</li>
+<li>Transition elements and their compounds make good catalysts because they have <b>variable oxidation states</b> (they can gain and lose electrons and be regenerated) and can <b>adsorb</b> reactants on their surface, weakening bonds and bringing molecules together.</li>
+<li><b>Heterogeneous</b> catalysts are in a <b>different phase</b> from the reactants (usually a solid with gases or liquids): Fe in the Haber process, V₂O₅ in the Contact process, Ni in hydrogenation, MnO₂ decomposing H₂O₂, Pt/Pd/Rh in catalytic converters.</li>
+<li><b>Homogeneous</b> catalysts are in the <b>same phase</b>: Fe²⁺/Fe³⁺(aq) catalysing the reaction of S₂O₈²⁻ with I⁻.</li>
+<li>Catalysts make industrial processes faster at lower temperatures, which saves energy and money.</li>
+<li><b>Demo, MnO₂ + H₂O₂</b>: uncatalysed, almost no bubbles; with MnO₂, rapid fizzing of O₂ (relights a glowing splint), and the MnO₂ is still there at the end.</li>
+<li><b>Extra, not in the 2025 syllabus</b>: unpaired d electrons make many transition metal compounds paramagnetic; Fe, Co and Ni are ferromagnetic.</li></ul>`,
+  visual: `${catSVG}${catTable}`,
+  simple: `A catalyst is like a tunnel through a mountain. The reactants still get to the other side, but they don’t have to climb over the top, so many more of them make it in the same time. Transition metals are brilliant tunnel builders because they can lend and take back electrons easily, and their surfaces act like a meeting place where molecules can line up and react.`,
+  hooks: ['<b>Hetero = different phase, Homo = same phase</b>.', '<b>“Iron makes ammonia, vanadium makes acid”</b>: Haber and Contact.', '<b>Tunnel, not a mountain</b>: lower Eₐ, alternative pathway.', '<b>Para = pairs missing</b>: unpaired electrons, attracted (extra).'],
+  traps: ['Saying a catalyst lowers the activation energy of the same pathway. It provides a different pathway.', 'Saying a catalyst changes ΔH or the position of equilibrium. It does neither.', 'Calling Fe in the Haber process homogeneous: it is a solid with gases, so heterogeneous.', 'Learning magnetism in detail: it is not examined in the 2025 syllabus.'],
+  practice: [['Define a catalyst.', 'A substance that increases the rate of a reaction by providing an alternative pathway with lower activation energy, without being used up.'], ['Give two reasons why transition metals are good catalysts.', 'Variable oxidation states; they can adsorb reactants onto their surface.'], ['Classify Fe in the Haber process and Fe²⁺ in S₂O₈²⁻ + I⁻.', 'Heterogeneous; homogeneous.'], ['Describe what you would see when MnO₂ is added to H₂O₂.', 'Rapid effervescence; the gas relights a glowing splint (O₂); the black solid remains.'], ['Name the catalyst in the Contact process.', 'Vanadium(V) oxide, V₂O₅.']],
+  summary: 'Transition metals catalyse reactions by offering a lower-activation-energy pathway, using variable oxidation states and surface adsorption. Heterogeneous catalysts are in a different phase; homogeneous ones in the same phase.' },
+
+{ id: 'cplx', code: 'R3.4.8', level: 'HL', color: 'var(--oxygen)', title: 'Complex ions and ligands', blurb: 'Coordination bonds, Lewis acids and bases, coordination number and shapes.',
+  quick: `<ul>
+<li>A <b>ligand</b> is a molecule or anion with a <b>lone pair</b> it can donate to a central metal ion. Ligands are <b>Lewis bases</b> (electron-pair donors): H₂O, NH₃, Cl⁻, OH⁻, CN⁻.</li>
+<li>The transition metal ion is a <b>Lewis acid</b> (electron-pair acceptor): it is small and highly charged, with empty orbitals to accept the pairs.</li>
+<li>Each ligand forms a <b>coordination (dative covalent) bond</b> to the metal ion. The result is a <b>complex ion</b>, written in square brackets: [Cu(H₂O)₆]²⁺.</li>
+<li>In water most transition metal ions exist as <b>hexaaqua</b> complexes, [M(H₂O)₆]ⁿ⁺.</li>
+<li>The <b>coordination number</b> is the number of coordination bonds to the metal: 6 (octahedral), 4 (tetrahedral or square planar), 2 (linear).</li>
+<li><b>Monodentate</b> ligands form one bond; <b>polydentate</b> ligands form more than one: bidentate ethanedioate and ethane-1,2-diamine (en); hexadentate EDTA⁴⁻.</li>
+<li>Large ligands such as Cl⁻ often give coordination number 4 ([CuCl₄]²⁻) because fewer fit around the metal.</li></ul>`,
+  visual: `${cplxGrid}${ligandTable}`,
+  simple: `A transition metal ion is like a magnet with several empty hooks. Ligands are molecules carrying a spare pair of electrons, and each one hangs its pair on a hook: that is a coordination bond. Count the hooks used and you have the coordination number. Some ligands are like people with two hands (bidentate) or six hands (EDTA), so they grab more than one hook at once.`,
+  hooks: ['<b>Ligand = Lewis base = lone pair donor</b>.', '<b>Metal ion = Lewis acid = pair acceptor</b>.', '<b>Count bonds, not ligands</b>, for the coordination number.', '<b>6 = octahedral; 4 = tetrahedral (or square planar for Ni(CN)₄²⁻, Pt)</b>.'],
+  traps: ['Counting ligands instead of bonds: [Co(en)₃]³⁺ has 3 ligands but coordination number 6.', 'Calling the metal a Lewis base. It accepts pairs, so it is a Lewis acid.', 'Saying the bond is ionic. It is a coordination (dative covalent) bond.', 'Forgetting the square brackets around a complex ion.'],
+  practice: [['Define a ligand.', 'A molecule or negative ion with a lone pair of electrons that forms a coordination bond to a central metal ion.'], ['State the coordination number and shape of [Cu(H₂O)₆]²⁺.', '6, octahedral.'], ['State the coordination number of [Cu(EDTA)]²⁻.', '6: EDTA is hexadentate.'], ['Explain the bonding between Cu²⁺ and H₂O in [Cu(H₂O)₆]²⁺.', 'Each H₂O donates a lone pair from oxygen to Cu²⁺, forming a coordination bond; H₂O is the Lewis base and Cu²⁺ the Lewis acid.'], ['What is the shape of [CuCl₄]²⁻?', 'Tetrahedral (coordination number 4).']],
+  summary: 'Ligands (Lewis bases) donate lone pairs to a metal ion (Lewis acid), forming coordination bonds in a complex ion. The coordination number counts the bonds, giving octahedral, tetrahedral, square planar or linear shapes.' },
+
+{ id: 'charge', code: 'R3.4.8', level: 'HL', color: 'var(--bromine)', title: 'Charges and oxidation states in complexes', blurb: 'Using ligand charges to find the metal’s oxidation state.',
+  quick: `<ul>
+<li>The <b>overall charge</b> on a complex ion = the charge of the metal ion + the sum of the ligand charges.</li>
+<li>Neutral ligands: H₂O, NH₃, CO, en. Charged ligands: Cl⁻, OH⁻, CN⁻, SCN⁻ (1−), C₂O₄²⁻ (2−), EDTA⁴⁻ (4−).</li>
+<li>Rearranged: <b>oxidation state of the metal = overall charge − sum of ligand charges</b>.</li>
+<li>Example: [Ni(CN)₄]²⁻. x + 4(−1) = −2, so Ni is +2.</li>
+<li>In a neutral salt such as K₄[Fe(CN)₆], first find the charge of the complex ion from the counter-ions (four K⁺, so [Fe(CN)₆]⁴⁻), then the metal: x − 6 = −4, so +2.</li>
+<li>The oxidation state is written +2; the ion’s charge is written 2+.</li></ul>`,
+  visual: `<div data-mech="ox"></div>${chargeTable}`,
+  simple: `A complex is like a bill shared between the metal and its ligands. You know the final total (the charge outside the brackets) and what each ligand chips in (0 for water and ammonia, −1 for chloride and cyanide). Whatever is left over is what the metal must be bringing.`,
+  hooks: ['<b>Metal + ligands = total</b>.', '<b>Water and ammonia are free</b> (neutral).', '<b>Halides, OH⁻, CN⁻ cost −1 each</b>.', '<b>Salts: peel off the counter-ions first</b>.'],
+  traps: ['Forgetting that CN⁻ and Cl⁻ are charged.', 'Ignoring the counter-ions in a neutral compound like K₃[Fe(CN)₆].', 'Writing the oxidation state as “2+” instead of “+2”.', 'Confusing the coordination number with the oxidation state.'],
+  practice: [['Oxidation state of Fe in [Fe(H₂O)₆]²⁺?', '+2.'], ['Oxidation state of Cr in [Cr(OH)₆]³⁻?', 'x − 6 = −3, so +3.'], ['Oxidation state of Cu in [Cu(NH₃)₄(H₂O)₂]²⁺?', '+2 (all ligands neutral).'], ['Oxidation state of Co in [Co(NH₃)₅Cl]²⁺?', 'x − 1 = +2, so +3.'], ['Oxidation state of Fe in K₃[Fe(CN)₆]?', 'The complex is [Fe(CN)₆]³⁻: x − 6 = −3, so +3.']],
+  summary: 'Oxidation state of the metal = overall charge of the complex − sum of ligand charges. Water and ammonia are neutral; halides, OH⁻ and CN⁻ are 1−; EDTA is 4−.' },
+
+{ id: 'split', code: 'S3.1.10', level: 'HL', color: 'var(--nitrogen)', title: 'd-orbital splitting and colour', blurb: 'Ligands split the d orbitals; light of energy ΔE promotes an electron.',
+  quick: `<ul>
+<li>In an isolated ion the five 3d orbitals have the <b>same energy</b> (degenerate).</li>
+<li>In a complex, the ligands’ lone pairs <b>repel</b> the d electrons. Two d orbitals point directly at the ligands (d<sub>x²−y²</sub>, d<sub>z²</sub>) and are raised more; three point between them and are lower. The d sublevel <b>splits</b> into two levels separated by <b>ΔE</b>.</li>
+<li>ΔE corresponds to the energy of <b>visible light</b>. When white light passes through, a photon with energy ΔE (= hν) is <b>absorbed</b> and an electron is <b>promoted</b> from the lower to the higher level.</li>
+<li>The remaining light is transmitted; the colour seen is the <b>complementary colour</b> of the colour absorbed.</li>
+<li>Colour needs a <b>partly filled</b> d sublevel and ligands. d⁰ ions (Sc³⁺, Ti⁴⁺) and d¹⁰ ions (Zn²⁺, Cu⁺) are colourless: no d→d transition is possible.</li>
+<li>Larger ΔE means higher-energy (shorter wavelength) light is absorbed.</li></ul>`,
+  visual: `<div data-mech="split"></div>${colourless}`,
+  simple: `Picture five identical shelves. When ligands crowd round, two of the shelves get pushed higher up the wall. To lift an electron from a low shelf to a high one costs exactly ΔE of energy, and the complex pays for it by absorbing light of just that energy. Take that colour out of white light and what is left is the colour you see.`,
+  hooks: ['<b>Split, absorb, promote, transmit</b>: the four-step colour answer.', '<b>We see what is NOT absorbed</b>.', '<b>d⁰ and d¹⁰ are colourless</b>: nothing to promote, or nowhere to go.', '<b>ΔE = hν</b>: bigger split, higher frequency, shorter wavelength.'],
+  traps: ['Saying the colour seen is the colour absorbed.', 'Describing electrons “emitting” light as they fall back. The colour comes from absorption.', 'Saying the d orbitals split in a free ion: splitting needs ligands.', 'Forgetting to state that the d sublevel must be partially filled.'],
+  practice: [['Explain why [Cu(H₂O)₆]²⁺ is coloured.', 'Water ligands split the 3d orbitals; Cu²⁺ (3d⁹) absorbs visible light of energy ΔE as an electron is promoted; the complementary colour (blue) is transmitted.'], ['Explain why Zn²⁺ compounds are colourless.', 'Zn²⁺ is 3d¹⁰: the d sublevel is full, so no d→d transition can occur.'], ['A complex absorbs orange light. What colour does it appear?', 'Blue.'], ['What is meant by degenerate orbitals?', 'Orbitals with the same energy.'], ['Which d orbitals are raised most in an octahedral complex?', 'd<sub>x²−y²</sub> and d<sub>z²</sub>, which point directly at the ligands.']],
+  summary: 'Ligands split the d orbitals into two levels. Visible light of energy ΔE is absorbed as an electron is promoted, and the complementary colour is seen. Partly filled d sublevels are needed.' },
+
+{ id: 'colour', code: 'S3.1.10', level: 'HL', color: 'var(--chlorine)', title: 'What decides the colour', blurb: 'Complementary colours, the spectrochemical series and other factors.',
+  quick: `<ul>
+<li>Colour seen = white light − colour absorbed: the <b>complementary</b> colour, opposite on the colour wheel (red ↔ green, orange ↔ blue, yellow ↔ violet).</li>
+<li>The <b>size of ΔE</b> decides which wavelength is absorbed. Larger ΔE: higher energy, <b>shorter wavelength</b> absorbed.</li>
+<li><b>Identity of the ligand</b>: the <b>spectrochemical series</b> (data booklet) ranks ligands from small to large splitting: I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; H₂O &lt; NH₃ &lt; CN⁻.</li>
+<li><b>Oxidation state of the metal</b>: a higher charge attracts the ligands more strongly, giving a larger split.</li>
+<li><b>Identity of the metal</b>: different nuclear charge and number of d electrons give different ΔE.</li>
+<li><b>Geometry</b>: tetrahedral splitting is smaller than octahedral.</li>
+<li>Example: adding NH₃ to [Cu(H₂O)₆]²⁺ gives [Cu(NH₃)₄(H₂O)₂]²⁺. NH₃ splits more, so the absorption moves from about 800 nm to about 600 nm and the colour changes from pale blue to deep blue-violet.</li></ul>`,
+  visual: `${wheelSVG}${specSVG}${factorTable}`,
+  simple: `The size of the gap between the d-orbital levels is like the price of a ticket. Strong-field ligands such as ammonia and cyanide make the ticket expensive, so the complex can only afford high-energy blue or violet light. Weak-field ligands such as iodide make it cheap, so low-energy red light is enough. Change the ticket price and you change which colour is absorbed, and therefore which colour you see.`,
+  hooks: ['<b>“Red Orange Yellow Green Blue Violet” round the wheel</b>: opposites are complementary.', '<b>Further right in the series, bigger split, bluer light absorbed</b>.', '<b>Higher charge, bigger split</b>.', '<b>ROY G BIV</b>: red is long-wavelength, low energy; violet short, high energy.'],
+  traps: ['Getting the direction wrong: a larger ΔE absorbs <b>shorter</b> wavelengths (higher energy).', 'Saying the colour of the ligand gives the complex its colour.', 'Forgetting that changing only the oxidation state changes ΔE.', 'Using the spectrochemical series backwards: I⁻ splits least, CN⁻ most.'],
+  practice: [['Which splits the d orbitals more, H₂O or NH₃?', 'NH₃ (further right in the spectrochemical series).'], ['[Cu(H₂O)₆]²⁺ absorbs at about 800 nm; [Cu(NH₃)₄(H₂O)₂]²⁺ at about 600 nm. Which has the larger ΔE?', 'The ammonia complex: it absorbs shorter-wavelength (higher-energy) light.'], ['A complex absorbs red light. What colour is it?', 'Green.'], ['State three factors that affect the colour of a complex.', 'The ligand, the oxidation state of the metal, the identity of the metal (also the geometry).'], ['Why are [Fe(H₂O)₆]²⁺ and [Fe(H₂O)₆]³⁺ different colours?', 'Fe³⁺ has a higher charge, so the d orbitals split more, changing the wavelength absorbed (and they have different numbers of d electrons).']],
+  summary: 'The colour seen is complementary to the colour absorbed. ΔE, and so the wavelength absorbed, depends on the ligand (spectrochemical series), the metal’s oxidation state and identity, and the geometry.' }
+];
+
+/* Topic 13 checklist (the syllabus statements at the top of the uploaded notes) */
+const T20 = [
+  ['S3.1.7', 'Explain discontinuities in the trend of increasing first ionization energy across a period, using the energy of the electron removed.', 'ie'],
+  ['S3.1.8', 'Transition elements have incomplete d sublevels that give them characteristic properties.', 'tm'],
+  ['S2.3.3', 'Transition elements have delocalized d electrons (high melting points, conductivity).', 'tm'],
+  ['S3.1.9', 'Explain variable oxidation states in transition elements using the closeness of their successive ionization energies.', 'vos'],
+  ['S3.1.8', 'Describe the catalytic activity of transition elements and their compounds.', 'cat'],
+  ['R3.4.8', 'Coordination bonds form when ligands donate an electron pair to transition element cations, forming complex ions.', 'cplx'],
+  ['R3.4.8', 'Deduce the charge on a complex ion and the oxidation state of the metal.', 'charge'],
+  ['S3.1.10', 'Complexes are coloured because light is absorbed when an electron is promoted between split d orbitals; the colour absorbed is complementary to the colour observed.', 'split'],
+  ['S3.1.10', 'Explain the effect of different ligands (spectrochemical series) and the metal’s oxidation state on the colour observed.', 'colour']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['ie', 'Define first ionization energy.', 'The energy to remove one mole of electrons from one mole of gaseous atoms: X(g) → X⁺(g) + e⁻.'],
+ ['ie', 'Why does first IE generally increase across a period?', 'Nuclear charge increases while shielding stays about the same.'],
+ ['ie', 'Why is Al’s first IE lower than Mg’s?', 'Al’s electron is removed from 3p, which is higher in energy than Mg’s 3s.'],
+ ['ie', 'Why is S’s first IE lower than P’s?', 'S’s electron comes from a paired 3p orbital; repulsion raises its energy.'],
+ ['ie', 'Which two groups show dips in first IE?', 'Group 13 and group 16.'],
+ ['tm', 'Define a transition element.', 'An element with an incomplete d sublevel in its atom or one of its common ions.'],
+ ['tm', 'Configuration of Cr and of Cu?', 'Cr [Ar] 3d⁵ 4s¹; Cu [Ar] 3d¹⁰ 4s¹.'],
+ ['tm', 'Configuration of Fe³⁺?', '[Ar] 3d⁵.'],
+ ['tm', 'Why is Zn not a transition element?', 'Zn²⁺ has a full 3d¹⁰ sublevel.'],
+ ['tm', 'Why is Sc not a transition element?', 'Its only ion, Sc³⁺, has an empty 3d sublevel (3d⁰).'],
+ ['tm', 'Why do transition metals have high melting points?', 'Both 4s and 3d electrons are delocalised: strong metallic bonding.'],
+ ['vos', 'Why do transition elements show variable oxidation states?', '4s and 3d are close in energy, so successive IEs rise gradually.'],
+ ['vos', 'Which oxidation state do all first-row transition elements show?', '+2 (loss of the 4s electrons).'],
+ ['vos', 'Highest oxidation state in the first row, and where?', '+7, Mn in MnO₄⁻.'],
+ ['vos', 'Colours of V(+5), V(+4), V(+3), V(+2)?', 'Yellow, blue, green, violet.'],
+ ['vos', 'Why does Ca only form Ca²⁺?', 'The third electron is from the inner 3p sublevel: a huge jump in IE.'],
+ ['cat', 'Define a catalyst.', 'Increases rate by providing an alternative pathway with lower activation energy; not used up.'],
+ ['cat', 'Heterogeneous vs homogeneous catalyst?', 'Heterogeneous: different phase from reactants. Homogeneous: same phase.'],
+ ['cat', 'Catalyst in the Haber process?', 'Iron (heterogeneous).'],
+ ['cat', 'Catalyst for decomposing H₂O₂ (demo)?', 'MnO₂.'],
+ ['cat', 'Why are transition metals good catalysts?', 'Variable oxidation states and ability to adsorb reactants.'],
+ ['cplx', 'Define a ligand.', 'A molecule or anion with a lone pair it donates to a central metal ion.'],
+ ['cplx', 'Is a ligand a Lewis acid or base?', 'A Lewis base (electron-pair donor).'],
+ ['cplx', 'What is the coordination number?', 'The number of coordination bonds to the central metal ion.'],
+ ['cplx', 'Shape of a complex with coordination number 6?', 'Octahedral.'],
+ ['cplx', 'Denticity of EDTA⁴⁻?', 'Hexadentate (6 bonds).'],
+ ['cplx', 'Give a bidentate ligand.', 'Ethane-1,2-diamine (en) or ethanedioate (oxalate).'],
+ ['charge', 'Oxidation state of Ni in [Ni(CN)₄]²⁻?', '+2.'],
+ ['charge', 'Oxidation state of Cr in [Cr(OH)₆]³⁻?', '+3.'],
+ ['charge', 'Oxidation state of Fe in K₄[Fe(CN)₆]?', '+2.'],
+ ['charge', 'Charge of the ligands H₂O, NH₃, Cl⁻, CN⁻?', '0, 0, 1−, 1−.'],
+ ['split', 'What does degenerate mean?', 'Having the same energy.'],
+ ['split', 'What makes the d orbitals split?', 'Repulsion from the ligands’ lone pairs.'],
+ ['split', 'What happens when a complex absorbs light?', 'An electron is promoted from the lower to the higher d level; the photon energy equals ΔE.'],
+ ['split', 'Why is Sc³⁺ colourless?', 'It is 3d⁰: no d electrons to promote.'],
+ ['split', 'Colour seen vs colour absorbed?', 'The colour seen is complementary to the colour absorbed.'],
+ ['colour', 'Complement of red? of orange? of yellow?', 'Green; blue; violet.'],
+ ['colour', 'Weakest and strongest field ligands in the spectrochemical series?', 'I⁻ weakest; CN⁻ (≈ CO) strongest.'],
+ ['colour', 'Bigger ΔE means absorbing which wavelengths?', 'Shorter wavelengths (higher energy).'],
+ ['colour', 'Three factors affecting ΔE?', 'Ligand, oxidation state of the metal, identity of the metal (also geometry).'],
+ ['colour', 'Why does adding NH₃ to Cu²⁺(aq) deepen the blue?', 'NH₃ splits the d orbitals more, so shorter-wavelength light is absorbed.']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'Why did the copper complex blush? It absorbed all the <b>red</b> and was left looking a little blue.',
+ 'Zinc tried to join the transition metal party, but the bouncer said, “Sorry, you’re <b>full</b>.”',
+ 'Scandium turned up too, but it had absolutely <b>nothing</b> in its d sublevel to offer.',
+ 'Why are transition metals so popular? They have so many <b>oxidation states of mind</b>.',
+ 'EDTA walks into a bar and orders six drinks. The bartender asks, “Expecting friends?” “No, I’m just <b>hexadentate</b>.”',
+ 'Manganese at its most dramatic: <b>+7</b> and purple about it.',
+ 'A ligand walks up to a metal ion and says, “I’ve got a <b>lone pair</b> with your name on it.”',
+ 'What did the catalyst say after the reaction? “Don’t mind me. I was <b>never really here</b>.”',
+ 'Sulfur and phosphorus argued about ionization energy. Sulfur lost: its electrons just couldn’t stop <b>pairing up</b>.',
+ 'Vanadium changes colour so often it has a <b>separate outfit</b> for every oxidation state.',
+ 'Cu²⁺ says: I’m not sad, I just look <b>blue</b> because of who I hang out with.',
+ 'Chromium and copper broke the rules with their electron configurations. They said it was <b>more stable that way</b>.'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'ie', q: 'Which element has a lower first ionization energy than the element before it in period 3?', o: ['Mg', 'Si', 'S', 'Cl'], a: 2, e: 'S (1000) is lower than P (1012): its electron comes from a paired 3p orbital.' },
+ { t: 'ie', q: 'Why is the first ionization energy of boron lower than that of beryllium?', o: ['Boron has fewer protons.', 'The electron removed from boron is in a higher-energy 2p orbital.', 'Boron’s 2p sublevel is half-filled.', 'Beryllium has a smaller nuclear charge.'], a: 1, e: 'The 2p electron is higher in energy than Be’s 2s electron.' },
+ { t: 'ie', q: 'Which equation represents the first ionization energy of oxygen?', o: ['O(g) → O⁺(g) + e⁻', 'O(s) → O⁺(g) + e⁻', 'O₂(g) → 2O⁺(g) + 2e⁻', 'O(g) + e⁻ → O⁻(g)'], a: 0, e: 'One mole of gaseous atoms loses one mole of electrons.' },
+ { t: 'tm', q: 'What is the electron configuration of Cr?', o: ['[Ar] 3d⁴ 4s²', '[Ar] 3d⁵ 4s¹', '[Ar] 3d⁶', '[Ar] 4s² 4p⁴'], a: 1, e: 'Chromium is one of the two exceptions.' },
+ { t: 'tm', q: 'What is the electron configuration of Fe²⁺?', o: ['[Ar] 3d⁶', '[Ar] 3d⁴ 4s²', '[Ar] 3d⁵ 4s¹', '[Ar] 3d⁶ 4s²'], a: 0, e: '4s electrons are removed first.' },
+ { t: 'tm', q: 'Which element is in the d-block but is not a transition element?', o: ['Ti', 'Fe', 'Cu', 'Zn'], a: 3, e: 'Zn²⁺ has a full 3d¹⁰ sublevel.' },
+ { t: 'tm', q: 'Which is <b>not</b> a characteristic property of transition elements?', o: ['Variable oxidation states', 'Coloured compounds', 'Low melting points', 'Catalytic activity'], a: 2, e: 'They have high melting points.' },
+ { t: 'vos', q: 'Why do transition elements show variable oxidation states?', o: ['Their d orbitals are degenerate.', 'Their successive ionization energies are close in value.', 'They have high electronegativities.', 'They form ionic bonds.'], a: 1, e: '4s and 3d electrons are close in energy.' },
+ { t: 'vos', q: 'What is the oxidation state of manganese in KMnO₄?', o: ['+2', '+4', '+6', '+7'], a: 3, e: '+1 + x + 4(−2) = 0.' },
+ { t: 'vos', q: 'Which element shows the highest maximum oxidation state in the first row of the d-block?', o: ['Ti', 'V', 'Mn', 'Ni'], a: 2, e: 'Mn reaches +7.' },
+ { t: 'cat', q: 'Which is an example of homogeneous catalysis?', o: ['Fe in the Haber process', 'V₂O₅ in the Contact process', 'Fe²⁺(aq) in the reaction of S₂O₈²⁻ with I⁻', 'Ni in the hydrogenation of alkenes'], a: 2, e: 'All species are aqueous: same phase.' },
+ { t: 'cat', q: 'How does a catalyst increase the rate of reaction?', o: ['It increases the enthalpy change.', 'It provides an alternative pathway with a lower activation energy.', 'It shifts the equilibrium to the right.', 'It increases the kinetic energy of the particles.'], a: 1, e: 'A different, lower-energy pathway.' },
+ { t: 'cplx', q: 'Which species cannot act as a ligand?', o: ['NH₃', 'Cl⁻', 'CH₄', 'CN⁻'], a: 2, e: 'CH₄ has no lone pair.' },
+ { t: 'cplx', q: 'What is the coordination number of the metal in [Co(en)₃]³⁺? (en = ethane-1,2-diamine)', o: ['3', '4', '6', '9'], a: 2, e: 'en is bidentate: 3 × 2 = 6.' },
+ { t: 'cplx', q: 'In the formation of [Cu(H₂O)₆]²⁺, which statement is correct?', o: ['Cu²⁺ acts as a Lewis base.', 'Water donates a lone pair to Cu²⁺.', 'Ionic bonds form between Cu²⁺ and H₂O.', 'Cu²⁺ donates electrons to water.'], a: 1, e: 'Water is the Lewis base; Cu²⁺ the Lewis acid.' },
+ { t: 'cplx', q: 'What is the shape of [CuCl₄]²⁻?', o: ['Octahedral', 'Tetrahedral', 'Linear', 'Trigonal planar'], a: 1, e: 'Coordination number 4 with large Cl⁻ ligands.' },
+ { t: 'charge', q: 'What is the oxidation state of chromium in [Cr(NH₃)₄Cl₂]⁺?', o: ['+1', '+2', '+3', '+5'], a: 2, e: 'x + 0 − 2 = +1.' },
+ { t: 'charge', q: 'What is the oxidation state of iron in K₃[Fe(CN)₆]?', o: ['+2', '+3', '+6', '−3'], a: 1, e: '[Fe(CN)₆]³⁻: x − 6 = −3.' },
+ { t: 'charge', q: 'What is the overall charge on a complex of Co³⁺ with four NH₃ and two Cl⁻ ligands?', o: ['1+', '3+', '1−', '5+'], a: 0, e: '+3 + 0 − 2 = +1.' },
+ { t: 'split', q: 'Why are transition metal complexes coloured?', o: ['Electrons emit light when they fall to lower levels.', 'Electrons absorb visible light when promoted between split d orbitals.', 'The ligands are coloured.', 'The metal ions reflect light.'], a: 1, e: 'Absorption between split d levels.' },
+ { t: 'split', q: 'Which ion is colourless in aqueous solution?', o: ['Cu²⁺', 'Fe³⁺', 'Sc³⁺', 'Cr³⁺'], a: 2, e: 'Sc³⁺ is 3d⁰.' },
+ { t: 'split', q: 'In an octahedral complex, which d orbitals are raised in energy most?', o: ['dxy and dxz', 'dx²−y² and dz²', 'dyz only', 'All five equally'], a: 1, e: 'They point directly at the ligands.' },
+ { t: 'colour', q: 'A complex absorbs light in the orange region. What colour does it appear?', o: ['Orange', 'Red', 'Blue', 'Yellow'], a: 2, e: 'Orange and blue are complementary.' },
+ { t: 'colour', q: 'Which ligand causes the largest splitting of d orbitals?', o: ['I⁻', 'Cl⁻', 'H₂O', 'CN⁻'], a: 3, e: 'CN⁻ is near the strong-field end of the spectrochemical series.' },
+ { t: 'colour', q: 'Replacing H₂O ligands with NH₃ in a copper(II) complex…', o: ['decreases ΔE, so longer wavelengths are absorbed', 'increases ΔE, so shorter wavelengths are absorbed', 'does not change ΔE', 'makes the complex colourless'], a: 1, e: 'NH₃ is a stronger-field ligand.' },
+ { t: 'colour', q: 'Which change would increase ΔE in an iron complex?', o: ['Changing Fe³⁺ to Fe²⁺', 'Changing Fe²⁺ to Fe³⁺', 'Replacing H₂O with Cl⁻', 'Replacing NH₃ with H₂O'], a: 1, e: 'A higher charge on the metal increases the splitting.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'Ionization energy discontinuities', stem: 'First ionization energies (kJ mol⁻¹): Mg 738, Al 578, P 1012, S 1000.',
+   parts: [
+    { q: 'Write an equation for the first ionization energy of aluminium.', m: 1, ms: ['Al(g) → Al⁺(g) + e⁻'] },
+    { q: 'Explain the general increase in first ionization energy across period 3.', m: 2, ms: ['Nuclear charge increases', 'Electrons added to the same shell / shielding similar, so outer electron more strongly attracted'] },
+    { q: 'Explain why the first ionization energy of aluminium is lower than that of magnesium.', m: 2, ms: ['Al’s electron is removed from a 3p orbital; Mg’s from 3s', '3p is higher in energy / further from nucleus / shielded by 3s'] },
+    { q: 'Explain why the first ionization energy of sulfur is lower than that of phosphorus.', m: 2, ms: ['In S the electron is removed from a 3p orbital containing a pair of electrons', 'Repulsion between paired electrons raises its energy, so less energy is needed'] }
+   ] },
+ { title: 'Transition elements and oxidation states', stem: 'Iron and manganese are first-row transition elements. Calcium is in group 2.',
+   parts: [
+    { q: 'Write the full electron configurations of Fe and Fe³⁺.', m: 2, ms: ['Fe: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²', 'Fe³⁺: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵'] },
+    { q: 'Explain why iron is classed as a transition element but zinc is not.', m: 2, ms: ['Iron forms ions (Fe²⁺, Fe³⁺) with a partly filled d sublevel', 'Zinc only forms Zn²⁺, which has a full 3d¹⁰ sublevel'] },
+    { q: 'Explain, with reference to successive ionization energies, why manganese shows several oxidation states but calcium shows only +2.', m: 3, ms: ['Mn: 4s and 3d electrons are close in energy, so successive IEs increase gradually', 'So different numbers of electrons can be lost (+2 to +7)', 'Ca: a large jump after the second IE because the third electron comes from the inner 3p sublevel'] },
+    { q: 'State the oxidation state of manganese in MnO₄⁻.', m: 1, ms: ['+7'] }
+   ] },
+ { title: 'Complex ions', stem: 'Copper(II) sulfate dissolves in water to form [Cu(H₂O)₆]²⁺. Adding excess ammonia forms [Cu(NH₃)₄(H₂O)₂]²⁺.',
+   parts: [
+    { q: 'Define the term ligand.', m: 1, ms: ['A species with a lone pair of electrons that it donates to a central metal ion (forming a coordination bond)'] },
+    { q: 'Describe the bonding between copper and water in [Cu(H₂O)₆]²⁺.', m: 2, ms: ['Coordination / dative covalent bonds', 'Lone pair on O of each water donated to Cu²⁺ (Lewis base to Lewis acid)'] },
+    { q: 'State the coordination number and shape of [Cu(NH₃)₄(H₂O)₂]²⁺.', m: 2, ms: ['6', 'Octahedral'] },
+    { q: 'Deduce the oxidation state of copper in [Cu(NH₃)₄(H₂O)₂]²⁺.', m: 1, ms: ['+2 (all ligands neutral)'] },
+    { q: 'EDTA⁴⁻ forms [Cu(EDTA)]²⁻. State the denticity of EDTA⁴⁻ and the coordination number of copper.', m: 2, ms: ['Hexadentate', '6'] }
+   ] },
+ { title: 'Colour of complexes', stem: '[Cu(H₂O)₆]²⁺ absorbs light with maximum absorbance near 800 nm; [Cu(NH₃)₄(H₂O)₂]²⁺ absorbs near 600 nm.',
+   parts: [
+    { q: 'Explain why [Cu(H₂O)₆]²⁺ is coloured.', m: 3, ms: ['Ligands split the 3d orbitals into two energy levels', 'Visible light of energy ΔE is absorbed, promoting an electron from the lower to the higher level', 'The complementary colour is transmitted / observed'] },
+    { q: 'Deduce which complex has the larger energy gap, ΔE. Explain.', m: 2, ms: ['[Cu(NH₃)₄(H₂O)₂]²⁺', 'It absorbs a shorter wavelength (higher energy) light; NH₃ is further along the spectrochemical series'] },
+    { q: 'Explain why aqueous solutions of zinc ions are colourless.', m: 2, ms: ['Zn²⁺ has a full 3d¹⁰ sublevel', 'No d→d transition is possible, so no visible light is absorbed'] },
+    { q: 'State two factors, other than the ligand, that affect the colour of a transition metal complex.', m: 2, ms: ['Oxidation state / charge of the metal ion', 'Identity of the metal / geometry / coordination number'] }
+   ] },
+ { title: 'Catalysis', stem: 'Hydrogen peroxide decomposes slowly: 2H₂O₂(aq) → 2H₂O(l) + O₂(g). Manganese(IV) oxide speeds it up greatly.',
+   parts: [
+    { q: 'State the type of catalysis shown by MnO₂ in this reaction. Explain.', m: 2, ms: ['Heterogeneous', 'MnO₂ is a solid; the reactant is in aqueous solution (different phase)'] },
+    { q: 'Explain how a catalyst increases the rate of reaction.', m: 2, ms: ['Provides an alternative reaction pathway with a lower activation energy', 'So more particles have energy ≥ Eₐ / more successful collisions'] },
+    { q: 'Suggest two features of transition metals that make them good catalysts.', m: 2, ms: ['Variable oxidation states', 'Can adsorb reactants onto their surface / form complexes'] },
+    { q: 'Describe a test for the gas produced.', m: 1, ms: ['Relights a glowing splint (oxygen)'] }
+   ] }
+];
+
+
+/* ===================== games data ===================== */
+const PAIRS = [['Ligand', 'Lone pair donor (Lewis base)'], ['Metal ion in a complex', 'Lewis acid'], ['Coordination number 6', 'Octahedral'], ['[CuCl₄]²⁻', 'Tetrahedral'], ['[Ni(CN)₄]²⁻', 'Square planar'], ['EDTA⁴⁻', 'Hexadentate'], ['en', 'Bidentate'], ['Cr', '[Ar] 3d⁵ 4s¹'], ['Cu', '[Ar] 3d¹⁰ 4s¹'], ['Zn²⁺', '3d¹⁰: colourless'], ['Absorbs orange', 'Looks blue'], ['Absorbs red', 'Looks green'], ['CN⁻', 'Largest splitting'], ['I⁻', 'Smallest splitting'], ['Fe in Haber process', 'Heterogeneous'], ['Al < Mg', 'Electron from 3p']];
+
+/* electron configurations of atoms and ions */
+const CFGDATA = [['Sc', '[Ar] 3d¹ 4s²'], ['Ti', '[Ar] 3d² 4s²'], ['V', '[Ar] 3d³ 4s²'], ['Cr', '[Ar] 3d⁵ 4s¹'], ['Mn', '[Ar] 3d⁵ 4s²'], ['Fe', '[Ar] 3d⁶ 4s²'], ['Co', '[Ar] 3d⁷ 4s²'], ['Ni', '[Ar] 3d⁸ 4s²'], ['Cu', '[Ar] 3d¹⁰ 4s¹'], ['Zn', '[Ar] 3d¹⁰ 4s²'],
+ ['Fe²⁺', '[Ar] 3d⁶'], ['Fe³⁺', '[Ar] 3d⁵'], ['Cu²⁺', '[Ar] 3d⁹'], ['Cu⁺', '[Ar] 3d¹⁰'], ['Cr³⁺', '[Ar] 3d³'], ['Mn²⁺', '[Ar] 3d⁵'], ['Co²⁺', '[Ar] 3d⁷'], ['Ni²⁺', '[Ar] 3d⁸'], ['Zn²⁺', '[Ar] 3d¹⁰'], ['Sc³⁺', '[Ar]'], ['Ti⁴⁺', '[Ar]'], ['V³⁺', '[Ar] 3d²']];
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = n => String(n).split('').map(d => SUP[d]).join('');
+const CFGQ = CFGDATA.map(([sp, c]) => {
+  const m = c.match(/3d(\S+)/), d = m ? [...m[1]].map(ch => SUP.indexOf(ch)).join('') * 1 : 0, s4 = /4s/.test(c);
+  const wrong = new Set();
+  if (sp.includes('⁺')) { wrong.add(`[Ar] 3d${sup(Math.max(d - 2, 0))} 4s²`); if (d > 0) wrong.add(`[Ar] 3d${sup(d - 1)} 4s¹`); wrong.add(`[Ar] 3d${sup(d + 1)}`); }
+  else { if (s4 && c.includes('4s¹')) wrong.add(`[Ar] 3d${sup(d - 1)} 4s²`); wrong.add(`[Ar] 3d${sup(d + 2)}`); wrong.add(`[Ar] 3d${sup(Math.max(d - 1, 0))} 4s²`.replace('3d⁰ ', '')); wrong.add(`[Ar] 4s² 3d${sup(d + 1)}`); }
+  ['[Ar] 4s²', '[Ar] 3d¹ 4s²', '[Ar] 3d² 4s²', '[Ar] 4s¹'].forEach(w => wrong.add(w));
+  const o = [c].concat([...wrong].filter(w => w !== c && !/3d⁰|3d¹[¹²]|3d⁻/.test(w)).slice(0, 3));
+  return mixOpts({ q: `<div class="formula">${sp}</div>Electron configuration?`, o, a: 0, e: sp.includes('⁺') ? `Remove the 4s electrons first, then 3d: ${c}.` : `${c}${sp === 'Cr' || sp === 'Cu' ? ' (an exception: one 4s electron moves to 3d)' : ''}.` });
+});
+
+/* oxidation state of the metal in a complex: [formula, metal, value, working] */
+const OXDATA = [['[Fe(H₂O)₆]²⁺', 'Fe', 2, 'x + 0 = +2'], ['[Fe(H₂O)₆]³⁺', 'Fe', 3, 'x + 0 = +3'], ['[Ni(CN)₄]²⁻', 'Ni', 2, 'x − 4 = −2'], ['[Cr(OH)₆]³⁻', 'Cr', 3, 'x − 6 = −3'], ['[CuCl₄]²⁻', 'Cu', 2, 'x − 4 = −2'],
+ ['[Co(NH₃)₆]³⁺', 'Co', 3, 'x + 0 = +3'], ['[Co(NH₃)₅Cl]²⁺', 'Co', 3, 'x − 1 = +2'], ['[Cr(NH₃)₄Cl₂]⁺', 'Cr', 3, 'x − 2 = +1'], ['[Fe(CN)₆]⁴⁻', 'Fe', 2, 'x − 6 = −4'], ['[Fe(CN)₆]³⁻', 'Fe', 3, 'x − 6 = −3'],
+ ['[Ag(NH₃)₂]⁺', 'Ag', 1, 'x + 0 = +1'], ['[Cu(EDTA)]²⁻', 'Cu', 2, 'x − 4 = −2'], ['[Mn(C₂O₄)₃]³⁻', 'Mn', 3, 'x − 6 = −3'], ['K₂[PtCl₆]', 'Pt', 4, 'the ion is [PtCl₆]²⁻: x − 6 = −2'], ['[Co(en)₃]³⁺', 'Co', 3, 'en is neutral: x = +3'], ['[Ni(CO)₄]', 'Ni', 0, 'CO is neutral: x = 0']];
+const OXQ = OXDATA.map(([f, m, v, w]) => {
+  const pool = [v + 1, v - 1, v + 2, v + 3, -v].filter((x, i, a) => x !== v && a.indexOf(x) === i && x >= -2 && x <= 7);
+  return mixOpts({ q: `<div class="formula">${f}</div>Oxidation state of <b>${m}</b>?`, o: [v].concat(shuffle(pool).slice(0, 3)).map(SIGN), a: 0, e: `${w}, so ${m} is ${SIGN(v)}.` });
+});
+
+/* coordination number and shape */
+const CNDATA = [['[Cu(H₂O)₆]²⁺', '6, octahedral'], ['[Fe(CN)₆]³⁻', '6, octahedral'], ['[CuCl₄]²⁻', '4, tetrahedral'], ['[CoCl₄]²⁻', '4, tetrahedral'], ['[Ni(CN)₄]²⁻', '4, square planar'], ['[PtCl₄]²⁻', '4, square planar'], ['[Ag(NH₃)₂]⁺', '2, linear'],
+ ['[Co(en)₃]³⁺', '6, octahedral'], ['[Cu(EDTA)]²⁻', '6, octahedral'], ['[Mn(C₂O₄)₃]³⁻', '6, octahedral'], ['[Cr(NH₃)₄Cl₂]⁺', '6, octahedral'], ['[Cu(NH₃)₄(H₂O)₂]²⁺', '6, octahedral']];
+const CNOPTS = ['6, octahedral', '4, tetrahedral', '4, square planar', '2, linear', '3, trigonal planar'];
+const CNQ = CNDATA.map(([f, a]) => mixOpts({ q: `<div class="formula" style="font-size:clamp(1.2rem,3vw,1.8rem)">${f}</div>Coordination number and shape?`, o: [a].concat(shuffle(CNOPTS.filter(x => x !== a)).slice(0, 3)), a: 0, e: /en|EDTA|C₂O₄/.test(f) ? `Count bonds, not ligands (polydentate): ${a}.` : `${a}.` }));
+
+/* colour wheel and splitting */
+const COLQ = [
+ { q: 'A complex absorbs <b>red</b> light. Colour seen?', o: ['Green', 'Red', 'Blue', 'Yellow'], a: 0, e: 'Red and green are complementary.' },
+ { q: 'A complex absorbs <b>orange</b> light. Colour seen?', o: ['Blue', 'Orange', 'Green', 'Violet'], a: 0, e: 'Orange and blue are complementary.' },
+ { q: 'A complex absorbs <b>yellow</b> light. Colour seen?', o: ['Violet', 'Yellow', 'Green', 'Red'], a: 0, e: 'Yellow and violet are complementary.' },
+ { q: 'A solution looks <b>green</b>. Which colour is mainly absorbed?', o: ['Red', 'Green', 'Blue', 'Violet'], a: 0, e: 'The complement of green is red.' },
+ { q: 'A solution looks <b>violet</b>. Which colour is mainly absorbed?', o: ['Yellow', 'Violet', 'Blue', 'Orange'], a: 0, e: 'The complement of violet is yellow.' },
+ { q: 'Which ligand splits the d orbitals most?', o: ['CN⁻', 'NH₃', 'H₂O', 'Cl⁻'], a: 0, e: 'Strong-field end of the series.' },
+ { q: 'Which ligand splits the d orbitals least?', o: ['I⁻', 'F⁻', 'OH⁻', 'NH₃'], a: 0, e: 'Weak-field end of the series.' },
+ { q: 'Larger ΔE means the light absorbed has…', o: ['shorter wavelength', 'longer wavelength', 'lower frequency', 'lower energy'], a: 0, e: 'ΔE = hν: higher energy, higher frequency, shorter wavelength.' },
+ { q: 'Which ion gives a colourless solution?', o: ['Zn²⁺', 'Cu²⁺', 'Fe³⁺', 'Ni²⁺'], a: 0, e: '3d¹⁰: no d→d transition.' },
+ { q: 'Which ion gives a colourless solution?', o: ['Ti⁴⁺', 'V³⁺', 'Cr³⁺', 'Co²⁺'], a: 0, e: '3d⁰: no d electrons.' },
+ { q: 'Changing Fe²⁺ to Fe³⁺ in the same complex makes ΔE…', o: ['larger', 'smaller', 'zero', 'unchanged'], a: 0, e: 'Higher charge pulls ligands closer.' },
+ { q: 'Adding NH₃ to [Cu(H₂O)₆]²⁺ shifts the absorption to…', o: ['shorter wavelength', 'longer wavelength', 'the infrared only', 'no change'], a: 0, e: 'NH₃ is a stronger-field ligand than H₂O.' }
+].map(mixOpts);
+
+/* which has the higher first IE? */
+const IEALL = Object.fromEntries(IE2.concat(IE3));
+const IEPAIRS = [['Mg', 'Al'], ['Be', 'B'], ['P', 'S'], ['N', 'O'], ['Na', 'Mg'], ['Al', 'Si'], ['S', 'Cl'], ['C', 'N'], ['O', 'F'], ['Li', 'Na'], ['Ne', 'Ar'], ['B', 'C'], ['Cl', 'Ar'], ['Si', 'P']];
+const IEQ = IEPAIRS.map(([a, b]) => { const hi = IEALL[a] > IEALL[b] ? a : b, lo = hi === a ? b : a, dip = ['Al', 'B', 'S', 'O'].includes(lo) && ['Mg', 'Be', 'P', 'N'].includes(hi);
+  return { q: `<div class="formula">${a} or ${b}</div>Higher first ionization energy?`, o: [a, b], a: hi === a ? 0 : 1, e: `${hi} (${IEALL[hi]}) > ${lo} (${IEALL[lo]}). ${dip ? (lo === 'Al' || lo === 'B' ? 'The electron removed from ' + lo + ' is in a higher-energy p orbital.' : 'The electron removed from ' + lo + ' is in a paired p orbital.') : 'Follows the general trend.'}` }; });
+
+const SYNTH = [
+ { start: 'Fe³⁺', target: 'colour', steps: [
+   { product: 'config', ask: 'Electron configuration of Fe³⁺?', o: ['[Ar] 3d⁵', '[Ar] 3d³ 4s²', '[Ar] 3d⁶', '[Ar] 3d⁴ 4s¹'], a: 0, e: 'Lose 4s² then one 3d.' },
+   { product: 'd sublevel', ask: 'Is the 3d sublevel partly filled?', o: ['Yes', 'No: empty', 'No: full', 'It has no d sublevel'], a: 0, e: '3d⁵.' },
+   { product: 'coloured?', ask: 'So are Fe³⁺ complexes coloured?', o: ['Yes: d→d transitions possible', 'No', 'Only as a solid', 'Only with CN⁻'], a: 0, e: 'Partly filled split d orbitals.' } ] },
+ { start: '[Co(NH₃)₅Cl]²⁺', target: 'shape', steps: [
+   { product: 'ox state', ask: 'Oxidation state of Co?', o: ['+3', '+2', '+1', '+5'], a: 0, e: 'x − 1 = +2.' },
+   { product: 'CN', ask: 'Coordination number?', o: ['6', '5', '4', '2'], a: 0, e: 'Six monodentate ligands.' },
+   { product: 'shape', ask: 'Shape?', o: ['Octahedral', 'Tetrahedral', 'Square planar', 'Trigonal bipyramidal'], a: 0, e: 'Coordination number 6.' } ] },
+ { start: 'Mg → Al', target: 'IE explanation', steps: [
+   { product: 'trend', ask: 'First IE of Al compared with Mg?', o: ['Lower', 'Higher', 'The same', 'Can’t tell'], a: 0, e: '578 vs 738.' },
+   { product: 'orbital', ask: 'Which orbital is Al’s electron removed from?', o: ['3p', '3s', '2p', '3d'], a: 0, e: 'Al: [Ne] 3s² 3p¹.' },
+   { product: 'reason', ask: 'Why is that easier?', o: ['3p is higher in energy than 3s', 'Al has fewer protons', 'Half-filled p is stable', 'Al is a metal'], a: 0, e: 'Energy of the electron removed.' } ] },
+ { start: 'Cu²⁺(aq)', target: 'add NH₃', steps: [
+   { product: 'complex', ask: 'Complex ion in water?', o: ['[Cu(H₂O)₆]²⁺', '[Cu(H₂O)₄]²⁺', 'Cu(OH)₂', '[CuCl₄]²⁻'], a: 0, e: 'Hexaaqua complex.' },
+   { product: 'bond', ask: 'Bond between Cu²⁺ and H₂O?', o: ['Coordination bond', 'Ionic bond', 'Hydrogen bond', 'Metallic bond'], a: 0, e: 'Water donates a lone pair.' },
+   { product: 'ΔE', ask: 'Replace 4 H₂O with NH₃: ΔE?', o: ['Increases', 'Decreases', 'Unchanged', 'Becomes zero'], a: 0, e: 'NH₃ is further right in the series.' },
+   { product: 'colour', ask: 'Colour change?', o: ['Pale blue to deep blue-violet', 'Blue to colourless', 'Blue to yellow', 'Green to blue'], a: 0, e: 'Shorter wavelength absorbed.' } ] },
+ { start: 'Mn vs Ca', target: 'oxidation states', steps: [
+   { product: 'Ca', ask: 'Why does Ca only form Ca²⁺?', o: ['Huge jump in IE after 2 electrons', 'It has no d electrons', 'It is in group 2 so it can’t lose electrons', 'Its 4s electrons are too stable'], a: 0, e: 'The 3rd electron is from 3p.' },
+   { product: 'Mn', ask: 'Mn’s successive IEs are…', o: ['close together, rising gradually', 'all identical', 'with a big jump after 2', 'decreasing'], a: 0, e: '4s and 3d similar in energy.' },
+   { product: 'max', ask: 'Maximum oxidation state of Mn?', o: ['+7', '+4', '+2', '+6'], a: 0, e: 'In MnO₄⁻.' } ] },
+ { start: 'H₂O₂ + MnO₂', target: 'catalyst type', steps: [
+   { product: 'gas', ask: 'Gas produced?', o: ['O₂', 'H₂', 'H₂O', 'Cl₂'], a: 0, e: '2H₂O₂ → 2H₂O + O₂.' },
+   { product: 'type', ask: 'Type of catalysis?', o: ['Heterogeneous', 'Homogeneous', 'Autocatalysis', 'Enzyme'], a: 0, e: 'Solid MnO₂, aqueous H₂O₂.' },
+   { product: 'how', ask: 'How does it speed up the reaction?', o: ['Alternative pathway with lower Eₐ', 'Raises the temperature', 'Shifts equilibrium', 'Increases ΔH'], a: 0, e: 'Lower activation energy.' } ] },
+ { start: 'Zn²⁺(aq)', target: 'colour', steps: [
+   { product: 'config', ask: 'Configuration of Zn²⁺?', o: ['[Ar] 3d¹⁰', '[Ar] 3d⁸ 4s²', '[Ar] 3d⁹ 4s¹', '[Ar] 4s²'], a: 0, e: 'Lose the two 4s electrons.' },
+   { product: 'transition?', ask: 'Is zinc a transition element?', o: ['No: d sublevel full in its ion', 'Yes', 'Only in compounds', 'Only as a metal'], a: 0, e: 'No partly filled d in Zn²⁺.' },
+   { product: 'colour', ask: 'Colour of Zn²⁺(aq)?', o: ['Colourless', 'Blue', 'Green', 'Pink'], a: 0, e: 'No d→d transitions.' } ] }
+];
+
+/* ===================== property map ===================== */
+const MAPNODES = {
+ c_d: [110, 60, 'Incomplete d sublevel'], c_ie: [110, 170, 'Close successive IEs'], c_lp: [110, 290, 'Ligands with lone pairs'], c_split: [110, 410, 'Split d orbitals'], c_ads: [110, 520, 'Surface adsorption'], c_deloc: [110, 630, '4s + 3d delocalised'],
+ p_os: [480, 110, 'Variable oxidation states'], p_cplx: [480, 270, 'Complex ions'], p_col: [480, 410, 'Coloured compounds'], p_cat: [480, 520, 'Catalytic activity'], p_mp: [480, 630, 'High melting point'],
+ e_mn: [850, 50, 'Mn: +2, +4, +7'], e_v: [850, 120, 'V: four colours'], e_cu: [850, 220, '[Cu(H₂O)₆]²⁺'], e_edta: [850, 290, '[Cu(EDTA)]²⁻'], e_blue: [850, 380, 'Cu²⁺(aq) is blue'], e_zn: [850, 450, 'Zn²⁺(aq) colourless'], e_fe: [850, 520, 'Fe in the Haber process'], e_mno2: [850, 580, 'MnO₂ + H₂O₂'], e_femp: [850, 650, 'Fe melts at 1538 °C']
+};
+const MAPEDGES = [
+ ['c_ie', 'p_os', 0, '4s and 3d electrons are close in energy', 'Successive IEs rise gradually, so different numbers of electrons can be lost', 'Cause', 'Transition elements show variable oxidation states because their successive ionization energies are close in value.', 0.5],
+ ['c_d', 'p_os', 0, 'd electrons can be lost as well as 4s', 'States above +2 involve losing d electrons', 'Cause', 'After losing the 4s electrons (+2), further 3d electrons can be lost to give higher states.', 0.5],
+ ['c_lp', 'p_cplx', 0, 'Ligands donate lone pairs', 'Ligand = Lewis base, metal ion = Lewis acid', 'Cause', 'Ligands form coordination bonds by donating a lone pair to the central metal ion.', 0.7],
+ ['c_d', 'p_cplx', 0, 'Small, highly charged ions with empty orbitals', 'They can accept electron pairs', 'Cause', 'The metal ion acts as a Lewis acid, accepting lone pairs into vacant orbitals.', 0.55],
+ ['c_split', 'p_col', 0, 'Visible light of energy ΔE is absorbed', 'An electron is promoted between the split d levels', 'Cause', 'The complementary colour of the light absorbed is observed.', 0.5],
+ ['c_d', 'p_col', 0, 'Needs a partly filled d sublevel', 'd⁰ and d¹⁰ ions cannot undergo d→d transitions', 'Cause', 'Only ions with a partially filled d sublevel form coloured complexes.', 0.5],
+ ['c_d', 'p_cat', 0, 'Variable oxidation states', 'The catalyst can gain and lose electrons and be regenerated', 'Cause', 'Transition metals provide an alternative pathway by changing oxidation state.', 0.5],
+ ['c_ads', 'p_cat', 0, 'Reactants adsorb on the metal surface', 'Bonds are weakened and molecules held close together', 'Cause', 'Heterogeneous catalysts work by adsorbing reactants at active sites.', 0.5],
+ ['c_deloc', 'p_mp', 0, 'Many delocalised electrons per atom', 'Strong metallic bonding', 'Cause', 'Both 4s and 3d electrons are delocalised, so the metallic bonding is strong.', 0.5],
+ ['p_os', 'e_mn', 0, 'Mn²⁺, MnO₂, MnO₄⁻', '+2, +4, +7', 'Example', 'Manganese shows the highest oxidation state in the first row, +7, in the manganate(VII) ion.', 0.5],
+ ['p_os', 'e_v', 0, 'VO₂⁺, VO²⁺, V³⁺, V²⁺', '+5, +4, +3, +2', 'Example', 'Each vanadium oxidation state has its own colour.', 0.5],
+ ['p_cplx', 'e_cu', 0, 'Six water ligands', 'Coordination number 6, octahedral', 'Example', 'Most transition metal ions exist in water as hexaaqua complexes.', 0.5],
+ ['p_cplx', 'e_edta', 0, 'One hexadentate ligand', 'Coordination number 6, octahedral', 'Example', 'EDTA⁴⁻ forms six coordination bonds on its own.', 0.5],
+ ['p_col', 'e_blue', 0, 'Absorbs red-orange light', 'Blue is transmitted', 'Example', 'Cu²⁺ (3d⁹) has a partly filled d sublevel, so it absorbs visible light.', 0.5],
+ ['p_col', 'e_zn', 0, 'Zn²⁺ is 3d¹⁰', 'No d→d transitions', 'Example', 'A full d sublevel means no visible light is absorbed.', 0.5],
+ ['p_cat', 'e_fe', 0, 'N₂ + 3H₂ ⇌ 2NH₃', 'Heterogeneous catalyst', 'Example', 'Solid iron catalyses the reaction of gaseous nitrogen and hydrogen.', 0.5],
+ ['p_cat', 'e_mno2', 0, '2H₂O₂ → 2H₂O + O₂', 'Heterogeneous catalyst', 'Example', 'Solid MnO₂ makes aqueous hydrogen peroxide decompose rapidly.', 0.55],
+ ['p_mp', 'e_femp', 0, 'Compare Ca: 842 °C', 'More delocalised electrons', 'Example', 'Iron melts far higher than calcium because it can delocalise 3d as well as 4s electrons.', 0.5]
+];
+
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('db_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('db_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s).replace(/SN([12])/g, 'S<sub>N</sub>$1');
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'map', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, map: renderMap, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Cu²⁺ says: kia kaha! A little revision every day keeps the blues away.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>Topic 13 statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">Topic 13</span>' : ''}
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Topic 13 checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The syllabus statements at the top of your Topic 13 notes. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* turn a small piece of HTML (b, i, sub, sup) into Word runs */
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(c[1], { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(c[2])))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('d-Block Party · HL Periodicity revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${t.title}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(t.summary))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+/* save: inside the Claude artifact viewer use its downloads capability; on an ordinary website (GitHub Pages) use a normal link */
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').replace(/[⦵]/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'ie', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">In your Topic 13 notes</span>' : ''}</div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-HL-Periodicity-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3200);
+  };
+  draw();
+}
+
+/* ---------- reaction map ---------- */
+function renderMap() {
+  const W = 960, H = 690, hw = 100, hh = 22;
+  const edgeEnd = (c, toward) => { const dx = toward[0] - c[0], dy = toward[1] - c[1]; const t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6)); return [c[0] + dx * t, c[1] + dy * t]; };
+  let edges = '', nodes = '';
+  MAPEDGES.forEach((e, i) => {
+    const a = MAPNODES[e[0]], b = MAPNODES[e[1]], off = e[2];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = mx - dy / len * off, cy = my + dx / len * off;
+    const s = edgeEnd(a, [cx, cy]), t = edgeEnd(b, [cx, cy]);
+    const u = e[7] ?? .5, bx = (1 - u) * (1 - u) * s[0] + 2 * u * (1 - u) * cx + u * u * t[0], by = (1 - u) * (1 - u) * s[1] + 2 * u * (1 - u) * cy + u * u * t[1];
+    edges += `<g class="edge" data-e="${i}" tabindex="0" role="button" aria-label="Reaction ${i + 1}"><path d="M${s[0]},${s[1]} Q${cx},${cy} ${t[0]},${t[1]}" marker-end="url(#mapah)"/><circle cx="${bx}" cy="${by}" r="13"/><text x="${bx}" y="${by + 1}">${i + 1}</text></g>`;
+  });
+  Object.entries(MAPNODES).forEach(([k, n]) => { nodes += `<g class="node" data-n="${k}" tabindex="0" role="button" aria-label="${n[2]}"><rect x="${n[0] - hw}" y="${n[1] - hh}" width="${hw * 2}" height="${hh * 2}"/><text x="${n[0]}" y="${n[1] + 1}">${n[2]}</text></g>`; });
+  $('#mapSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Transition element property map">${edges}${nodes}</svg>`;
+  const info = $('#mapInfo');
+  const selEdge = i => {
+    const e = MAPEDGES[i];
+    $$('#mapSvg .edge').forEach(g => { const on = +g.dataset.e === i; g.classList.toggle('sel', on); $('path', g).setAttribute('marker-end', on ? 'url(#mapahsel)' : 'url(#mapah)'); });
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === e[0] || g.dataset.n === e[1]));
+    info.innerHTML = `<span class="badge">${e[5]}</span><h3 style="margin-top:8px">${i + 1}. ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]}</h3>
+      <p><b>What</b><br>${e[3]}</p><p><b>Detail</b><br>${e[4]}</p><p><b>Say it in the exam</b><br>${e[6]}</p>`;
+  };
+  const selNode = k => {
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === k));
+    $$('#mapSvg .edge').forEach(g => { g.classList.remove('sel'); $('path', g).setAttribute('marker-end', 'url(#mapah)'); });
+    const out = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[0] === k), inn = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[1] === k);
+    const li = arr => arr.length ? '<ul>' + arr.map(([e, i]) => `<li><a href="#map" data-go="${i}">${i + 1}</a>: ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]} (${e[3]})</li>`).join('') + '</ul>' : '<p>None on this map.</p>';
+    info.innerHTML = `<h3>${MAPNODES[k][2]}</h3>${out.length ? '<p><b>Connects to</b></p>' + li(out) : ''}${inn.length ? '<p><b>Explained by</b></p>' + li(inn) : ''}`;
+    $$('[data-go]', info).forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); selEdge(+a.dataset.go); }));
+  };
+  $$('#mapSvg .edge').forEach(g => { const f = () => selEdge(+g.dataset.e); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#mapSvg .node').forEach(g => { const f = () => selNode(g.dataset.n); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  info.innerHTML = `<h3>How to use the map</h3><p>Select a numbered circle to see the link, the detail and an exam-ready sentence.</p><p>Select a property to see its causes and examples, or a cause to see everything it explains.</p><p>Challenge: cover this panel and explain each numbered link aloud.</p>`;
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Superb work!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Couples Therapy', desc: 'Memory match: pair each d-block term with its partner.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'cfg', name: 'Config Rush', desc: '60 seconds: atoms and ions of the first row.', icon: ICON('<circle cx="22" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V13 M22,24 L30,28" stroke="#E5383B" stroke-width="3" stroke-linecap="round"/><path d="M18,4 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'cfg', title: 'Config Rush', intro: '4s fills before 3d, but 4s empties first. Cr and Cu break the pattern. 60 seconds: go!', items: CFGQ, timed: 60 }) },
+ { id: 'ox', name: 'Oxidation State Detective', desc: 'Find the metal’s oxidation state in a complex.', icon: ICON('<circle cx="18" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26,26 L38,38" stroke="#E5383B" stroke-width="4" stroke-linecap="round"/>'), run: () => roundGame({ key: 'ox', title: 'Oxidation State Detective', intro: 'Metal + ligand charges = overall charge. H₂O, NH₃, CO and en are neutral.', items: OXQ }) },
+ { id: 'cn', name: 'Coordination Station', desc: 'Coordination number and shape.', icon: ICON('<circle cx="22" cy="22" r="6" fill="#F2B705" stroke="currentColor" stroke-width="2"/><path d="M22,4 V16 M22,28 V40 M4,22 H16 M28,22 H40" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'cn', title: 'Coordination Station', intro: 'Count coordination bonds, not ligands. Bidentate ligands count twice; EDTA six times.', items: CNQ }) },
+ { id: 'colour', name: 'Colour Wheel Spin', desc: 'Complementary colours and splitting.', icon: ICON('<circle cx="22" cy="22" r="16" fill="#E03131"/><path d="M22,22 L38,22 A16,16 0 0 1 14,36 Z" fill="#2F9E44"/><path d="M22,22 L14,36 A16,16 0 0 1 14,8 Z" fill="#1C7ED6"/>'), run: () => roundGame({ key: 'colour', title: 'Colour Wheel Spin', intro: 'Red ↔ green, orange ↔ blue, yellow ↔ violet. Bigger split, shorter wavelength absorbed.', items: COLQ }) },
+ { id: 'ie', name: 'IE Showdown', desc: 'Which has the higher first IE?', icon: ICON('<path d="M6,36 L14,22 L20,28 L28,12 L34,18 L40,8" fill="none" stroke="#2F6FED" stroke-width="3" stroke-linejoin="round"/>'), run: () => roundGame({ key: 'ie', title: 'IE Showdown', intro: 'Up across a period, down a group. Watch for the dips at groups 13 and 16.', items: IEQ }) },
+ { id: 'synth', name: 'd-Block Escape Room', desc: 'Answer each step correctly to escape.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Nailed it!', 'Party on!', 'Brilliantly coloured!', 'Fully coordinated!', 'Catalytic!', 'Oxidation-state of the art!'];
+const groans = ['Not quite.', 'Colourless answer!', 'Wrong ligand!', 'Lost your 4s first?', 'Party foul!'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  let items = shuffle(cfg.items), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Couples Therapy</h3><p class="lead">Turn over two cards at a time. Match each term to its partner in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">3d</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Every redox couple needs a partner. Find them.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">3d</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.o[x.a] : x.product + '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>d-Block Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Start: <b>${room.start}</b>. Escape with: <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> ${st.ask}</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right answer opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That’s not it. Check your d electrons and try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { if (/^\d+$/.test(it.o[0])) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+
+</script>
+</body>
+</html>
