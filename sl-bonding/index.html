@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glue Crew · SL Bonding Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --hex:rgba(23,35,59,.06);
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2388a0c0' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 18s linear infinite;transform-origin:75px 75px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* study path */
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+/* syllabus grid */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+/* panels */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+/* notes */
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:22px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol line,.mol path.b,.mol polygon,.mol circle.ring{stroke:var(--ink);stroke-width:2.2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .arrow{stroke:var(--oxygen);stroke-width:2.4;fill:none}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .lp{fill:var(--ink)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.formula{font-size:clamp(1.5rem,4vw,2.3rem);font-family:var(--display);font-weight:600;letter-spacing:.02em;margin:8px 0 18px}
+.formula mark{background:var(--sulfur);color:#17233B;border-radius:6px;padding:0 4px}
+.spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.spec svg{min-width:520px;width:100%;display:block}
+.spec text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.spec .trace{stroke:var(--nitrogen);stroke-width:2;fill:none}
+.spec .axis{stroke:var(--muted);stroke-width:1}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+/* test */
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+/* exam */
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:760px;width:100%;display:block}
+.mapsvg .node rect{fill:var(--paper2);stroke:var(--ink);stroke-width:2;rx:12}
+.mapsvg .node text{fill:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapsvg .node{cursor:pointer}
+.mapsvg .node:hover rect,.mapsvg .node.sel rect{fill:var(--sulfur);}
+.mapsvg .node.sel text,.mapsvg .node:hover text{fill:#17233B}
+.mapsvg .edge path{stroke:var(--muted);stroke-width:2.2;fill:none}
+.mapsvg .edge.sel path{stroke:var(--oxygen);stroke-width:3.5}
+.mapsvg .edge circle{fill:var(--paper);stroke:var(--ink);stroke-width:2;cursor:pointer}
+.mapsvg .edge.sel circle,.mapsvg .edge:hover circle{fill:var(--oxygen);stroke:var(--oxygen)}
+.mapsvg .edge text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--body)}
+.mapsvg .edge.sel text,.mapsvg .edge:hover text{fill:#fff}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="mapah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+  <marker id="mapahsel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#169C5B"/></marker>
+</defs></svg>
+<style>.shapegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}.shapegrid .figure{margin:0;padding:6px}.shapegrid svg{width:100%;height:auto;display:block}.mech .stage .pairrow svg{min-width:0;width:100%}.mech .stage .solo svg{min-width:0;max-width:400px;margin:0 auto}</style>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Glue Crew home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="9" fill="#E5383B" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="28" r="5.5" fill="#fff" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="28" r="5.5" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M13,22 L11,25 M27,22 L29,25" stroke="currentColor" stroke-width="2.5"/></svg>
+      Glue Crew
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#map">Structure map</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All DP Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>SL Bonding: it’s all about attraction.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#D6336C" stroke-width="4" stroke-linejoin="round"/></svg>
+      </h1>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025), Structure 2: the ionic, covalent and metallic models, VSEPR shapes, polarity, intermolecular forces, covalent networks, alloys and the bonding triangle. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Wai, a cartoon water molecule">
+        <g class="ring"><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#2F6FED" stroke-width="4"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#E5383B" stroke-width="4" transform="rotate(60 75 75)"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#169C5B" stroke-width="4" transform="rotate(120 75 75)"/><circle cx="143" cy="75" r="6" fill="#17233B"/></g>
+        <circle cx="38" cy="104" r="17" fill="#FFFFFF" stroke="#17233B" stroke-width="4"/><circle cx="112" cy="104" r="17" fill="#FFFFFF" stroke="#17233B" stroke-width="4"/>
+        <text x="38" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#17233B" font-family="Bricolage Grotesque, sans-serif">H</text><text x="112" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#17233B" font-family="Bricolage Grotesque, sans-serif">H</text>
+        <circle cx="75" cy="70" r="34" fill="#E5383B" stroke="#17233B" stroke-width="5"/>
+        <circle cx="63" cy="64" r="5" fill="#17233B"/><circle cx="87" cy="64" r="5" fill="#17233B"/>
+        <path d="M62,79 q13,12 26,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="75" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Bricolage Grotesque, sans-serif">O</text>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. Everything here is standard level content, so HL students need it too. Expanded octets, formal charge, σ and π bonds, hybridization and resonance are in the HL site, <a href="../hl-bonding/">Licence to Bond</a>.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-map">
+  <h2>Structure map</h2>
+  <p class="lead">Explain any property from the structure. The five structure types sit in the middle, what must be <b>broken</b> to melt them on the left, and their <b>properties</b> on the right. Select a numbered circle for the reason and an exam-ready sentence, or a box to see everything connected to it.</p>
+  <div class="mapwrap">
+    <div class="mapsvg" id="mapSvg"></div>
+    <div class="panel mapinfo" id="mapInfo"></div>
+  </div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Multiple-choice questions in the style of Paper 1A. Have your data booklet and calculator ready, as in the real paper. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Glue Crew is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025), built from the Topic 4 Chemical Bonding and Structure notes. It is not produced or endorsed by the IBO. Electronegativity values are from the IB data booklet (Pauling scale); always check against your own copy.</div>
+</footer>
+<script>
+
+/* ===================== helpers for drawings ===================== */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mixOpts = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
+const R = (x, y, w, h, style) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="${style}"/>`;
+const ZN = 'fill:#9AA5B5;stroke:var(--ink);stroke-width:2', CU = 'fill:#C77B4A;stroke:var(--ink);stroke-width:2', GR = 'fill:#3A3F47;stroke:var(--ink);stroke-width:2', AG = 'fill:#D9DEE6;stroke:var(--ink);stroke-width:2', PT = 'fill:#B8BEC8;stroke:var(--ink);stroke-width:2';
+const BLUE = 'fill:#2F6FED;opacity:.22', CLEAR = 'fill:#88A0C0;opacity:.14', GREENISH = 'fill:#169C5B;opacity:.12';
+
+/* ===================== 3-D shape drawings ===================== */
+/* named positions around a central atom at (150,125): [x, y, p = in plane | w = wedge (towards you) | d = dash (away from you)] */
+const SP = {
+  up: [150, 30, 'p'], down: [150, 220, 'p'], left: [50, 125, 'p'], right: [250, 125, 'p'],
+  eqR: [248, 128, 'p'], eqW: [96, 186, 'w'], eqD: [92, 78, 'd'],
+  octW: [92, 182, 'w'], octD: [208, 68, 'd'],
+  tpL: [68, 172, 'p'], tpR: [232, 172, 'p'],
+  thL: [68, 176, 'p'], thW: [200, 198, 'w'], thD: [232, 142, 'd']
+};
+function bondTo(p) {
+  const [x, y, k] = p, cx = 150, cy = 125, dx = x - cx, dy = y - cy, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, ex = cx + dx * .8, ey = cy + dy * .8;
+  if (k === 'p') return `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" style="stroke:var(--ink);stroke-width:3"/>`;
+  if (k === 'w') return `<polygon points="${cx},${cy} ${ex + nx * 8},${ey + ny * 8} ${ex - nx * 8},${ey - ny * 8}" style="fill:var(--ink);stroke:none"/>`;
+  let s = '';
+  for (let i = 1; i <= 7; i++) { const t = i / 8, px = cx + dx * .8 * t, py = cy + dy * .8 * t, w = 1.5 + 6.5 * t; s += `<line x1="${px + nx * w}" y1="${py + ny * w}" x2="${px - nx * w}" y2="${py - ny * w}" style="stroke:var(--ink);stroke-width:2"/>`; }
+  return s;
+}
+function lonePair(p) {
+  const [x, y] = p, cx = 150, cy = 125, dx = x - cx, dy = y - cy, a = Math.atan2(dy, dx) * 180 / Math.PI, mx = cx + dx * .52, my = cy + dy * .52;
+  return `<g transform="rotate(${a.toFixed(1)} ${mx} ${my})"><ellipse cx="${mx}" cy="${my}" rx="34" ry="15" style="fill:var(--nitrogen);opacity:.2;stroke:var(--nitrogen);stroke-width:1.5"/><circle cx="${mx}" cy="${my - 5}" r="3" class="lp"/><circle cx="${mx}" cy="${my + 5}" r="3" class="lp"/></g>`;
+}
+function shapeSVG(c, x, atoms, lps, name, ang) {
+  let b = lps.map(k => lonePair(SP[k])).join('') + atoms.map(k => bondTo(SP[k])).join('');
+  atoms.forEach(k => { const [px, py] = SP[k]; b += `<circle cx="${px}" cy="${py}" r="17" style="fill:var(--paper);stroke:var(--chlorine);stroke-width:2"/>` + T(px, py + 6, x, 'small', 'middle'); });
+  b += `<circle cx="150" cy="125" r="21" style="fill:var(--sulfur);stroke:var(--ink);stroke-width:2"/>` + T(150, 131, c, 'small', 'middle');
+  b += T(150, 260, name, 'small', 'middle') + (ang ? T(150, 280, ang, 'tiny', 'middle') : '');
+  return SV(300, 290, b, name);
+}
+const SHAPES = {
+  lin2: ['Be', 'Cl', ['left', 'right'], [], 'Linear', '180°'],
+  tp: ['B', 'F', ['up', 'tpL', 'tpR'], [], 'Trigonal planar', '120°'],
+  bent3: ['S', 'O', ['tpL', 'tpR'], ['up'], 'Bent (V-shaped)', '≈117° (less than 120°)'],
+  td: ['C', 'H', ['up', 'thL', 'thW', 'thD'], [], 'Tetrahedral', '109.5°'],
+  tpy: ['N', 'H', ['thL', 'thW', 'thD'], ['up'], 'Trigonal pyramidal', '≈107°'],
+  bent4: ['O', 'H', ['thL', 'thW'], ['up', 'thD'], 'Bent (V-shaped)', '≈104.5°'],
+  tbp: ['P', 'Cl', ['up', 'down', 'eqR', 'eqW', 'eqD'], [], 'Trigonal bipyramidal', '90°, 120° and 180°'],
+  see: ['S', 'F', ['up', 'down', 'eqW', 'eqD'], ['eqR'], 'Seesaw', 'less than 90° and less than 120°'],
+  tsh: ['Cl', 'F', ['up', 'down', 'eqR'], ['eqW', 'eqD'], 'T-shaped', 'less than 90°'],
+  lin5: ['Xe', 'F', ['up', 'down'], ['eqR', 'eqW', 'eqD'], 'Linear', '180°'],
+  oct: ['S', 'F', ['up', 'down', 'left', 'right', 'octW', 'octD'], [], 'Octahedral', '90°'],
+  sqp: ['Br', 'F', ['up', 'left', 'right', 'octW', 'octD'], ['down'], 'Square pyramidal', 'less than 90°'],
+  sqpl: ['Xe', 'F', ['left', 'right', 'octW', 'octD'], ['up', 'down'], 'Square planar', '90°']
+};
+const shp = k => shapeSVG(...SHAPES[k]);
+const solo = s => `<div class="solo">${s}</div>`;
+const gallery = keys => `<div class="shapegrid">${keys.map(k => `<div class="figure">${shp(k)}</div>`).join('')}</div>`;
+
+
+const W_ = t => t.replace('<text ', '<text style="fill:#fff" ');
+const SIGN = v => v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0';
+
+/* ===================== shell (Bohr) diagrams ===================== */
+function shell(cx, cy, sym, shells, opt = {}) {
+  let b = '';
+  shells.forEach((n, k) => {
+    const r = 26 + k * 16;
+    b += `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>`;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 2 * Math.PI - Math.PI / 2 + (k % 2 ? .2 : 0), hot = opt.hot && k === shells.length - 1 && i === 0;
+      b += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${hot ? 5 : 4}" style="fill:${hot ? '#E5383B' : 'var(--ink)'}"/>`;
+    }
+  });
+  b += `<circle cx="${cx}" cy="${cy}" r="15" style="fill:${opt.fill || 'var(--sulfur)'};stroke:var(--ink);stroke-width:2"/>` + T(cx, cy + 6, sym, 'small', 'middle');
+  const R = 26 + (shells.length - 1) * 16 + 12;
+  if (opt.charge) b += `<path class="b" d="M${cx - R + 8},${cy - R} H${cx - R} V${cy + R} H${cx - R + 8} M${cx + R - 8},${cy - R} H${cx + R} V${cy + R} H${cx + R - 8}"/>` + T(cx + R + 12, cy - R + 8, opt.charge, 'small red');
+  if (opt.label) b += T(cx, cy + R + 26, opt.label, 'small', 'middle');
+  return b;
+}
+function ionFormSVG(step) {
+  let b;
+  if (step < 2) {
+    b = shell(150, 125, 'Na', [2, 8, 1], { label: 'Na 2,8,1', hot: step === 1 }) + shell(450, 125, 'Cl', [2, 8, 7], { label: 'Cl 2,8,7', fill: 'var(--chlorine)' });
+    if (step === 1) b += `<path d="M150,60 C220,0 360,0 438,60" style="stroke:var(--oxygen);stroke-width:3;fill:none;stroke-dasharray:6 4" marker-end="url(#ah)"/>` + T(300, 22, 'one electron transferred', 'small red', 'middle');
+  } else {
+    b = shell(150, 125, 'Na', [2, 8], { label: 'Na⁺ 2,8', charge: '+' }) + shell(450, 125, 'Cl', [2, 8, 8], { label: 'Cl⁻ 2,8,8', charge: '−', fill: 'var(--chlorine)', hot: true });
+    if (step === 3) b += T(300, 132, '⟵ attraction ⟶', 'small red', 'middle');
+  }
+  return SV(600, 250, b, 'Formation of sodium chloride');
+}
+
+/* ===================== ionic lattice and brittleness ===================== */
+function ionGrid(shift, gap, push) {
+  let b = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) {
+    const top = r < 2, cc = c + (top ? shift : 0), pos = (r + c) % 2 === 0;
+    const x = 90 + cc * 62 + (top && push ? 0 : 0), y = 60 + r * 56 - (top ? gap : 0);
+    b += `<circle cx="${x}" cy="${y}" r="22" style="fill:${pos ? '#2F6FED' : '#169C5B'};opacity:.85;stroke:var(--ink);stroke-width:2"/>` + W_(T(x, y + 7, pos ? '+' : '−', '', 'middle'));
+  }
+  return b;
+}
+function brittleSVG(step) {
+  let b = ionGrid(step >= 2 ? 1 : 0, step >= 3 ? 36 : 0);
+  if (step === 1) b += ARR('M40,88 H66') + T(30, 80, 'force', 'small red', 'end').replace('text-anchor="end"', 'text-anchor="start"');
+  if (step >= 2) for (let c = 1; c < 7; c++) b += T(28 + c * 62, 145 - (step >= 3 ? 18 : 0), '↕', 'small red', 'middle');
+  b += T(300, 296, ['a regular lattice of alternating ions', 'a force pushes one layer sideways', 'like charges now line up and repel', 'the repulsion splits the crystal: brittle'][step], 'small', 'middle');
+  return SV(600, 306, b, 'Why ionic compounds are brittle');
+}
+/* water molecule for dissolving pictures: oxygen at distance d from ion, H atoms further out (cation) or H pointing in (anion) */
+function hydrate(ix, iy, ang, toCation) {
+  const a = ang * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+  if (toCation) {
+    const ox = ix + ux * 52, oy = iy + uy * 52, h = s => [ix + Math.cos(a + s) * 74, iy + Math.sin(a + s) * 74];
+    const h1 = h(.32), h2 = h(-.32);
+    return `<line x1="${ox}" y1="${oy}" x2="${h1[0]}" y2="${h1[1]}" style="stroke:var(--ink);stroke-width:2"/><line x1="${ox}" y1="${oy}" x2="${h2[0]}" y2="${h2[1]}" style="stroke:var(--ink);stroke-width:2"/><circle cx="${ox}" cy="${oy}" r="11" style="fill:#E5383B;stroke:var(--ink);stroke-width:1.5"/><circle cx="${h1[0]}" cy="${h1[1]}" r="6.5" style="fill:#fff;stroke:var(--ink);stroke-width:1.5"/><circle cx="${h2[0]}" cy="${h2[1]}" r="6.5" style="fill:#fff;stroke:var(--ink);stroke-width:1.5"/>`;
+  }
+  const hx = ix + ux * 44, hy = iy + uy * 44, ox = ix + ux * 66, oy = iy + uy * 66, a2 = a + 1.82, h2x = ox + Math.cos(a2) * 22, h2y = oy + Math.sin(a2) * 22;
+  return `<line x1="${hx}" y1="${hy}" x2="${ox}" y2="${oy}" style="stroke:var(--ink);stroke-width:2"/><line x1="${ox}" y1="${oy}" x2="${h2x}" y2="${h2y}" style="stroke:var(--ink);stroke-width:2"/><circle cx="${ox}" cy="${oy}" r="11" style="fill:#E5383B;stroke:var(--ink);stroke-width:1.5"/><circle cx="${hx}" cy="${hy}" r="6.5" style="fill:#fff;stroke:var(--ink);stroke-width:1.5"/><circle cx="${h2x}" cy="${h2y}" r="6.5" style="fill:#fff;stroke:var(--ink);stroke-width:1.5"/>`;
+}
+const dissolveSVG = SV(600, 270,
+  [0, 90, 180, 270].map(d => hydrate(150, 125, d + 45, true)).join('') + `<circle cx="150" cy="125" r="22" style="fill:#2F6FED;stroke:var(--ink);stroke-width:2"/>` + W_(T(150, 132, 'Na⁺', 'small', 'middle')) +
+  [0, 90, 180, 270].map(d => hydrate(440, 125, d + 45, false)).join('') + `<circle cx="440" cy="125" r="26" style="fill:#169C5B;stroke:var(--ink);stroke-width:2"/>` + W_(T(440, 132, 'Cl⁻', 'small', 'middle')) +
+  T(150, 250, 'δ− oxygen ends face Na⁺', 'tiny', 'middle') + T(440, 250, 'δ+ hydrogen ends face Cl⁻', 'tiny', 'middle'), 'Ions surrounded by water molecules');
+
+/* ===================== Lewis (dot) formulas ===================== */
+/* atoms: [symbol, x, y, lonePairs (number = auto-placed away from the single neighbour, or array of angles)]; bonds: [i, j, order, dative] */
+function dotLewis(atoms, bonds, opt = {}) {
+  const W = opt.w || 300, H = opt.h || 190; let b = '';
+  const nb = atoms.map((_, i) => bonds.filter(x => x[0] === i || x[1] === i).map(x => x[0] === i ? x[1] : x[0]));
+  bonds.forEach(([i, j, o, dat]) => {
+    const a = atoms[i], c = atoms[j], dx = c[1] - a[1], dy = c[2] - a[2], len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const x1 = a[1] + ux * 16, y1 = a[2] + uy * 16, x2 = c[1] - ux * 18, y2 = c[2] - uy * 18;
+    (o === 1 ? [0] : o === 2 ? [-4, 4] : [-6, 0, 6]).forEach(k => b += `<line x1="${x1 + nx * k}" y1="${y1 + ny * k}" x2="${x2 + nx * k}" y2="${y2 + ny * k}" style="stroke:${dat ? 'var(--oxygen)' : 'var(--ink)'};stroke-width:2.4"${dat ? ' marker-end="url(#ah)"' : ''}/>`);
+  });
+  atoms.forEach(([s, x, y, lp], i) => {
+    b += T(x, y + 7, s, '', 'middle');
+    let angs = Array.isArray(lp) ? lp : [];
+    if (typeof lp === 'number' && lp > 0 && nb[i].length === 1) {
+      const n = atoms[nb[i][0]], th = Math.atan2(y - n[2], x - n[1]) * 180 / Math.PI;
+      angs = lp === 1 ? [th] : lp === 2 ? [th + 60, th - 60] : [th, th + 90, th - 90];
+    }
+    angs.forEach(ang => { const r = ang * Math.PI / 180, cx = x + Math.cos(r) * 21, cy = y + Math.sin(r) * 21, px = -Math.sin(r) * 4.6, py = Math.cos(r) * 4.6; b += `<circle cx="${cx + px}" cy="${cy + py}" r="2.7" class="lp"/><circle cx="${cx - px}" cy="${cy - py}" r="2.7" class="lp"/>`; });
+  });
+  if (opt.charge) { const [l, t, r, d] = opt.box; b += `<path class="b" d="M${l + 8},${t} H${l} V${d} H${l + 8} M${r - 8},${t} H${r} V${d} H${r - 8}"/>` + T(r + 6, t + 12, opt.charge, 'small red'); }
+  if (opt.label) b += T(W / 2, H - 8, opt.label, 'tiny', 'middle');
+  return SV(W, H, b, opt.label || 'Lewis formula');
+}
+const LEW = {
+  h2o: dotLewis([['O', 150, 70, [-135, -45]], ['H', 95, 125], ['H', 205, 125]], [[0, 1, 1], [0, 2, 1]], { label: 'H₂O: 8 valence electrons' }),
+  nh3: dotLewis([['N', 150, 70, [-90]], ['H', 90, 118], ['H', 150, 138], ['H', 210, 118]], [[0, 1, 1], [0, 2, 1], [0, 3, 1]], { label: 'NH₃: 8 valence electrons' }),
+  co2: dotLewis([['O', 70, 90, 2], ['C', 150, 90], ['O', 230, 90, 2]], [[0, 1, 2], [1, 2, 2]], { label: 'CO₂: 16 valence electrons' }),
+  n2: dotLewis([['N', 115, 90, 1], ['N', 185, 90, 1]], [[0, 1, 3]], { label: 'N₂: 10 valence electrons' }),
+  hcn: dotLewis([['H', 70, 90], ['C', 140, 90], ['N', 215, 90, 1]], [[0, 1, 1], [1, 2, 3]], { label: 'HCN: 10 valence electrons' }),
+  cl2: dotLewis([['Cl', 115, 90, 3], ['Cl', 185, 90, 3]], [[0, 1, 1]], { label: 'Cl₂: 14 valence electrons' }),
+  bf3: dotLewis([['B', 150, 100], ['F', 150, 40, 3], ['F', 92, 136, 3], ['F', 208, 136, 3]], [[0, 1, 1], [0, 2, 1], [0, 3, 1]], { label: 'BF₃: only 6 electrons around B' }),
+  becl2: dotLewis([['Cl', 70, 90, 3], ['Be', 150, 90], ['Cl', 230, 90, 3]], [[1, 0, 1], [1, 2, 1]], { label: 'BeCl₂: only 4 electrons around Be' }),
+  oh: dotLewis([['O', 125, 92, [180, 90, -90]], ['H', 190, 92]], [[0, 1, 1]], { label: 'OH⁻: 6 + 1 + 1 = 8 electrons', charge: '−', box: [82, 50, 222, 134] }),
+  nh4: dotLewis([['N', 150, 95], ['H', 150, 38], ['H', 150, 152], ['H', 90, 95], ['H', 210, 95]], [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1, 1]], { h: 200, label: 'NH₄⁺: red arrow = coordination bond', charge: '+', box: [66, 18, 234, 172] }),
+  h3o: dotLewis([['O', 150, 90, [90]], ['H', 150, 34], ['H', 88, 112], ['H', 212, 112]], [[0, 1, 1, 1], [0, 2, 1], [0, 3, 1]], { label: 'H₃O⁺: H⁺ accepts O’s lone pair', charge: '+', box: [64, 14, 236, 150] }),
+  so2: dotLewis([['S', 150, 78, [-90]], ['O', 88, 122, 2], ['O', 212, 122, 3]], [[0, 1, 2], [0, 2, 1]], { label: 'SO₂: one of two resonance structures' })
+};
+const lewisGrid = keys => `<div class="shapegrid">${keys.map(k => `<div class="figure">${LEW[k]}</div>`).join('')}</div>`;
+
+/* ===================== polarity ===================== */
+const dipole = (x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy), nx = -dy / l * 7, ny = dx / l * 7, cx = x1 + dx * .14, cy = y1 + dy * .14;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--oxygen);stroke-width:2.6" marker-end="url(#ah)"/><line x1="${cx + nx}" y1="${cy + ny}" x2="${cx - nx}" y2="${cy - ny}" style="stroke:var(--oxygen);stroke-width:2.6"/>`; };
+const polarSVG = SV(600, 250,
+  T(60, 120, 'O', '', 'middle') + T(150, 120, 'C', '', 'middle') + T(240, 120, 'O', '', 'middle') + `<line x1="74" y1="110" x2="136" y2="110" style="stroke:var(--ink);stroke-width:2.4"/><line x1="74" y1="118" x2="136" y2="118" style="stroke:var(--ink);stroke-width:2.4"/><line x1="164" y1="110" x2="226" y2="110" style="stroke:var(--ink);stroke-width:2.4"/><line x1="164" y1="118" x2="226" y2="118" style="stroke:var(--ink);stroke-width:2.4"/>` +
+  T(60, 90, 'δ−', 'small red', 'middle') + T(150, 90, 'δ+', 'small red', 'middle') + T(240, 90, 'δ−', 'small red', 'middle') + dipole(140, 60, 70, 60) + dipole(160, 60, 230, 60) +
+  T(150, 170, 'equal and opposite: cancel', 'small', 'middle') + T(150, 194, 'CO₂ is non-polar', 'small green', 'middle') +
+  T(450, 92, 'O', '', 'middle') + T(390, 158, 'H', '', 'middle') + T(510, 158, 'H', '', 'middle') + `<line x1="440" y1="102" x2="400" y2="142" style="stroke:var(--ink);stroke-width:2.4"/><line x1="460" y1="102" x2="500" y2="142" style="stroke:var(--ink);stroke-width:2.4"/>` +
+  T(470, 74, 'δ−', 'small red') + T(368, 172, 'δ+', 'small red') + T(520, 172, 'δ+', 'small red') + dipole(378, 138, 418, 98) + dipole(522, 138, 482, 98) +
+  `<line x1="450" y1="225" x2="450" y2="120" style="stroke:var(--chlorine);stroke-width:4" marker-end="url(#ahg)"/>` + T(462, 212, 'net dipole', 'tiny green') + T(450, 246, 'H₂O is polar (bent)', 'small green', 'middle'), 'Bond dipoles in CO2 and H2O');
+const ENTABLE = `<div class="tablewrap"><table><tr><th>H</th><td>2.2</td><th></th><td></td><th></th><td></td><th></th><td></td></tr>
+<tr><th>Li</th><td>1.0</td><th>Be</th><td>1.6</td><th>B</th><td>2.0</td><th>C</th><td>2.6</td></tr>
+<tr><th>N</th><td>3.0</td><th>O</th><td>3.4</td><th>F</th><td>4.0</td><th>Na</th><td>0.9</td></tr>
+<tr><th>Mg</th><td>1.3</td><th>Al</th><td>1.6</td><th>Si</th><td>1.9</td><th>P</th><td>2.2</td></tr>
+<tr><th>S</th><td>2.6</td><th>Cl</th><td>3.2</td><th>K</th><td>0.8</td><th>Br</th><td>3.0</td></tr></table></div><p style="font-size:.92rem;color:var(--muted)">Pauling electronegativities from the IB data booklet. Your notes use an older table (e.g. C 2.5, O 3.5); the trends are the same.</p>`;
+const symTable = `<div class="tablewrap"><table><tr><th>Molecule</th><th>Polar bonds?</th><th>Shape</th><th>Dipoles cancel?</th><th>Molecule</th></tr>
+<tr><td>CO₂</td><td>Yes (C=O)</td><td>Linear</td><td>Yes</td><td>Non-polar</td></tr>
+<tr><td>BF₃</td><td>Yes</td><td>Trigonal planar</td><td>Yes</td><td>Non-polar</td></tr>
+<tr><td>CCl₄</td><td>Yes</td><td>Tetrahedral</td><td>Yes: four identical dipoles</td><td>Non-polar</td></tr>
+<tr><td>CHCl₃</td><td>Yes (C–Cl)</td><td>Tetrahedral</td><td>No: one bond is different</td><td>Polar</td></tr>
+<tr><td>H₂O</td><td>Yes</td><td>Bent</td><td>No</td><td>Polar</td></tr>
+<tr><td>NH₃</td><td>Yes</td><td>Trigonal pyramidal</td><td>No</td><td>Polar</td></tr>
+<tr><td>SO₂</td><td>Yes</td><td>Bent</td><td>No</td><td>Polar</td></tr>
+<tr><td>HCl</td><td>Yes</td><td>Linear (diatomic)</td><td>Only one dipole</td><td>Polar</td></tr></table></div>`;
+
+/* ===================== intermolecular forces ===================== */
+function londonSVG(step) {
+  const cloud = (x, off) => `<ellipse cx="${x + off}" cy="110" rx="62" ry="56" style="fill:#2F6FED;opacity:.25;stroke:#2F6FED;stroke-width:2"/><circle cx="${x}" cy="110" r="6" style="fill:#E5383B"/>`;
+  let b = cloud(170, step >= 1 ? -28 : 0) + cloud(430, step >= 2 ? -28 : 0);
+  if (step >= 1) b += T(110, 40, 'δ−', 'small red', 'middle') + T(230, 40, 'δ+', 'small red', 'middle');
+  if (step >= 2) b += T(370, 40, 'δ−', 'small red', 'middle') + T(490, 40, 'δ+', 'small red', 'middle') + `<line x1="240" y1="110" x2="360" y2="110" style="stroke:var(--chlorine);stroke-width:3;stroke-dasharray:6 5"/>` + T(300, 100, 'attraction', 'tiny green', 'middle');
+  b += T(300, 205, ['electron clouds evenly spread: no dipole', 'electrons bunch up: an instantaneous dipole', 'it induces a dipole in its neighbour: they attract', 'a moment later the dipoles shift again, but the attraction keeps forming'][step], 'small', 'middle');
+  return SV(600, 220, b, 'London dispersion forces');
+}
+function waterMol(x, y, rot, lab) {
+  const r = rot * Math.PI / 180, p = (dx, dy) => [x + dx * Math.cos(r) - dy * Math.sin(r), y + dx * Math.sin(r) + dy * Math.cos(r)];
+  const h1 = p(34, 26), h2 = p(-34, 26);
+  return { svg: `<line x1="${x}" y1="${y}" x2="${h1[0]}" y2="${h1[1]}" style="stroke:var(--ink);stroke-width:2.4"/><line x1="${x}" y1="${y}" x2="${h2[0]}" y2="${h2[1]}" style="stroke:var(--ink);stroke-width:2.4"/><circle cx="${x}" cy="${y}" r="15" style="fill:#E5383B;stroke:var(--ink);stroke-width:2"/><circle cx="${h1[0]}" cy="${h1[1]}" r="9" style="fill:#fff;stroke:var(--ink);stroke-width:2"/><circle cx="${h2[0]}" cy="${h2[1]}" r="9" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>` + (lab ? W_(T(x, y + 5, 'O', 'tiny', 'middle')) : ''), h1, h2 };
+}
+const hbondSVG = (() => {
+  const mol = (o, h1, h2) => [h1, h2].map(h => `<line x1="${o[0]}" y1="${o[1]}" x2="${h[0]}" y2="${h[1]}" style="stroke:var(--ink);stroke-width:2.4"/>`).join('') + `<circle cx="${o[0]}" cy="${o[1]}" r="15" style="fill:#E5383B;stroke:var(--ink);stroke-width:2"/>` + W_(T(o[0], o[1] + 5, 'O', 'tiny', 'middle')) + [h1, h2].map(h => `<circle cx="${h[0]}" cy="${h[1]}" r="9" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>`).join('');
+  const hb = (a, b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke:var(--oxygen);stroke-width:2.6;stroke-dasharray:5 4"/>`;
+  let b = hb([168, 126], [236, 150]) + hb([302, 136], [372, 110]) + mol([120, 100], [82, 126], [160, 124]) + mol([250, 155], [294, 138], [240, 198]) + mol([386, 104], [422, 80], [396, 146]);
+  b += T(120, 72, 'δ−', 'small red', 'middle') + T(172, 150, 'δ+', 'small red') + T(205, 128, 'H-bond', 'tiny red', 'middle') + T(340, 112, 'H-bond', 'tiny red', 'middle');
+  b += T(300, 236, 'dashed red lines = hydrogen bonds: a δ+ H on one molecule', 'tiny', 'middle') + T(300, 254, 'is attracted to a lone pair on the O of another', 'tiny', 'middle');
+  return SV(600, 264, b, 'Hydrogen bonding between water molecules');
+})();
+const imfTable = `<div class="tablewrap"><table><tr><th>Force</th><th>Between</th><th>Cause</th><th>Relative strength</th></tr>
+<tr><td>London (dispersion)</td><td><b>All</b> molecules (the only force between non-polar ones)</td><td>Instantaneous dipole induces a dipole in a neighbour</td><td>Weakest per interaction, but grows with the number of electrons and surface area</td></tr>
+<tr><td>Dipole–induced dipole</td><td>A polar molecule and a non-polar one</td><td>Permanent dipole distorts the neighbour’s electron cloud</td><td>Weak</td></tr>
+<tr><td>Dipole–dipole</td><td>Polar molecules</td><td>δ+ end of one attracts δ− end of another</td><td>Stronger than London for molecules of similar size</td></tr>
+<tr><td>Hydrogen bonding</td><td>H bonded to <b>N, O or F</b>, attracted to a lone pair on N, O or F of another molecule</td><td>Almost bare proton of H; small, very electronegative N, O, F</td><td>Strongest intermolecular force</td></tr></table></div>`;
+const bpTable = `<div class="tablewrap"><table><tr><th>Comparison</th><th>Boiling points (°C)</th><th>Reason</th></tr>
+<tr><td>CH₄ → C₂H₆ → C₃H₈ → hexane</td><td>−162, −89, −42, 69</td><td>More electrons: stronger London forces</td></tr>
+<tr><td>Hexane vs 2,2-dimethylbutane (both C₆H₁₄)</td><td>69 vs 50</td><td>Straight chain: more surface contact, stronger London forces</td></tr>
+<tr><td>Propane vs methoxymethane vs ethanol (M ≈ 44–46)</td><td>−42, −24, 78</td><td>London only; + dipole–dipole; + hydrogen bonding</td></tr>
+<tr><td>H₂O vs H₂S</td><td>100 vs −60</td><td>Hydrogen bonding in water</td></tr>
+<tr><td>HF vs HCl</td><td>20 vs −85</td><td>Hydrogen bonding in HF</td></tr>
+<tr><td>Cl₂ vs Br₂ vs I₂</td><td>−34, 59, 184</td><td>More electrons: stronger London forces (gas, liquid, solid at 25 °C)</td></tr></table></div>`;
+const molProps = `<div class="tablewrap"><table><tr><th>Property of simple molecular substances</th><th>Explanation</th></tr>
+<tr><td>Low melting and boiling points; volatile</td><td>Only weak intermolecular forces are overcome. Covalent bonds inside the molecules do <b>not</b> break.</td></tr>
+<tr><td>Do not conduct electricity in any state</td><td>No ions and no delocalised electrons: no charged particles free to move.</td></tr>
+<tr><td>Polar ones dissolve in water; non-polar ones dissolve in non-polar solvents (“like dissolves like”)</td><td>Similar intermolecular forces can form between solute and solvent.</td></tr>
+<tr><td>Soft solids</td><td>Weak forces between molecules are easily overcome.</td></tr></table></div>`;
+
+/* ===================== covalent networks ===================== */
+function honey(x0, y0, cols, rows, s, sq) {
+  let b = ''; const w = s * Math.sqrt(3);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const cx = x0 + c * w + (r % 2 ? w / 2 : 0), cy = y0 + r * s * 1.5 * sq;
+    const pts = [...Array(6)].map((_, i) => [cx + s * Math.cos((60 * i - 30) * Math.PI / 180), cy + s * sq * Math.sin((60 * i - 30) * Math.PI / 180)]);
+    b += `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+  }
+  return b;
+}
+const graphiteSVG = SV(600, 280, honey(110, 50, 6, 2, 26, .45) + honey(130, 170, 6, 2, 26, .45) +
+  [170, 270, 370].map(x => `<line x1="${x}" y1="92" x2="${x + 10}" y2="158" style="stroke:var(--oxygen);stroke-width:2;stroke-dasharray:5 5"/>`).join('') +
+  T(470, 70, 'layer', 'tiny') + T(490, 190, 'layer', 'tiny') + T(300, 255, 'each C bonded to 3 others in flat hexagonal layers; weak London forces (dashed) between layers', 'tiny', 'middle'), 'Graphite layers');
+const netGrid = `<div class="shapegrid"><div class="figure">${shapeSVG('C', 'C', ['up', 'thL', 'thW', 'thD'], [], 'Diamond', 'each C bonded to 4 C, tetrahedral')}</div><div class="figure">${shapeSVG('Si', 'O', ['up', 'thL', 'thW', 'thD'], [], 'SiO₂ (quartz)', 'each Si to 4 O; each O to 2 Si')}</div><div class="figure">${SV(300, 290, honey(66, 70, 4, 4, 26, 1) + T(150, 260, 'Graphene', 'small', 'middle') + T(150, 280, 'one layer of graphite', 'tiny', 'middle'), 'Graphene')}</div></div>`;
+const allotropeTable = `<div class="tablewrap"><table><tr><th></th><th>Diamond</th><th>Graphite</th><th>Graphene</th><th>Fullerene, C₆₀</th></tr>
+<tr><td>Structure</td><td>3-D covalent network; each C bonded to 4 C (tetrahedral)</td><td>Flat layers of hexagons; each C bonded to 3 C; London forces between layers</td><td>A single layer of graphite, one atom thick</td><td>Simple molecules: 60 C in hexagons and pentagons, a sphere; London forces between molecules</td></tr>
+<tr><td>Delocalised electrons?</td><td>No: all 4 valence electrons in σ bonds</td><td>Yes: one per C, free to move along the layers</td><td>Yes: one per C</td><td>Yes, but only within each molecule</td></tr>
+<tr><td>Electrical conductivity</td><td>Does not conduct</td><td>Conducts (along the layers)</td><td>Excellent conductor</td><td>Very poor: electrons can’t move between molecules</td></tr>
+<tr><td>Hardness and strength</td><td>Hardest natural substance</td><td>Soft and slippery: layers slide</td><td>Extremely strong and flexible</td><td>Soft</td></tr>
+<tr><td>Melting point</td><td>Very high (covalent bonds break)</td><td>Very high (covalent bonds break)</td><td>Very high</td><td>Much lower: sublimes when London forces are overcome</td></tr>
+<tr><td>Solubility</td><td>Insoluble</td><td>Insoluble</td><td>Insoluble</td><td>Dissolves in non-polar solvents (deep red-purple)</td></tr>
+<tr><td>Uses</td><td>Cutting tools, drills, jewellery</td><td>Pencils, lubricant, electrodes</td><td>Electronics, composites, sensors</td><td>Research: drug delivery, nanotubes, catalysts</td></tr></table></div>`;
+
+/* ===================== metals and alloys ===================== */
+const PR = (i, n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+function metalSVG(shift, step) {
+  let b = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) {
+    const x = 100 + c * 62 + (r < 2 ? shift : 0), y = 50 + r * 56;
+    b += `<circle cx="${x}" cy="${y}" r="21" style="fill:#2F6FED;opacity:.8;stroke:var(--ink);stroke-width:2"/>` + W_(T(x, y + 7, '+', '', 'middle'));
+  }
+  for (let i = 0; i < 46; i++) { const x = 80 + PR(i, 1 + step) * 420, y = 30 + PR(i, 7 + step) * 210; b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" style="fill:var(--oxygen)"/>`; }
+  if (step === 1) b += ARR('M40,78 H72') + T(36, 70, 'force', 'small red', 'end');
+  b += T(300, 290, ['cations in a sea of delocalised electrons', 'a force pushes the top layers', 'layers slide; electrons still surround every cation: no repulsion, nothing breaks'][step], 'small', 'middle');
+  return SV(600, 302, b, 'Metallic bonding');
+}
+const alloySVG = (() => {
+  const panel = (x0, type) => {
+    let b = `<rect x="${x0}" y="10" width="180" height="150" rx="8" style="fill:var(--paper2);stroke:var(--line)"/>`;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+      const x = x0 + 26 + c * 32, y = 34 + r * 34, sub = type === 1 && [[0, 2], [1, 0], [2, 3], [3, 1]].some(p => p[0] === r && p[1] === c);
+      b += sub ? `<circle cx="${x}" cy="${y}" r="16" style="fill:#D6336C;stroke:var(--ink);stroke-width:1.5"/>` : `<circle cx="${x}" cy="${y}" r="13" style="fill:#2F6FED;opacity:.8;stroke:var(--ink);stroke-width:1.5"/>`;
+    }
+    if (type === 2) [[1, 0], [0, 2], [2, 1], [1, 3], [2, 3]].forEach(([r, c]) => b += `<circle cx="${x0 + 42 + c * 32}" cy="${50 + r * 34}" r="5.5" style="fill:#169C5B;stroke:var(--ink);stroke-width:1.2"/>`);
+    return b + T(x0 + 90, 186, ['Pure metal', 'Substitutional alloy', 'Interstitial alloy'][type], 'small', 'middle') + T(x0 + 90, 206, ['identical cations', 'atoms of similar size swap in', 'small atoms fill the gaps'][type], 'tiny', 'middle');
+  };
+  return SV(600, 216, panel(5, 0) + panel(210, 1) + panel(415, 2), 'Pure metal, substitutional and interstitial alloys');
+})();
+const alloyTable = `<div class="tablewrap"><table><tr><th>Alloy</th><th>Composition</th><th>Improved properties</th><th>Uses</th></tr>
+<tr><td>Steel</td><td>Fe + C (interstitial)</td><td>Harder and stronger than iron</td><td>Construction, tools</td></tr>
+<tr><td>Stainless steel</td><td>Fe + Cr, Ni (+ C)</td><td>Resists corrosion</td><td>Cutlery, sinks, surgical tools</td></tr>
+<tr><td>Brass</td><td>Cu + Zn (substitutional)</td><td>Harder than copper; resists corrosion</td><td>Taps, musical instruments</td></tr>
+<tr><td>Bronze</td><td>Cu + Sn</td><td>Hard, resists corrosion</td><td>Statues, medals</td></tr>
+<tr><td>Solder</td><td>Sn + Pb (or Sn, Ag, Cu)</td><td>Low melting point</td><td>Joining electrical wires</td></tr>
+<tr><td>Amalgam</td><td>Hg + Ag, Sn, Cu</td><td>Hardens quickly; resists corrosion</td><td>Dental fillings</td></tr>
+<tr><td>Sterling silver</td><td>Ag + Cu</td><td>Harder; resists tarnish</td><td>Cutlery, jewellery</td></tr>
+<tr><td>Rose and white gold</td><td>Au + Cu (rose); Au + Pd, Ni, Zn (white)</td><td>Harder and stronger; different colour</td><td>Jewellery</td></tr></table></div>`;
+const metalTrend = `<div class="tablewrap"><table><tr><th>Trend</th><th>Melting points (°C)</th><th>Reason</th></tr>
+<tr><td>Across period 3: Na → Mg → Al</td><td>98 → 650 → 660</td><td>Higher cation charge and more delocalised electrons per atom; smaller ions: stronger metallic bonding</td></tr>
+<tr><td>Down group 1: Li → Na → K</td><td>181 → 98 → 63</td><td>Larger ions: delocalised electrons further from the nucleus, so weaker attraction</td></tr>
+<tr><td>Transition metals (e.g. Fe 1538)</td><td>High</td><td>Both 4s and 3d electrons can be delocalised: many electrons per cation</td></tr></table></div>`;
+
+/* ===================== bonding triangle ===================== */
+const triSVG = (() => {
+  const X = a => 70 + (a - 0.79) * 145, Y = d => 300 - d * 80, P = pts => pts.map(([a, d]) => `${X(a).toFixed(1)},${Y(d).toFixed(1)}`).join(' ');
+  let b = `<polygon points="${P([[0.79, 0], [1.95, 0], [1.75, 0.37], [1.415, 1.25]])}" style="fill:#2F6FED;opacity:.25"/>` +
+    `<polygon points="${P([[1.415, 1.25], [2.385, 3.19], [2.8, 2.35], [1.75, 0.37]])}" style="fill:#F2B705;opacity:.35"/>` +
+    `<polygon points="${P([[1.75, 0.37], [2.8, 2.35], [3.98, 0], [1.95, 0]])}" style="fill:#169C5B;opacity:.25"/>` +
+    `<polygon points="${P([[0.79, 0], [2.385, 3.19], [3.98, 0]])}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+  b += T(X(1.3), Y(0.25), 'metallic', 'small', 'middle') + T(X(2.4), Y(2.7), 'ionic', 'small', 'middle') + T(X(2.85), Y(1.3), 'polar covalent', 'small', 'middle') + T(X(3.0), Y(0.3), 'covalent', 'small', 'middle');
+  [['Na', 0.9, 0], ['Cu', 1.9, 0], ['Cl₂', 3.2, 0], ['NaCl', 2.05, 2.3], ['MgO', 2.35, 2.1], ['CsF', 2.4, 3.2], ['HCl', 2.7, 1.0], ['SiO₂', 2.65, 1.5], ['AlCl₃', 2.4, 1.6]].forEach(([n, a, d]) => b += `<circle cx="${X(a)}" cy="${Y(d)}" r="4.5" style="fill:var(--oxygen)"/>` + T(X(a) + 8, Y(d) - 6, n, 'tiny'));
+  b += L(70, 300, 540, 300) + L(60, 300, 60, 40) + T(300, 330, 'average electronegativity, (χa + χb) ÷ 2', 'tiny', 'middle') + `<text x="26" y="170" class="mol tiny" text-anchor="middle" transform="rotate(-90 26 170)">electronegativity difference, Δχ</text>`;
+  [0, 1, 2, 3].forEach(d => b += T(52, Y(d) + 5, String(d), 'tiny', 'end'));
+  [1, 2, 3, 4].forEach(a => b += T(X(a), 316, String(a), 'tiny', 'middle'));
+  return SV(600, 340, b, 'Bonding triangle');
+})();
+const modelTable = `<div class="tablewrap"><table><tr><th></th><th>Ionic</th><th>Simple molecular</th><th>Covalent network</th><th>Metallic</th></tr>
+<tr><td>Elements</td><td>Metal + non-metal</td><td>Non-metals</td><td>C, Si, SiO₂</td><td>Metals and alloys</td></tr>
+<tr><td>Particles</td><td>Cations and anions</td><td>Molecules</td><td>Atoms</td><td>Cations + delocalised electrons</td></tr>
+<tr><td>Melting breaks</td><td>Strong ionic bonds</td><td>Weak intermolecular forces</td><td>Strong covalent bonds</td><td>Strong metallic bonds</td></tr>
+<tr><td>Melting point</td><td>High</td><td>Low</td><td>Very high</td><td>Usually high</td></tr>
+<tr><td>Conducts?</td><td>Only molten or aqueous</td><td>No</td><td>No (graphite and graphene yes)</td><td>Yes, solid and liquid</td></tr>
+<tr><td>In water</td><td>Often soluble</td><td>Polar ones may dissolve</td><td>Insoluble</td><td>Insoluble (some react)</td></tr>
+<tr><td>Mechanical</td><td>Hard, brittle</td><td>Soft</td><td>Very hard (graphite soft)</td><td>Malleable, ductile</td></tr></table></div>`;
+
+const ionTable = `<div class="tablewrap"><table><tr><th>Polyatomic ion</th><th>Formula</th><th>Polyatomic ion</th><th>Formula</th></tr>
+<tr><td>ammonium</td><td>NH₄⁺</td><td>carbonate</td><td>CO₃²⁻</td></tr>
+<tr><td>hydroxide</td><td>OH⁻</td><td>hydrogencarbonate</td><td>HCO₃⁻</td></tr>
+<tr><td>nitrate</td><td>NO₃⁻</td><td>sulfate</td><td>SO₄²⁻</td></tr>
+<tr><td>phosphate</td><td>PO₄³⁻</td><td>(metals in groups 1, 2, 13 form 1+, 2+, 3+; groups 15, 16, 17 form 3−, 2−, 1−)</td><td></td></tr></table></div>
+<div class="figure"><b>Building a formula: make the charges cancel</b><ul style="margin:.5em 0 0;padding-left:1.2em"><li>Mg²⁺ + Cl⁻ → MgCl₂</li><li>Al³⁺ + O²⁻ → Al₂O₃</li><li>Ca²⁺ + NO₃⁻ → Ca(NO₃)₂ (brackets round a polyatomic ion when you need more than one)</li><li>Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃: 2 + 3 = 5 ions in one formula unit</li></ul></div>`;
+
+const latticeTable = `<div class="tablewrap"><table><tr><th>Compound</th><th>Ion charges</th><th>Lattice enthalpy (kJ mol⁻¹, approx.)</th><th>Why</th></tr>
+<tr><td>KCl</td><td>+1, −1</td><td>720</td><td>Larger K⁺ ion: weaker attraction than NaCl</td></tr>
+<tr><td>NaCl</td><td>+1, −1</td><td>790</td><td>Reference</td></tr>
+<tr><td>NaF</td><td>+1, −1</td><td>930</td><td>Smaller F⁻ ion: stronger attraction</td></tr>
+<tr><td>MgO</td><td>+2, −2</td><td>3800</td><td>Double charges: much stronger attraction</td></tr></table></div><p style="font-size:.92rem;color:var(--muted)">Lattice enthalpy is the energy needed to separate one mole of a solid ionic compound into gaseous ions. It is larger for <b>higher charges</b> and <b>smaller ions</b>. Check exact values in your data booklet.</p>`;
+
+const bondTable = `<div class="tablewrap"><table><tr><th>Bond</th><th>Shared pairs</th><th>Length (nm)</th><th>Bond enthalpy (kJ mol⁻¹)</th></tr>
+<tr><td>C–C</td><td>1</td><td>0.154</td><td>346</td></tr><tr><td>C=C</td><td>2</td><td>0.134</td><td>614</td></tr><tr><td>C≡C</td><td>3</td><td>0.120</td><td>839</td></tr>
+<tr><td>C–O</td><td>1</td><td>0.143</td><td>358</td></tr><tr><td>C=O</td><td>2</td><td>0.122</td><td>804</td></tr></table></div><p style="font-size:.92rem;color:var(--muted)">More shared pairs: shorter and stronger. In CH₃COOH the C=O is shorter and stronger than the C–O; in the ethanoate ion, CH₃COO⁻, both C–O bonds are identical (a resonance hybrid: see the HL site).</p>`;
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  ionform: { title: 'Forming an ionic bond: sodium chloride', frames: [
+    { svg: ionFormSVG(0), cap: 'A sodium atom (2,8,1) has one valence electron. A chlorine atom (2,8,7) is one electron short of a full valence shell.' },
+    { svg: ionFormSVG(1), cap: 'Sodium has a low electronegativity and loses its valence electron easily; chlorine is highly electronegative and gains it. One electron is <b>transferred</b>.' },
+    { svg: ionFormSVG(2), cap: 'Now Na⁺ (2,8) has 11 protons and 10 electrons, so a 1+ charge. Cl⁻ (2,8,8) has 17 protons and 18 electrons, so a 1− charge. Both have full valence shells.' },
+    { svg: ionFormSVG(3), cap: 'The <b>ionic bond</b> is the electrostatic attraction between the oppositely charged ions. In the solid, each ion is attracted to all its neighbours in every direction: a 3-D lattice. MgO is similar, but two electrons move, giving Mg²⁺ and O²⁻.' }
+  ] },
+  brittle: { title: 'Why ionic solids are brittle', frames: [0, 1, 2, 3].map(i => ({ svg: brittleSVG(i), cap: ['In the lattice every ion is surrounded by ions of the opposite charge, so attractions win.', 'A sharp force pushes one layer of ions sideways by one ion.', 'Now <b>like charges sit next to each other</b>: + beside + and − beside −. They repel strongly.', 'The repulsion splits the crystal along that plane. This is why ionic solids are <b>hard but brittle</b>: hard because the ionic bonds are strong, brittle because a small shift brings like charges together.'][i] })) },
+  vsepr: { title: 'VSEPR: four electron domains, fewer atoms', frames: [
+    { svg: solo(shp('td')), cap: '<b>CH₄</b>: four bonding domains repel to the corners of a tetrahedron. 109.5°.' },
+    { svg: solo(shp('tpy')), cap: '<b>NH₃</b>: still four domains, but one is a lone pair. Lone pairs repel more than bonding pairs, so the bonds squeeze to about 107°. The shape (atoms only) is <b>trigonal pyramidal</b>.' },
+    { svg: solo(shp('bent4')), cap: '<b>H₂O</b>: two lone pairs push the two bonds even closer, about 104.5°. The shape is <b>bent</b>. Each lone pair takes roughly 2.5° off the angle.' }
+  ] },
+  london: { title: 'How London (dispersion) forces arise', frames: [0, 1, 2, 3].map(i => ({ svg: londonSVG(i), cap: ['Two non-polar atoms or molecules. On average their electrons are spread evenly.', 'At any instant the electrons may be unevenly spread, creating a temporary (<b>instantaneous</b>) dipole.', 'That dipole repels or attracts the electrons of a neighbour, creating an <b>induced dipole</b>. The δ+ and δ− ends attract.', 'The dipoles constantly shift, but the attraction keeps reforming. More electrons (bigger molecules) and more surface contact mean bigger dipoles and stronger London forces.'][i] })) },
+  malleable: { title: 'Why metals are malleable and ductile', frames: [0, 1, 2].map(i => ({ svg: metalSVG(i === 2 ? 62 : 0, i), cap: ['A <b>metallic bond</b> is the electrostatic attraction between a lattice of cations and a sea of delocalised electrons. It acts in all directions (non-directional).', 'A force is applied to the top layers.', 'The layers slide over each other. Because the delocalised electrons still surround every cation, no like charges are brought face to face and the bonding is not broken: the metal bends instead of shattering.'][i] })) }
+};
+
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'ionic', code: 'S2.1.1–S2.1.2', level: 'SL+HL', color: 'var(--oxygen)', title: 'Ions and the ionic bond', blurb: 'Electron transfer, ion charges, polyatomic ions and formulas.',
+  quick: `<ul>
+<li>An <b>ionic bond</b> is the <b>electrostatic attraction between oppositely charged ions</b>.</li>
+<li>It forms between a <b>metal</b> (low electronegativity, loses electrons) and a <b>non-metal</b> (high electronegativity, gains electrons). Electrons are <b>transferred</b>.</li>
+<li>Metal atoms lose electrons to form <b>cations</b>: Li (2,1) → Li⁺ (2). Non-metal atoms gain electrons to form <b>anions</b>: O (2,6) → O²⁻ (2,8). Both reach a full valence shell.</li>
+<li>Predict charges from the group: groups 1, 2, 13 form 1+, 2+, 3+; groups 15, 16, 17 form 3−, 2−, 1−. Transition metals can form more than one ion (Fe²⁺, Fe³⁺).</li>
+<li><b>Polyatomic ions</b> are groups of covalently bonded atoms with an overall charge: NH₄⁺, OH⁻, NO₃⁻, HCO₃⁻, CO₃²⁻, SO₄²⁻, PO₄³⁻.</li>
+<li>In a formula the charges must <b>cancel</b>: Mg²⁺ + Cl⁻ → MgCl₂; Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃.</li>
+<li>Names: the cation first, then the anion. Simple anions end in <b>-ide</b> (chloride, oxide); oxygen-containing anions usually end in <b>-ate</b> (nitrate, sulfate).</li></ul>`,
+  visual: `<div data-mech="ionform"></div>${ionTable}`,
+  simple: `Imagine sodium as someone carrying one heavy, awkward bag and chlorine as someone with one empty hand. Sodium is glad to hand the bag over, and chlorine is glad to take it. Now sodium has lost something negative, so it is positive, and chlorine has gained something negative, so it is negative. Opposites attract, and that pull between them is the ionic bond.`,
+  hooks: ['<b>Metals lose, non-metals gain</b>: “Cats have paws” (cations are pawsitive).', '<b>Swap and drop</b>: Al³⁺ and O²⁻ swap their numbers to give Al₂O₃.', '<b>-ide = one element; -ate = with oxygen</b>.', '<b>Write the electron arrangements</b> for the atom and the ion to show why they form.'],
+  traps: ['Writing NaCl₂ or MgCl: check the charges cancel.', 'Forgetting brackets: Ca(NO₃)₂, not CaNO₃₂.', 'Saying the ionic bond is the electron transfer. The bond is the <b>attraction</b> between the ions.', 'Counting ions: Al₂(SO₄)₃ contains 5 ions (2 Al³⁺ and 3 SO₄²⁻), not 17 atoms.', 'Your notes call the ionic bond “directional”. In a lattice the attraction acts equally in all directions: it is <b>non-directional</b>.'],
+  practice: [['What compound forms between lithium and selenium?', 'Li₂Se (Li⁺ and Se²⁻).'], ['What happens to each atom when lithium and oxygen react?', 'Each Li loses one electron (Li⁺); each O gains two (O²⁻). Formula Li₂O.'], ['Element X is in group 2 and Y is in group 16. Formula?', 'XY (X²⁺ and Y²⁻).'], ['How many ions are in one formula unit of Al₂(SO₄)₃?', '5: two Al³⁺ and three SO₄²⁻.'], ['Write the formula of ammonium carbonate.', '(NH₄)₂CO₃.']],
+  summary: 'Metals lose electrons to form cations and non-metals gain them to form anions; the ionic bond is the electrostatic attraction between them. Formulas balance the charges, using brackets for repeated polyatomic ions.' },
+
+{ id: 'lattice', code: 'S2.1.3', level: 'SL+HL', color: 'var(--nitrogen)', title: 'Ionic lattices and their properties', blurb: 'Lattice enthalpy, melting point, brittleness, conductivity and solubility.',
+  quick: `<ul>
+<li>Ionic compounds exist as <b>3-D lattices</b> of alternating cations and anions, so they are written as <b>empirical formulas</b> (NaCl is a 1 : 1 ratio, not a molecule).</li>
+<li><b>Lattice enthalpy</b> measures the strength of the ionic bonding: the energy to separate one mole of the solid into gaseous ions. It is larger for <b>higher ion charges</b> and <b>smaller ions</b> (MgO ≫ NaCl).</li>
+<li><b>High melting and boiling points</b>: a lot of energy is needed to overcome the strong attractions between oppositely charged ions throughout the lattice.</li>
+<li><b>Hard but brittle</b>: a force can shift a layer so like charges meet and repel, splitting the crystal.</li>
+<li><b>Electrical conductivity</b>: a current is a flow of charged particles. Solid: ions fixed in place, so <b>no</b>. Molten or aqueous: ions free to move, so <b>yes</b>.</li>
+<li><b>Solubility</b>: many dissolve in <b>polar</b> solvents such as water, where the δ− O ends surround cations and the δ+ H ends surround anions. They do not dissolve in non-polar solvents.</li>
+<li>Low <b>volatility</b>: ionic compounds are not volatile.</li></ul>`,
+  visual: `<div data-mech="brittle"></div>${dissolveSVG}${latticeTable}`,
+  simple: `An ionic lattice is like a huge crowd where everyone is holding hands with the people around them, but only with people wearing the opposite team’s colours. Pulling one person out means breaking a lot of strong grips, which is why the melting point is high. Shove one row along by one person, though, and suddenly everyone is facing their own team, they push away, and the crowd splits apart. That is brittleness.`,
+  hooks: ['<b>Current = charged particles that can move</b>. Start every conductivity answer with that.', '<b>Solid ionic: stuck. Melted or dissolved: free</b>.', '<b>Bigger charges, smaller ions, stronger lattice</b>.', '<b>Shift and split</b>: like charges line up and repel.'],
+  traps: ['Saying solid ionic compounds don’t conduct because there are “no free electrons”. The point is the <b>ions</b> can’t move.', 'Saying molten NaCl conducts because of electrons. It is the ions that move.', 'Talking about “molecules” of NaCl. It is a lattice of ions.', 'Name the specific ions in an exam answer (“attraction between Na⁺ and Cl⁻ ions”).'],
+  practice: [['Which has the lowest electrical conductivity: Al(s), Al₂O₃(l), KCl(aq) or HCl(g)?', 'HCl(g): a molecular gas with no mobile ions or electrons.'], ['Explain why MgO has a much higher melting point than NaCl.', 'Mg²⁺ and O²⁻ have double the charges (and are smaller), so the electrostatic attraction and lattice enthalpy are much greater.'], ['Explain why solid NaCl does not conduct but molten NaCl does.', 'In the solid, Na⁺ and Cl⁻ ions are held in fixed positions; when molten they are free to move and carry charge.'], ['Explain why ionic solids are brittle.', 'A force shifts a layer of ions, bringing ions with the same charge together; they repel and the lattice splits.'], ['Describe how NaCl dissolves in water.', 'The δ− oxygen ends of water molecules attract Na⁺ ions and the δ+ hydrogen ends attract Cl⁻ ions, pulling them out of the lattice and surrounding them.']],
+  summary: 'Ionic compounds form 3-D lattices with strong attractions in all directions: high melting points, brittle, conduct only when molten or dissolved, and often soluble in water. Lattice enthalpy rises with charge and falls with ion size.' },
+
+{ id: 'cov', code: 'S2.2.1–S2.2.3', level: 'SL+HL', color: 'var(--carbon)', title: 'Covalent bonds and Lewis formulas', blurb: 'Shared pairs, multiple bonds, bond length and strength, coordination bonds.',
+  quick: `<ul>
+<li>A <b>covalent bond</b> is the electrostatic attraction between a <b>shared pair of electrons</b> and the positively charged <b>nuclei</b> of the two atoms.</li>
+<li>It forms between <b>non-metals</b>, which share electrons to reach a full valence shell (the <b>octet rule</b>; hydrogen needs 2).</li>
+<li><b>Single, double and triple bonds</b> share one, two and three pairs. More shared pairs: <b>shorter and stronger</b> bonds (C–C 0.154 nm, C=C 0.134 nm, C≡C 0.120 nm).</li>
+<li><b>Lewis formulas</b> show all valence electrons. Count the total valence electrons, bond the outer atoms to the central atom, complete the outer octets, then put the rest on the central atom. Short of an octet? Make a double or triple bond.</li>
+<li><b>Ions</b> go in square brackets with the charge outside. Add an electron for each negative charge; remove one for each positive charge.</li>
+<li><b>Exceptions</b>: Be and B have incomplete octets (BeCl₂ has 4 electrons round Be; BF₃ has 6 round B).</li>
+<li>A <b>coordination (dative) bond</b> is a covalent bond where <b>both</b> electrons come from the <b>same atom</b>: NH₃ + H⁺ → NH₄⁺; H₂O + H⁺ → H₃O⁺. Once formed, it is identical to the other bonds.</li></ul>`,
+  visual: `${lewisGrid(['h2o', 'nh3', 'co2', 'n2', 'hcn', 'cl2', 'bf3', 'becl2', 'oh', 'nh4', 'h3o', 'so2'])}${bondTable}`,
+  simple: `A covalent bond is a tug of war where neither side wins. Two atoms both pull on the same pair of electrons, and that shared pair sits between them, holding them together like a rope both teams are gripping. Share two ropes and the bond is shorter and stronger; share three and it is tighter still. A coordination bond is when one team brings both ends of the rope.`,
+  hooks: ['<b>Count, connect, complete, central, check</b>: the five Cs of Lewis formulas.', '<b>Be and B are the bees that don’t need a full hive</b>.', '<b>More pairs, more pull</b>: triple is shortest and strongest.', '<b>Dative: one atom donates both</b>, shown with an arrow from the donor.'],
+  traps: ['Forgetting to show lone pairs on the outer atoms in a Lewis formula.', 'Leaving out the square brackets and charge for an ion.', 'Defining a covalent bond as “sharing electrons” without the electrostatic attraction to both nuclei.', 'Saying a coordination bond is weaker or different once formed: in NH₄⁺ all four N–H bonds are identical.', 'Giving period 2 atoms more than eight electrons.'],
+  practice: [['Draw the Lewis formula of NH₃. How many lone pairs on N?', 'Three N–H bonds and one lone pair on N.'], ['How many valence electrons are in OCl⁻?', '6 + 7 + 1 = 14.'], ['Which is longer and weaker: C–O or C=O?', 'C–O (0.143 nm, 358 kJ mol⁻¹) vs C=O (0.122 nm, 804 kJ mol⁻¹).'], ['Explain how a coordination bond forms in H₃O⁺.', 'A lone pair on the O of H₂O is donated to an H⁺ ion, which has no electrons; both electrons in the new bond come from oxygen.'], ['Why does BF₃ not obey the octet rule?', 'Boron has only 3 valence electrons; after three bonds it has 6 electrons around it.']],
+  summary: 'A covalent bond is the attraction between a shared electron pair and two nuclei. More shared pairs give shorter, stronger bonds. Lewis formulas show every valence electron; a coordination bond has both electrons from one atom.' },
+
+{ id: 'vsepr', code: 'S2.2.4', level: 'SL+HL', color: 'var(--chlorine)', title: 'VSEPR shapes', blurb: 'Two, three and four electron domains: shapes and bond angles.',
+  quick: `<ul>
+<li><b>VSEPR</b> (valence shell electron pair repulsion): electron domains around the central atom repel each other and get as <b>far apart as possible</b>.</li>
+<li>An <b>electron domain</b> is a lone pair or a bond. A single, double or triple bond each count as <b>one</b> domain.</li>
+<li>The number of domains sets the <b>electron domain geometry</b>; the positions of the <b>atoms only</b> give the <b>molecular shape</b>.</li>
+<li><b>2 domains</b>: linear, 180° (CO₂, BeCl₂, HCN).</li>
+<li><b>3 domains</b>: trigonal planar, 120° (BF₃); with one lone pair: bent, about 117° (SO₂, O₃).</li>
+<li><b>4 domains</b>: tetrahedral, 109.5° (CH₄); one lone pair: trigonal pyramidal, about 107° (NH₃); two lone pairs: bent, about 104.5° (H₂O).</li>
+<li>Lone pairs repel <b>more</b> than bonding pairs, so each lone pair squeezes the bond angle by roughly 2.5°. Multiple bonds also repel more than single bonds.</li></ul>`,
+  visual: `<div data-mech="vsepr"></div>${gallery(['lin2', 'tp', 'bent3', 'td', 'tpy', 'bent4'])}`,
+  simple: `Tie two, three or four balloons together at their necks and they push each other into the same shapes as molecules: a line, a flat triangle or a tetrahedron. Now swap one balloon for a fatter one: that is a lone pair. It hogs more space and squashes the others a little closer together, so the angles between the atoms get smaller.`,
+  hooks: ['<b>2-3-4: line, triangle, tetrahedron</b>.', '<b>180, 120, 109.5</b>; then <b>107 and 104.5</b> as lone pairs move in.', '<b>Lone pairs are fat balloons</b>: they squash the bond angles.', '<b>Shape names describe the atoms</b>, not the lone pairs.'],
+  traps: ['Counting a double bond as two domains: CO₂ has 2 domains, so it is linear.', 'Forgetting lone pairs on the central atom: NH₃ is not trigonal planar.', 'Calling H₂O linear. It has two lone pairs, so it is bent.', 'Giving 109.5° for NH₃ or H₂O.', 'Mixing up trigonal planar (3 domains, flat) and trigonal pyramidal (4 domains, one lone pair).'],
+  practice: [['Deduce the shape and bond angle of SO₂.', '3 domains (2 bonds, 1 lone pair): bent, about 117°.'], ['Deduce the shape and bond angle of H₃O⁺.', '4 domains (3 bonds, 1 lone pair): trigonal pyramidal, about 107°.'], ['Deduce the shape of HCN.', '2 domains: linear, 180°.'], ['Why is the H–O–H angle smaller than the H–N–H angle?', 'Water has two lone pairs, ammonia only one; lone pairs repel more than bonding pairs, squeezing the angle more.'], ['Deduce the shape of the carbonate ion, CO₃²⁻.', '3 domains, no lone pairs on C: trigonal planar, 120°.']],
+  summary: 'Electron domains (bonds of any order or lone pairs) repel as far apart as possible: 2 linear, 3 trigonal planar, 4 tetrahedral. Lone pairs repel more, giving bent and trigonal pyramidal shapes with smaller angles.' },
+
+{ id: 'polar', code: 'S2.2.5–S2.2.6', level: 'SL+HL', color: 'var(--oxygen)', title: 'Bond and molecular polarity', blurb: 'Electronegativity, bond dipoles and whether they cancel.',
+  quick: `<ul>
+<li><b>Electronegativity</b> is the ability of an atom to attract a shared (bonding) pair of electrons. It increases across a period and decreases down a group; fluorine is highest (4.0).</li>
+<li>A bond between atoms with different electronegativities is <b>polar</b>: the more electronegative atom is <b>δ−</b> and the other is <b>δ+</b>. This makes a <b>bond dipole</b>.</li>
+<li>Identical atoms (Cl₂) or a very small difference (C–H) give a <b>non-polar</b> bond.</li>
+<li>Bonding is a continuum: as the electronegativity difference grows, bonds go from covalent to polar covalent to ionic. A difference above about <b>1.7–1.8</b> is often taken as mainly ionic; the bonding triangle is the IB way to decide.</li>
+<li>A molecule is <b>non-polar</b> if it has no polar bonds, or if its identical bond dipoles are arranged <b>symmetrically</b> and cancel (CO₂, BF₃, CCl₄).</li>
+<li>A molecule is <b>polar</b> if its bond dipoles do not cancel: an asymmetric shape (H₂O, NH₃, SO₂) or different bonds around a symmetric shape (CHCl₃).</li></ul>`,
+  visual: `${polarSVG}${ENTABLE}${symTable}`,
+  simple: `A polar bond is a tug of war where one team is stronger: the electrons sit closer to the stronger side, making it slightly negative. A molecule is like several of these tugs of war at once around one centre. If identical teams pull in perfectly balanced directions, nobody moves and the molecule is non-polar. If the pulls are lopsided, the whole molecule ends up with a negative end and a positive end.`,
+  hooks: ['<b>FONClBrISCH</b>: roughly the order of electronegativity, most to least (F > O > N, Cl > Br > I, S, C > H).', '<b>Symmetry cancels</b>: linear, trigonal planar and tetrahedral with identical bonds are non-polar.', '<b>Lone pairs on the centre usually mean polar</b> (H₂O, NH₃, SO₂).', '<b>Polar bonds don’t guarantee a polar molecule</b>: check the shape.'],
+  traps: ['Saying CO₂ is polar because C=O is polar: the dipoles cancel.', 'Saying CHCl₃ is non-polar because it is tetrahedral: the C–H dipole is different, so they don’t cancel.', 'Putting δ+ on the more electronegative atom.', 'Defining electronegativity as attracting “an electron” rather than a <b>bonding pair</b>.', 'Using the old electronegativity values from your notes in a data-booklet question: always use the booklet.'],
+  practice: [['Which bond is most polar: C–H, N–H, O–H or F–H?', 'F–H: the largest electronegativity difference.'], ['Explain why CCl₄ is non-polar even though its bonds are polar.', 'The four identical C–Cl dipoles are arranged symmetrically in a tetrahedron and cancel.'], ['Explain why CHCl₃ is polar.', 'The C–H bond is not the same as the C–Cl bonds, so the bond dipoles are not symmetrical and do not cancel.'], ['Is BF₃ polar?', 'No: three identical B–F dipoles in a trigonal planar arrangement cancel.'], ['Is NH₃ polar?', 'Yes: trigonal pyramidal, so the N–H dipoles do not cancel.']],
+  summary: 'Different electronegativities make polar bonds with δ+ and δ− ends. A molecule is polar only if its bond dipoles do not cancel, which depends on its shape and on whether the bonds are identical.' },
+
+{ id: 'imf', code: 'S2.2.8–S2.2.9', level: 'SL+HL', color: 'var(--hl)', title: 'Intermolecular forces', blurb: 'London, dipole–dipole and hydrogen bonding, and the properties they explain.',
+  quick: `<ul>
+<li><b>Intermolecular forces</b> act <b>between</b> molecules. They are much weaker than covalent bonds <b>within</b> molecules.</li>
+<li><b>London (dispersion) forces</b> act between <b>all</b> molecules: an instantaneous dipole induces a dipole in a neighbour. They get stronger with <b>more electrons</b> (larger molar mass) and <b>more surface contact</b> (straight chains beat branched ones).</li>
+<li><b>Dipole–induced dipole</b> forces act between a polar and a non-polar molecule.</li>
+<li><b>Dipole–dipole</b> forces act between <b>polar</b> molecules (permanent dipoles), in addition to London forces.</li>
+<li><b>Hydrogen bonds</b> form when H is bonded to <b>N, O or F</b> and is attracted to a lone pair on an N, O or F of another molecule. They are the strongest intermolecular force. Water can form two per molecule (two H and two lone pairs).</li>
+<li>Rough order of strength for molecules of similar size: <b>hydrogen bonding > dipole–dipole > London</b>.</li>
+<li>Stronger intermolecular forces mean higher melting and boiling points and lower <b>volatility</b>. Simple molecular substances don’t conduct, and “like dissolves like”.</li></ul>`,
+  visual: `<div data-mech="london"></div>${hbondSVG}${imfTable}${bpTable}${molProps}`,
+  simple: `Molecules are a bit sticky. Every molecule has a little stickiness from London forces, like static on a balloon, and bigger molecules are stickier. Polar molecules are also like weak magnets, so they cling a bit more. Molecules with H on N, O or F are like velcro: much stronger. The stickier the molecules, the more heat it takes to pull them apart, so the higher the boiling point.`,
+  hooks: ['<b>“H-FON”</b>: hydrogen bonding needs H on F, O or N.', '<b>Everybody gets London</b>; polar molecules get dipole–dipole as a bonus.', '<b>Bigger and straighter = stickier</b> London forces.', '<b>Boiling breaks the forces between molecules, not the bonds inside them</b>.'],
+  traps: ['Saying covalent bonds break when a molecular substance boils.', 'Saying hydrogen bonding happens in any molecule with hydrogen (CH₄ has none).', 'Drawing a hydrogen bond to the H of the same molecule, or to a carbon.', 'Comparing boiling points without naming the specific forces involved in each substance.', 'Saying non-polar molecules have no intermolecular forces: they have London forces.'],
+  practice: [['Why does hexane boil higher than methane?', 'Hexane has many more electrons, so stronger London forces need more energy to overcome.'], ['Why does hexane boil higher than 2,2-dimethylbutane?', 'Same number of electrons, but the straight chain has more surface contact, so stronger London forces.'], ['Why does H₂O boil at 100 °C but H₂S at −60 °C?', 'Water forms hydrogen bonds (H on O); H₂S has only dipole–dipole and London forces.'], ['State the strongest intermolecular force in CH₃Cl, CO₂ and CH₃OH.', 'CH₃Cl: dipole–dipole. CO₂: London. CH₃OH: hydrogen bonding.'], ['Why is iodine a solid but chlorine a gas at room temperature?', 'I₂ has far more electrons, so its London forces are much stronger.']],
+  summary: 'All molecules have London forces, which grow with electron number and surface area. Polar molecules add dipole–dipole forces, and H on N, O or F gives hydrogen bonds. Stronger forces mean higher melting and boiling points.' },
+
+{ id: 'net', code: 'S2.2.7', level: 'SL+HL', color: 'var(--carbon)', title: 'Covalent network structures', blurb: 'Diamond, graphite, graphene, C₆₀ and silicon dioxide.',
+  quick: `<ul>
+<li>In a <b>covalent network</b> (giant covalent) structure, atoms are covalently bonded to other atoms in a continuous 3-D (or 2-D) lattice. There are no separate molecules.</li>
+<li><b>Allotropes</b> are different structural forms of the same element in the same state. Carbon has diamond, graphite, graphene and fullerenes.</li>
+<li><b>Diamond</b>: each C bonded to 4 others (tetrahedral). Very hard, very high melting point, does not conduct (no delocalised electrons).</li>
+<li><b>Graphite</b>: each C bonded to 3 others in flat hexagonal layers, with weak London forces between layers. Soft and slippery (layers slide), conducts along the layers (one delocalised electron per C).</li>
+<li><b>Graphene</b>: a single layer of graphite. Extremely strong, flexible, and an excellent conductor.</li>
+<li><b>Fullerene, C₆₀</b>: a simple molecule (a sphere of 60 C atoms in hexagons and pentagons). Weak London forces between molecules, so it is soft, has a much lower sublimation point than diamond, and is a poor conductor.</li>
+<li><b>Silicon dioxide, SiO₂</b> (quartz): each Si bonded to 4 O, each O to 2 Si. Hard, very high melting point, insoluble, does not conduct. <b>Silicon</b> has a diamond-like structure.</li></ul>`,
+  visual: `${netGrid}${graphiteSVG}${allotropeTable}`,
+  simple: `A covalent network is one gigantic molecule, like a climbing frame bolted together at every joint. To melt it you have to unbolt huge numbers of strong covalent bonds, so the melting point is enormous. Diamond’s frame is bolted in every direction, so it is incredibly hard. Graphite is a stack of flat frames lying loosely on top of each other, so the sheets slide easily, which is why pencils work.`,
+  hooks: ['<b>Diamond 4, graphite 3</b>: bonds per carbon.', '<b>Graphite: 3 bonds + 1 free electron</b>, so it conducts.', '<b>C₆₀ is a molecule, not a network</b>: London forces between balls.', '<b>SiO₂: 4 and 2</b>: each Si to four O, each O to two Si.'],
+  traps: ['Saying graphite conducts because of ions. It is delocalised electrons.', 'Saying graphite melts easily because its layers slide: sliding breaks London forces, but melting breaks strong covalent bonds, so its melting point is very high.', 'Treating C₆₀ like diamond: it is a molecular solid with a much lower sublimation point and almost no conductivity. (Your notes’ table gives all three the same sublimation point; C₆₀’s is much lower.)', 'Writing SiO₂ as a molecule. It is a network; SiO₂ is the empirical formula.'],
+  practice: [['Explain why diamond does not conduct but graphite does.', 'In diamond all four valence electrons are in covalent bonds; in graphite each C uses three, leaving one delocalised electron that can move along the layers.'], ['Explain why graphite is soft.', 'The layers are held together only by weak London forces, so they slide over each other easily.'], ['Describe the structure of SiO₂.', 'A 3-D covalent network: each Si bonded tetrahedrally to 4 O atoms, and each O bonded to 2 Si atoms.'], ['Why is C₆₀ soluble in non-polar solvents but diamond is not?', 'C₆₀ is made of separate molecules held by weak London forces; diamond is a continuous network of strong covalent bonds.'], ['What is graphene?', 'A single layer of graphite: carbon atoms in hexagons, one atom thick.']],
+  summary: 'Covalent networks have strong covalent bonds throughout: very high melting points and insoluble. Diamond and SiO₂ don’t conduct; graphite and graphene do, thanks to delocalised electrons. C₆₀ is a molecular allotrope.' },
+
+{ id: 'metal', code: 'S2.3.1–S2.3.2', level: 'SL+HL', color: 'var(--nitrogen)', title: 'Metallic bonding', blurb: 'Cations in a sea of electrons; properties and trends.',
+  quick: `<ul>
+<li>A <b>metallic bond</b> is the <b>electrostatic attraction between a lattice of cations and delocalised electrons</b>.</li>
+<li>The bonding is <b>non-directional</b>: the delocalised electrons attract every cation from all directions.</li>
+<li><b>Electrical conductivity</b>: delocalised electrons are free to move through the structure when a voltage is applied, in the solid and the liquid.</li>
+<li><b>Thermal conductivity</b>: delocalised electrons and vibrating cations pass on kinetic energy.</li>
+<li><b>Malleable and ductile</b>: layers of cations can slide without breaking the bonding, because the electrons still surround them.</li>
+<li><b>Strength of metallic bonding</b> increases with the <b>charge</b> of the cation (more delocalised electrons) and with <b>smaller</b> ionic radius. So melting points rise across a period (Na < Mg < Al) and fall down a group (Li > Na > K).</li>
+<li><b>Transition elements</b> have strong metallic bonding and high melting points because both 4s and 3d electrons can be delocalised.</li>
+<li>Metals don’t dissolve in water (some react with it).</li></ul>`,
+  visual: `<div data-mech="malleable"></div>${metalTrend}`,
+  simple: `Picture a metal as a crowd of positive ions floating in a shared pool of electrons, a bit like ice cubes in a fizzy drink. The electrons don’t belong to any one atom, so they hold the whole lot together from every side. Push the ions and they simply slide to a new spot in the pool, still surrounded by electrons, so the metal bends instead of breaking. And because the electrons can flow, metals conduct.`,
+  hooks: ['<b>Cations in a sea of electrons</b>.', '<b>Non-directional = bendable</b>.', '<b>More charge, smaller ion, stronger bond</b>: Al > Mg > Na.', '<b>Down the group, weaker hold</b>: K melts lower than Li.'],
+  traps: ['Saying metals conduct because of ions moving. It is the delocalised electrons.', 'Describing metallic bonding as atoms sharing electrons in pairs (that is covalent).', 'Saying malleability happens because bonds break and reform without explaining why: the electrons still surround the cations, so no repulsion.', 'Forgetting that more delocalised electrons per atom also strengthens the bonding.'],
+  practice: [['Define a metallic bond.', 'The electrostatic attraction between a lattice of positive metal ions and delocalised electrons.'], ['Why do metals conduct electricity when solid?', 'Delocalised electrons are free to move through the lattice and carry charge.'], ['Explain why Mg has a higher melting point than Na.', 'Mg²⁺ has a higher charge and is smaller than Na⁺, and contributes two delocalised electrons, so the metallic bonding is stronger.'], ['Explain why the melting point of group 1 metals decreases down the group.', 'The ions get larger, so the delocalised electrons are further from the nucleus and the attraction is weaker.'], ['Why are metals malleable?', 'Layers of cations can slide over each other while still surrounded by delocalised electrons, so the non-directional bonding is maintained.']],
+  summary: 'Metallic bonding is the attraction between cations and delocalised electrons. It is non-directional, so metals are malleable and conduct; it is stronger with higher cation charge and smaller ions.' },
+
+{ id: 'alloy', code: 'S2.4.3', level: 'SL+HL', color: 'var(--sulfur)', title: 'Alloys', blurb: 'Substitutional and interstitial alloys and why they are harder.',
+  quick: `<ul>
+<li>An <b>alloy</b> is a <b>mixture</b> of a metal with at least one other element (usually another metal, sometimes carbon).</li>
+<li>Alloys still have <b>metallic bonding</b>: non-directional attraction between cations and delocalised electrons.</li>
+<li><b>Substitutional alloys</b>: atoms of similar size replace some of the base metal atoms (brass: Cu + Zn).</li>
+<li><b>Interstitial alloys</b>: much smaller atoms fit into the gaps between the metal atoms (steel: Fe + C).</li>
+<li>Different-sized atoms <b>disrupt the regular layers</b>, so the layers can’t slide as easily. Alloys are usually <b>harder and stronger</b> and <b>less malleable</b> than the pure metal.</li>
+<li>Alloys often have <b>lower melting points</b> (solder) and better <b>corrosion resistance</b> (stainless steel). Properties can be tailored to a job.</li></ul>`,
+  visual: `${alloySVG}${alloyTable}`,
+  simple: `A pure metal is like a neat stack of identical marbles: push it and the rows roll past each other easily. Mix in some bigger or smaller marbles and the rows no longer line up, so they jam when you push. That is why steel is so much harder than pure iron.`,
+  hooks: ['<b>Swap in or squeeze in</b>: substitutional swaps, interstitial squeezes.', '<b>Lumpy layers don’t slide</b>: alloys are harder.', '<b>Steel = iron + a pinch of carbon</b>.', '<b>Still metallic</b>: alloys keep delocalised electrons, so they conduct.'],
+  traps: ['Calling an alloy a compound. It is a mixture, with no fixed formula.', 'Saying alloys are more malleable. They are usually harder and less malleable.', 'Saying the bonding in an alloy is ionic or covalent. It is still metallic.', 'Mixing up substitutional (similar size) and interstitial (much smaller atoms in the gaps).'],
+  practice: [['Explain why steel is harder than pure iron.', 'Small carbon atoms sit in the gaps of the iron lattice, distorting the layers so they can’t slide past each other easily.'], ['Classify brass and steel as substitutional or interstitial.', 'Brass: substitutional (Zn replaces Cu). Steel: interstitial (C in the gaps).'], ['Why is solder useful for joining wires?', 'It has a low melting point and still conducts electricity.'], ['Describe the bonding in an alloy.', 'Metallic: the electrostatic attraction between cations of the different metals and delocalised electrons.']],
+  summary: 'Alloys are metal mixtures with metallic bonding. Atoms of a different size, either substituting or in the gaps, disrupt the layers, making alloys harder, stronger and less malleable, and often more corrosion resistant.' },
+
+{ id: 'tri', code: 'S2.4.2', level: 'SL+HL', color: 'var(--bromine)', title: 'The bonding triangle and comparing models', blurb: 'Using electronegativity to place a substance; matching properties to bonding.',
+  quick: `<ul>
+<li>Bonding is a <b>continuum</b>: most substances are somewhere between ionic, covalent and metallic.</li>
+<li>The <b>bonding triangle</b> (van Arkel–Ketelaar, in the data booklet) places a binary substance using two numbers from electronegativity:</li>
+<li>x-axis: the <b>average electronegativity</b>, (χa + χb) ÷ 2. y-axis: the <b>difference</b>, Δχ = |χa − χb|.</li>
+<li><b>Top</b> (large Δχ): ionic. <b>Bottom left</b> (low average, small Δχ): metallic. <b>Bottom right</b> (high average, small Δχ): covalent, with polar covalent in between.</li>
+<li>Example: NaCl. Average (0.9 + 3.2) ÷ 2 = 2.05; Δχ = 2.3, so ionic. HCl: average 2.7, Δχ 1.0, so polar covalent.</li>
+<li>Percentage ionic character increases with Δχ. Elements (Δχ = 0) lie along the bottom: metals on the left, non-metals on the right.</li>
+<li>Use the model to <b>predict properties</b>, and properties to <b>deduce the bonding</b> (see the table).</li></ul>`,
+  visual: `${triSVG}${modelTable}`,
+  simple: `Think of the triangle as a map with three cities: Ionic at the top, Metallic bottom left, Covalent bottom right. To find where a substance lives, you need two coordinates. Across: how greedy the two atoms are on average. Up: how different their greed is. Very different greed puts you near Ionic; both greedy puts you near Covalent; neither greedy puts you near Metallic.`,
+  hooks: ['<b>Across = average, up = difference</b>.', '<b>Big difference, top city: Ionic</b>.', '<b>Both greedy, bottom right: Covalent</b>; <b>neither greedy, bottom left: Metallic</b>.', '<b>Δχ = 0 lives on the floor</b>: all elements are on the bottom edge.'],
+  traps: ['Plotting the sum instead of the average on the x-axis.', 'Using the old electronegativity values from your notes: use the data booklet.', 'Treating the 1.7 rule as exact. The triangle shows a gradual change, and some compounds (AlCl₃) sit near a boundary.', 'Forgetting the absolute value: Δχ is always positive.'],
+  practice: [['Calculate the triangle coordinates for MgO (χ: Mg 1.3, O 3.4).', 'Average 2.35, Δχ 2.1: ionic.'], ['Calculate the coordinates for SiO₂ (Si 1.9, O 3.4) and predict the bonding.', 'Average 2.65, Δχ 1.5: polar covalent.'], ['Where would copper appear?', 'On the bottom edge (Δχ 0) at 1.9: metallic.'], ['A substance melts at 1700 °C, does not conduct when solid or molten, and is insoluble. Suggest its structure.', 'A covalent network (e.g. SiO₂).'], ['A substance melts at 801 °C and conducts only when molten or dissolved. Suggest its bonding.', 'Ionic (e.g. NaCl).']],
+  summary: 'The bonding triangle uses the average and difference of electronegativities to place a substance between ionic, covalent and metallic. Each bonding model predicts a characteristic set of properties.' }
+];
+
+/* Topic 4 checklist (the syllabus headings at the front of the uploaded notes) */
+const T20 = [
+  ['S2.1.2', 'Ionic bond: the electrostatic attraction between oppositely charged ions; deduce formulas and names of ionic compounds, including polyatomic ions.', 'ionic'],
+  ['S2.1.3', 'Ionic compounds exist as 3-D lattice structures, represented by empirical formulas; explain their physical properties.', 'lattice'],
+  ['S2.2.1', 'A covalent bond is formed by the electrostatic attraction between a shared pair of electrons and the positively charged nuclei.', 'cov'],
+  ['S2.2.2', 'Single, double and triple bonds involve one, two and three shared pairs; relate bond length to bond strength.', 'cov'],
+  ['S2.2.3', 'A coordination bond is a covalent bond in which both electrons of the shared pair come from the same atom.', 'cov'],
+  ['S2.2.4', 'Use VSEPR to predict shapes and bond angles from the repulsion of electron domains around a central atom.', 'vsepr'],
+  ['S2.2.5', 'Bond polarity: deduce polar bonds from electronegativity differences.', 'polar'],
+  ['S2.2.6', 'Molecular polarity: deduce whether a molecule is polar from its bond dipoles and shape.', 'polar'],
+  ['S2.2.7', 'Covalent network structures: diamond, graphite, graphene, C₆₀ and SiO₂.', 'net'],
+  ['S2.2.8', 'Intermolecular forces: London, dipole–induced dipole, dipole–dipole and hydrogen bonding.', 'imf'],
+  ['S2.2.9', 'Relative strengths of intermolecular forces and their effect on melting point, boiling point, volatility, solubility and conductivity.', 'imf'],
+  ['S2.3.1', 'The metallic bond: the electrostatic attraction between a lattice of cations and delocalised electrons.', 'metal'],
+  ['S2.3.2', 'Strength of metallic bonding depends on the charge and radius of the ion and the number of delocalised electrons.', 'metal'],
+  ['S2.4.3', 'Alloys: substitutional and interstitial; explain why their properties differ from pure metals.', 'alloy'],
+  ['S2.4.2', 'Use the bonding triangle to place a binary compound from electronegativity data.', 'tri']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['ionic', 'Define an ionic bond.', 'The electrostatic attraction between oppositely charged ions.'],
+ ['ionic', 'Charge on ions from groups 1, 2, 13?', '1+, 2+, 3+.'],
+ ['ionic', 'Charge on ions from groups 15, 16, 17?', '3−, 2−, 1−.'],
+ ['ionic', 'Formula of the sulfate ion?', 'SO₄²⁻.'],
+ ['ionic', 'Formula of the ammonium ion?', 'NH₄⁺.'],
+ ['ionic', 'Formula of aluminium sulfate?', 'Al₂(SO₄)₃.'],
+ ['ionic', 'Electron arrangement of O²⁻?', '2,8.'],
+ ['lattice', 'Why do ionic compounds have high melting points?', 'Strong electrostatic attractions between oppositely charged ions throughout the lattice need a lot of energy to overcome.'],
+ ['lattice', 'Why don’t solid ionic compounds conduct?', 'The ions are held in fixed positions and cannot move.'],
+ ['lattice', 'Why are ionic compounds brittle?', 'A shift brings like charges together; they repel and the lattice splits.'],
+ ['lattice', 'What affects the size of the lattice enthalpy?', 'Higher ion charges and smaller ions give larger lattice enthalpies.'],
+ ['lattice', 'Why is NaCl written as an empirical formula?', 'It is a lattice in a 1 : 1 ratio, not separate molecules.'],
+ ['cov', 'Define a covalent bond.', 'The electrostatic attraction between a shared pair of electrons and the positively charged nuclei.'],
+ ['cov', 'What is a coordination (dative) bond?', 'A covalent bond where both shared electrons come from the same atom.'],
+ ['cov', 'Order of length: C–C, C=C, C≡C?', 'C–C longest (0.154 nm), C=C (0.134), C≡C shortest (0.120).'],
+ ['cov', 'Which atoms have incomplete octets?', 'Be (4 electrons, e.g. BeCl₂) and B (6 electrons, e.g. BF₃).'],
+ ['cov', 'How do you show an ion in a Lewis formula?', 'In square brackets with the charge outside; adjust the electron count for the charge.'],
+ ['cov', 'Give an example of a coordination bond.', 'NH₃ + H⁺ → NH₄⁺ (N donates its lone pair).'],
+ ['vsepr', 'What is an electron domain?', 'A lone pair or a bond (single, double or triple counts as one).'],
+ ['vsepr', 'Shape and angle: 4 domains, 0 lone pairs?', 'Tetrahedral, 109.5°.'],
+ ['vsepr', 'Shape and angle: 4 domains, 1 lone pair?', 'Trigonal pyramidal, about 107°.'],
+ ['vsepr', 'Shape and angle: 4 domains, 2 lone pairs?', 'Bent, about 104.5°.'],
+ ['vsepr', 'Shape and angle: 3 domains, 1 lone pair?', 'Bent, about 117°.'],
+ ['vsepr', 'Shape of CO₂?', 'Linear, 180° (two domains).'],
+ ['polar', 'Define electronegativity.', 'The ability of an atom to attract a bonding pair of electrons.'],
+ ['polar', 'Trend in electronegativity?', 'Increases across a period, decreases down a group; F is highest.'],
+ ['polar', 'Why is CO₂ non-polar?', 'Its two C=O dipoles are equal and opposite (linear), so they cancel.'],
+ ['polar', 'Why is H₂O polar?', 'It is bent, so its O–H dipoles do not cancel.'],
+ ['polar', 'Is CHCl₃ polar?', 'Yes: the C–H bond differs from the C–Cl bonds, so the dipoles don’t cancel.'],
+ ['imf', 'Which intermolecular force acts between all molecules?', 'London (dispersion) forces.'],
+ ['imf', 'What two factors increase London forces?', 'More electrons (larger molar mass) and greater surface contact.'],
+ ['imf', 'Conditions for hydrogen bonding?', 'H bonded to N, O or F, attracted to a lone pair on N, O or F of another molecule.'],
+ ['imf', 'Order of strength of intermolecular forces?', 'Hydrogen bonding > dipole–dipole > London (for molecules of similar size).'],
+ ['imf', 'What breaks when water boils?', 'Hydrogen bonds (and other forces) between molecules, not the O–H covalent bonds.'],
+ ['imf', 'Why don’t simple molecular substances conduct?', 'No ions and no delocalised electrons.'],
+ ['net', 'Bonds per C atom in diamond and in graphite?', 'Diamond 4; graphite 3.'],
+ ['net', 'Why does graphite conduct?', 'Each C has one delocalised electron that can move along the layers.'],
+ ['net', 'Why is graphite soft?', 'Weak London forces between layers let them slide.'],
+ ['net', 'Structure of SiO₂?', 'Covalent network: each Si bonded to 4 O, each O to 2 Si.'],
+ ['net', 'Is C₆₀ a network or a molecule?', 'A molecule: London forces between C₆₀ spheres.'],
+ ['net', 'What is graphene?', 'A single layer of graphite, one atom thick.'],
+ ['metal', 'Define a metallic bond.', 'The electrostatic attraction between a lattice of cations and delocalised electrons.'],
+ ['metal', 'Why are metals malleable?', 'Non-directional bonding: layers slide while still surrounded by delocalised electrons.'],
+ ['metal', 'Why does Al melt higher than Na?', 'Al³⁺ is smaller with a higher charge and more delocalised electrons: stronger metallic bonding.'],
+ ['metal', 'Trend in melting point down group 1?', 'Decreases: larger ions, weaker attraction for the delocalised electrons.'],
+ ['metal', 'Why do metals conduct electricity?', 'Delocalised electrons are free to move.'],
+ ['alloy', 'What is an alloy?', 'A mixture of a metal with at least one other element.'],
+ ['alloy', 'Substitutional vs interstitial alloy?', 'Substitutional: similar-sized atoms replace metal atoms. Interstitial: small atoms fill gaps.'],
+ ['alloy', 'Why are alloys harder than pure metals?', 'Different-sized atoms disrupt the layers so they can’t slide easily.'],
+ ['alloy', 'Composition of steel and brass?', 'Steel: Fe + C. Brass: Cu + Zn.'],
+ ['tri', 'Axes of the bonding triangle?', 'x: average electronegativity; y: electronegativity difference.'],
+ ['tri', 'Where are ionic compounds on the triangle?', 'At the top (large Δχ).'],
+ ['tri', 'Where are metals on the triangle?', 'Bottom left (low average, Δχ = 0).'],
+ ['tri', 'Coordinates of NaCl (Na 0.9, Cl 3.2)?', 'Average 2.05, Δχ 2.3: ionic.']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'Why did the sodium ion leave chlorine on read? It had already given her its <b>last electron</b>.',
+ 'I’d tell you a joke about noble gases, but I wouldn’t get a <b>reaction</b>.',
+ 'Wai says: I’m not clingy, I just form <b>hydrogen bonds</b> with everyone I meet.',
+ 'Two atoms walk into a bar. “I’ve lost an electron.” “Are you sure?” “Yes, I’m <b>positive</b>.”',
+ 'Why is graphite so good at writing? It knows how to let things <b>slide</b>.',
+ 'What did the diamond say to the graphite? “You’re such a <b>pushover</b>.”',
+ 'Polar molecules have such <b>attractive</b> personalities.',
+ 'Hexane and 2,2-dimethylbutane went to a party. Hexane stayed longer: it had more <b>contacts</b>.',
+ 'A coordination bond walks into a café and pays for <b>both</b> coffees.',
+ 'Why don’t ionic solids do yoga? They’re far too <b>brittle</b>.',
+ 'Metals make great friends: they always share, and they never <b>break</b> under pressure.',
+ 'Why was the carbon dioxide molecule so calm? All its dipoles <b>cancelled out</b>.',
+ 'Steel was asked its secret to being so tough. “A little bit of <b>carbon</b> in all the right gaps.”'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'ionic', q: 'What compound is formed when lithium reacts with selenium?', o: ['LiSe', 'Li₂Se', 'LiSe₂', 'Li₂Se₂'], a: 1, e: 'Li⁺ and Se²⁻: two Li⁺ balance one Se²⁻.' },
+ { t: 'ionic', q: 'What happens when lithium and oxygen react together?', o: ['Each lithium atom gains one electron.', 'Each lithium atom loses one electron.', 'Each oxygen atom gains one electron.', 'Each oxygen atom loses one electron.'], a: 1, e: 'Li (2,1) → Li⁺ (2); each O gains two.' },
+ { t: 'ionic', q: 'What is the formula of the compound formed between an element X from group 2 and an element Y from group 16?', o: ['XY', 'X₂Y', 'XY₂', 'X₂Y₆'], a: 0, e: 'X²⁺ and Y²⁻.' },
+ { t: 'ionic', q: 'What is the total number of ions in the formula Al₂(SO₄)₃?', o: ['2', '3', '5', '6'], a: 2, e: '2 Al³⁺ + 3 SO₄²⁻.' },
+ { t: 'ionic', q: 'Which element is a transition metal?', o: ['Ca', 'Cr', 'Ge', 'Se'], a: 1, e: 'Chromium is in the d-block.' },
+ { t: 'lattice', q: 'Which substance has the lowest electrical conductivity?', o: ['Al(s)', 'Al₂O₃(l)', 'KCl(aq)', 'HCl(g)'], a: 3, e: 'Gaseous HCl has no mobile charged particles.' },
+ { t: 'lattice', q: 'Which compound has the largest lattice enthalpy?', o: ['NaCl', 'KCl', 'MgO', 'NaF'], a: 2, e: 'Mg²⁺ and O²⁻ have double charges.' },
+ { t: 'lattice', q: 'Why does molten sodium chloride conduct electricity?', o: ['It has delocalised electrons.', 'Its ions are free to move.', 'Its molecules are polar.', 'Its covalent bonds break.'], a: 1, e: 'Melting frees the ions to carry charge.' },
+ { t: 'cov', q: 'Which molecule contains a triple bond?', o: ['O₂', 'CO₂', 'N₂', 'C₂H₄'], a: 2, e: 'N≡N.' },
+ { t: 'cov', q: 'Which species contains a coordination bond?', o: ['NH₃', 'NH₄⁺', 'CH₄', 'H₂O'], a: 1, e: 'N donates its lone pair to H⁺.' },
+ { t: 'cov', q: 'Which bond is the shortest?', o: ['C–C', 'C=C', 'C≡C', 'C–O'], a: 2, e: 'Three shared pairs: shortest and strongest.' },
+ { t: 'cov', q: 'How many lone pairs are on the central atom of H₂O?', o: ['0', '1', '2', '3'], a: 2, e: 'O has 6 valence electrons; 2 in bonds, 4 in lone pairs.' },
+ { t: 'vsepr', q: 'What is the shape of NH₃?', o: ['Trigonal planar', 'Trigonal pyramidal', 'Tetrahedral', 'Bent'], a: 1, e: '4 domains, 1 lone pair.' },
+ { t: 'vsepr', q: 'What is the approximate H–O–H bond angle in water?', o: ['90°', '104.5°', '109.5°', '120°'], a: 1, e: 'Two lone pairs squeeze the angle.' },
+ { t: 'vsepr', q: 'Which molecule is linear?', o: ['H₂O', 'SO₂', 'CO₂', 'NH₃'], a: 2, e: 'Two domains (two C=O).' },
+ { t: 'vsepr', q: 'What is the shape of SO₂?', o: ['Linear', 'Bent', 'Trigonal planar', 'Trigonal pyramidal'], a: 1, e: '3 domains with one lone pair.' },
+ { t: 'polar', q: 'Which molecule is polar?', o: ['CO₂', 'CCl₄', 'BF₃', 'CHCl₃'], a: 3, e: 'C–H differs from C–Cl, so the dipoles don’t cancel.' },
+ { t: 'polar', q: 'Which bond is the most polar?', o: ['C–H', 'C–Cl', 'O–H', 'H–F'], a: 3, e: 'Largest electronegativity difference (4.0 − 2.2).' },
+ { t: 'polar', q: 'Which statement explains why CCl₄ is non-polar?', o: ['C–Cl bonds are non-polar.', 'The molecule has no lone pairs.', 'The bond dipoles are arranged symmetrically and cancel.', 'Carbon and chlorine have the same electronegativity.'], a: 2, e: 'Four identical dipoles in a tetrahedron.' },
+ { t: 'imf', q: 'Which substance has hydrogen bonding between its molecules?', o: ['CH₄', 'HCl', 'CH₃OH', 'CH₃OCH₃'], a: 2, e: 'H is bonded to O in CH₃OH.' },
+ { t: 'imf', q: 'Which has the highest boiling point?', o: ['CH₄', 'C₂H₆', 'C₃H₈', 'C₄H₁₀'], a: 3, e: 'Most electrons: strongest London forces.' },
+ { t: 'imf', q: 'Why does pentane boil at a higher temperature than 2,2-dimethylpropane?', o: ['Pentane has more electrons.', 'Pentane has hydrogen bonds.', 'Pentane has a larger surface area of contact.', 'Pentane is polar.'], a: 2, e: 'Same formula (C₅H₁₂); straight chain has more contact, so stronger London forces.' },
+ { t: 'imf', q: 'Which forces are overcome when liquid bromine boils?', o: ['Br–Br covalent bonds', 'London forces', 'Hydrogen bonds', 'Ionic bonds'], a: 1, e: 'Br₂ is non-polar; only London forces act between molecules.' },
+ { t: 'net', q: 'Which statement about graphite is correct?', o: ['Each carbon is bonded to four others.', 'It conducts because of delocalised electrons.', 'It is harder than diamond.', 'It has a low melting point.'], a: 1, e: 'One delocalised electron per C.' },
+ { t: 'net', q: 'In silicon dioxide, how many oxygen atoms is each silicon atom bonded to?', o: ['1', '2', '3', '4'], a: 3, e: 'Tetrahedral SiO₄ units.' },
+ { t: 'net', q: 'Which allotrope of carbon is a simple molecular substance?', o: ['Diamond', 'Graphite', 'Graphene', 'C₆₀'], a: 3, e: 'C₆₀ molecules are held together by London forces.' },
+ { t: 'metal', q: 'Which best describes metallic bonding?', o: ['Attraction between cations and delocalised electrons', 'Attraction between cations and anions', 'Shared pairs between metal atoms', 'Attraction between molecules'], a: 0, e: 'A sea of delocalised electrons around a cation lattice.' },
+ { t: 'metal', q: 'Which metal has the highest melting point?', o: ['Na', 'K', 'Mg', 'Al'], a: 3, e: 'Al³⁺: highest charge, smallest ion, most delocalised electrons.' },
+ { t: 'alloy', q: 'Why is an alloy usually harder than the pure metal?', o: ['It has ionic bonds.', 'Different-sized atoms stop the layers sliding easily.', 'It has no delocalised electrons.', 'It is a compound.'], a: 1, e: 'The layers are disrupted.' },
+ { t: 'alloy', q: 'Which is an interstitial alloy?', o: ['Brass', 'Bronze', 'Steel', 'Sterling silver'], a: 2, e: 'Small C atoms fit in the gaps between Fe atoms.' },
+ { t: 'tri', q: 'Electronegativities: Na 0.9, Cl 3.2. What are NaCl’s coordinates on the bonding triangle (average, difference)?', o: ['4.1, 2.3', '2.05, 2.3', '2.3, 2.05', '2.05, 4.1'], a: 1, e: 'Average (0.9 + 3.2) ÷ 2; difference 3.2 − 0.9.' },
+ { t: 'tri', q: 'A substance has a high melting point, conducts only when molten and is soluble in water. Its bonding is most likely…', o: ['metallic', 'ionic', 'covalent network', 'simple molecular'], a: 1, e: 'Mobile ions only when molten or dissolved.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'Ionic bonding and properties', stem: 'Magnesium reacts with chlorine to form magnesium chloride.',
+   parts: [
+    { q: 'Describe, in terms of electrons, how magnesium chloride forms. Include electron arrangements.', m: 3, ms: ['Mg (2,8,2) loses two electrons to form Mg²⁺ (2,8)', 'Each Cl (2,8,7) gains one electron to form Cl⁻ (2,8,8)', 'Formula MgCl₂ / two Cl atoms per Mg'] },
+    { q: 'Define an ionic bond.', m: 1, ms: ['Electrostatic attraction between oppositely charged ions'] },
+    { q: 'Explain why magnesium chloride has a high melting point.', m: 2, ms: ['Strong electrostatic attraction between Mg²⁺ and Cl⁻ ions throughout the lattice', 'A lot of energy is needed to overcome it'] },
+    { q: 'Explain why solid magnesium chloride does not conduct electricity but its aqueous solution does.', m: 2, ms: ['Solid: ions held in fixed positions, cannot move', 'Aqueous: ions free to move and carry charge'] },
+    { q: 'Suggest why MgO has a higher melting point than MgCl₂.', m: 1, ms: ['O²⁻ has a higher charge (and is smaller) than Cl⁻, so the attraction / lattice enthalpy is greater'] }
+   ] },
+ { title: 'Lewis formulas, shapes and polarity', stem: 'Consider the species NH₃, CO₂, SO₂ and NH₄⁺.',
+   parts: [
+    { q: 'Draw the Lewis formula of NH₃ and of CO₂.', m: 2, ms: ['NH₃: three N–H bonds and one lone pair on N', 'CO₂: two C=O double bonds with two lone pairs on each O'] },
+    { q: 'Deduce the shape and bond angle of NH₃ and of SO₂.', m: 2, ms: ['NH₃: trigonal pyramidal, about 107°', 'SO₂: bent, about 117°'] },
+    { q: 'Explain why the H–N–H angle in NH₃ is less than 109.5°.', m: 2, ms: ['The lone pair on N repels more strongly than bonding pairs', 'So the bonding pairs are pushed closer together'] },
+    { q: 'Explain why CO₂ is non-polar although its bonds are polar.', m: 2, ms: ['C=O bonds are polar because O is more electronegative than C', 'The molecule is linear, so the two equal bond dipoles cancel'] },
+    { q: 'Describe how the coordination bond forms in NH₄⁺ and state the shape of the ion.', m: 2, ms: ['The lone pair on N is donated to H⁺ (both electrons from N)', 'Tetrahedral, 109.5°'] }
+   ] },
+ { title: 'Intermolecular forces', stem: 'The boiling points of some substances: propane, C₃H₈, −42 °C; methoxymethane, CH₃OCH₃, −24 °C; ethanol, C₂H₅OH, 78 °C.',
+   parts: [
+    { q: 'Identify the strongest intermolecular force in each substance.', m: 3, ms: ['Propane: London forces', 'Methoxymethane: dipole–dipole', 'Ethanol: hydrogen bonding'] },
+    { q: 'Explain why ethanol has a much higher boiling point than methoxymethane, even though they have the same molar mass.', m: 2, ms: ['Ethanol has an H bonded to O, so it forms hydrogen bonds between molecules', 'Hydrogen bonds are stronger than dipole–dipole forces and need more energy to overcome'] },
+    { q: 'Describe how London forces arise.', m: 2, ms: ['Uneven electron distribution creates an instantaneous dipole', 'Which induces a dipole in a neighbouring molecule; the dipoles attract'] },
+    { q: 'Explain why hexane has a higher boiling point than 2,2-dimethylbutane.', m: 2, ms: ['Same number of electrons; hexane is a straight chain with greater surface contact', 'So stronger London forces'] }
+   ] },
+ { title: 'Allotropes of carbon and silicon dioxide', stem: 'Diamond, graphite and C₆₀ are allotropes of carbon. Silicon dioxide has a structure similar to diamond.',
+   parts: [
+    { q: 'Describe the structure and bonding in graphite.', m: 3, ms: ['Each C is covalently bonded to three others in hexagonal layers', 'Weak London forces between the layers', 'One delocalised electron per carbon'] },
+    { q: 'Explain why graphite conducts electricity but diamond does not.', m: 2, ms: ['Graphite has delocalised electrons that can move along the layers', 'In diamond all four valence electrons are used in covalent bonds: no delocalised electrons'] },
+    { q: 'Explain why C₆₀ has a much lower sublimation point than diamond.', m: 2, ms: ['C₆₀ is molecular: only weak London forces between molecules are overcome', 'Diamond requires strong covalent bonds to be broken'] },
+    { q: 'Describe the structure of silicon dioxide and explain its high melting point.', m: 2, ms: ['Covalent network: each Si bonded to 4 O, each O to 2 Si', 'Many strong covalent bonds must be broken to melt it'] }
+   ] },
+ { title: 'Metals and alloys', stem: 'Sodium, magnesium and aluminium are metals in period 3. Steel is an alloy of iron.',
+   parts: [
+    { q: 'Describe metallic bonding.', m: 2, ms: ['A lattice of positive metal ions (cations)', 'Electrostatic attraction to a sea of delocalised electrons'] },
+    { q: 'Explain why the melting point increases from sodium to aluminium.', m: 2, ms: ['Ionic charge increases and the ions get smaller', 'More delocalised electrons per atom, so stronger attraction / metallic bonding'] },
+    { q: 'Explain why metals are malleable.', m: 2, ms: ['Layers of cations can slide over each other', 'Delocalised electrons still surround the ions, so the non-directional bonding is not broken'] },
+    { q: 'Explain why steel is harder than pure iron.', m: 2, ms: ['Carbon atoms (smaller) occupy gaps in the iron lattice / interstitial alloy', 'They disrupt the layers so the layers cannot slide easily'] }
+   ] },
+ { title: 'The bonding triangle', stem: 'Electronegativities: Mg 1.3, Al 1.6, Si 1.9, O 3.4, Cl 3.2.',
+   parts: [
+    { q: 'Calculate the average electronegativity and electronegativity difference for MgO.', m: 1, ms: ['Average 2.35; difference 2.1'] },
+    { q: 'Use your answer to deduce the bonding type in MgO.', m: 1, ms: ['Ionic (large difference, top of the triangle)'] },
+    { q: 'Calculate the coordinates for AlCl₃ and comment on its position.', m: 2, ms: ['Average 2.4; difference 1.6', 'Near the ionic / polar covalent boundary (it has significant covalent character)'] },
+    { q: 'A white solid melts at 1610 °C, does not conduct when solid or molten, and is insoluble in water. Suggest its structure and justify.', m: 2, ms: ['Covalent network (e.g. SiO₂)', 'Very high melting point from strong covalent bonds; no mobile ions or electrons'] }
+   ] }
+];
+
+
+/* ===================== games data ===================== */
+const PAIRS = [['Ionic bond', 'Attraction between oppositely charged ions'], ['Covalent bond', 'Shared pair attracted to two nuclei'], ['Metallic bond', 'Cations and delocalised electrons'], ['Coordination bond', 'Both electrons from one atom'], ['NH₃', 'Trigonal pyramidal'], ['H₂O', 'Bent, 104.5°'], ['CO₂', 'Linear, non-polar'], ['CHCl₃', 'Tetrahedral but polar'], ['Hydrogen bond', 'H on N, O or F'], ['London forces', 'Every molecule has them'], ['Graphite', '3 bonds + 1 delocalised e⁻'], ['Diamond', '4 bonds, no conduction'], ['Steel', 'Interstitial alloy'], ['Brass', 'Substitutional alloy'], ['Electronegativity', 'Pull on a bonding pair'], ['SO₄²⁻', 'Sulfate']];
+
+const STRUCTS = ['Ionic lattice', 'Simple molecular', 'Covalent network', 'Metallic'];
+const STRUCTDATA = [['NaCl', 0, 'metal + non-metal'], ['MgO', 0, 'metal + non-metal'], ['CaF₂', 0, 'metal + non-metal'], ['KBr', 0, 'metal + non-metal'], ['NH₄NO₃', 0, 'ammonium and nitrate ions'], ['H₂O', 1, 'non-metals, small molecules'],
+ ['CO₂', 1, 'non-metals, small molecules'], ['I₂', 1, 'diatomic molecules'], ['CH₄', 1, 'non-metals, small molecules'], ['C₆₀', 1, 'separate C₆₀ molecules'], ['S₈', 1, 'S₈ ring molecules'], ['P₄', 1, 'P₄ molecules'],
+ ['Diamond', 2, 'every C bonded to 4 C'], ['Graphite', 2, 'layers of C bonded to 3 C'], ['SiO₂', 2, 'each Si bonded to 4 O'], ['Silicon', 2, 'diamond-like network'], ['Graphene', 2, 'one layer of graphite'],
+ ['Cu', 3, 'a metal'], ['Fe', 3, 'a metal'], ['Brass', 3, 'an alloy: still metallic'], ['Na', 3, 'a metal'], ['Steel', 3, 'an alloy: still metallic']];
+const STRUCTQ = STRUCTDATA.map(([f, k, why]) => ({ q: `<div class="formula">${f}</div>Structure type?`, o: STRUCTS, a: k, e: `${f}: ${why}, so ${STRUCTS[k].toLowerCase()}.` }));
+
+const SHAPEDATA = [['BeCl₂', 'Linear', '180°', 2, 0], ['CO₂', 'Linear', '180°', 2, 0], ['HCN', 'Linear', '180°', 2, 0], ['C₂H₂ (each C)', 'Linear', '180°', 2, 0], ['BF₃', 'Trigonal planar', '120°', 3, 0], ['SO₃', 'Trigonal planar', '120°', 3, 0],
+ ['CO₃²⁻', 'Trigonal planar', '120°', 3, 0], ['NO₃⁻', 'Trigonal planar', '120°', 3, 0], ['SO₂', 'Bent', 'about 117°', 3, 1], ['O₃', 'Bent', 'about 117°', 3, 1], ['CH₄', 'Tetrahedral', '109.5°', 4, 0], ['CCl₄', 'Tetrahedral', '109.5°', 4, 0],
+ ['NH₄⁺', 'Tetrahedral', '109.5°', 4, 0], ['SO₄²⁻', 'Tetrahedral', '109.5°', 4, 0], ['NH₃', 'Trigonal pyramidal', 'about 107°', 4, 1], ['H₃O⁺', 'Trigonal pyramidal', 'about 107°', 4, 1], ['PCl₃', 'Trigonal pyramidal', 'about 107°', 4, 1], ['H₂O', 'Bent', 'about 104.5°', 4, 2], ['H₂S', 'Bent', 'about 104.5°', 4, 2], ['OF₂', 'Bent', 'about 104.5°', 4, 2]];
+const SHAPEQ = SHAPEDATA.map(([f, s, ang, d, lp]) => mixOpts({ q: `<div class="formula">${f}</div>Shape and bond angle?`, o: [`${s}, ${ang}`].concat(shuffle(SHAPEDATA.map(x => `${x[1]}, ${x[2]}`).filter((v, i, a) => a.indexOf(v) === i && v !== `${s}, ${ang}`)).slice(0, 3)), a: 0, e: `${d} domains with ${lp} lone pair${lp === 1 ? '' : 's'} on the central atom: ${s.toLowerCase()}, ${ang}.` }));
+
+const POLDATA = [['CO₂', 0, 'linear: the two C=O dipoles cancel'], ['H₂O', 1, 'bent: dipoles don’t cancel'], ['NH₃', 1, 'trigonal pyramidal: dipoles don’t cancel'], ['CH₄', 0, 'C–H bonds are almost non-polar and symmetrical'], ['CCl₄', 0, 'four identical dipoles in a tetrahedron cancel'],
+ ['CHCl₃', 1, 'one C–H and three C–Cl: dipoles don’t cancel'], ['CH₂Cl₂', 1, 'dipoles don’t cancel'], ['BF₃', 0, 'trigonal planar: three identical dipoles cancel'], ['SO₂', 1, 'bent: dipoles don’t cancel'], ['SO₃', 0, 'trigonal planar: dipoles cancel'],
+ ['HCl', 1, 'one polar bond, nothing to cancel it'], ['Cl₂', 0, 'identical atoms: non-polar bond'], ['O₂', 0, 'identical atoms'], ['HCN', 1, 'linear but H–C and C≡N dipoles are different'], ['BeCl₂', 0, 'linear: dipoles cancel'], ['PCl₃', 1, 'trigonal pyramidal: dipoles don’t cancel'], ['CH₃OH', 1, 'O–H and C–O dipoles don’t cancel'], ['C₂H₆', 0, 'only C–C and C–H bonds, symmetrical']];
+const POLQ = POLDATA.map(([f, p, why]) => ({ q: `<div class="formula">${f}</div>Polar or non-polar?`, o: ['Non-polar', 'Polar'], a: p, e: `${p ? 'Polar' : 'Non-polar'}: ${why}.` }));
+
+const IMFS = ['London forces', 'Dipole–dipole', 'Hydrogen bonding'];
+const IMFDATA = [['CH₄', 0], ['Cl₂', 0], ['CO₂', 0], ['C₆H₁₄', 0], ['I₂', 0], ['CCl₄', 0], ['HCl', 1], ['CH₃Cl', 1], ['CH₃COCH₃ (propanone)', 1], ['SO₂', 1], ['CH₃OCH₃', 1], ['PH₃', 1], ['H₂O', 2], ['NH₃', 2], ['HF', 2], ['CH₃OH', 2], ['CH₃COOH', 2], ['C₂H₅NH₂', 2]];
+const IMFQ = IMFDATA.map(([f, k]) => ({ q: `<div class="formula" style="font-size:clamp(1.2rem,3vw,1.8rem)">${f}</div>Strongest force between its molecules?`, o: IMFS, a: k, e: k === 2 ? 'H is bonded to N, O or F: hydrogen bonding.' : k === 1 ? 'A polar molecule with no H on N, O or F: dipole–dipole (plus London).' : 'Non-polar molecule: London forces only.' }));
+
+const IONS = [['Na⁺', 1], ['K⁺', 1], ['NH₄⁺', 1], ['Mg²⁺', 2], ['Ca²⁺', 2], ['Al³⁺', 3], ['Fe³⁺', 3]];
+const ANIONS = [['Cl⁻', 1], ['O²⁻', 2], ['OH⁻', 1], ['NO₃⁻', 1], ['SO₄²⁻', 2], ['CO₃²⁻', 2], ['PO₄³⁻', 3], ['N³⁻', 3]];
+const strip = s => s.replace(/[⁺⁻²³]/g, ''), SUBS = '₀₁₂₃₄₅₆₇₈₉', sub = n => n === 1 ? '' : String(n).split('').map(d => SUBS[d]).join('');
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const part = (ion, n) => { const s = strip(ion), poly = /[A-Z].*[A-Z]|[₀-₉]/.test(s); return n === 1 ? s : poly ? `(${s})${sub(n)}` : s + sub(n); };
+const fmla = (c, a) => { const g = gcd(c[1], a[1]); return part(c[0], a[1] / g) + part(a[0], c[1] / g); };
+const FORMQ = [['Na⁺', 'O²⁻'], ['Mg²⁺', 'Cl⁻'], ['Al³⁺', 'O²⁻'], ['Ca²⁺', 'OH⁻'], ['Al³⁺', 'SO₄²⁻'], ['NH₄⁺', 'CO₃²⁻'], ['Mg²⁺', 'N³⁻'], ['Ca²⁺', 'PO₄³⁻'], ['Fe³⁺', 'Cl⁻'], ['K⁺', 'NO₃⁻'], ['Fe³⁺', 'SO₄²⁻'], ['NH₄⁺', 'SO₄²⁻'], ['Mg²⁺', 'O²⁻'], ['Al³⁺', 'OH⁻']].map(([c, a]) => {
+  const C = IONS.find(x => x[0] === c), A = ANIONS.find(x => x[0] === a), right = fmla(C, A);
+  const wrong = [part(C[0], 1) + part(A[0], 1), part(C[0], A[1]) + part(A[0], 1), part(C[0], 1) + part(A[0], C[1] + 1), part(C[0], C[1]) + part(A[0], A[1])].filter((v, i, arr) => v !== right && arr.indexOf(v) === i);
+  return mixOpts({ q: `<div class="formula">${c} + ${a}</div>Formula of the compound?`, o: [right].concat(wrong.slice(0, 3)), a: 0, e: `Charges must cancel: ${right}.` });
+});
+
+const SYNTH = [
+ { start: 'Na + Cl₂', target: 'properties', steps: [
+   { product: 'transfer', ask: 'What happens to each Na atom?', o: ['Loses one electron', 'Gains one electron', 'Shares a pair', 'Loses two electrons'], a: 0, e: 'Na 2,8,1 → Na⁺ 2,8.' },
+   { product: 'bond', ask: 'What is the ionic bond?', o: ['Attraction between oppositely charged ions', 'A shared pair of electrons', 'Attraction between molecules', 'Delocalised electrons'], a: 0, e: 'Electrostatic attraction between Na⁺ and Cl⁻.' },
+   { product: 'solid', ask: 'Does solid NaCl conduct?', o: ['No: ions fixed in place', 'Yes: free electrons', 'Yes: mobile ions', 'No: no ions present'], a: 0, e: 'Ions can’t move in the lattice.' },
+   { product: 'molten', ask: 'Does molten NaCl conduct?', o: ['Yes: ions free to move', 'No', 'Yes: delocalised electrons', 'Only if dissolved'], a: 0, e: 'Melting frees the ions.' } ] },
+ { start: 'NH₃', target: 'polarity', steps: [
+   { product: 'electrons', ask: 'Valence electrons in NH₃?', o: ['8', '6', '7', '10'], a: 0, e: '5 + 3 × 1.' },
+   { product: 'domains', ask: 'Electron domains around N?', o: ['4', '3', '2', '5'], a: 0, e: '3 bonds + 1 lone pair.' },
+   { product: 'shape', ask: 'Shape?', o: ['Trigonal pyramidal', 'Trigonal planar', 'Tetrahedral', 'Bent'], a: 0, e: 'AX₃E.' },
+   { product: 'polarity', ask: 'Polar?', o: ['Yes: dipoles don’t cancel', 'No: dipoles cancel', 'No: N–H is non-polar', 'Only when liquid'], a: 0, e: 'Asymmetric shape.' } ] },
+ { start: 'H₂O vs H₂S', target: 'boiling points', steps: [
+   { product: 'H₂O force', ask: 'Strongest force between H₂O molecules?', o: ['Hydrogen bonding', 'London forces', 'Dipole–dipole only', 'Covalent bonds'], a: 0, e: 'H bonded to O.' },
+   { product: 'H₂S force', ask: 'Strongest force between H₂S molecules?', o: ['Dipole–dipole', 'Hydrogen bonding', 'Ionic bonds', 'None'], a: 0, e: 'S is not N, O or F.' },
+   { product: 'higher', ask: 'Which boils higher?', o: ['H₂O', 'H₂S', 'The same', 'Can’t tell'], a: 0, e: '100 °C vs −60 °C.' } ] },
+ { start: 'Graphite', target: 'conductivity', steps: [
+   { product: 'bonds', ask: 'Each C is covalently bonded to how many C?', o: ['3', '4', '2', '6'], a: 0, e: 'Flat hexagonal layers.' },
+   { product: 'between layers', ask: 'What holds the layers together?', o: ['Weak London forces', 'Covalent bonds', 'Ionic bonds', 'Hydrogen bonds'], a: 0, e: 'So the layers slide.' },
+   { product: 'conducts', ask: 'Why does it conduct?', o: ['One delocalised electron per C', 'Mobile ions', 'Free protons', 'It doesn’t'], a: 0, e: 'Electrons move along the layers.' } ] },
+ { start: 'Na, Mg, Al', target: 'melting points', steps: [
+   { product: 'bond', ask: 'Metallic bonding is the attraction between…?', o: ['Cations and delocalised electrons', 'Cations and anions', 'Shared electron pairs', 'Neutral atoms'], a: 0, e: 'A sea of electrons.' },
+   { product: 'trend', ask: 'Highest melting point?', o: ['Al', 'Mg', 'Na', 'All equal'], a: 0, e: 'Al³⁺: highest charge, smallest, 3 delocalised electrons.' },
+   { product: 'malleable', ask: 'Why are they malleable?', o: ['Layers slide; electrons still surround cations', 'Bonds are directional', 'Ions repel', 'They have no bonds'], a: 0, e: 'Non-directional bonding.' } ] },
+ { start: 'CCl₄ vs CHCl₃', target: 'polarity', steps: [
+   { product: 'bond', ask: 'Is the C–Cl bond polar?', o: ['Yes: Cl is more electronegative', 'No', 'Only in CHCl₃', 'It is ionic'], a: 0, e: '3.2 vs 2.6.' },
+   { product: 'CCl₄', ask: 'Is CCl₄ polar?', o: ['No: four identical dipoles cancel', 'Yes', 'Only when liquid', 'Yes: it has lone pairs'], a: 0, e: 'Symmetrical tetrahedron.' },
+   { product: 'CHCl₃', ask: 'Is CHCl₃ polar?', o: ['Yes: dipoles don’t cancel', 'No: it is tetrahedral', 'No: C–H is non-polar', 'Only in water'], a: 0, e: 'One bond is different.' } ] },
+ { start: 'MgO (Mg 1.3, O 3.4)', target: 'bonding type', steps: [
+   { product: 'average', ask: 'Average electronegativity?', o: ['2.35', '4.7', '2.1', '1.05'], a: 0, e: '(1.3 + 3.4) ÷ 2.' },
+   { product: 'difference', ask: 'Electronegativity difference?', o: ['2.1', '2.35', '4.7', '0.5'], a: 0, e: '3.4 − 1.3.' },
+   { product: 'type', ask: 'Region of the bonding triangle?', o: ['Ionic', 'Metallic', 'Covalent', 'Polar covalent'], a: 0, e: 'Large difference: top of the triangle.' } ] },
+ { start: 'Iron + carbon', target: 'steel', steps: [
+   { product: 'type', ask: 'What type of alloy is steel?', o: ['Interstitial', 'Substitutional', 'Ionic', 'Covalent network'], a: 0, e: 'Small C atoms fit in the gaps.' },
+   { product: 'bonding', ask: 'Bonding in steel?', o: ['Metallic', 'Ionic', 'Covalent', 'Hydrogen bonding'], a: 0, e: 'Alloys keep metallic bonding.' },
+   { product: 'harder', ask: 'Why is steel harder than iron?', o: ['Layers can’t slide easily', 'It has ionic bonds', 'It has fewer electrons', 'Carbon is harder than iron'], a: 0, e: 'Different-sized atoms disrupt the layers.' } ] }
+];
+
+/* ===================== structure map ===================== */
+const MAPNODES = {
+ f_ion: [110, 60, 'Ionic bonds'], f_imf: [110, 230, 'Intermolecular forces'], f_cov: [110, 430, 'Covalent bonds'], f_met: [110, 620, 'Metallic bonds'],
+ s_ion: [480, 60, 'Ionic lattice: NaCl'], s_np: [480, 180, 'Non-polar molecules: I₂'], s_p: [480, 300, 'Polar, H-bonded: H₂O'], s_net: [480, 410, 'Network: diamond, SiO₂'], s_gr: [480, 510, 'Graphite'], s_met: [480, 620, 'Metal: Cu'],
+ p_brit: [850, 30, 'Hard but brittle'], p_cl: [850, 105, 'Conducts molten or aq.'], p_sw: [850, 180, 'Soluble in water'], p_low: [850, 255, 'Low melting point'], p_ins: [850, 330, 'Insoluble in water'], p_nc: [850, 405, 'Does not conduct'], p_high: [850, 480, 'High melting point'], p_cs: [850, 555, 'Conducts as a solid'], p_mall: [850, 650, 'Malleable, ductile']
+};
+const MAPEDGES = [
+ ['s_ion', 'f_ion', 0, 'Melting overcomes ionic bonds', 'Strong attractions between oppositely charged ions in every direction', 'Melting', 'A large amount of energy is needed to overcome the strong electrostatic attraction between Na⁺ and Cl⁻ ions.', 0.5],
+ ['s_np', 'f_imf', 0, 'Melting overcomes London forces only', 'The I–I covalent bonds inside the molecules do not break', 'Melting', 'Only weak London forces between I₂ molecules are overcome, so little energy is needed.', 0.5],
+ ['s_p', 'f_imf', 0, 'Melting overcomes hydrogen bonds (and London forces)', 'Still intermolecular: O–H bonds stay intact', 'Melting', 'Hydrogen bonds between water molecules are stronger than London forces, but far weaker than covalent bonds.', 0.5],
+ ['s_net', 'f_cov', 0, 'Melting breaks covalent bonds', 'Every atom is covalently bonded into one giant structure', 'Melting', 'Many strong covalent bonds must be broken, so the melting point is very high.', 0.5],
+ ['s_gr', 'f_cov', 0, 'Melting breaks covalent bonds within layers', 'Sliding the layers only overcomes London forces', 'Melting', 'Graphite is soft, yet melts at a very high temperature, because melting breaks the covalent bonds in the layers.', 0.5],
+ ['s_met', 'f_met', 0, 'Melting weakens metallic bonding', 'Attraction between cations and delocalised electrons', 'Melting', 'Strong metallic bonding means a high melting point for most metals.', 0.5],
+ ['s_ion', 'p_high', 0, 'High melting point', 'Strong ionic bonds throughout the lattice', 'Ionic', 'NaCl has a high melting point because a lot of energy is needed to overcome the strong attractions between Na⁺ and Cl⁻ ions.', 0.6],
+ ['s_ion', 'p_cl', 0, 'Conducts only when molten or aqueous', 'Ions are fixed in the solid but mobile in the liquid or solution', 'Ionic', 'A current is a flow of charged particles; in molten or aqueous NaCl the ions are free to move.', 0.5],
+ ['s_ion', 'p_brit', 0, 'Hard but brittle', 'Strong bonds, but a shift brings like charges together', 'Ionic', 'A force displaces a layer so ions of the same charge meet and repel, splitting the crystal.', 0.5],
+ ['s_ion', 'p_sw', 0, 'Often soluble in water', 'Water’s δ− O attracts cations and δ+ H attracts anions', 'Ionic', 'Polar water molecules surround the ions and pull them out of the lattice.', 0.5],
+ ['s_np', 'p_low', 0, 'Low melting point', 'Weak London forces between molecules', 'Molecular', 'Little energy is needed to overcome the weak intermolecular forces.', 0.5],
+ ['s_np', 'p_nc', 0, 'Does not conduct', 'No ions, no delocalised electrons', 'Molecular', 'There are no charged particles free to move in any state.', 0.5],
+ ['s_np', 'p_ins', 0, 'Insoluble in water', 'Non-polar molecules can’t form strong attractions to water', 'Molecular', 'Like dissolves like: I₂ dissolves in non-polar solvents such as hexane instead.', 0.5],
+ ['s_p', 'p_low', 0, 'Low melting point (higher than similar non-polar molecules)', 'Hydrogen bonds are stronger than London forces', 'Molecular', 'Water boils at 100 °C but H₂S at −60 °C, because water forms hydrogen bonds.', 0.7],
+ ['s_p', 'p_sw', 0, 'Soluble in (or miscible with) water', 'Can form hydrogen bonds or dipole attractions with water', 'Molecular', 'Polar substances dissolve in polar solvents.', 0.35],
+ ['s_net', 'p_high', 0, 'Very high melting point', 'Strong covalent bonds throughout', 'Network', 'Diamond and SiO₂ need many covalent bonds broken to melt.', 0.5],
+ ['s_net', 'p_nc', 0, 'Does not conduct', 'All valence electrons are in localised covalent bonds', 'Network', 'Diamond and SiO₂ have no ions and no delocalised electrons.', 0.5],
+ ['s_net', 'p_ins', 0, 'Insoluble in any solvent', 'Solvent attractions can’t compete with covalent bonds', 'Network', 'Dissolving would mean breaking strong covalent bonds.', 0.5],
+ ['s_gr', 'p_cs', 0, 'Conducts as a solid', 'One delocalised electron per C, mobile along the layers', 'Network', 'Graphite is the network solid that conducts: its delocalised electrons can move.', 0.35],
+ ['s_met', 'p_high', 0, 'High melting point (most metals)', 'Strong metallic bonding', 'Metallic', 'Stronger with higher ion charge, smaller ions and more delocalised electrons.', 0.5],
+ ['s_met', 'p_cs', 0, 'Conducts as a solid and a liquid', 'Delocalised electrons are free to move', 'Metallic', 'A current is a flow of charged particles; in metals these are delocalised electrons.', 0.5],
+ ['s_met', 'p_mall', 0, 'Malleable and ductile', 'Non-directional bonding', 'Metallic', 'Layers of cations slide while still surrounded by delocalised electrons, so the bonding is not broken.', 0.5]
+];
+
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('gc_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('gc_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s).replace(/SN([12])/g, 'S<sub>N</sub>$1');
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'map', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, map: renderMap, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Wai says: kia kaha! A little revision every day keeps you stuck together.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>Topic 4 statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">Topic 4</span>' : ''}
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Topic 4 checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The syllabus statements listed at the front of your Topic 4 notes. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* turn a small piece of HTML (b, i, sub, sup) into Word runs */
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(c[1], { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(c[2])))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Glue Crew · SL Bonding revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${t.title}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(t.summary))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+/* save: inside the Claude artifact viewer use its downloads capability; on an ordinary website (GitHub Pages) use a normal link */
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').replace(/[⦵]/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'ionic', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">In your Topic 4 notes</span>' : ''}</div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-SL-Bonding-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3200);
+  };
+  draw();
+}
+
+/* ---------- reaction map ---------- */
+function renderMap() {
+  const W = 960, H = 690, hw = 100, hh = 22;
+  const edgeEnd = (c, toward) => { const dx = toward[0] - c[0], dy = toward[1] - c[1]; const t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6)); return [c[0] + dx * t, c[1] + dy * t]; };
+  let edges = '', nodes = '';
+  MAPEDGES.forEach((e, i) => {
+    const a = MAPNODES[e[0]], b = MAPNODES[e[1]], off = e[2];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = mx - dy / len * off, cy = my + dx / len * off;
+    const s = edgeEnd(a, [cx, cy]), t = edgeEnd(b, [cx, cy]);
+    const u = e[7] ?? .5, bx = (1 - u) * (1 - u) * s[0] + 2 * u * (1 - u) * cx + u * u * t[0], by = (1 - u) * (1 - u) * s[1] + 2 * u * (1 - u) * cy + u * u * t[1];
+    edges += `<g class="edge" data-e="${i}" tabindex="0" role="button" aria-label="Reaction ${i + 1}"><path d="M${s[0]},${s[1]} Q${cx},${cy} ${t[0]},${t[1]}" marker-end="url(#mapah)"/><circle cx="${bx}" cy="${by}" r="13"/><text x="${bx}" y="${by + 1}">${i + 1}</text></g>`;
+  });
+  Object.entries(MAPNODES).forEach(([k, n]) => { nodes += `<g class="node" data-n="${k}" tabindex="0" role="button" aria-label="${n[2]}"><rect x="${n[0] - hw}" y="${n[1] - hh}" width="${hw * 2}" height="${hh * 2}"/><text x="${n[0]}" y="${n[1] + 1}">${n[2]}</text></g>`; });
+  $('#mapSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Structure and property map">${edges}${nodes}</svg>`;
+  const info = $('#mapInfo');
+  const selEdge = i => {
+    const e = MAPEDGES[i];
+    $$('#mapSvg .edge').forEach(g => { const on = +g.dataset.e === i; g.classList.toggle('sel', on); $('path', g).setAttribute('marker-end', on ? 'url(#mapahsel)' : 'url(#mapah)'); });
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === e[0] || g.dataset.n === e[1]));
+    info.innerHTML = `<span class="badge">${e[5]}</span><h3 style="margin-top:8px">${i + 1}. ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]}</h3>
+      <p><b>What</b><br>${e[3]}</p><p><b>Because</b><br>${e[4]}</p><p><b>Say it in the exam</b><br>${e[6]}</p>`;
+  };
+  const selNode = k => {
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === k));
+    $$('#mapSvg .edge').forEach(g => { g.classList.remove('sel'); $('path', g).setAttribute('marker-end', 'url(#mapah)'); });
+    const out = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[0] === k), inn = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[1] === k);
+    const li = arr => arr.length ? '<ul>' + arr.map(([e, i]) => `<li><a href="#map" data-go="${i}">${i + 1}</a>: ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]} (${e[3]})</li>`).join('') + '</ul>' : '<p>None on this map.</p>';
+    info.innerHTML = `<h3>${MAPNODES[k][2]}</h3>${out.length ? '<p><b>Connects to</b></p>' + li(out) : ''}${inn.length ? '<p><b>Explained by</b></p>' + li(inn) : ''}`;
+    $$('[data-go]', info).forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); selEdge(+a.dataset.go); }));
+  };
+  $$('#mapSvg .edge').forEach(g => { const f = () => selEdge(+g.dataset.e); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#mapSvg .node').forEach(g => { const f = () => selNode(g.dataset.n); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  info.innerHTML = `<h3>How to use the map</h3><p>Select a numbered circle to see a property, the reason for it and an exam-ready sentence.</p><p>Select a structure to see everything it explains, or a property to see which structures have it.</p><p>Challenge: cover this panel and explain each numbered link aloud, naming the particles and the forces.</p>`;
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Superb work!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Couples Therapy', desc: 'Memory match: pair each bonding term with its partner.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'struct', name: 'Name That Structure', desc: '60 seconds: ionic, molecular, network or metallic?', icon: ICON('<circle cx="22" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V13 M22,24 L30,28" stroke="#E5383B" stroke-width="3" stroke-linecap="round"/><path d="M18,4 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'struct', title: 'Name That Structure', intro: 'Metal + non-metal: ionic. Non-metals in small molecules: simple molecular. C, Si, SiO₂: network. Metals and alloys: metallic. 60 seconds: go!', items: STRUCTQ, timed: 60 }) },
+ { id: 'shape', name: 'Shape Up', desc: 'VSEPR shapes and bond angles.', icon: ICON('<path d="M22,8 L8,36 H36 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="8" r="4" fill="#E5383B"/><circle cx="8" cy="36" r="4" fill="#2F6FED"/><circle cx="36" cy="36" r="4" fill="#2F6FED"/>'), run: () => roundGame({ key: 'shape', title: 'Shape Up', intro: 'Count domains on the central atom (a double bond counts once), then count lone pairs.', items: SHAPEQ }) },
+ { id: 'polar', name: 'Polar or Not?', desc: 'Do the bond dipoles cancel?', icon: ICON('<text x="22" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="#E5383B">δ+</text><text x="22" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#2F6FED">δ−</text>'), run: () => roundGame({ key: 'polar', title: 'Polar or Not?', intro: 'Polar bonds + symmetrical shape + identical bonds = non-polar. Anything lopsided is polar.', items: POLQ }) },
+ { id: 'imf', name: 'Force Field', desc: 'Strongest intermolecular force?', icon: ICON('<path d="M8,22 q7,-10 14,0 q7,10 14,0" fill="none" stroke="#169C5B" stroke-width="3"/><circle cx="8" cy="22" r="5" fill="#E5383B"/><circle cx="36" cy="22" r="5" fill="#E5383B"/>'), run: () => roundGame({ key: 'imf', title: 'Force Field', intro: 'H on N, O or F: hydrogen bonding. Polar otherwise: dipole–dipole. Non-polar: London only.', items: IMFQ }) },
+ { id: 'formula', name: 'Formula Factory', desc: 'Make the charges cancel.', icon: ICON('<text x="22" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="#2F6FED">X₂Y₃</text>'), run: () => roundGame({ key: 'formula', title: 'Formula Factory', intro: 'Total positive charge must equal total negative charge. Brackets go round a polyatomic ion when you need more than one.', items: FORMQ }) },
+ { id: 'synth', name: 'Bonding Escape Room', desc: 'Answer each step correctly to escape.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Nailed it!', 'Sticky brilliant!', 'Strong bond!', 'You’re attractive!', 'Totally hydrogen-bonded!', 'Glued on!'];
+const groans = ['Not quite.', 'That bond snapped.', 'Weak forces there.', 'Dipoles didn’t cancel.', 'Brittle moment!'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  let items = shuffle(cfg.items), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Couples Therapy</h3><p class="lead">Turn over two cards at a time. Match each term to its partner in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">H₂O</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Every redox couple needs a partner. Find them.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">H₂O</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.o[x.a] : x.product + '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Bonding Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Start: <b>${room.start}</b>. Escape with: <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> ${st.ask}</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right answer opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That’s not it. Think particles and forces, and try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { if (/^\d+$/.test(it.o[0])) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+
+</script>
+</body>
+</html>

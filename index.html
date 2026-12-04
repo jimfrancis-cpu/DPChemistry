@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
-  --goldtext:#9A6B00; --red:#E5383B; --blue:#2F6FED; --green:#169C5B; --gold:#F2B705; --purple:#7B3FE4; --rust:#C4622D; --teal:#0E8C8C;
+  --goldtext:#9A6B00; --red:#E5383B; --blue:#2F6FED; --green:#169C5B; --gold:#F2B705; --purple:#7B3FE4; --rust:#C4622D; --teal:#0E8C8C; --pink:#D6336C;
   --hex:rgba(23,35,59,.06);
   --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
@@ -20,13 +20,13 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
-    --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C; --teal:#3FC9C9;
+    --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C; --teal:#3FC9C9; --pink:#F06595;
     --hex:rgba(232,238,248,.05); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
-  --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C; --teal:#3FC9C9;
+  --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C; --teal:#3FC9C9; --pink:#F06595;
   --hex:rgba(232,238,248,.05); color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -93,6 +93,14 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 40px}
       <p>Functional groups, stereoisomers, spectroscopy and the HL mechanisms.</p>
       <ul class="feat"><li>Notes</li><li>Cornell notes (Word)</li><li>Reaction map</li><li>Flashcards</li><li>Games</li><li>Quiz</li><li>Paper 2</li></ul>
       <span class="go">Open Carbon Club →</span>
+    </a>
+    <a class="card" href="sl-bonding/" style="--c:var(--pink)">
+      <span class="tag">SL and HL · Topic 4</span>
+      <h3>Glue Crew</h3>
+      <p class="sub">SL Bonding and Structure</p>
+      <p>Ionic, covalent and metallic bonding, Lewis formulas, VSEPR shapes, polarity, intermolecular forces, covalent networks, alloys and the bonding triangle.</p>
+      <ul class="feat"><li>Notes</li><li>Cornell notes (Word)</li><li>Structure map</li><li>Flashcards</li><li>Games</li><li>Quiz</li><li>Paper 2</li></ul>
+      <span class="go">Open Glue Crew →</span>
     </a>
     <a class="card" href="hl-bonding/" style="--c:var(--teal)">
       <span class="tag">HL · Topic 14</span>
