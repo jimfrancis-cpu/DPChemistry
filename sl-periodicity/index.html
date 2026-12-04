@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Table Manners · SL Periodicity Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --hex:rgba(23,35,59,.06);
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --hex:rgba(232,238,248,.05); --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2388a0c0' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 18s linear infinite;transform-origin:75px 75px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* study path */
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+/* syllabus grid */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+/* panels */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+/* notes */
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:22px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol line,.mol path.b,.mol polygon,.mol circle.ring{stroke:var(--ink);stroke-width:2.2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .arrow{stroke:var(--oxygen);stroke-width:2.4;fill:none}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .lp{fill:var(--ink)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.formula{font-size:clamp(1.5rem,4vw,2.3rem);font-family:var(--display);font-weight:600;letter-spacing:.02em;margin:8px 0 18px}
+.formula mark{background:var(--sulfur);color:#17233B;border-radius:6px;padding:0 4px}
+.spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.spec svg{min-width:520px;width:100%;display:block}
+.spec text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.spec .trace{stroke:var(--nitrogen);stroke-width:2;fill:none}
+.spec .axis{stroke:var(--muted);stroke-width:1}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+/* test */
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+/* exam */
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:760px;width:100%;display:block}
+.mapsvg .node rect{fill:var(--paper2);stroke:var(--ink);stroke-width:2;rx:12}
+.mapsvg .node text{fill:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapsvg .node{cursor:pointer}
+.mapsvg .node:hover rect,.mapsvg .node.sel rect{fill:var(--sulfur);}
+.mapsvg .node.sel text,.mapsvg .node:hover text{fill:#17233B}
+.mapsvg .edge path{stroke:var(--muted);stroke-width:2.2;fill:none}
+.mapsvg .edge.sel path{stroke:var(--oxygen);stroke-width:3.5}
+.mapsvg .edge circle{fill:var(--paper);stroke:var(--ink);stroke-width:2;cursor:pointer}
+.mapsvg .edge.sel circle,.mapsvg .edge:hover circle{fill:var(--oxygen);stroke:var(--oxygen)}
+.mapsvg .edge text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--body)}
+.mapsvg .edge.sel text,.mapsvg .edge:hover text{fill:#fff}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="mapah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+  <marker id="mapahsel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#169C5B"/></marker>
+</defs></svg>
+<style>.shapegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}.shapegrid .figure{margin:0;padding:6px}.shapegrid svg{width:100%;height:auto;display:block}.mech .stage .pairrow svg{min-width:0;width:100%}.mech .stage .solo svg{min-width:0;max-width:400px;margin:0 auto}</style>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Table Manners home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="8" width="7" height="7" fill="#E5383B"/><rect x="3" y="16" width="7" height="7" fill="#E5383B"/><rect x="3" y="24" width="7" height="7" fill="#E5383B"/><rect x="11" y="16" width="7" height="7" fill="#F2B705"/><rect x="11" y="24" width="7" height="7" fill="#F2B705"/><rect x="22" y="16" width="7" height="7" fill="#2F6FED"/><rect x="30" y="8" width="7" height="7" fill="#169C5B"/><rect x="30" y="16" width="7" height="7" fill="#169C5B"/><rect x="30" y="24" width="7" height="7" fill="#169C5B"/><rect x="22" y="24" width="7" height="7" fill="#2F6FED"/></svg>
+      Table Manners
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#map">Trend map</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All DP Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>SL Periodicity: mind your table manners.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 L30,4 L60,18 L90,4 L120,18 L150,4 L180,18 L210,4 L240,18 L270,4 L300,18 L330,4 L360,18 L390,4 L420,18" fill="none" stroke="#169C5B" stroke-width="4" stroke-linejoin="round"/></svg>
+      </h1>
+      <p class="lede">Revision for the IB Diploma Chemistry guide (first assessment 2025), Structure 3.1 at standard level: periods, groups and blocks, trends in atomic and ionic radius, ionization energy, electron affinity and electronegativity, the metallic to non-metallic continuum and oxides, and the chemistry of groups 1 and 17. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Mendy, a cartoon periodic table tile">
+        <g class="ring"><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#2F6FED" stroke-width="4"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#E5383B" stroke-width="4" transform="rotate(60 75 75)"/><ellipse cx="75" cy="75" rx="68" ry="26" fill="none" stroke="#169C5B" stroke-width="4" transform="rotate(120 75 75)"/><circle cx="143" cy="75" r="6" fill="#17233B"/></g>
+        <rect x="40" y="38" width="70" height="76" rx="10" fill="#FFF7D6" stroke="#17233B" stroke-width="5"/>
+        <text x="48" y="54" font-size="11" font-weight="700" fill="#17233B" font-family="Bricolage Grotesque, sans-serif">11</text>
+        <text x="75" y="78" text-anchor="middle" font-size="22" font-weight="800" fill="#17233B" font-family="Bricolage Grotesque, sans-serif">Na</text>
+        <circle cx="64" cy="90" r="4" fill="#17233B"/><circle cx="86" cy="90" r="4" fill="#17233B"/>
+        <path d="M64,100 q11,9 22,0" stroke="#17233B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. Everything here is standard level content, so HL students need it too. The dips in ionization energy and the transition elements are in the HL site, <a href="../hl-periodicity/">d-Block Party</a>; oxidation states are in <a href="../sl-redox/">Oxidation Station</a>.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-map">
+  <h2>Trend map</h2>
+  <p class="lead">Every periodic trend comes back to two causes. The causes sit on the left, the <b>properties</b> in the middle, and the <b>direction of each trend</b> on the right. Select a numbered circle for the explanation and an exam-ready sentence, or a box to see everything connected to it.</p>
+  <div class="mapwrap">
+    <div class="mapsvg" id="mapSvg"></div>
+    <div class="panel mapinfo" id="mapInfo"></div>
+  </div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Multiple-choice questions in the style of Paper 1A. Have your data booklet and calculator ready, as in the real paper. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Table Manners is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025), built from the Topic 3 SL Periodicity notes. It is not produced or endorsed by the IBO. Radii, ionization energies, electron affinities and electronegativities are as in the IB data booklet; always check against your own copy.</div>
+</footer>
+<script>
+
+/* ===================== helpers for drawings ===================== */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mixOpts = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const ARR = d => `<path class="arrow" d="${d}" marker-end="url(#ah)"/>`;
+const R = (x, y, w, h, style) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="${style}"/>`;
+const ZN = 'fill:#9AA5B5;stroke:var(--ink);stroke-width:2', CU = 'fill:#C77B4A;stroke:var(--ink);stroke-width:2', GR = 'fill:#3A3F47;stroke:var(--ink);stroke-width:2', AG = 'fill:#D9DEE6;stroke:var(--ink);stroke-width:2', PT = 'fill:#B8BEC8;stroke:var(--ink);stroke-width:2';
+const BLUE = 'fill:#2F6FED;opacity:.22', CLEAR = 'fill:#88A0C0;opacity:.14', GREENISH = 'fill:#169C5B;opacity:.12';
+
+function shell(cx, cy, sym, shells, opt = {}) {
+  let b = '';
+  shells.forEach((n, k) => {
+    const r = 26 + k * 16;
+    b += `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>`;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 2 * Math.PI - Math.PI / 2 + (k % 2 ? .2 : 0), hot = opt.hot && k === shells.length - 1 && i === 0;
+      b += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${hot ? 5 : 4}" style="fill:${hot ? '#E5383B' : 'var(--ink)'}"/>`;
+    }
+  });
+  b += `<circle cx="${cx}" cy="${cy}" r="15" style="fill:${opt.fill || 'var(--sulfur)'};stroke:var(--ink);stroke-width:2"/>` + T(cx, cy + 6, sym, 'small', 'middle');
+  const R = 26 + (shells.length - 1) * 16 + 12;
+  if (opt.charge) b += `<path class="b" d="M${cx - R + 8},${cy - R} H${cx - R} V${cy + R} H${cx - R + 8} M${cx + R - 8},${cy - R} H${cx + R} V${cy + R} H${cx + R - 8}"/>` + T(cx + R + 12, cy - R + 8, opt.charge, 'small red');
+  if (opt.label) b += T(cx, cy + R + 26, opt.label, 'small', 'middle');
+  return b;
+}
+
+
+const W_ = t => t.replace('<text ', '<text style="fill:#fff" ');
+const SIGN = v => v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0';
+
+/* ===================== periodic table ===================== */
+const PTAB = [
+ 'H,,,,,,,,,,,,,,,,,He', 'Li,Be,,,,,,,,,,,B,C,N,O,F,Ne', 'Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar', 'K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr',
+ 'Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe', 'Cs,Ba,*,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn', 'Fr,Ra,**,Rf,Db,Sg,Bh,Hs,Mt,Ds,Rg,Cn,Nh,Fl,Mc,Lv,Ts,Og'
+].map(r => r.split(','));
+const FBLOCK = ['La,Ce,Pr,Nd,Pm,Sm,Eu,Gd,Tb,Dy,Ho,Er,Tm,Yb,Lu'.split(','), 'Ac,Th,Pa,U,Np,Pu,Am,Cm,Bk,Cf,Es,Fm,Md,No,Lr'.split(',')];
+const METALLOID = ['B', 'Si', 'Ge', 'As', 'Sb', 'Te'];
+const NONMETAL = ['H', 'He', 'C', 'N', 'O', 'F', 'Ne', 'P', 'S', 'Cl', 'Ar', 'Se', 'Br', 'Kr', 'I', 'Xe', 'Rn', 'At', 'Og', 'Ts'];
+function ptSVG(mode) {
+  const S = 31, x0 = 30, y0 = 40; let b = '';
+  const blk = (g, s) => s === 'He' ? 's' : g <= 2 ? 's' : g >= 13 ? 'p' : 'd';
+  const BC = { s: '#FFD8D8', p: '#D6E4FF', d: '#FFF0B8', f: '#D8F5E3' }, KC = { metal: '#E3E8F0', metalloid: '#FFE3B3', nonmetal: '#D8F5E3' };
+  const cell = (x, y, s, fill, bold) => `<rect x="${x}" y="${y}" width="${S - 2}" height="${S - 2}" rx="3" style="fill:${fill};stroke:${bold ? 'var(--ink)' : '#9AA5B5'};stroke-width:${bold ? 2 : 1}"/><text x="${x + (S - 2) / 2}" y="${y + 19}" text-anchor="middle" style="font-size:11px;fill:#17233B;font-weight:600">${s}</text>`;
+  PTAB.forEach((row, r) => row.forEach((s, g) => {
+    if (!s) return; const x = x0 + g * S, y = y0 + r * S;
+    if (s.startsWith('*')) { b += `<rect x="${x}" y="${y}" width="${S - 2}" height="${S - 2}" rx="3" style="fill:${mode === 'blocks' ? BC.f : KC.metal};stroke:#9AA5B5"/><text x="${x + 14}" y="${y + 19}" text-anchor="middle" style="font-size:10px;fill:#17233B">${s}</text>`; return; }
+    const kind = METALLOID.includes(s) ? 'metalloid' : NONMETAL.includes(s) ? 'nonmetal' : 'metal';
+    b += cell(x, y, s, mode === 'blocks' ? BC[blk(g + 1, s)] : KC[kind], false);
+  }));
+  FBLOCK.forEach((row, r) => row.forEach((s, i) => b += cell(x0 + (i + 3) * S, y0 + 7.4 * S + r * S, s, mode === 'blocks' ? BC.f : KC.metal, false)));
+  for (let g = 1; g <= 18; g++) b += `<text x="${x0 + (g - 1) * S + 14}" y="${y0 - 8}" text-anchor="middle" style="font-size:10px;fill:var(--muted)">${g}</text>`;
+  for (let p = 1; p <= 7; p++) b += `<text x="${x0 - 10}" y="${y0 + (p - 1) * S + 19}" text-anchor="middle" style="font-size:10px;fill:var(--muted)">${p}</text>`;
+  b += T(20, 20, mode === 'blocks' ? 'Blocks' : 'Metals and non-metals', 'small');
+  const key = mode === 'blocks' ? [['s-block', BC.s], ['p-block', BC.p], ['d-block', BC.d], ['f-block', BC.f]] : [['metal', KC.metal], ['metalloid', KC.metalloid], ['non-metal', KC.nonmetal]];
+  const st = mode === 'blocks' ? 76 : 92, x1 = 596 - key.length * st; key.forEach(([n, c], i) => b += `<rect x="${x1 + i * st}" y="9" width="14" height="14" rx="3" style="fill:${c};stroke:#9AA5B5"/>` + T(x1 + 18 + i * st, 21, n, 'tiny'));
+  return SV(600, 360, b, mode === 'blocks' ? 'Periodic table blocks' : 'Metals, metalloids and non-metals');
+}
+const groupNames = `<div class="tablewrap"><table><tr><th>Group</th><th>Name</th><th>Valence electrons</th><th>Typical ion</th></tr>
+<tr><td>1</td><td>Alkali metals</td><td>1 (ns¹)</td><td>1+</td></tr><tr><td>2</td><td>Alkaline earth metals</td><td>2 (ns²)</td><td>2+</td></tr>
+<tr><td>3–12</td><td>Transition elements (d-block)</td><td>—</td><td>variable</td></tr><tr><td>13</td><td>—</td><td>3 (ns² np¹)</td><td>3+ (Al)</td></tr>
+<tr><td>15</td><td>—</td><td>5</td><td>3−</td></tr><tr><td>16</td><td>—</td><td>6</td><td>2−</td></tr><tr><td>17</td><td>Halogens</td><td>7 (ns² np⁵)</td><td>1−</td></tr><tr><td>18</td><td>Noble gases</td><td>8 (2 for He)</td><td>none</td></tr></table></div>`;
+
+/* ===================== shells: Li vs Na, Na vs Cl ===================== */
+function shieldSVG(step) {
+  let b;
+  if (step === 0) b = shell(150, 125, 'Li', [2, 1], { label: 'Li: 3 protons, 2 shells' }) + shell(450, 125, 'Na', [2, 8, 1], { label: 'Na: 11 protons, 3 shells', hot: true });
+  else if (step === 1) b = shell(150, 125, 'Na', [2, 8, 1], { label: 'Na: 11 p⁺, outer e⁻ in shell 3', hot: true }) + shell(450, 125, 'Cl', [2, 8, 7], { label: 'Cl: 17 p⁺, outer e⁻ in shell 3', fill: 'var(--chlorine)' });
+  else b = shell(150, 125, 'Na', [2, 8, 1], { label: 'Na atom: 2,8,1', hot: true }) + shell(450, 125, 'Na', [2, 8], { label: 'Na⁺ ion: 2,8', charge: '+' });
+  return SV(600, 250, b, 'Shell diagrams');
+}
+const factorTable = `<div class="tablewrap"><table><tr><th>Factor</th><th>Across a period (left → right)</th><th>Down a group</th></tr>
+<tr><td>Number of occupied energy levels (shells)</td><td>Same</td><td>Increases by one each period</td></tr>
+<tr><td>Nuclear charge (protons)</td><td>Increases by one each element</td><td>Increases</td></tr>
+<tr><td>Shielding by inner electrons</td><td>About the same (same inner shells)</td><td>Increases (more inner shells)</td></tr>
+<tr><td>Attraction of nucleus for valence electrons</td><td><b>Increases</b></td><td><b>Decreases</b></td></tr></table></div>
+<div class="figure"><b>Model answer structure</b> (from your notes): 1. write the electron configurations; 2. compare the <b>number of energy levels</b>; 3. compare the <b>nuclear charge</b> (and shielding); 4. conclude with the <b>electrostatic attraction</b> between the nucleus and the valence electrons.</div>`;
+
+/* ===================== radius ===================== */
+const RAD3 = [['Na', 160], ['Mg', 140], ['Al', 124], ['Si', 114], ['P', 109], ['S', 104], ['Cl', 100]];
+const RADG1 = [['Li', 130], ['Na', 160], ['K', 200], ['Rb', 215], ['Cs', 238]];
+const circleRow = (data, title, y0, scale) => { let x = 30, b = T(20, y0 - 2, title, 'small');
+  data.forEach(([s, r]) => { const R = r * scale; x += R + 6; b += `<g><title>${s}: ${r} pm</title><circle cx="${x}" cy="${y0 + 52}" r="${R}" style="fill:var(--nitrogen);opacity:.22;stroke:var(--nitrogen);stroke-width:2"/></g>` + T(x, y0 + 57, s, 'small', 'middle') + T(x, y0 + 52 + R + 16, String(r), 'tiny', 'middle'); x += R + 6; });
+  return b; };
+const radiusSVG = SV(600, 330, circleRow(RAD3, 'Atomic radius across period 3 (pm): decreases', 16, 0.22) + circleRow(RADG1, 'Atomic radius down group 1 (pm): increases', 176, 0.2), 'Atomic radii to scale');
+const ionPairs = [['Na', 160, 'Na⁺', 102], ['Mg', 140, 'Mg²⁺', 72], ['Al', 124, 'Al³⁺', 54], ['Cl', 100, 'Cl⁻', 181], ['S', 104, 'S²⁻', 184], ['O', 64, 'O²⁻', 140]];
+const ionSVG = SV(600, 220, ionPairs.map(([a, ra, i, ri], k) => { const x = 104 + k * 91, s = 0.2; return `<circle cx="${x}" cy="70" r="${ra * s}" style="fill:var(--nitrogen);opacity:.2;stroke:var(--nitrogen);stroke-width:2"/>` + T(x, 75, a, 'small', 'middle') + `<circle cx="${x}" cy="160" r="${ri * s}" style="fill:${ri > ra ? 'var(--chlorine)' : 'var(--oxygen)'};opacity:.25;stroke:${ri > ra ? 'var(--chlorine)' : 'var(--oxygen)'};stroke-width:2"/>` + T(x, 165, i, 'small', 'middle') + T(x, 212, `${ra} → ${ri}`, 'tiny', 'middle'); }).join('') + T(8, 75, "atom", "tiny") + T(8, 165, "ion", "tiny"), 'Atoms and ions to scale');
+const isoTable = `<div class="tablewrap"><table><tr><th>Species (all 2,8)</th><th>N³⁻</th><th>O²⁻</th><th>F⁻</th><th>Na⁺</th><th>Mg²⁺</th><th>Al³⁺</th></tr>
+<tr><td>Protons</td><td>7</td><td>8</td><td>9</td><td>11</td><td>12</td><td>13</td></tr>
+<tr><td>Radius (pm)</td><td>146</td><td>140</td><td>133</td><td>102</td><td>72</td><td>54</td></tr></table></div>
+<p style="font-size:.92rem;color:var(--muted)">Isoelectronic species have the same number of electrons (10, configuration 2,8). The more protons, the stronger the pull on the same electrons, so the smaller the ion.</p>`;
+
+/* ===================== ionization energy, Z = 1–20 ===================== */
+const IEZ = [['H', 1312], ['He', 2372], ['Li', 520], ['Be', 900], ['B', 801], ['C', 1086], ['N', 1402], ['O', 1314], ['F', 1681], ['Ne', 2081], ['Na', 496], ['Mg', 738], ['Al', 578], ['Si', 787], ['P', 1012], ['S', 1000], ['Cl', 1251], ['Ar', 1521], ['K', 419], ['Ca', 590]];
+const ieZChart = (() => {
+  const X = i => 70 + i * 26, Y = v => 290 - v * 0.105;
+  let b = '';
+  [0, 500, 1000, 1500, 2000, 2500].forEach(v => b += `<line x1="60" y1="${Y(v)}" x2="580" y2="${Y(v)}" style="stroke:var(--line);stroke-width:1"/>` + T(54, Y(v) + 5, String(v), 'tiny', 'end'));
+  b += `<polyline points="${IEZ.map((p, i) => `${X(i)},${Y(p[1])}`).join(' ')}" style="fill:none;stroke:var(--nitrogen);stroke-width:2"/>`;
+  IEZ.forEach((p, i) => { b += `<g><title>${p[0]} (Z = ${i + 1}): ${p[1]} kJ mol⁻¹</title><circle cx="${X(i)}" cy="${Y(p[1])}" r="10" style="fill:transparent"/><circle cx="${X(i)}" cy="${Y(p[1])}" r="4.5" style="fill:var(--nitrogen);stroke:var(--paper);stroke-width:2"/></g>` + T(X(i), 312, p[0], 'tiny', 'middle');
+    if (['He', 'Ne', 'Ar'].includes(p[0])) b += T(X(i), Y(p[1]) - 10, 'noble gas', 'tiny', 'middle');
+    if (['Li', 'Na', 'K'].includes(p[0])) b += T(X(i), Y(p[1]) + 20, 'group 1', 'tiny', 'middle'); });
+  b += T(325, 332, 'element, in order of atomic number', 'tiny', 'middle') + `<text x="18" y="160" class="tiny" text-anchor="middle" transform="rotate(-90 18 160)">first IE / kJ mol⁻¹</text>`;
+  return SV(600, 340, b, 'First ionization energies for elements 1 to 20');
+})();
+const ieZTable = `<div class="tablewrap"><table><tr>${IEZ.slice(0, 10).map(p => `<th>${p[0]}</th>`).join('')}</tr><tr>${IEZ.slice(0, 10).map(p => `<td>${p[1]}</td>`).join('')}</tr><tr>${IEZ.slice(10).map(p => `<th>${p[0]}</th>`).join('')}</tr><tr>${IEZ.slice(10).map(p => `<td>${p[1]}</td>`).join('')}</tr></table></div><p style="font-size:.92rem;color:var(--muted)">First ionization energies in kJ mol⁻¹ (IB data booklet). The small dips at groups 13 and 16 are explained in the HL site.</p>`;
+
+/* ===================== electronegativity heat grid and electron affinity ===================== */
+const ENG = [['Li', 1.0], ['Be', 1.6], ['B', 2.0], ['C', 2.6], ['N', 3.0], ['O', 3.4], ['F', 4.0], ['Na', 0.9], ['Mg', 1.3], ['Al', 1.6], ['Si', 1.9], ['P', 2.2], ['S', 2.6], ['Cl', 3.2], ['K', 0.8], ['Ca', 1.0], ['Ga', 1.8], ['Ge', 2.0], ['As', 2.2], ['Se', 2.6], ['Br', 3.0], ['Rb', 0.8], ['Sr', 1.0], ['In', 1.8], ['Sn', 2.0], ['Sb', 2.1], ['Te', 2.1], ['I', 2.7]];
+const ramp = v => { const t = (v - 0.7) / 3.3, a = [234, 241, 255], z = [23, 58, 140]; return `rgb(${a.map((c, i) => Math.round(c + (z[i] - c) * t)).join(',')})`; };
+const enSVG = SV(600, 300, ENG.map(([s, v], k) => { const r = Math.floor(k / 7), c = k % 7, x = 60 + c * 70, y = 40 + r * 56, dark = v > 2.2;
+  return `<g><title>${s}: ${v}</title><rect x="${x}" y="${y}" width="66" height="52" rx="6" style="fill:${ramp(v)};stroke:var(--paper);stroke-width:2"/><text x="${x + 33}" y="${y + 22}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:${dark ? '#fff' : '#17233B'}">${s}</text><text x="${x + 33}" y="${y + 41}" text-anchor="middle" style="font-size:13px;fill:${dark ? '#fff' : '#17233B'}">${v.toFixed(1)}</text></g>`; }).join('') +
+  ['1', '2', '13', '14', '15', '16', '17'].map((g, c) => T(93 + c * 70, 32, 'group ' + g, 'tiny', 'middle')).join('') + ['2', '3', '4', '5'].map((p, r) => T(40, 72 + r * 56, 'P' + p, 'tiny', 'middle')).join('') +
+  `<path d="M60,276 H540" style="stroke:var(--oxygen);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>` + T(300, 294, 'increases across a period; decreases down a group (darker = more electronegative)', 'tiny', 'middle'), 'Electronegativity of main group elements');
+const eaTable = `<div class="tablewrap"><table><tr><th>Period 2</th><th>Li</th><th>Be</th><th>B</th><th>C</th><th>N</th><th>O</th><th>F</th></tr>
+<tr><td>First EA / kJ mol⁻¹</td><td>−60</td><td>positive</td><td>−27</td><td>−122</td><td>≈ 0 (positive)</td><td>−141</td><td>−328</td></tr>
+<tr><th>Period 3</th><th>Na</th><th>Mg</th><th>Al</th><th>Si</th><th>P</th><th>S</th><th>Cl</th></tr>
+<tr><td>First EA / kJ mol⁻¹</td><td>−53</td><td>positive</td><td>−42</td><td>−134</td><td>−72</td><td>−200</td><td>−349</td></tr>
+<tr><th>Group 17</th><th>F</th><th>Cl</th><th>Br</th><th>I</th><th></th><th></th><th></th></tr>
+<tr><td>First EA / kJ mol⁻¹</td><td>−328</td><td>−349</td><td>−325</td><td>−295</td><td></td><td></td><td></td></tr></table></div>
+<div class="figure"><b>Exceptions to the general trend</b> (more negative across a period):<ul style="margin:.5em 0 0;padding-left:1.2em"><li><b>Group 2</b> (Be, Mg): the added electron must go into a higher-energy p sublevel ([He] 2s² → 2p¹), so the anion is not stable: positive EA.</li><li><b>Group 15</b> (N, and As in period 4): the added electron must pair up in a p orbital ([He] 2s² 2p³ → 2p⁴); repulsion makes this less favourable.</li><li><b>F vs Cl</b>: fluorine is so small that the added electron is repelled by the crowded 2p electrons, so Cl has the most negative EA.</li></ul></div>`;
+
+/* ===================== oxides ===================== */
+const oxideSVG = SV(600, 170, (() => { const ox = [['Na₂O', 'basic', '#2F6FED'], ['MgO', 'basic', '#5B8DEF'], ['Al₂O₃', 'amphoteric', '#9AA5B5'], ['SiO₂', 'acidic', '#F2898B'], ['P₄O₁₀', 'acidic', '#EC6164'], ['SO₃', 'acidic', '#E5383B'], ['Cl₂O₇', 'acidic', '#C8282B']];
+  return ox.map(([f, k, c], i) => `<rect x="${20 + i * 80}" y="40" width="74" height="60" rx="8" style="fill:${c}"/>` + W_(T(57 + i * 80, 68, f, 'small', 'middle')) + W_(T(57 + i * 80, 88, k, 'tiny', 'middle'))).join('') +
+    T(20, 26, 'Period 3 oxides: basic → amphoteric → acidic', 'small') + `<path d="M20,124 H574" style="stroke:var(--ink);stroke-width:2;fill:none" marker-end="url(#ah)"/>` + T(20, 150, 'metallic, ionic oxides', 'tiny') + T(574, 150, 'non-metallic, covalent oxides', 'tiny', 'end'); })(), 'Acid–base character of period 3 oxides');
+const oxideTable = `<div class="tablewrap"><table><tr><th>Oxide</th><th>Type</th><th>With water</th><th>Solution</th></tr>
+<tr><td>Na₂O</td><td>Basic</td><td>Na₂O + H₂O → 2NaOH</td><td>Strongly alkaline (pH ≈ 14)</td></tr>
+<tr><td>K₂O</td><td>Basic</td><td>K₂O + H₂O → 2KOH</td><td>Strongly alkaline</td></tr>
+<tr><td>CaO</td><td>Basic</td><td>CaO + H₂O → Ca(OH)₂</td><td>Alkaline</td></tr>
+<tr><td>MgO</td><td>Basic</td><td>MgO + H₂O → Mg(OH)₂</td><td>Weakly alkaline (pH ≈ 9; slightly soluble)</td></tr>
+<tr><td>Al₂O₃</td><td>Amphoteric</td><td>Insoluble; reacts with acids <b>and</b> bases</td><td>—</td></tr>
+<tr><td>SiO₂</td><td>Acidic</td><td>Insoluble; reacts with hot concentrated bases</td><td>—</td></tr>
+<tr><td>P₄O₁₀</td><td>Acidic</td><td>P₄O₁₀ + 6H₂O → 4H₃PO₄</td><td>Acidic</td></tr>
+<tr><td>SO₂</td><td>Acidic</td><td>SO₂ + H₂O → H₂SO₃</td><td>Acidic</td></tr>
+<tr><td>SO₃</td><td>Acidic</td><td>SO₃ + H₂O → H₂SO₄</td><td>Strongly acidic</td></tr>
+<tr><td>CO₂</td><td>Acidic</td><td>CO₂ + H₂O ⇌ H₂CO₃</td><td>Weakly acidic</td></tr>
+<tr><td>NO₂</td><td>Acidic</td><td>2NO₂ + H₂O → HNO₃ + HNO₂</td><td>Acidic</td></tr>
+<tr><td>CO, NO</td><td>Neutral</td><td>No reaction</td><td>—</td></tr></table></div>
+<div class="figure"><b>Amphoteric aluminium oxide</b><ul style="margin:.5em 0 0;padding-left:1.2em"><li>As a base: Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O</li><li>As an acid: Al₂O₃ + 2NaOH + 3H₂O → 2NaAl(OH)₄</li></ul><p style="margin:.5em 0 0"><b>Silicon dioxide</b> is acidic even though it doesn’t dissolve in water: SiO₂ + 2NaOH → Na₂SiO₃ + H₂O.</p></div>`;
+
+/* ===================== groups 1 and 17 ===================== */
+function naWaterSVG(step) {
+  let b = `<path class="b" d="M170,70 V260 H430 V70"/>` + R(172, 110, 256, 148, step >= 3 ? 'fill:#D6336C;opacity:.22' : 'fill:#88A0C0;opacity:.14');
+  const x = [210, 270, 340, 390][step];
+  if (step < 3) { const r = [16, 13, 9][step]; b += `<circle cx="${x}" cy="${110 - r * .6}" r="${r}" style="fill:#C9CED6;stroke:var(--ink);stroke-width:2"/>`;
+    if (step >= 1) for (let i = 0; i < 6; i++) b += `<circle cx="${x - 30 + i * 9}" cy="${118 + (i % 3) * 7}" r="3" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>`;
+    if (step >= 1) b += `<path d="M${x - 70},${100} H${x - 26}" class="arrow" marker-end="url(#ah)"/>`; }
+  b += T(300, 290, ['sodium floats: less dense than water', 'melts into a ball and fizzes (H₂) as it whizzes around', 'gets smaller as it reacts', 'disappears; phenolphthalein turns pink (NaOH)'][step], 'small', 'middle');
+  if (step === 3) b += T(300, 320, '2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)', 'small red', 'middle');
+  return SV(600, 330, b, 'Sodium reacting with water');
+}
+const g1Table = `<div class="tablewrap"><table><tr><th></th><th>Li</th><th>Na</th><th>K</th><th>Rb</th><th>Cs</th></tr>
+<tr><td>Atomic radius (pm)</td><td>130</td><td>160</td><td>200</td><td>215</td><td>238</td></tr>
+<tr><td>First IE (kJ mol⁻¹)</td><td>520</td><td>496</td><td>419</td><td>403</td><td>376</td></tr>
+<tr><td>Melting point (°C)</td><td>181</td><td>98</td><td>63</td><td>39</td><td>29</td></tr>
+<tr><td>Reaction with water</td><td>Fizzes steadily</td><td>Melts into a ball, whizzes</td><td>Lilac flame</td><td>Violent</td><td>Explosive</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Reaction</th><th>Equation</th></tr>
+<tr><td>Lithium + water</td><td>2Li(s) + 2H₂O(l) → 2LiOH(aq) + H₂(g)</td></tr><tr><td>Sodium + water</td><td>2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)</td></tr><tr><td>Potassium + water</td><td>2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)</td></tr>
+<tr><td>Lithium + chlorine</td><td>2Li(s) + Cl₂(g) → 2LiCl(s)</td></tr><tr><td>Sodium + bromine</td><td>2Na(s) + Br₂(l) → 2NaBr(s)</td></tr><tr><td>Potassium + iodine</td><td>2K(s) + I₂(s) → 2KI(s)</td></tr></table></div>`;
+const g17Table = `<div class="tablewrap"><table><tr><th>Halogen</th><th>State at 25 °C</th><th>Colour</th><th>Boiling point (°C)</th><th>Electronegativity</th></tr>
+<tr><td>F₂</td><td>Gas</td><td>Pale yellow</td><td>−188</td><td>4.0</td></tr><tr><td>Cl₂</td><td>Gas</td><td>Yellow-green</td><td>−34</td><td>3.2</td></tr>
+<tr><td>Br₂</td><td>Liquid</td><td>Red-brown</td><td>59</td><td>3.0</td></tr><tr><td>I₂</td><td>Solid</td><td>Grey-black (purple vapour)</td><td>184</td><td>2.7</td></tr></table></div>
+<p style="font-size:.92rem;color:var(--muted)">Boiling points rise down the group because the molecules have more electrons, so stronger London forces. Reactivity falls down the group because the atoms are larger, so the nucleus attracts an extra electron less strongly.</p>
+<div class="tablewrap"><table><tr><th>Mixture</th><th>Observation</th><th>Ionic equation</th></tr>
+<tr><td>Cl₂(aq) + KBr(aq)</td><td>Colourless → yellow/orange</td><td>Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂</td></tr>
+<tr><td>Cl₂(aq) + KI(aq)</td><td>Colourless → brown</td><td>Cl₂ + 2I⁻ → 2Cl⁻ + I₂</td></tr>
+<tr><td>Br₂(aq) + KI(aq)</td><td>Orange → brown</td><td>Br₂ + 2I⁻ → 2Br⁻ + I₂</td></tr>
+<tr><td>Br₂(aq) + KCl(aq), I₂(aq) + KBr(aq)</td><td>No change</td><td>No reaction</td></tr></table></div>`;
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  shield: { title: 'The two factors behind every trend', frames: [
+    { svg: shieldSVG(0), cap: '<b>Down a group (Li → Na)</b>: Na has an extra occupied shell, so its valence electron (red) is <b>further from the nucleus</b> and <b>more shielded</b> by inner electrons. Although Na has more protons, the attraction is weaker, so Na is larger and loses its electron more easily.' },
+    { svg: shieldSVG(1), cap: '<b>Across a period (Na → Cl)</b>: both have valence electrons in shell 3 with the same inner shells, so shielding is similar. Cl has <b>6 more protons</b>, so the nucleus pulls the valence electrons in more strongly: Cl is smaller and holds its electrons more tightly.' },
+    { svg: shieldSVG(2), cap: '<b>Forming a cation (Na → Na⁺)</b>: the whole third shell is lost. The same 11 protons now act on 10 electrons in only two shells, with less electron repulsion, so Na⁺ (102 pm) is much smaller than Na (160 pm).' }
+  ] },
+  na: { title: 'Sodium in water', frames: [0, 1, 2, 3].map(i => ({ svg: naWaterSVG(i), cap: ['A small piece of sodium is dropped into water containing phenolphthalein. It <b>floats</b>: it is less dense than water.', 'The reaction is exothermic: the sodium <b>melts into a silvery ball</b>, <b>fizzes</b> as hydrogen is released, and is pushed around the surface.', 'The ball gets smaller as the sodium is used up. Each Na atom loses its one valence electron to become Na⁺.', 'The sodium disappears. The solution turns <b>pink</b>: sodium hydroxide, an alkali, has formed. Potassium does the same more violently, with a lilac flame.'][i] })) }
+};
+
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'pt', code: 'S3.1.1 · S3.1.2', level: 'SL', color: 'var(--nitrogen)', title: 'Periods, groups and blocks', blurb: 'How the table is laid out, and what the period and group numbers tell you.',
+  quick: `<ul>
+<li>Elements are arranged in order of increasing <b>atomic number</b> (number of protons). Elements with similar chemical properties fall in the same vertical column.</li>
+<li><b>Groups</b> are the 18 vertical columns. The <b>periods</b> are the 7 horizontal rows.</li>
+<li>The <b>period number</b> is the outer (highest occupied) energy level. Na, 2,8,1, is in period 3.</li>
+<li>For groups 1 and 2 the <b>group number</b> equals the number of valence electrons; for groups 13–18 it is the group number minus 10 (He is the exception with 2).</li>
+<li><b>Blocks</b> show the sublevel being filled: <b>s-block</b> (groups 1–2, plus He), <b>p-block</b> (groups 13–18), <b>d-block</b> (groups 3–12) and <b>f-block</b> (lanthanoids and actinoids).</li>
+<li>Metals are on the left and in the centre, non-metals on the upper right, and the <b>metalloids</b> (B, Si, Ge, As, Sb, Te) sit along the staircase between them.</li>
+<li>Named groups: group 1 <b>alkali metals</b>, group 2 <b>alkaline earth metals</b>, groups 3–12 <b>transition elements</b>, group 17 <b>halogens</b>, group 18 <b>noble gases</b>.</li></ul>`,
+  visual: `${ptSVG('blocks')}${ptSVG('kind')}${groupNames}`,
+  simple: `Think of the periodic table as a block of flats. The floor you live on (the period) tells you how many shells of electrons you have. Your flat number along the corridor (the group) tells you how many electrons are in your outer shell, and families on the same corridor position behave alike. The four wings of the building (s, p, d, f) are named after the type of room being filled.`,
+  hooks: ['<b>Period = number of shells</b>. <b>Group = outer electrons</b> (minus 10 for the p-block).', '<b>Groups go down, periods go across</b>, like the columns and rows of a theatre.', '<b>s p d f: “some people do football”</b>: left wing, right wing, middle, basement.', '<b>Metalloids stand on the staircase</b>: B, Si, Ge, As, Sb, Te.'],
+  traps: ['Mixing up periods (rows) and groups (columns).', 'Saying a group 15 element has 15 valence electrons. It has 5.', 'Putting He in the p-block: it is 1s², so it belongs to the s-block even though it sits above group 18.', 'Thinking hydrogen is an alkali metal because it sits above group 1.'],
+  practice: [['State the period and group of chlorine.', 'Period 3, group 17 (2,8,7).'], ['State the period and group of barium.', 'Period 6, group 2.'], ['Element Z = 51 is in group 15. How many valence electrons does it have?', 'Five (it is antimony, [Kr] 4d¹⁰ 5s² 5p³).'], ['State the block of iron and of bromine.', 'Fe: d-block. Br: p-block.'], ['Give the period and group of helium and explain why it is unusual.', 'Period 1, group 18; it has only 2 valence electrons and is in the s-block.']],
+  summary: 'The table is ordered by atomic number. Period number = highest occupied energy level; group number gives the valence electrons (minus 10 for groups 13–18). Blocks (s, p, d, f) show the sublevel being filled.' },
+
+{ id: 'factors', code: 'S3.1.3', level: 'SL', color: 'var(--oxygen)', title: 'Why the trends happen', blurb: 'Energy levels, nuclear charge and shielding: the three ideas behind every trend.',
+  quick: `<ul>
+<li>Every periodic trend comes down to how strongly the <b>nucleus attracts the valence electrons</b>.</li>
+<li><b>Number of energy levels</b>: more occupied shells puts the valence electrons further from the nucleus.</li>
+<li><b>Nuclear charge</b>: the number of protons. More protons pull harder.</li>
+<li><b>Shielding</b>: inner electrons repel the valence electrons and reduce the pull they feel. Electrons in the same shell shield each other very little.</li>
+<li><b>Across a period</b>: nuclear charge increases, the shell stays the same, shielding is about the same. So the valence electrons are attracted <b>more strongly</b>.</li>
+<li><b>Down a group</b>: one more shell each period, more shielding. Although nuclear charge rises, the valence electrons are attracted <b>less strongly</b>.</li>
+<li>Some books call the net pull the <b>effective nuclear charge</b>: it increases across a period and stays roughly constant down a group.</li></ul>`,
+  visual: `<div data-mech="shield"></div>${factorTable}`,
+  simple: `Imagine the nucleus as a magnet and the valence electrons as paper clips. Going across a period, the magnet gets stronger while the clips stay the same distance away, so they are held tighter. Going down a group, the clips are moved further away and a stack of other clips sits in between (shielding), so even a stronger magnet holds them more loosely.`,
+  hooks: ['<b>Across: more protons, same shell, same shielding: tighter grip</b>.', '<b>Down: extra shell, more shielding: looser grip</b>.', '<b>“Shells beat protons” down a group</b>.', 'Answer structure: <b>configuration → shells → nuclear charge → attraction</b>.'],
+  traps: ['Saying shielding increases across a period. The inner shells are the same, so shielding is about constant.', 'Saying nuclear charge decreases down a group. It increases; the extra shell and shielding outweigh it.', 'Only stating the trend. The marks are for the reason: nuclear charge, shells and attraction.', 'Saying “the atom wants a full shell”. Explain with electrostatic attraction.'],
+  practice: [['Explain why the attraction for the valence electrons increases across period 3.', 'Nuclear charge increases; electrons are in the same shell with similar shielding; so the electrostatic attraction increases.'], ['Explain why the valence electron of K is less strongly attracted than that of Na.', 'K has an extra occupied shell; the valence electron is further away and more shielded, outweighing the larger nuclear charge.'], ['Which factor stays about the same across a period?', 'Shielding (same number of inner shells).'], ['From Na to Ar, how do nuclear charge and electronegativity change?', 'Both increase.']],
+  summary: 'The pull of the nucleus on valence electrons depends on nuclear charge, the number of shells and shielding. Across a period the pull increases; down a group it decreases.' },
+
+{ id: 'rad', code: 'S3.1.3', level: 'SL', color: 'var(--nitrogen)', title: 'Atomic radius', blurb: 'Smaller across a period, larger down a group.',
+  quick: `<ul>
+<li><b>Atomic radius</b> is half the distance between the nuclei of two bonded atoms of the same element.</li>
+<li>Noble gases have no values in the data booklet because they do not form bonds with each other.</li>
+<li><b>Across a period: decreases.</b> Nuclear charge increases while the valence electrons stay in the same shell with similar shielding, so they are pulled closer.</li>
+<li><b>Down a group: increases.</b> Each period adds a shell, so the valence electrons are further from the nucleus and more shielded.</li>
+<li>Across the transition elements the radius changes only a little, because electrons are being added to an inner (3d) sublevel.</li>
+<li>Period 3 values (pm): Na 160, Mg 140, Al 124, Si 114, P 109, S 104, Cl 100.</li></ul>`,
+  visual: `${radiusSVG}<div class="tablewrap"><table><tr><th>Period 3</th>${RAD3.map(r => `<th>${r[0]}</th>`).join('')}</tr><tr><td>Radius (pm)</td>${RAD3.map(r => `<td>${r[1]}</td>`).join('')}</tr><tr><th>Group 1</th>${RADG1.map(r => `<th>${r[0]}</th>`).join('')}<th></th><th></th></tr><tr><td>Radius (pm)</td>${RADG1.map(r => `<td>${r[1]}</td>`).join('')}<td></td><td></td></tr></table></div>`,
+  simple: `Across a period, the nucleus keeps adding protons but the electrons stay on the same “floor”, so the cloud is squeezed in. Down a group, you add a whole new floor of electrons each time, so the atom grows like a building gaining storeys.`,
+  hooks: ['<b>“Small and strong at the top right”</b>: smallest atoms are top right (excluding noble gases).', '<b>Down = more shells = bigger</b>.', '<b>Across = more protons = smaller</b>.', 'Radius goes the <b>opposite way</b> to ionization energy and electronegativity.'],
+  traps: ['Saying atoms get bigger across a period because they have more electrons.', 'Quoting a radius for a noble gas from the data booklet.', 'Forgetting to say “same number of shells” or “similar shielding” when explaining the trend across.', 'Defining radius as the distance between nuclei (it is half of it).'],
+  practice: [['Explain why the atomic radius decreases from Na to Cl.', 'Nuclear charge increases; electrons added to the same shell, similar shielding; so the valence electrons are attracted more strongly and pulled closer.'], ['Explain why K is larger than Na.', 'K has four occupied shells, Na three; the valence electron is further from the nucleus and more shielded.'], ['Arrange in increasing radius: Mg, Ca, S.', 'S < Mg < Ca.'], ['Why does the data booklet not give atomic radii for noble gases?', 'They do not form covalent bonds with each other, so the bonded internuclear distance cannot be measured.']],
+  summary: 'Atomic radius (half the internuclear distance of two bonded atoms) decreases across a period (more protons, same shell) and increases down a group (more shells, more shielding).' },
+
+{ id: 'ion', code: 'S3.1.3 · S2.1.1', level: 'SL', color: 'var(--chlorine)', title: 'Ionic radius', blurb: 'Cations shrink, anions swell, and isoelectronic series.',
+  quick: `<ul>
+<li>Metal atoms <b>lose</b> electrons to form <b>cations</b>; non-metal atoms <b>gain</b> electrons to form <b>anions</b> (S2.1.1).</li>
+<li><b>Cations are smaller</b> than their atoms: the outer shell is lost entirely, and the same nuclear charge acts on fewer electrons with less repulsion. Na 160 pm → Na⁺ 102 pm.</li>
+<li><b>Anions are larger</b> than their atoms: extra electrons increase repulsion in the same shell while the nuclear charge is unchanged. Cl 100 pm → Cl⁻ 181 pm.</li>
+<li><b>Isoelectronic</b> species have the same number of electrons. The more protons, the smaller the ion: N³⁻ > O²⁻ > F⁻ > (Ne) > Na⁺ > Mg²⁺ > Al³⁺.</li>
+<li>Across period 3 there are two series: the cations Na⁺ > Mg²⁺ > Al³⁺ (configuration 2,8) and the anions P³⁻ > S²⁻ > Cl⁻ (2,8,8). Every anion is larger than every cation, because the anions have an extra shell.</li>
+<li>Down a group ionic radius increases (Li⁺ &lt; Na⁺ &lt; K⁺; F⁻ &lt; Cl⁻ &lt; Br⁻).</li></ul>`,
+  visual: `${ionSVG}${isoTable}`,
+  simple: `When sodium loses its lonely outer electron, it loses a whole shell, like taking the top floor off a building, so Na⁺ is much shorter. When chlorine gains an electron, the extra electron crowds into the same shell and they push each other apart, so Cl⁻ puffs up like a balloon.`,
+  hooks: ['<b>“Cations are pawsitive and petite”</b>; anions are large and negative.', '<b>Same electrons, more protons, smaller ion</b>.', '<b>Lose a shell, lose a lot</b>.', 'Across period 3: <b>small cations, then a jump to big anions</b>.'],
+  traps: ['Saying Na⁺ is smaller just because “it has lost an electron”. Say it has lost its outer <b>shell</b>, and the same protons attract fewer electrons.', 'Saying anions are larger because they have “more protons”. The protons are unchanged; there are more electrons and more repulsion.', 'Forgetting that isoelectronic ions have the same configuration, so the number of protons decides the size.', 'Assuming ionic radius decreases smoothly across the whole of period 3.'],
+  practice: [['Explain why the Mg²⁺ ion is smaller than the Mg atom.', 'Mg²⁺ has lost its outer (third) shell; the same 12 protons attract 10 electrons in two shells, with less repulsion.'], ['Explain why Cl⁻ is larger than Cl.', 'One extra electron in the same shell; more electron–electron repulsion with the same nuclear charge.'], ['Arrange O²⁻, F⁻, Na⁺ and Mg²⁺ in order of decreasing radius, and explain.', 'O²⁻ > F⁻ > Na⁺ > Mg²⁺; all have 10 electrons, and nuclear charge increases (8, 9, 11, 12 protons).'], ['Why is P³⁻ larger than Si⁴⁺?', 'P³⁻ (2,8,8) has three shells; Si⁴⁺ (2,8) has two, and fewer electrons for more protons.'], ['Explain why Na⁺ is larger than Li⁺.', 'Na⁺ has two occupied shells, Li⁺ one; electrons further from the nucleus.']],
+  summary: 'Cations are smaller than their atoms (lost shell, less repulsion); anions are larger (more repulsion, same nuclear charge). For isoelectronic species, more protons means a smaller ion.' },
+
+{ id: 'ie', code: 'S3.1.3', level: 'SL', color: 'var(--nitrogen)', title: 'Ionization energy', blurb: 'Up across a period, down a group, with noble gases at the peaks.',
+  quick: `<ul>
+<li><b>First ionization energy</b>: the minimum energy needed to remove one mole of electrons from one mole of gaseous atoms in their ground state: <b>Na(g) → Na⁺(g) + e⁻</b>.</li>
+<li>Always show the state symbol <b>(g)</b>: the atoms must be separate.</li>
+<li><b>Across a period: generally increases.</b> Nuclear charge increases, same shell, similar shielding, so the valence electron is held more strongly.</li>
+<li><b>Down a group: decreases.</b> The valence electron is further from the nucleus and more shielded, so it is easier to remove.</li>
+<li>The <b>noble gases</b> have the highest first IE in each period; the <b>alkali metals</b> the lowest. That is why group 1 metals react by losing an electron so readily.</li>
+<li>There are small dips at groups 13 and 16; these are explained at higher level (see <a href="../hl-periodicity/">d-Block Party</a>).</li></ul>`,
+  visual: `${ieZChart}${ieZTable}`,
+  simple: `Ionization energy is the price of stealing an electron. Across a period the nucleus gets stronger, so the price goes up. Down a group the electron is further away behind more shielding, so it gets cheaper. Noble gases charge the most; alkali metals practically give their electron away.`,
+  hooks: ['<b>Peaks are noble gases, troughs are alkali metals</b>.', '<b>IE: Increases across, Escapes easily down</b>.', '<b>X(g) → X⁺(g) + e⁻</b>: one mole, gaseous, one electron.', 'IE and radius run <b>opposite</b>: small atom, big IE.'],
+  traps: ['Leaving out (g) in the equation, or writing it for X₂ or a solid.', 'Writing X(g) + e⁻ → X⁻(g): that is electron affinity.', 'Saying IE decreases across a period.', 'Saying nuclear charge decreases down a group.'],
+  practice: [['Write the equation for the first ionization energy of magnesium.', 'Mg(g) → Mg⁺(g) + e⁻'], ['Explain why the first IE of K is lower than that of Na.', 'K’s valence electron is in shell 4: further from the nucleus and more shielded, so less strongly attracted.'], ['Which element in period 3 has the highest first IE?', 'Argon.'], ['Explain the general increase in first IE across period 3.', 'Increasing nuclear charge; same shell, similar shielding; so stronger attraction for the valence electron.']],
+  summary: 'First IE: X(g) → X⁺(g) + e⁻. It generally increases across a period (more protons, same shell) and decreases down a group (more shells, more shielding). Noble gases highest, alkali metals lowest.' },
+
+{ id: 'ea', code: 'S3.1.3', level: 'SL', color: 'var(--sulfur)', title: 'Electron affinity', blurb: 'The energy change when an atom gains an electron, and the exceptions.',
+  quick: `<ul>
+<li><b>First electron affinity</b>: the energy change when one mole of electrons is added to one mole of gaseous atoms: <b>F(g) + e⁻ → F⁻(g)</b>, ΔH = −328 kJ mol⁻¹.</li>
+<li>First EAs are usually <b>negative</b> (exothermic): the incoming electron is attracted by the nucleus.</li>
+<li><b>Across a period</b>: generally becomes <b>more negative</b>, as nuclear charge increases and the atom is smaller. The halogens have the most negative values.</li>
+<li><b>Down a group</b>: generally becomes <b>less negative</b>, as the electron enters a shell further from the nucleus. Exception: <b>Cl (−349) is more negative than F (−328)</b>, because the small F atom’s crowded 2p electrons repel the incoming electron.</li>
+<li><b>Exceptions across a period</b>: group 2 (Be, Mg) has positive values because the electron enters a new, higher-energy p sublevel; group 15 (N, and As in period 4) is less negative because the electron must pair up in a p orbital.</li>
+<li>Second electron affinities are always <b>positive</b>: an electron is being added to a negative ion, which repels it.</li></ul>`,
+  visual: `${eaTable}`,
+  simple: `Electron affinity is how pleased an atom is to receive an extra electron. Halogens are delighted: one more electron fits right into a nearly full shell with a strong nucleus nearby, so lots of energy is released. Beryllium and nitrogen are reluctant hosts: the guest would have to move into a new, higher room or share a room, so there is little or no energy released.`,
+  hooks: ['<b>EA = gain; IE = lose</b>.', '<b>Halogens love electrons</b>: most negative EAs.', '<b>Chlorine, not fluorine, is the champion</b> (F is too crowded).', '<b>Be and N are the awkward guests</b>: new sublevel or pairing up.'],
+  traps: ['Writing the equation with X₂ or without (g).', 'Saying F has the most negative EA.', 'Thinking EA is always negative: second EAs are positive, and group 2 values are positive.', 'Confusing electron affinity (a measured energy change) with electronegativity (a scale with no units).'],
+  practice: [['Write the equation for the first electron affinity of chlorine.', 'Cl(g) + e⁻ → Cl⁻(g)'], ['Why is the first EA of fluorine exothermic?', 'The added electron is attracted by the nucleus; energy is released.'], ['Explain why the second EA of oxygen is positive.', 'The electron is added to a negative O⁻ ion, which repels it; energy must be supplied.'], ['Why is nitrogen’s EA much less negative than carbon’s?', 'In N the extra electron must pair up in a 2p orbital, and the pairing repulsion makes the process less favourable.']],
+  summary: 'First EA: X(g) + e⁻ → X⁻(g), usually exothermic. More negative across a period (halogens most negative), less negative down a group, with Cl > F, and exceptions at groups 2 and 15.' },
+
+{ id: 'en', code: 'S3.1.3', level: 'SL', color: 'var(--oxygen)', title: 'Electronegativity', blurb: 'The pull on a bonding pair: highest at fluorine.',
+  quick: `<ul>
+<li><b>Electronegativity</b> is the relative ability of an atom to attract a shared pair of electrons in a covalent bond.</li>
+<li>It is measured on the <b>Pauling scale</b>, which has no units. <b>Fluorine is highest at 4.0</b>; caesium and francium are lowest (about 0.8).</li>
+<li><b>Across a period: increases.</b> Nuclear charge increases and the atoms get smaller, so the bonding pair is held more strongly.</li>
+<li><b>Down a group: decreases.</b> The bonding pair is further from the nucleus and more shielded.</li>
+<li>Noble gases are not given values, because they rarely form bonds.</li>
+<li>The difference in electronegativity between two atoms decides bond polarity, and whether bonding is covalent or ionic (Structure 2).</li></ul>`,
+  visual: `${enSVG}`,
+  simple: `Electronegativity is a tug of war over the shared pair in a bond. The strongest player is fluorine: small, with a powerful nucleus and little shielding. Players get stronger as you go right across a period and weaker as you go down a group.`,
+  hooks: ['<b>“Fluorine is the bully”</b>: 4.0, top of the scale.', '<b>FONClBrISCH</b>: the most electronegative elements in rough order (F, O, N, Cl, Br, I, S, C, H).', '<b>Up and right = more electronegative</b>.', 'Electronegativity is about a <b>bonding pair</b>, not a lone atom.'],
+  traps: ['Giving electronegativity units.', 'Defining it as the energy to gain an electron (that is electron affinity).', 'Saying noble gases have the highest electronegativity.', 'Forgetting the word “bonding” or “shared” pair in the definition.'],
+  practice: [['Define electronegativity.', 'The relative ability of an atom to attract a shared (bonding) pair of electrons in a covalent bond.'], ['Arrange in increasing electronegativity: Al, Cl, Cs, P, Sr.', 'Cs < Sr < Al < P < Cl.'], ['Explain why electronegativity decreases down group 17.', 'More shells, so the bonding pair is further from the nucleus and more shielded, and less strongly attracted.'], ['Which is more electronegative, O or S? Why?', 'O: smaller atom with less shielding, so it attracts the bonding pair more strongly.']],
+  summary: 'Electronegativity: the ability of an atom to attract a bonding pair. Pauling scale, no units, F = 4.0. Increases across a period and decreases down a group.' },
+
+{ id: 'oxides', code: 'S3.1.5', level: 'SL', color: 'var(--chlorine)', title: 'Metallic character and oxides', blurb: 'The metal to non-metal continuum, and basic, amphoteric and acidic oxides.',
+  quick: `<ul>
+<li>Properties change gradually across the table: metallic and non-metallic properties form a <b>continuum</b>.</li>
+<li><b>Metallic character</b> (how easily an atom loses electrons) <b>decreases across a period</b> and <b>increases down a group</b>, following ionization energy.</li>
+<li>Metals form <b>basic oxides</b> (ionic). Soluble ones dissolve to give alkaline hydroxides: Na₂O + H₂O → 2NaOH; CaO + H₂O → Ca(OH)₂.</li>
+<li>Non-metals form <b>acidic oxides</b> (covalent) that give acids in water: CO₂ → H₂CO₃, SO₂ → H₂SO₃, SO₃ → H₂SO₄, P₄O₁₀ → H₃PO₄, NO₂ → HNO₃ + HNO₂.</li>
+<li><b>Al₂O₃ is amphoteric</b>: it reacts with acids and with bases.</li>
+<li><b>SiO₂ is acidic</b> but insoluble in water: it reacts with hot concentrated NaOH.</li>
+<li>CO and NO are neutral oxides.</li>
+<li>Acid rain: SO₂ and NO₂ from burning fuels dissolve in rain to give acids.</li></ul>`,
+  visual: `${oxideSVG}${oxideTable}`,
+  simple: `Go across period 3 and the elements change personality from “give away electrons” metals to “grab electrons” non-metals. Their oxides change with them: sodium oxide makes a strong alkali in water, aluminium oxide sits on the fence (it will react with acids or bases), and the non-metal oxides make acids.`,
+  hooks: ['<b>Metal oxide makes a base; non-metal oxide makes acid</b>.', '<b>“Aluminium sits on the fence”</b>: amphoteric.', '<b>Silica is a shy acid</b>: acidic but won’t dissolve.', 'Just add H₂O: <b>SO₃ + H₂O → H₂SO₄</b> (count the atoms).'],
+  traps: ['Calling Al₂O₃ basic or acidic only. It is amphoteric.', 'Saying SiO₂ is neutral because it doesn’t dissolve.', 'Mixing up sulfurous acid (H₂SO₃, from SO₂) and sulfuric acid (H₂SO₄, from SO₃).', 'Listing hypochlorite (ClO⁻) as an oxide: it is an ion. Chlorine’s oxides include Cl₂O and Cl₂O₇.'],
+  practice: [['Write an equation for sodium oxide reacting with water and state the pH.', 'Na₂O + H₂O → 2NaOH; about 14.'], ['Write an equation for sulfur trioxide reacting with water.', 'SO₃ + H₂O → H₂SO₄'], ['Write two equations to show that Al₂O₃ is amphoteric.', 'Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O; Al₂O₃ + 2NaOH + 3H₂O → 2NaAl(OH)₄'], ['Describe how the acid–base nature of oxides changes across period 3.', 'From basic (Na₂O, MgO) through amphoteric (Al₂O₃) to acidic (SiO₂ to Cl₂O₇).'], ['Write the equation for P₄O₁₀ with water.', 'P₄O₁₀ + 6H₂O → 4H₃PO₄']],
+  summary: 'Metallic character decreases across and increases down. Metal oxides are basic, non-metal oxides acidic, and Al₂O₃ amphoteric; SiO₂ is acidic but insoluble.' },
+
+{ id: 'g1', code: 'S3.1.4', level: 'SL', color: 'var(--oxygen)', title: 'Group 1: the alkali metals', blurb: 'Soft, reactive metals that get more reactive down the group.',
+  quick: `<ul>
+<li>Physical properties: soft (cut with a knife), shiny when freshly cut, low density (Li, Na and K float), low melting points that <b>decrease down the group</b>, good conductors.</li>
+<li>They tarnish quickly in air, so they are stored under oil.</li>
+<li>All have one valence electron (ns¹) and form <b>1+ ions</b> in ionic compounds.</li>
+<li><b>Reactivity increases down the group</b>: the valence electron is further from the nucleus and more shielded, so first IE decreases and it is lost more easily. This is <b>increasing metallic character</b>.</li>
+<li><b>With water</b>: metal hydroxide and hydrogen. 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g). Li fizzes; Na melts into a ball and whizzes around; K catches fire with a lilac flame.</li>
+<li><b>With halogens</b>: ionic halides (white solids). 2Na(s) + Cl₂(g) → 2NaCl(s).</li>
+<li>Melting points fall down the group because the larger ions with the same 1+ charge are less attracted to the delocalised electrons, so metallic bonding weakens.</li></ul>`,
+  visual: `<div data-mech="na"></div>${g1Table}`,
+  simple: `Alkali metals are desperate to get rid of their single outer electron. The further down the group, the further that electron is from the nucleus and the easier it is to lose, so the more dramatic the reaction. Lithium fizzes politely, sodium skates around, potassium bursts into flames, and caesium goes off with a bang.`,
+  hooks: ['<b>“Little Nasty Kids Rub Cats”</b>: Li, Na, K, Rb, Cs, getting wilder down the group.', '<b>Metal + water → hydroxide + hydrogen</b>.', '<b>Down group 1: more reactive, lower melting point</b>.', 'The key reason: <b>lower IE down the group</b>.'],
+  traps: ['Writing NaO or Na₂OH: the products with water are NaOH and H₂.', 'Saying reactivity increases down the group “because there are more electrons”. Say the valence electron is further away and more shielded, so less energy is needed to remove it.', 'Forgetting state symbols: the hydroxide is (aq), hydrogen is (g).', 'Saying melting points increase down group 1.'],
+  practice: [['Write the equation for potassium reacting with water.', '2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)'], ['Explain why potassium is more reactive than sodium.', 'K’s valence electron is further from the nucleus and more shielded; first IE is lower, so it is lost more easily.'], ['State two observations when sodium is added to water.', 'Any two: floats; melts into a ball; fizzes; moves around; gets smaller and disappears.'], ['Write the equation for lithium reacting with chlorine.', '2Li(s) + Cl₂(g) → 2LiCl(s)'], ['Predict the pH of the solution formed when sodium reacts with water.', 'About 14: strongly alkaline (NaOH).']],
+  summary: 'Group 1 metals are soft, low-density and very reactive, forming 1+ ions. Reactivity increases down the group as first IE falls. With water: hydroxide + H₂; with halogens: ionic halides.' },
+
+{ id: 'g17', code: 'S3.1.4', level: 'SL', color: 'var(--sulfur)', title: 'Group 17: the halogens', blurb: 'Diatomic non-metals that get less reactive down the group.',
+  quick: `<ul>
+<li>Halogens exist as <b>diatomic molecules</b>: F₂, Cl₂, Br₂, I₂.</li>
+<li>States at room temperature: F₂ and Cl₂ <b>gases</b>, Br₂ <b>liquid</b>, I₂ <b>solid</b>. Melting and boiling points increase down the group as London forces increase with more electrons.</li>
+<li>Colours darken down the group: pale yellow, yellow-green, red-brown, grey-black.</li>
+<li>Each has 7 valence electrons (ns² np⁵) and forms <b>1− ions</b> (halides).</li>
+<li><b>Reactivity decreases down the group</b>: the atom is larger, so the nucleus attracts an incoming electron less strongly. This is <b>decreasing non-metallic character</b>, matching falling electronegativity.</li>
+<li><b>Displacement</b>: a more reactive halogen displaces a less reactive halide from solution. Cl₂ + 2KBr → 2KCl + Br₂. Cl₂ + 2KI → 2KCl + I₂. Br₂ + 2I⁻ → 2Br⁻ + I₂.</li>
+<li>In displacement the halogen is the <b>oxidizing agent</b>: it gains electrons.</li></ul>`,
+  visual: `${g17Table}`,
+  simple: `Halogens are electron grabbers, one short of a full shell. Fluorine, small and close to its nucleus, grabs hardest; iodine, big and well shielded, grabs weakest. In a displacement reaction, a stronger grabber steals the electron from a weaker one’s ion: chlorine takes it from bromide, but iodine can’t take it from anyone.`,
+  hooks: ['<b>Down group 17: darker, denser, duller (less reactive)</b>.', '<b>Gas, gas, liquid, solid</b>: F₂, Cl₂, Br₂, I₂.', '<b>“Higher bullies lower”</b>: a halogen displaces halides below it.', 'Group 1 gets <b>more</b> reactive down; group 17 gets <b>less</b>.'],
+  traps: ['Writing Cl instead of Cl₂ for the element.', 'Saying bromine displaces chloride.', 'Explaining boiling points with “stronger covalent bonds”. It is London forces between molecules.', 'Saying reactivity decreases because there are more electrons; give the reason: larger atom, more shielding, weaker attraction for an extra electron.'],
+  practice: [['Write the ionic equation for chlorine water added to potassium iodide, and state the observation.', 'Cl₂ + 2I⁻ → 2Cl⁻ + I₂; colourless solution turns brown.'], ['Explain why fluorine is more reactive than chlorine.', 'F is smaller with less shielding; the nucleus attracts an incoming electron more strongly.'], ['Does iodine react with potassium bromide? Explain.', 'No: iodine is less reactive than bromine, so it cannot oxidize Br⁻.'], ['State the physical state of bromine at 25 °C.', 'Liquid.'], ['Explain why the boiling point increases from Cl₂ to I₂.', 'More electrons, so stronger London (dispersion) forces between molecules.']],
+  summary: 'Halogens are diatomic; F₂ and Cl₂ gases, Br₂ liquid, I₂ solid. Reactivity decreases down the group. A more reactive halogen displaces a less reactive halide.' }
+];
+
+/* Topic 3 checklist (the syllabus statements at the top of the uploaded notes) */
+const T20 = [
+  ['S3.1.1', 'The periodic table consists of periods, groups and blocks.', 'pt'],
+  ['S3.1.2', 'The period number shows the outer energy level that is occupied by electrons; elements in a group have a common number of valence electrons.', 'pt'],
+  ['S3.1.3', 'Periodicity refers to trends in properties: explain the trends in atomic radius, ionic radius, ionization energy, electron affinity and electronegativity.', 'factors'],
+  ['S3.1.3', 'Atomic radius decreases across a period and increases down a group.', 'rad'],
+  ['S2.1.1', 'When metal atoms lose electrons they form positive ions; when non-metal atoms gain electrons they form negative ions.', 'ion'],
+  ['S3.1.3', 'Compare ionic and atomic radii, including isoelectronic species.', 'ion'],
+  ['S3.1.3', 'First ionization energy increases across a period and decreases down a group.', 'ie'],
+  ['S3.1.3', 'Trends in electron affinity across a period and down a group.', 'ea'],
+  ['S3.1.3', 'Electronegativity increases across a period and decreases down a group.', 'en'],
+  ['S3.1.4', 'Trends down a group: increasing metallic character of group 1 and decreasing non-metallic character of group 17.', 'g1'],
+  ['S3.1.4', 'Describe and explain the reactions of group 1 metals with water and halogens, and of halogens with halide ions.', 'g17'],
+  ['S3.1.5', 'Metallic and non-metallic properties show a continuum, including the trend from basic metal oxides through amphoteric to acidic non-metal oxides.', 'oxides']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['pt', 'What does the period number tell you?', 'The highest occupied energy level (number of shells).'],
+ ['pt', 'Valence electrons of a group 16 element?', 'Six.'],
+ ['pt', 'Which block are groups 3–12?', 'The d-block.'],
+ ['pt', 'Name the six common metalloids.', 'B, Si, Ge, As, Sb, Te.'],
+ ['pt', 'Name of group 2?', 'Alkaline earth metals.'],
+ ['pt', 'Period and group of Fr?', 'Period 7, group 1.'],
+ ['factors', 'Three factors that decide how strongly valence electrons are held?', 'Nuclear charge, number of shells (distance), shielding.'],
+ ['factors', 'How does shielding change across a period?', 'It stays about the same (same inner shells).'],
+ ['factors', 'Why are valence electrons held less tightly down a group?', 'More shells: further from the nucleus and more shielded.'],
+ ['rad', 'Define atomic radius.', 'Half the distance between the nuclei of two bonded atoms of the same element.'],
+ ['rad', 'Trend in atomic radius across a period?', 'Decreases: more protons, same shell.'],
+ ['rad', 'Why no data booklet radius for argon?', 'Noble gases don’t bond to each other.'],
+ ['rad', 'Largest atom in period 3?', 'Sodium (160 pm).'],
+ ['ion', 'Why is Na⁺ smaller than Na?', 'It has lost its outer shell; same protons attract fewer electrons.'],
+ ['ion', 'Why is Cl⁻ larger than Cl?', 'Extra electron, more repulsion, same nuclear charge.'],
+ ['ion', 'What are isoelectronic species?', 'Species with the same number of electrons.'],
+ ['ion', 'Order O²⁻, F⁻, Na⁺, Mg²⁺ by size.', 'O²⁻ > F⁻ > Na⁺ > Mg²⁺.'],
+ ['ion', 'Do metals form cations or anions?', 'Cations (they lose electrons).'],
+ ['ie', 'Define first ionization energy.', 'Energy to remove one mole of electrons from one mole of gaseous atoms: X(g) → X⁺(g) + e⁻.'],
+ ['ie', 'Trend in first IE down a group?', 'Decreases.'],
+ ['ie', 'Which group has the highest first IE in each period?', 'Group 18 (noble gases).'],
+ ['ie', 'First IE equation for Ca?', 'Ca(g) → Ca⁺(g) + e⁻'],
+ ['ea', 'Define first electron affinity.', 'Energy change when one mole of electrons is added to one mole of gaseous atoms: X(g) + e⁻ → X⁻(g).'],
+ ['ea', 'Which element has the most negative EA?', 'Chlorine (−349 kJ mol⁻¹).'],
+ ['ea', 'Why are second EAs positive?', 'An electron is added to a negative ion, which repels it.'],
+ ['ea', 'Why is N’s EA less negative than C’s?', 'The added electron must pair up in a 2p orbital.'],
+ ['ea', 'Why is Be’s EA positive?', 'The electron must enter the higher-energy 2p sublevel.'],
+ ['en', 'Define electronegativity.', 'The ability of an atom to attract a bonding pair of electrons.'],
+ ['en', 'Most electronegative element and its value?', 'Fluorine, 4.0.'],
+ ['en', 'Units of electronegativity?', 'None: it is a relative (Pauling) scale.'],
+ ['en', 'EN order: Cs, Sr, Al, P, Cl.', 'Cs < Sr < Al < P < Cl.'],
+ ['oxides', 'Type of oxide formed by metals?', 'Basic (ionic).'],
+ ['oxides', 'Which period 3 oxide is amphoteric?', 'Al₂O₃.'],
+ ['oxides', 'SO₂ + H₂O → ?', 'H₂SO₃ (sulfurous acid).'],
+ ['oxides', 'SO₃ + H₂O → ?', 'H₂SO₄ (sulfuric acid).'],
+ ['oxides', 'CaO + H₂O → ?', 'Ca(OH)₂'],
+ ['oxides', 'Is SiO₂ acidic, basic or amphoteric?', 'Acidic (but insoluble in water).'],
+ ['oxides', 'Trend in metallic character down a group?', 'Increases.'],
+ ['g1', 'Products of a group 1 metal with water?', 'Metal hydroxide and hydrogen.'],
+ ['g1', 'Why does reactivity increase down group 1?', 'Valence electron further away and more shielded; lower IE.'],
+ ['g1', 'Flame colour when potassium reacts with water?', 'Lilac.'],
+ ['g1', 'Trend in melting point down group 1?', 'Decreases.'],
+ ['g1', 'Why are alkali metals stored under oil?', 'They react with oxygen and water vapour in air.'],
+ ['g17', 'State of bromine at room temperature?', 'Red-brown liquid.'],
+ ['g17', 'Trend in reactivity down group 17?', 'Decreases.'],
+ ['g17', 'Cl₂ + 2Br⁻ → ?', '2Cl⁻ + Br₂'],
+ ['g17', 'Why do boiling points increase down group 17?', 'More electrons, stronger London forces.'],
+ ['g17', 'Role of the halogen in a displacement reaction?', 'Oxidizing agent (gains electrons).']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'Why did the alkali metal go to therapy? It had a <b>single</b> electron it just couldn’t let go of. (Spoiler: it could, very easily.)',
+ 'Sodium walks into a pool. The lifeguard says, “Get out!” Sodium says, “Relax, I’ll be <b>gone in a minute</b>.”',
+ 'Why is fluorine so bad at sharing? It’s got an electronegativity of <b>4.0</b> and it’s not afraid to use it.',
+ 'Noble gases don’t tell jokes. They never get a <b>reaction</b>.',
+ 'Aluminium oxide was asked whether it was an acid or a base. It said, “<b>It depends who’s asking.</b>”',
+ 'What did Cl⁻ say to Na⁺? “You’ve really <b>lost</b> weight since you lost that electron!”',
+ 'Why was the halogen family so quiet at dinner? Iodine kept getting <b>displaced</b>.',
+ 'Atomic radius across a period: the more protons you add, the more the atom <b>pulls itself together</b>.',
+ 'Potassium in water is just sodium with a <b>flair for drama</b> (and a lilac outfit).',
+ 'Why did the isoelectronic ions argue? Same electrons, but Al³⁺ insisted it had <b>more pull</b>.',
+ 'Caesium has the lowest ionization energy because it’s <b>far too relaxed</b> about losing things.',
+ 'Why does chlorine beat fluorine at electron affinity? Fluorine’s place is just <b>too crowded</b> for guests.'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'pt', q: 'In which period and group is phosphorus?', o: ['Period 3, group 15', 'Period 15, group 3', 'Period 3, group 5', 'Period 2, group 15'], a: 0, e: 'P is 2,8,5: three shells, five valence electrons (group 15).' },
+ { t: 'pt', q: 'Which element is in the p-block?', o: ['Ca', 'Fe', 'Si', 'K'], a: 2, e: 'Si is in group 14.' },
+ { t: 'pt', q: 'How many valence electrons does an atom with Z = 51 have?', o: ['3', '5', '15', '51'], a: 1, e: 'Z = 51 is Sb in group 15: 5s² 5p³.' },
+ { t: 'pt', q: 'Which is a metalloid?', o: ['Al', 'Ge', 'S', 'Sn'], a: 1, e: 'B, Si, Ge, As, Sb and Te are metalloids.' },
+ { t: 'factors', q: 'Which factor remains approximately constant across period 3?', o: ['Nuclear charge', 'Atomic radius', 'Shielding by inner electrons', 'First ionization energy'], a: 2, e: 'The inner shells (1 and 2) are the same for Na to Ar.' },
+ { t: 'factors', q: 'Going from Na to Ar, which statements are correct? I. Nuclear charge increases II. Electronegativity increases III. Atomic radius increases', o: ['I and II only', 'I and III only', 'II and III only', 'I, II and III'], a: 0, e: 'Radius decreases across a period.' },
+ { t: 'rad', q: 'Which has the largest atomic radius?', o: ['Na', 'Mg', 'K', 'Ca'], a: 2, e: 'K: four shells, and on the left of its period.' },
+ { t: 'rad', q: 'Why does atomic radius decrease across a period?', o: ['Number of shells decreases', 'Nuclear charge increases with similar shielding', 'Shielding increases', 'Electrons are lost'], a: 1, e: 'More protons pull the same shell closer.' },
+ { t: 'ion', q: 'Which species has the smallest radius?', o: ['O²⁻', 'F⁻', 'Na⁺', 'Mg²⁺'], a: 3, e: 'Isoelectronic (10 electrons); Mg²⁺ has the most protons.' },
+ { t: 'ion', q: 'Which statement explains why Mg²⁺ is smaller than Mg?', o: ['Mg²⁺ has more protons.', 'Mg²⁺ has lost its outer shell.', 'Mg²⁺ has gained electrons.', 'Mg²⁺ has more shielding.'], a: 1, e: 'Mg 2,8,2 → Mg²⁺ 2,8.' },
+ { t: 'ion', q: 'Which is the correct order of increasing radius?', o: ['Cl < Cl⁻', 'Na < Na⁺', 'S²⁻ < S', 'K⁺ < Na⁺'], a: 0, e: 'Anions are larger than their atoms.' },
+ { t: 'ion', q: 'Which pair is isoelectronic?', o: ['Na⁺ and Cl⁻', 'K⁺ and Cl⁻', 'Li⁺ and Na⁺', 'O²⁻ and S²⁻'], a: 1, e: 'Both have 18 electrons (2,8,8).' },
+ { t: 'ie', q: 'Which equation represents the first ionization energy of chlorine?', o: ['Cl₂(g) → 2Cl⁺(g) + 2e⁻', 'Cl(g) → Cl⁺(g) + e⁻', 'Cl(g) + e⁻ → Cl⁻(g)', 'Cl(s) → Cl⁺(g) + e⁻'], a: 1, e: 'One mole of gaseous atoms loses one mole of electrons.' },
+ { t: 'ie', q: 'Which element has the lowest first ionization energy?', o: ['Li', 'Na', 'K', 'Mg'], a: 2, e: 'IE decreases down group 1 and increases across.' },
+ { t: 'ie', q: 'Which element has the highest first ionization energy?', o: ['F', 'Ne', 'Na', 'Cl'], a: 1, e: 'Noble gases have the highest IE in each period.' },
+ { t: 'ea', q: 'Which element has the most negative first electron affinity?', o: ['F', 'Cl', 'Br', 'O'], a: 1, e: 'Cl −349; F −328 because its small 2p shell is crowded.' },
+ { t: 'ea', q: 'Which equation represents the first electron affinity of oxygen?', o: ['O(g) + e⁻ → O⁻(g)', 'O₂(g) + 2e⁻ → 2O⁻(g)', 'O(g) → O⁺(g) + e⁻', 'O⁻(g) + e⁻ → O²⁻(g)'], a: 0, e: 'One electron added to a gaseous atom.' },
+ { t: 'ea', q: 'Why is the second electron affinity of oxygen endothermic?', o: ['Oxygen is a non-metal', 'The electron is added to a negative ion', 'Oxygen has a full shell', 'The first EA is positive'], a: 1, e: 'O⁻ repels the incoming electron.' },
+ { t: 'en', q: 'What is the order of increasing electronegativity?', o: ['Cl < P < Al < Sr < Cs', 'Cs < Sr < Al < P < Cl', 'Sr < Cs < Al < Cl < P', 'Al < Cs < Sr < P < Cl'], a: 1, e: 'Increases across, decreases down.' },
+ { t: 'en', q: 'Which element is the most electronegative?', o: ['Cl', 'O', 'F', 'Ne'], a: 2, e: 'Fluorine, 4.0.' },
+ { t: 'en', q: 'Why does electronegativity decrease down group 17?', o: ['Fewer protons', 'Bonding pair further from nucleus and more shielded', 'Molecules get bigger', 'Fewer valence electrons'], a: 1, e: 'More shells weaken the pull on the bonding pair.' },
+ { t: 'oxides', q: 'Which oxide is amphoteric?', o: ['Na₂O', 'Al₂O₃', 'SiO₂', 'SO₃'], a: 1, e: 'Al₂O₃ reacts with both acids and bases.' },
+ { t: 'oxides', q: 'Which oxide forms an alkaline solution in water?', o: ['CO₂', 'P₄O₁₀', 'CaO', 'SO₂'], a: 2, e: 'CaO + H₂O → Ca(OH)₂.' },
+ { t: 'oxides', q: 'What is formed when SO₃ dissolves in water?', o: ['H₂SO₃', 'H₂SO₄', 'H₂S', 'SO₂'], a: 1, e: 'SO₃ + H₂O → H₂SO₄.' },
+ { t: 'oxides', q: 'Which statement about SiO₂ is correct?', o: ['It is basic.', 'It dissolves in water to form an acid.', 'It is acidic and reacts with NaOH.', 'It is amphoteric.'], a: 2, e: 'Insoluble in water, but reacts with hot concentrated bases.' },
+ { t: 'g1', q: 'What are the products when potassium reacts with water?', o: ['K₂O and H₂', 'KOH and H₂', 'KOH and O₂', 'KH and O₂'], a: 1, e: '2K + 2H₂O → 2KOH + H₂.' },
+ { t: 'g1', q: 'Which property increases down group 1?', o: ['Melting point', 'First ionization energy', 'Reactivity', 'Electronegativity'], a: 2, e: 'The valence electron is lost more easily.' },
+ { t: 'g17', q: 'Which mixture produces a colour change?', o: ['I₂(aq) + KBr(aq)', 'Br₂(aq) + KCl(aq)', 'Cl₂(aq) + KI(aq)', 'I₂(aq) + KCl(aq)'], a: 2, e: 'Cl₂ displaces I₂: the solution turns brown.' },
+ { t: 'g17', q: 'Which halogen is a liquid at room temperature?', o: ['F₂', 'Cl₂', 'Br₂', 'I₂'], a: 2, e: 'Bromine is a red-brown liquid.' },
+ { t: 'g17', q: 'Why does reactivity decrease down group 17?', o: ['Fewer valence electrons', 'Weaker attraction of the nucleus for an incoming electron', 'Stronger London forces', 'Covalent bonds get stronger'], a: 1, e: 'Larger atoms with more shielding.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'Atomic and ionic radius', stem: 'Atomic radii (pm): Na 160, Mg 140, Cl 100. Ionic radii (pm): Na⁺ 102, Mg²⁺ 72, Cl⁻ 181.',
+   parts: [
+    { q: 'Explain why the atomic radius decreases from Na to Cl.', m: 2, ms: ['Nuclear charge / number of protons increases', 'Electrons added to the same shell / similar shielding, so outer electrons pulled closer'] },
+    { q: 'Explain why the Na⁺ ion is smaller than the Na atom.', m: 2, ms: ['Na⁺ has lost its outer (third) shell / has fewer shells', 'Same nuclear charge attracts fewer electrons / less electron repulsion'] },
+    { q: 'Explain why Cl⁻ is larger than Cl.', m: 1, ms: ['Extra electron increases repulsion in the outer shell with the same nuclear charge'] },
+    { q: 'Explain why Mg²⁺ is smaller than Na⁺.', m: 2, ms: ['Both are isoelectronic / have 10 electrons (2,8)', 'Mg²⁺ has more protons (12 vs 11), so stronger attraction'] }
+   ] },
+ { title: 'Ionization energy and electronegativity', stem: 'Use section 9 of the data booklet.',
+   parts: [
+    { q: 'Write an equation to represent the first ionization energy of sodium.', m: 1, ms: ['Na(g) → Na⁺(g) + e⁻ (state symbols required)'] },
+    { q: 'Explain why the first ionization energy of potassium is lower than that of sodium.', m: 2, ms: ['K’s valence electron is in a higher energy level / further from the nucleus', 'More shielding, so weaker attraction (outweighs greater nuclear charge)'] },
+    { q: 'Define electronegativity.', m: 1, ms: ['Ability of an atom to attract a bonding / shared pair of electrons'] },
+    { q: 'Arrange Al, Cl, Cs, P and Sr in order of increasing electronegativity.', m: 1, ms: ['Cs < Sr < Al < P < Cl'] }
+   ] },
+ { title: 'Electron affinity', stem: 'First electron affinities (kJ mol⁻¹): C −122, N ≈ 0, O −141, F −328, Cl −349.',
+   parts: [
+    { q: 'Write an equation for the first electron affinity of fluorine.', m: 1, ms: ['F(g) + e⁻ → F⁻(g)'] },
+    { q: 'Suggest why the first electron affinity of nitrogen is much less exothermic than that of carbon.', m: 2, ms: ['The added electron must pair up in a 2p orbital (N is 2p³)', 'Repulsion between the paired electrons'] },
+    { q: 'Suggest why chlorine’s first electron affinity is more negative than fluorine’s.', m: 1, ms: ['F is very small, so the incoming electron is repelled by the crowded 2p electrons'] },
+    { q: 'State and explain the sign of the second electron affinity of oxygen.', m: 2, ms: ['Positive / endothermic', 'Electron added to a negative ion, which repels it'] }
+   ] },
+ { title: 'Oxides of period 3', stem: 'Sodium oxide, aluminium oxide and sulfur trioxide are added separately to water.',
+   parts: [
+    { q: 'Write an equation for the reaction of sodium oxide with water.', m: 1, ms: ['Na₂O + H₂O → 2NaOH'] },
+    { q: 'Write an equation for the reaction of sulfur trioxide with water.', m: 1, ms: ['SO₃ + H₂O → H₂SO₄'] },
+    { q: 'State the term used to describe aluminium oxide and write an equation for its reaction with hydrochloric acid.', m: 2, ms: ['Amphoteric', 'Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O'] },
+    { q: 'Describe the change in the acid–base character of the oxides across period 3.', m: 1, ms: ['Basic (Na, Mg) → amphoteric (Al) → acidic (Si to Cl)'] }
+   ] },
+ { title: 'Groups 1 and 17', stem: 'A small piece of potassium is added to water containing phenolphthalein. In a separate experiment, chlorine water is added to potassium bromide solution.',
+   parts: [
+    { q: 'Write an equation, with state symbols, for potassium reacting with water.', m: 2, ms: ['2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)', 'Correct state symbols'] },
+    { q: 'State two observations when potassium reacts with water.', m: 2, ms: ['Any two: floats / melts into a ball / fizzes / moves around / lilac flame / solution turns pink'] },
+    { q: 'Explain why potassium is more reactive than sodium.', m: 2, ms: ['Outer electron further from the nucleus / more shielded', 'Lower ionization energy, so the electron is lost more easily'] },
+    { q: 'Write an ionic equation for the reaction of chlorine with bromide ions and state what is observed.', m: 2, ms: ['Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂', 'Solution turns from colourless to yellow / orange'] },
+    { q: 'Explain why iodine does not react with potassium bromide solution.', m: 1, ms: ['Iodine is less reactive / a weaker oxidizing agent than bromine'] }
+   ] }
+];
+
+
+/* ===================== games data ===================== */
+const PAIRS = [['Period number', 'Number of occupied shells'], ['Group 17', 'Halogens'], ['Group 1', 'Alkali metals'], ['Group 18', 'Noble gases'], ['Al₂O₃', 'Amphoteric'], ['SO₃ + H₂O', 'H₂SO₄'], ['Na₂O + H₂O', '2NaOH'], ['Fluorine', 'Electronegativity 4.0'], ['Chlorine', 'Most negative EA'], ['Isoelectronic', 'Same number of electrons'], ['X(g) → X⁺(g) + e⁻', 'First ionization energy'], ['X(g) + e⁻ → X⁻(g)', 'First electron affinity'], ['Bromine', 'Red-brown liquid'], ['Potassium + water', 'Lilac flame'], ['Metalloid', 'Si, Ge, As'], ['SiO₂', 'Acidic, insoluble']];
+
+/* which is larger? atoms and ions */
+const RADII = { Li: 130, Na: 160, K: 200, Rb: 215, Cs: 238, Mg: 140, Ca: 174, Al: 124, Si: 114, P: 109, S: 104, Cl: 100, F: 60, O: 64, Br: 117, I: 136, 'Na⁺': 102, 'Mg²⁺': 72, 'Al³⁺': 54, 'K⁺': 138, 'Li⁺': 76, 'Cl⁻': 181, 'S²⁻': 184, 'O²⁻': 140, 'F⁻': 133, 'N³⁻': 146, 'Br⁻': 196 };
+const RPAIRS = [['Na', 'Mg'], ['Na', 'K'], ['Cl', 'Cl⁻'], ['Na', 'Na⁺'], ['Mg', 'Mg²⁺'], ['O²⁻', 'F⁻'], ['Na⁺', 'Mg²⁺'], ['F⁻', 'Na⁺'], ['Mg²⁺', 'Al³⁺'], ['Li⁺', 'Na⁺'], ['S²⁻', 'Cl⁻'], ['Al', 'Si'], ['Cl⁻', 'K⁺'], ['N³⁻', 'O²⁻'], ['Li', 'Na'], ['F', 'Cl'], ['Cl⁻', 'Br⁻'], ['P', 'Cl'], ['Rb', 'Cs'], ['Br', 'I'], ['Al³⁺', 'Al'], ['S', 'S²⁻']];
+const why = (a, b) => { const ion = s => /[⁺⁻]/.test(s), base = s => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, '');
+  if (base(a) === base(b)) return ion(a) && /⁺/.test(a) || ion(b) && /⁺/.test(b) ? 'A cation has lost its outer shell.' : 'An anion has extra electrons and more repulsion.';
+  if (ion(a) && ion(b)) return 'Compare shells first; if isoelectronic, more protons means smaller.';
+  return 'Larger down a group, smaller across a period.'; };
+const RADQ = RPAIRS.map(([a, b]) => { const big = RADII[a] > RADII[b] ? a : b;
+  return mixOpts({ q: `Which is <b>larger</b>?<div class="formula" style="font-size:clamp(1.3rem,3vw,1.9rem);margin-top:.4em">${a} &nbsp;or&nbsp; ${b}</div>`, o: [big, big === a ? b : a], a: 0, e: `${big}: ${RADII[a]} vs ${RADII[b]} pm. ${why(a, b)}` }); });
+
+/* which has the higher first IE? (avoids the HL dips) */
+const IEALL = Object.fromEntries(IEZ);
+const IEPAIRS = [['Na', 'Mg'], ['Li', 'Na'], ['Na', 'K'], ['Ne', 'Ar'], ['F', 'Cl'], ['C', 'N'], ['Si', 'P'], ['S', 'Cl'], ['Cl', 'Ar'], ['Mg', 'Ca'], ['He', 'Ne'], ['O', 'F'], ['Li', 'Be'], ['K', 'Ca'], ['Al', 'Si'], ['F', 'Ne'], ['H', 'Li'], ['B', 'C']];
+const IEQ = IEPAIRS.map(([a, b]) => { const hi = IEALL[a] > IEALL[b] ? a : b, lo = hi === a ? b : a, same = ['Li,Na', 'Na,K', 'Ne,Ar', 'F,Cl', 'Mg,Ca', 'He,Ne', 'H,Li'].includes(a + ',' + b);
+  return mixOpts({ q: `Which has the <b>higher</b> first ionization energy?<div class="formula" style="font-size:clamp(1.3rem,3vw,1.9rem);margin-top:.4em">${a} &nbsp;or&nbsp; ${b}</div>`, o: [hi, lo], a: 0, e: `${hi} (${IEALL[hi]} vs ${IEALL[lo]} kJ mol⁻¹). ${same ? 'Down a group the electron is further away and more shielded.' : 'Across a period nuclear charge increases with similar shielding.'}` }); });
+
+/* electronegativity tug of war */
+const ENV = Object.fromEntries(ENG.concat([['H', 2.2], ['Cs', 0.8], ['Ba', 0.9]]));
+const ENPAIRS = [['O', 'S'], ['F', 'Cl'], ['N', 'P'], ['C', 'N'], ['Na', 'Mg'], ['Cl', 'Br'], ['Br', 'I'], ['Li', 'Na'], ['P', 'S'], ['Al', 'Si'], ['K', 'Ca'], ['C', 'H'], ['O', 'Cl'], ['Cs', 'Ba'], ['Mg', 'Al'], ['B', 'C']];
+const ENQ = ENPAIRS.map(([a, b]) => { const hi = ENV[a] > ENV[b] ? a : b, lo = hi === a ? b : a;
+  return mixOpts({ q: `Which atom wins the tug of war for the bonding pair?<div class="formula" style="font-size:clamp(1.3rem,3vw,1.9rem);margin-top:.4em">${a} &nbsp;vs&nbsp; ${b}</div>`, o: [hi, lo], a: 0, e: `${hi}: ${ENV[hi].toFixed(1)} vs ${ENV[lo].toFixed(1)}.` }); });
+
+/* oxide sorter */
+const OXS = [['Na₂O', 'Basic'], ['MgO', 'Basic'], ['CaO', 'Basic'], ['K₂O', 'Basic'], ['Al₂O₃', 'Amphoteric'], ['SiO₂', 'Acidic'], ['P₄O₁₀', 'Acidic'], ['SO₂', 'Acidic'], ['SO₃', 'Acidic'], ['CO₂', 'Acidic'], ['NO₂', 'Acidic'], ['Cl₂O₇', 'Acidic'], ['CO', 'Neutral'], ['NO', 'Neutral'], ['Li₂O', 'Basic'], ['BaO', 'Basic']];
+const OXNOTE = { 'Al₂O₃': 'It reacts with acids and with bases.', 'SiO₂': 'Insoluble in water, but reacts with hot concentrated NaOH.', CO: 'No reaction with water, acids or bases.', NO: 'No reaction with water, acids or bases.' };
+const OXQ = OXS.map(([f, k]) => ({ q: `<div class="formula" style="font-size:clamp(1.4rem,3vw,2rem)">${f}</div>Acidic, basic, amphoteric or neutral?`, o: ['Basic', 'Amphoteric', 'Acidic', 'Neutral'], a: ['Basic', 'Amphoteric', 'Acidic', 'Neutral'].indexOf(k), e: OXNOTE[f] || (k === 'Basic' ? 'A metal oxide: it forms a hydroxide (alkali) with water or neutralises acids.' : 'A non-metal oxide: it forms an acid in water.') }));
+
+/* displacement duel */
+const HAL = ['F', 'Cl', 'Br', 'I'], HN = { Cl: 'chlorine', Br: 'bromine', I: 'iodine' };
+const DISPQ = shuffle([['Cl', 'Br'], ['Cl', 'I'], ['Br', 'I'], ['Br', 'Cl'], ['I', 'Cl'], ['I', 'Br']]).concat([['Cl', 'Br'], ['Br', 'I']]).map(([x, y]) => { const yes = HAL.indexOf(x) < HAL.indexOf(y);
+  return mixOpts({ q: `Aqueous ${HN[x]} (${x}₂) is added to potassium ${y === 'Cl' ? 'chloride' : y === 'Br' ? 'bromide' : 'iodide'} (K${y}). What happens?`, o: yes ? [`${x}₂ + 2${y}⁻ → 2${x}⁻ + ${y}₂`, 'No reaction', `${y}₂ + 2${x}⁻ → 2${y}⁻ + ${x}₂`] : ['No reaction', `${x}₂ + 2${y}⁻ → 2${x}⁻ + ${y}₂`, `${x}⁻ + ${y}⁻ → ${x}${y}`], a: 0, e: yes ? `${HN[x][0].toUpperCase() + HN[x].slice(1)} is more reactive, so it oxidizes ${y}⁻.` : `${HN[x][0].toUpperCase() + HN[x].slice(1)} is less reactive than ${HN[y]}: no displacement.` }); });
+
+/* table tour: period, group, block */
+const ELS = [['He', 1, 18, 's'], ['Cl', 3, 17, 'p'], ['Ba', 6, 2, 's'], ['Fr', 7, 1, 's'], ['Fe', 4, 8, 'd'], ['Si', 3, 14, 'p'], ['K', 4, 1, 's'], ['Br', 4, 17, 'p'], ['N', 2, 15, 'p'], ['Mg', 3, 2, 's'], ['Zn', 4, 12, 'd'], ['I', 5, 17, 'p'], ['Sb', 5, 15, 'p'], ['Ca', 4, 2, 's'], ['Al', 3, 13, 'p'], ['O', 2, 16, 'p']];
+const PTQ = ELS.map(([s, p, g, b]) => { const right = `Period ${p}, group ${g}, ${b}-block`;
+  const wrong = shuffle([...new Set([`Period ${g > 7 ? p + 1 : g}, group ${p}, ${b}-block`, `Period ${p + 1}, group ${g}, ${b}-block`, `Period ${p}, group ${g === 1 ? 2 : g - 1}, ${b === 's' ? 'p' : 's'}-block`, `Period ${Math.max(1, p - 1)}, group ${g}, ${b === 'p' ? 'd' : 'p'}-block`])]).filter(w => w !== right).slice(0, 3);
+  return mixOpts({ q: `Where does <b>${s}</b> live?`, o: [right].concat(wrong), a: 0, e: `${s}: ${right}.${s === 'He' ? ' Helium is 1s², so it is s-block even though it sits in group 18.' : ''}` }); });
+
+/* ===================== escape room ===================== */
+const SYNTH = [
+ { start: 'Na → Na⁺', target: 'size', steps: [
+   { product: 'configs', ask: 'Configurations of Na and Na⁺?', o: ['2,8,1 and 2,8', '2,8,1 and 2,8,2', '2,8 and 2,8,1', '2,8,1 and 2,7'], a: 0, e: 'One electron lost from shell 3.' },
+   { product: 'shells', ask: 'What happens to the number of occupied shells?', o: ['Decreases from 3 to 2', 'Stays at 3', 'Increases to 4', 'Decreases to 1'], a: 0, e: 'The whole third shell is gone.' },
+   { product: 'size', ask: 'So Na⁺ is…', o: ['smaller than Na', 'larger than Na', 'the same size', 'impossible to compare'], a: 0, e: '102 pm vs 160 pm.' } ] },
+ { start: 'Na vs K', target: 'reactivity', steps: [
+   { product: 'shells', ask: 'Which has more occupied shells?', o: ['K (4)', 'Na (3)', 'Same', 'Neither'], a: 0, e: 'K is in period 4.' },
+   { product: 'IE', ask: 'So which has the lower first IE?', o: ['K', 'Na', 'Same', 'Depends on temperature'], a: 0, e: '419 vs 496 kJ mol⁻¹.' },
+   { product: 'water', ask: 'With water, potassium…', o: ['reacts more vigorously, lilac flame', 'reacts less vigorously', 'does not react', 'forms K₂O and O₂'], a: 0, e: 'Easier to lose the electron, faster reaction.' } ] },
+ { start: 'Cl₂ + KI(aq)', target: 'observation', steps: [
+   { product: 'reactivity', ask: 'Which is more reactive?', o: ['Chlorine', 'Iodine', 'Same', 'Potassium'], a: 0, e: 'Reactivity decreases down group 17.' },
+   { product: 'equation', ask: 'Ionic equation?', o: ['Cl₂ + 2I⁻ → 2Cl⁻ + I₂', 'I₂ + 2Cl⁻ → 2I⁻ + Cl₂', 'Cl₂ + I₂ → 2ICl', 'No reaction'], a: 0, e: 'Chlorine oxidizes iodide.' },
+   { product: 'colour', ask: 'Colour change?', o: ['Colourless to brown', 'Brown to colourless', 'Colourless to green', 'No change'], a: 0, e: 'Iodine forms a brown solution.' } ] },
+ { start: 'Period 3 oxides', target: 'acid–base', steps: [
+   { product: 'Na₂O', ask: 'Na₂O in water gives…', o: ['NaOH: alkaline', 'H₂SO₄: acidic', 'no reaction', 'NaCl: neutral'], a: 0, e: 'Na₂O + H₂O → 2NaOH.' },
+   { product: 'Al₂O₃', ask: 'Al₂O₃ is…', o: ['amphoteric', 'basic only', 'acidic only', 'neutral'], a: 0, e: 'Reacts with acids and bases.' },
+   { product: 'SO₃', ask: 'SO₃ in water gives…', o: ['H₂SO₄', 'H₂SO₃', 'H₂S', 'SO₂'], a: 0, e: 'Sulfuric acid.' },
+   { product: 'trend', ask: 'Across period 3 the oxides become…', o: ['more acidic', 'more basic', 'more ionic', 'more soluble'], a: 0, e: 'Basic → amphoteric → acidic.' } ] },
+ { start: 'O²⁻, F⁻, Na⁺, Mg²⁺', target: 'smallest', steps: [
+   { product: 'electrons', ask: 'How many electrons does each have?', o: ['10', '8', '12', 'They differ'], a: 0, e: 'All 2,8: isoelectronic.' },
+   { product: 'decider', ask: 'So what decides the size?', o: ['Number of protons', 'Number of shells', 'Charge sign only', 'Number of neutrons'], a: 0, e: 'Same electrons, different nuclear charge.' },
+   { product: 'smallest', ask: 'Which is smallest?', o: ['Mg²⁺', 'O²⁻', 'F⁻', 'Na⁺'], a: 0, e: '12 protons pull hardest.' } ] },
+ { start: 'F vs Cl', target: 'which wins?', steps: [
+   { product: 'EN', ask: 'More electronegative?', o: ['F', 'Cl', 'Same', 'Neither'], a: 0, e: '4.0 vs 3.2.' },
+   { product: 'EA', ask: 'More negative first electron affinity?', o: ['Cl', 'F', 'Same', 'Neither'], a: 0, e: '−349 vs −328 kJ mol⁻¹.' },
+   { product: 'why', ask: 'Why does F lose on EA?', o: ['Small atom: crowded 2p electrons repel the newcomer', 'F has fewer protons', 'F is a gas', 'F has more shells'], a: 0, e: 'Electron–electron repulsion in the small 2p shell.' } ] }
+];
+
+/* ===================== trend map ===================== */
+const MAPNODES = {
+ c_across: [110, 150, 'Across: more protons'], c_down: [110, 400, 'Down: extra shell'], c_ion: [110, 600, 'Electrons lost or gained'],
+ p_rad: [480, 60, 'Atomic radius'], p_ie: [480, 170, 'Ionization energy'], p_ea: [480, 280, 'Electron affinity'], p_en: [480, 390, 'Electronegativity'], p_met: [480, 500, 'Metallic character'], p_ionr: [480, 620, 'Ionic radius'],
+ e_rad: [850, 40, 'Radius: ↓ across, ↑ down'], e_ie: [850, 130, 'Noble gases highest'], e_ea: [850, 220, 'Cl most negative'], e_en: [850, 310, 'F = 4.0'], e_g17: [850, 400, 'Group 17: less reactive ↓'], e_g1: [850, 490, 'Group 1: more reactive ↓'], e_ox: [850, 570, 'Oxides: basic → acidic'], e_iso: [850, 650, 'O²⁻ > F⁻ > Na⁺ > Mg²⁺']
+};
+const MAPEDGES = [
+ ['c_across', 'p_rad', 0, 'Radius decreases across a period', 'More protons pull the same shell closer', 'Cause', 'Across a period nuclear charge increases while the electrons are in the same shell with similar shielding, so the atomic radius decreases.', 0.5],
+ ['c_across', 'p_ie', 0, 'IE increases across a period', 'The valence electron is held more strongly', 'Cause', 'Increasing nuclear charge with similar shielding means more energy is needed to remove the valence electron.', 0.5],
+ ['c_across', 'p_ea', 0, 'EA becomes more negative across', 'An incoming electron is attracted more strongly', 'Cause', 'A greater nuclear charge in a smaller atom releases more energy when an electron is added.', 0.4],
+ ['c_across', 'p_en', 0, 'Electronegativity increases across', 'The bonding pair is pulled harder', 'Cause', 'Greater nuclear charge and smaller radius increase the attraction for a bonding pair.', 0.4],
+ ['c_across', 'p_met', 0, 'Metallic character decreases across', 'Electrons are harder to lose', 'Cause', 'Across a period ionization energy rises, so atoms lose electrons less readily and become less metallic.', 0.4],
+ ['c_down', 'p_rad', 0, 'Radius increases down a group', 'One more occupied shell each period', 'Cause', 'Down a group the valence electrons occupy a higher energy level, further from the nucleus.', 0.5],
+ ['c_down', 'p_ie', 0, 'IE decreases down a group', 'Further away and more shielded', 'Cause', 'The extra shell and shielding outweigh the larger nuclear charge, so the valence electron is removed more easily.', 0.5],
+ ['c_down', 'p_ea', 0, 'EA less negative down (after Cl)', 'Electron enters a shell further from the nucleus', 'Cause', 'The incoming electron is further from the nucleus and more shielded, so less energy is released.', 0.5],
+ ['c_down', 'p_en', 0, 'Electronegativity decreases down', 'The bonding pair is further away', 'Cause', 'More shielding and a larger radius weaken the attraction for a bonding pair.', 0.5],
+ ['c_down', 'p_met', 0, 'Metallic character increases down', 'Electrons are easier to lose', 'Cause', 'Lower ionization energy down a group makes elements more metallic.', 0.5],
+ ['c_ion', 'p_ionr', 0, 'Cations shrink, anions swell', 'Lost shell vs extra repulsion', 'Cause', 'Cations lose their outer shell; anions gain electrons into the same shell, increasing repulsion with the same nuclear charge.', 0.5],
+ ['p_rad', 'e_rad', 0, 'Na 160 → Cl 100 pm', 'Li 130 → Cs 238 pm', 'Example', 'Atomic radius decreases across period 3 and increases down group 1.', 0.5],
+ ['p_ie', 'e_ie', 0, 'He, Ne, Ar at the peaks', 'Alkali metals at the troughs', 'Example', 'Noble gases have the highest first IE in each period; group 1 the lowest.', 0.5],
+ ['p_ea', 'e_ea', 0, 'Cl −349, F −328 kJ mol⁻¹', 'F is small and crowded', 'Example', 'Chlorine has the most exothermic first electron affinity because fluorine’s small 2p shell repels an incoming electron.', 0.5],
+ ['p_en', 'e_en', 0, 'Fluorine tops the Pauling scale', 'Small, high nuclear charge, little shielding', 'Example', 'Fluorine is the most electronegative element, 4.0.', 0.5],
+ ['p_en', 'e_g17', 0, 'F₂ > Cl₂ > Br₂ > I₂', 'Decreasing non-metallic character', 'Example', 'Reactivity of the halogens decreases down the group: a more reactive halogen displaces a less reactive halide.', 0.5],
+ ['p_met', 'e_g1', 0, 'Li < Na < K < Rb < Cs', 'Increasing metallic character', 'Example', 'Reactivity of the alkali metals increases down the group as first ionization energy falls.', 0.5],
+ ['p_ie', 'e_g1', 0, 'Lower IE, faster reaction', 'K 419 vs Na 496 kJ mol⁻¹', 'Example', 'Potassium reacts more vigorously with water than sodium because its valence electron is lost more easily.', 0.45],
+ ['p_met', 'e_ox', 0, 'Na₂O, MgO → Al₂O₃ → SiO₂ … SO₃', 'Basic, amphoteric, acidic', 'Example', 'Metal oxides are basic, Al₂O₃ is amphoteric and non-metal oxides are acidic.', 0.5],
+ ['p_ionr', 'e_iso', 0, 'Isoelectronic: all 2,8', 'More protons, smaller ion', 'Example', 'For isoelectronic ions the radius decreases as the number of protons increases.', 0.5]
+];
+
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('tm_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('tm_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s).replace(/SN([12])/g, 'S<sub>N</sub>$1');
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'map', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, map: renderMap, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Mendy says: kia kaha! A little revision every day keeps the trends in your head.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>Topic 3 statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">Topic 3</span>' : ''}
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Topic 3 checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The syllabus statements at the top of your Topic 3 notes. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* turn a small piece of HTML (b, i, sub, sup) into Word runs */
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(c[1], { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(c[2])))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Table Manners · SL Periodicity revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${t.title}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(t.summary))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+/* save: inside the Claude artifact viewer use its downloads capability; on an ordinary website (GitHub Pages) use a normal link */
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').replace(/[⦵]/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'pt', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge ${t.level === 'HL' ? 'hl' : ''}">${t.code} · ${t.level === 'HL' ? 'HL' : 'SL and HL'}</span>${t.t20 ? ' <span class="badge">In your Topic 3 notes</span>' : ''}</div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-SL-Periodicity-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3200);
+  };
+  draw();
+}
+
+/* ---------- reaction map ---------- */
+function renderMap() {
+  const W = 960, H = 690, hw = 100, hh = 22;
+  const edgeEnd = (c, toward) => { const dx = toward[0] - c[0], dy = toward[1] - c[1]; const t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6)); return [c[0] + dx * t, c[1] + dy * t]; };
+  let edges = '', nodes = '';
+  MAPEDGES.forEach((e, i) => {
+    const a = MAPNODES[e[0]], b = MAPNODES[e[1]], off = e[2];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = mx - dy / len * off, cy = my + dx / len * off;
+    const s = edgeEnd(a, [cx, cy]), t = edgeEnd(b, [cx, cy]);
+    const u = e[7] ?? .5, bx = (1 - u) * (1 - u) * s[0] + 2 * u * (1 - u) * cx + u * u * t[0], by = (1 - u) * (1 - u) * s[1] + 2 * u * (1 - u) * cy + u * u * t[1];
+    edges += `<g class="edge" data-e="${i}" tabindex="0" role="button" aria-label="Reaction ${i + 1}"><path d="M${s[0]},${s[1]} Q${cx},${cy} ${t[0]},${t[1]}" marker-end="url(#mapah)"/><circle cx="${bx}" cy="${by}" r="13"/><text x="${bx}" y="${by + 1}">${i + 1}</text></g>`;
+  });
+  Object.entries(MAPNODES).forEach(([k, n]) => { nodes += `<g class="node" data-n="${k}" tabindex="0" role="button" aria-label="${n[2]}"><rect x="${n[0] - hw}" y="${n[1] - hh}" width="${hw * 2}" height="${hh * 2}"/><text x="${n[0]}" y="${n[1] + 1}">${n[2]}</text></g>`; });
+  $('#mapSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Periodic trend map">${edges}${nodes}</svg>`;
+  const info = $('#mapInfo');
+  const selEdge = i => {
+    const e = MAPEDGES[i];
+    $$('#mapSvg .edge').forEach(g => { const on = +g.dataset.e === i; g.classList.toggle('sel', on); $('path', g).setAttribute('marker-end', on ? 'url(#mapahsel)' : 'url(#mapah)'); });
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === e[0] || g.dataset.n === e[1]));
+    info.innerHTML = `<span class="badge">${e[5]}</span><h3 style="margin-top:8px">${i + 1}. ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]}</h3>
+      <p><b>What</b><br>${e[3]}</p><p><b>Detail</b><br>${e[4]}</p><p><b>Say it in the exam</b><br>${e[6]}</p>`;
+  };
+  const selNode = k => {
+    $$('#mapSvg .node').forEach(g => g.classList.toggle('sel', g.dataset.n === k));
+    $$('#mapSvg .edge').forEach(g => { g.classList.remove('sel'); $('path', g).setAttribute('marker-end', 'url(#mapah)'); });
+    const out = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[0] === k), inn = MAPEDGES.map((e, i) => [e, i]).filter(([e]) => e[1] === k);
+    const li = arr => arr.length ? '<ul>' + arr.map(([e, i]) => `<li><a href="#map" data-go="${i}">${i + 1}</a>: ${MAPNODES[e[0]][2]} → ${MAPNODES[e[1]][2]} (${e[3]})</li>`).join('') + '</ul>' : '<p>None on this map.</p>';
+    info.innerHTML = `<h3>${MAPNODES[k][2]}</h3>${out.length ? '<p><b>Connects to</b></p>' + li(out) : ''}${inn.length ? '<p><b>Explained by</b></p>' + li(inn) : ''}`;
+    $$('[data-go]', info).forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); selEdge(+a.dataset.go); }));
+  };
+  $$('#mapSvg .edge').forEach(g => { const f = () => selEdge(+g.dataset.e); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#mapSvg .node').forEach(g => { const f = () => selNode(g.dataset.n); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  info.innerHTML = `<h3>How to use the map</h3><p>Select a numbered circle to see the link, the detail and an exam-ready sentence.</p><p>Select a property to see its causes and examples, or a cause to see every trend it explains.</p><p>Challenge: cover this panel and explain each numbered link aloud.</p>`;
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Superb work!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = (body) => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Couples Therapy', desc: 'Memory match: pair each periodicity term with its partner.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'pt', name: 'Table Tour', desc: 'Period, group and block of each element.', icon: ICON('<rect x="4" y="8" width="8" height="8" fill="#E5383B"/><rect x="4" y="18" width="8" height="8" fill="#E5383B"/><rect x="14" y="18" width="8" height="8" fill="#F2B705"/><rect x="32" y="8" width="8" height="8" fill="#169C5B"/><rect x="32" y="18" width="8" height="8" fill="#169C5B"/><rect x="24" y="28" width="8" height="8" fill="#2F6FED"/>'), run: () => roundGame({ key: 'pt', title: 'Table Tour', intro: 'Period = number of shells. Group = valence electrons (add 10 in the p-block). Block = sublevel being filled.', items: PTQ }) },
+ { id: 'rad', name: 'Radius Rumble', desc: '60 seconds: which is larger, atom or ion?', icon: ICON('<circle cx="15" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="31" cy="22" r="12" fill="none" stroke="#E5383B" stroke-width="3"/>'), run: () => roundGame({ key: 'rad', title: 'Radius Rumble', intro: 'Bigger down a group, smaller across. Cations shrink, anions swell. Isoelectronic? More protons, smaller. 60 seconds: go!', items: RADQ, timed: 60 }) },
+ { id: 'ie', name: 'IE Showdown', desc: 'Which has the higher first ionization energy?', icon: ICON('<path d="M6,36 L14,22 L20,28 L28,12 L34,18 L40,8" fill="none" stroke="#2F6FED" stroke-width="3" stroke-linejoin="round"/>'), run: () => roundGame({ key: 'ie', title: 'IE Showdown', intro: 'Up across a period, down a group. Noble gases highest, alkali metals lowest.', items: IEQ }) },
+ { id: 'en', name: 'Tug of War', desc: 'Which atom pulls the bonding pair harder?', icon: ICON('<path d="M4,24 H40" stroke="currentColor" stroke-width="3"/><circle cx="8" cy="24" r="5" fill="#E5383B"/><circle cx="36" cy="24" r="5" fill="#2F6FED"/><circle cx="22" cy="24" r="3" fill="#F2B705"/>'), run: () => roundGame({ key: 'en', title: 'Tug of War', intro: 'Electronegativity increases across a period and decreases down a group. Fluorine never loses.', items: ENQ }) },
+ { id: 'ox', name: 'Oxide Sorter', desc: 'Acidic, basic, amphoteric or neutral?', icon: ICON('<rect x="4" y="12" width="11" height="22" rx="3" fill="#2F6FED"/><rect x="17" y="12" width="11" height="22" rx="3" fill="#9AA5B5"/><rect x="30" y="12" width="11" height="22" rx="3" fill="#E5383B"/>'), run: () => roundGame({ key: 'ox', title: 'Oxide Sorter', intro: 'Metal oxides are basic, non-metal oxides acidic. Al₂O₃ sits on the fence; CO and NO are neutral.', items: OXQ }) },
+ { id: 'disp', name: 'Displacement Duel', desc: 'Will the halogen displace the halide?', icon: ICON('<circle cx="14" cy="22" r="9" fill="#9BD86B"/><circle cx="30" cy="22" r="9" fill="#B5462C"/><path d="M14,36 L30,36" stroke="currentColor" stroke-width="3" marker-end=""/>'), run: () => roundGame({ key: 'disp', title: 'Displacement Duel', intro: 'A halogen displaces any halide below it in group 17. Higher bullies lower.', items: DISPQ }) },
+ { id: 'synth', name: 'Table Manners Escape Room', desc: 'Answer each step correctly to escape.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Nailed it!', 'Periodically brilliant!', 'Top of the table!', 'Elementary!', 'Trending!', 'Noble effort!'];
+const groans = ['Not quite.', 'Wrong period!', 'Bad table manners!', 'Shielded from the truth!', 'Displaced!'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  let items = shuffle(cfg.items), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Couples Therapy</h3><p class="lead">Turn over two cards at a time. Match each term to its partner in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">Na</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Every redox couple needs a partner. Find them.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">Na</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.o[x.a] : x.product + '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Table Manners Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Start: <b>${room.start}</b>. Escape with: <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> ${st.ask}</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right answer opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That’s not it. Think shells, protons and shielding, then try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { if (/^\d+$/.test(it.o[0])) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+
+</script>
+</body>
+</html>
