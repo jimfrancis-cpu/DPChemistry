@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quantum Leap · HL Atomic Structure Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(circle at 1px 1px, rgba(136,160,192,.28) 1.2px, transparent 0);background-size:26px 26px;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub,sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto;overflow:visible}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 14s linear infinite;transform-origin:75px 75px}
+  .benzo .ring.r2{animation-duration:19s;animation-direction:reverse}
+  .benzo .ring.r3{animation-duration:23s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.notes-layout>*,.mapwrap>*,.fc-wrap>*{min-width:0}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:20px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol .lab{font-size:13px;fill:var(--ink);font-weight:700}
+.mol .note{font-size:14px;fill:var(--ink)}
+.mol line,.mol path.b{stroke:var(--ink);stroke-width:2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .purple{fill:var(--hl)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+.obox{display:inline-flex;align-items:center;justify-content:center;width:2.3em;height:1.9em;border:2px solid var(--ink);margin-right:-2px;font-weight:700;background:var(--paper);letter-spacing:-.1em;vertical-align:middle}
+.obox.hot{background:var(--sulfur);color:#17233B}
+.orbrow{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.orbrow .el{font-family:var(--display);font-weight:800;min-width:2.4em}
+.orbrow .sub{display:inline-flex;align-items:center;white-space:nowrap}
+.orbrow .sl{font-size:.8rem;color:var(--muted);margin:0 2px 0 10px}
+.ie-el{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.ielist{font-family:var(--display);font-size:1.15rem;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.ielist span{border:2px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--paper2)}
+.ielist span i{font-style:normal;font-size:.75rem;color:var(--muted);margin-right:4px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* spectrum lab */
+.mapwrap{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:640px;width:100%;display:block}
+.mapsvg text{fill:var(--ink);font-family:var(--body);font-size:14px}
+.mapsvg .tiny{font-size:12px;fill:var(--muted)}
+.mapsvg .lvl{stroke:var(--ink);stroke-width:2}
+.mapsvg .lvl.inf{stroke-dasharray:6 5}
+.mapsvg .tr{cursor:pointer}
+.mapsvg .tr .v{stroke-width:3;fill:none}
+.mapsvg .tr .hit{stroke:transparent;stroke-width:18;fill:none}
+.mapsvg .tr.lim .v{stroke-dasharray:5 4}
+.mapsvg .tr:hover .v,.mapsvg .tr.sel .v{stroke-width:6}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.mapinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px}
+.mapinfo dt{color:var(--muted);font-size:.9rem}
+.mapinfo dd{margin:0;font-weight:700}
+.strip{background:#0b1220;border-radius:10px;display:block;width:100%;margin:6px 0}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.calcgrid label{font-weight:700;display:block;margin-bottom:4px}
+.calcgrid input{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.calcout{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.98rem}
+.calcout p{margin:0 0 4px}
+.swatch{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-2px;border:1px solid var(--line);margin-right:4px}
+
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FED"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Quantum Leap home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-60 20 20)"/><circle cx="20" cy="20" r="4" fill="#E5383B"/></svg>
+      Quantum Leap
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#lab">Spectrum lab</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Paper 2</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All DP Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Atomic structure, one quantum leap at a time.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,11 C10,-4 20,26 30,11 S50,-4 60,11 S80,26 90,11 S110,-4 120,11 S140,26 150,11 S170,-4 180,11 S200,26 210,11 S230,-4 240,11 S260,26 270,11 S290,-4 300,11 S320,26 330,11 S350,-4 360,11 S380,26 390,11 S410,-4 420,11" fill="none" stroke="#E5383B" stroke-width="4"/></svg>
+      </h1>
+      <p class="lede">HL revision for the IB Diploma Chemistry guide (first assessment 2025): mass spectra and relative atomic mass, emission spectra and the convergence limit, ΔE = hf calculations, first ionisation energy trends and successive ionisation energies. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Niels, a cartoon atom wearing safety goggles">
+        <g class="ring"><g><ellipse cx="75" cy="75" rx="70" ry="22" fill="none" stroke="#2F6FED" stroke-width="4"/><circle cx="145" cy="75" r="7" fill="#2F6FED" stroke="#17233B" stroke-width="2.5"/></g></g>
+        <g class="ring r2"><g transform="rotate(60 75 75)"><ellipse cx="75" cy="75" rx="70" ry="22" fill="none" stroke="#E5383B" stroke-width="4"/><circle cx="145" cy="75" r="7" fill="#E5383B" stroke="#17233B" stroke-width="2.5"/></g></g>
+        <g class="ring r3"><g transform="rotate(-60 75 75)"><ellipse cx="75" cy="75" rx="70" ry="22" fill="none" stroke="#169C5B" stroke-width="4"/><circle cx="145" cy="75" r="7" fill="#169C5B" stroke="#17233B" stroke-width="2.5"/></g></g>
+        <circle cx="75" cy="77" r="33" fill="#F2B705" stroke="#17233B" stroke-width="5"/>
+        <path d="M44,68 Q75,60 106,68" stroke="#2F6FED" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="62" cy="71" r="10" fill="#DDEBFF" stroke="#2F6FED" stroke-width="4"/><circle cx="88" cy="71" r="10" fill="#DDEBFF" stroke="#2F6FED" stroke-width="4"/>
+        <circle cx="62" cy="72" r="3.8" fill="#17233B"/><circle cx="88" cy="72" r="3.8" fill="#17233B"/>
+        <path d="M63,90 q12,11 24,0" stroke="#17233B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <circle cx="54" cy="86" r="4" fill="#F4A6B8"/><circle cx="96" cy="86" r="4" fill="#F4A6B8"/>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Paper 1A style</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Paper 2</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. This is the HL extension of atomic structure (old curriculum Topic 12; new curriculum S1.2.3 and S1.3.5 to S1.3.7), with a quick recap of the SL emission spectra it builds on.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-lab">
+  <h2>Spectrum lab</h2>
+  <p class="lead">The energy levels of a hydrogen atom, drawn to scale. Select an arrow, or a button underneath, to see the series, region and energy of that transition worked out with the data booklet constants. Then try the photon calculator.</p>
+  <div class="mapwrap">
+    <div><div class="mapsvg" id="labSvg"></div><div class="chips" id="labChips" style="margin-top:12px"></div></div>
+    <div class="panel mapinfo" id="labInfo"></div>
+  </div>
+  <div class="panel" style="margin-top:22px" id="calcPanel"></div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Twenty-four multiple-choice questions in the style of Paper 1A. Paper 1A has no calculator, so the numbers here are friendly. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Paper 2 practice</h2>
+  <p class="lead">Structured questions with marks. Write your answer first, then reveal the markscheme and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Quantum Leap is an independent revision resource written for the IB Diploma Chemistry guide (first assessment 2025). It is not produced or endorsed by the IBO. Calculations use the data booklet constants h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹ and Nᴀ = 6.02 × 10²³ mol⁻¹; ionisation energies are from your class notes. Always check against your own data booklet.</div>
+</footer>
+<script>
+/* ===================== helpers for drawings ===================== */
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+const HC = { h: 6.63e-34, c: 3.00e8, NA: 6.02e23 };
+
+/* ---------- mass spectra ---------- */
+function msSVG(peaks, cfg) {
+  const X = v => 70 + (v - cfg.x0) / (cfg.x1 - cfg.x0) * 450, Y = v => 230 - v / cfg.ymax * 185;
+  let b = L(70, 230, 530, 230) + L(70, 230, 70, 30);
+  b += `<text x="22" y="130" class="tiny" transform="rotate(-90 22 130)" text-anchor="middle">${cfg.ylab || 'relative abundance'}</text>` + T(300, 266, 'mass / charge ratio (m/z)', 'tiny', 'middle');
+  cfg.ticks.forEach(t => { b += L(X(t), 230, X(t), 236) + T(X(t), 251, t, 'tiny', 'middle'); });
+  (cfg.yt || []).forEach(v => { b += L(64, Y(v), 70, Y(v)) + T(60, Y(v) + 4, v, 'tiny', 'end'); });
+  peaks.forEach(p => { b += `<rect x="${X(p[0]) - 4}" y="${Y(p[1])}" width="8" height="${230 - Y(p[1])}" rx="2" style="fill:${p[3] || 'var(--nitrogen)'}"/>` + (p[2] ? T(X(p[0]), Y(p[1]) - 8, p[2], 'lab', 'middle') : ''); });
+  return SV(560, 272, b + (cfg.extra || ''), cfg.label || 'Mass spectrum');
+}
+const cuCfg = { x0: 60, x1: 68, ticks: [61, 62, 63, 64, 65, 66, 67], ymax: 15, yt: [5, 10, 15], label: 'Mass spectrum of copper' };
+const clSVG = msSVG([[35, 7.5, '3'], [37, 2.5, '1'], [70, 9, '9'], [72, 6, '6'], [74, 1, '1']],
+  { x0: 28, x1: 78, ticks: [35, 37, 70, 72, 74], ymax: 10, label: 'Mass spectrum of chlorine',
+    extra: T(150, 70, 'Cl⁺ atom peaks: 3 : 1', 'tiny') + T(430, 110, 'Cl₂⁺ molecule peaks: 9 : 6 : 1', 'tiny', 'end') });
+
+/* ---------- energy levels (schematic) ---------- */
+const LY = { 1: 222, 2: 142, 3: 104, 4: 84, 5: 73, 6: 67, inf: 52 };
+const sPos = (nf, ni) => { const v = 1 / (nf * nf) - (ni === 'inf' ? 0 : 1 / (ni * ni)); const mn = (1 / (nf * nf) - 1 / ((nf + 1) * (nf + 1))) * 0.85, mx = 1 / (nf * nf) * 1.04; return (v - mn) / (mx - mn); };
+const BALMER_COL = { 3: '#E5383B', 4: '#19A7CE', 5: '#2F6FED', 6: '#7B3FE4' };
+function levSVG(o) {
+  let b = '';
+  [1, 2, 3, 4, 5, 6].forEach(n => { b += L(60, LY[n], 300, LY[n]); });
+  b += `<line x1="60" y1="52" x2="300" y2="52" class="dash" style="stroke:var(--ink);stroke-width:2"/>`;
+  [1, 2, 3, 4].forEach(n => { b += T(52, LY[n] + 5, 'n = ' + n, 'tiny', 'end'); });
+  b += T(52, 50, 'n = ∞', 'tiny', 'end') + T(180, 252, 'energy levels (spacing not to scale)', 'tiny', 'middle');
+  (o.arrows || []).forEach(a => {
+    const y1 = LY[a[1]], y2 = LY[a[2]], up = y2 < y1;
+    b += `<path d="M${a[0]},${y1 + (up ? -2 : 2)} V${y2 + (up ? 6 : -6)}" style="stroke:${a[3]};stroke-width:3;fill:none${a[4] ? ';stroke-dasharray:5 4' : ''}" marker-end="url(#${up ? 'ahb' : 'ah'})"/>`;
+  });
+  (o.e || []).forEach(e => { b += `<circle cx="${e[0]}" cy="${e[1]}" r="7" style="fill:var(--nitrogen);stroke:var(--ink);stroke-width:2"/>` + T(e[0], e[1] + 4, '–', '', 'middle').replace('<text', '<text style="fill:#fff;font-size:13px;font-weight:700"'); });
+  if (o.photon) { const [x, y, c] = o.photon; b += `<path d="M${x},${y} q5,-9 10,0 t10,0 t10,0 t10,0 t10,0 t10,0" style="stroke:${c};stroke-width:3;fill:none"/>` + `<path d="M${x + 60},${y - 6} L${x + 70},${y} L${x + 60},${y + 6}" style="fill:${c}"/>` + T(x + 4, y + 22, 'photon', 'tiny'); }
+  if (o.strip) {
+    b += `<rect x="330" y="160" width="210" height="44" rx="6" style="fill:#0b1220"/>` + T(330, 150, o.strip.label, 'tiny') + T(435, 222, 'frequency →  (wavelength ←)', 'tiny', 'middle');
+    o.strip.lines.forEach(l => { const x = 336 + l[0] * 198; b += `<line x1="${x}" y1="164" x2="${x}" y2="200" style="stroke:${l[1]};stroke-width:${l[2] ? 1.5 : 3}${l[2] ? ';stroke-dasharray:3 3' : ''}"/>`; });
+  }
+  (o.text || []).forEach((t, i) => { b += T(330, 46 + i * 21, t, 'note'); });
+  return SV(610, 262, b, o.label || 'Electron energy levels');
+}
+const balmerLines = upto => [3, 4, 5, 6, 7, 8, 9, 10].filter(n => n <= upto).map(n => [sPos(2, n), BALMER_COL[n] || '#B48CFF']);
+const lymanLines = () => [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => [sPos(1, n), '#B48CFF']).concat([[sPos(1, 'inf'), '#FFFFFF', true]]);
+
+/* ---------- first ionisation energy graph ---------- */
+const IE1 = [['H', 1312], ['He', 2372], ['Li', 520], ['Be', 899], ['B', 800], ['C', 1086], ['N', 1402], ['O', 1314], ['F', 1680], ['Ne', 2080], ['Na', 496], ['Mg', 737], ['Al', 578], ['Si', 787], ['P', 1012], ['S', 1000], ['Cl', 1251], ['Ar', 1521], ['K', 419]];
+function ie1SVG(o) {
+  const X = i => 74 + i * 25, Y = v => 228 - v / 2500 * 186;
+  let b = L(64, 228, 540, 228) + L(64, 228, 64, 30);
+  [500, 1000, 1500, 2000, 2500].forEach(v => { b += L(58, Y(v), 64, Y(v)) + T(54, Y(v) + 4, v, 'tiny', 'end'); });
+  b += `<text x="14" y="130" class="tiny" transform="rotate(-90 14 130)" text-anchor="middle">IE₁ / kJ mol⁻¹</text>`;
+  b += `<polyline points="${IE1.map((e, i) => X(i) + ',' + Y(e[1])).join(' ')}" style="fill:none;stroke:var(--muted);stroke-width:2"/>`;
+  (o.segs || []).forEach(s => { b += `<polyline points="${IE1.slice(s[0], s[1] + 1).map((e, k) => X(s[0] + k) + ',' + Y(e[1])).join(' ')}" style="fill:none;stroke:${s[2]};stroke-width:5;stroke-linecap:round"/>`; });
+  IE1.forEach((e, i) => { b += `<circle cx="${X(i)}" cy="${Y(e[1])}" r="4.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>` + T(X(i), 246, e[0], 'tiny', 'middle'); });
+  (o.ring || []).forEach(r => { b += `<circle cx="${X(r[0])}" cy="${Y(IE1[r[0]][1])}" r="10" style="fill:none;stroke:${r[1]};stroke-width:3"/>`; });
+  (o.notes || []).forEach(n => { b += T(n[0], n[1], n[2], 'lab', n[3]); });
+  b += T(300, 266, 'elements in order of atomic number', 'tiny', 'middle');
+  return SV(560, 272, b, 'First ionisation energies of H to K');
+}
+
+/* ---------- successive ionisation energies of aluminium ---------- */
+const AL = [578, 1817, 2745, 11577, 14842, 18379, 23326, 27465, 31853, 38473, 42647, 201266, 222316];
+function succSVG(groups) {
+  const X = i => 84 + i * 35, Y = v => 228 - (Math.log10(v) - 2) * 47;
+  let b = L(64, 228, 540, 228) + L(64, 228, 64, 30);
+  [2, 3, 4, 5, 6].forEach(v => { b += L(58, 228 - (v - 2) * 47, 64, 228 - (v - 2) * 47) + T(54, 232 - (v - 2) * 47, v.toFixed(1), 'tiny', 'end'); });
+  b += `<text x="16" y="130" class="tiny" transform="rotate(-90 16 130)" text-anchor="middle">log (IE / kJ mol⁻¹)</text>`;
+  b += `<polyline points="${AL.map((v, i) => X(i) + ',' + Y(v)).join(' ')}" style="fill:none;stroke:var(--muted);stroke-width:2"/>`;
+  AL.forEach((v, i) => {
+    const g = (groups || []).find(g => i >= g[0] && i <= g[1]);
+    b += `<circle cx="${X(i)}" cy="${Y(v)}" r="6" style="fill:${g ? g[2] : 'var(--paper)'};stroke:var(--ink);stroke-width:2"/>` + T(X(i), 246, i + 1, 'tiny', 'middle');
+  });
+  (groups || []).forEach(g => { if (g[3]) b += T(g[4], g[5], g[3], 'lab', g[6]); });
+  b += T(300, 266, 'number of electrons removed', 'tiny', 'middle');
+  return SV(560, 272, b, 'Successive ionisation energies of aluminium');
+}
+
+/* ---------- orbital box diagrams (HTML) ---------- */
+const orb = (el, subs, note) => `<div class="orbrow"><span class="el">${el}</span>${subs.map(([lab, boxes]) => `<span class="sub"><span class="sl">${lab}</span>` + boxes.map(x => `<span class="obox${x[1] ? ' hot' : ''}">${x[0]}</span>`).join('') + '</span>').join('')}${note ? `<span style="font-size:.9rem;color:var(--muted);margin-left:8px">${note}</span>` : ''}</div>`;
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  ms: { title: 'From mass spectrum to relative atomic mass', frames: [
+    { svg: msSVG([[63, 11.1, '11.1'], [65, 4.9, '4.9']], cuCfg), cap: 'The mass spectrum of copper from your notes. Each peak is one <b>isotope</b>. The ions have a 1+ charge, so the m/z value is the mass of the isotope: ⁶³Cu and ⁶⁵Cu. The y-axis here is <b>relative abundance</b> (peak height), not a percentage.' },
+    { svg: msSVG([[63, 11.1, '69.4 %'], [65, 4.9, '30.6 %']], Object.assign({}, cuCfg, { extra: T(300, 60, '11.1 ÷ (11.1 + 4.9) × 100 = 69.4 %', 'tiny') + T(300, 80, '4.9 ÷ (11.1 + 4.9) × 100 = 30.6 %', 'tiny') })), cap: 'Convert the heights to percentages: divide each height by the <b>total</b> of the heights (16.0) and multiply by 100. If the y-axis already shows %, skip this step.' },
+    { svg: SV(560, 220, T(20, 44, 'Aᵣ = Σ (isotope mass × % abundance) ÷ 100', 'small') + T(20, 96, 'Aᵣ(Cu) = (63 × 69.4 + 65 × 30.6) ÷ 100') + T(20, 140, '= 63.6', 'green') + T(20, 186, 'Shortcut: (63 × 11.1 + 65 × 4.9) ÷ (11.1 + 4.9) = 63.6', 'tiny'), 'Weighted average calculation'),
+      cap: 'Aᵣ is the <b>weighted average</b> of the isotope masses, so it lies closer to the more abundant isotope. Check: 63.6 is between 63 and 65 and nearer 63. Aᵣ has no units.' }
+  ] },
+  emit: { title: 'How an emission line is made', frames: [
+    { svg: levSVG({ arrows: [[150, 1, 3, 'var(--nitrogen)']], e: [[150, LY[3]]], text: ['Ground state: the electron is in n = 1.', 'It absorbs energy (heat or electricity)', 'and is promoted to n = 3.', 'This is an excited state.'] }),
+      cap: 'Electrons can only have certain fixed (<b>quantized</b>) energies, the energy levels. Absorbing exactly the right energy promotes an electron to a higher level.' },
+    { svg: levSVG({ arrows: [[180, 3, 2, '#E5383B']], e: [[180, LY[2]]], photon: [192, 124, '#E5383B'], strip: { label: 'emission spectrum (Balmer series)', lines: balmerLines(3) }, text: ['The electron falls back to n = 2', 'and emits a photon. ΔE = hf, so the', 'photon energy equals the level gap.', 'n = 3 → n = 2 gives the red line.'] }),
+      cap: 'The excited state is unstable. When the electron falls to a lower level it emits a photon. Only certain energy gaps exist, so only certain frequencies appear: a <b>line spectrum</b>, not a continuous one.' },
+    { svg: levSVG({ arrows: [[110, 3, 2, BALMER_COL[3]], [150, 4, 2, BALMER_COL[4]], [190, 5, 2, BALMER_COL[5]], [230, 6, 2, BALMER_COL[6]]], strip: { label: 'Balmer series: all transitions to n = 2', lines: balmerLines(10).concat([[sPos(2, 'inf'), '#FFFFFF', true]]) }, text: ['Falls from higher levels release more', 'energy, so the lines have a higher', 'frequency. The levels get closer', 'together, so the lines converge.'] }),
+      cap: 'All falls to n = 2 make the <b>Balmer series</b> (visible). Because the energy levels get closer together further from the nucleus, the lines get closer together and <b>converge at higher frequency</b> (shorter wavelength).' },
+    { svg: levSVG({ arrows: [[90, 1, 'inf', 'var(--nitrogen)'], [140, 2, 1, '#B48CFF'], [170, 3, 1, '#B48CFF'], [200, 4, 1, '#B48CFF'], [230, 6, 1, '#B48CFF'], [262, 'inf', 1, '#7D8AA0', true]], e: [[90, 36]], strip: { label: 'Lyman series (ultraviolet, shown in purple)', lines: lymanLines() }, text: ['n = 1 → n = ∞: the electron leaves', 'the atom. That is ionisation.', 'The Lyman series converges at the', 'same energy, so its limit gives IE₁.'] }),
+      cap: 'The <b>convergence limit</b> is the transition from n = ∞. For the Lyman series (falls to n = 1, the ground state) its energy equals the energy needed to remove the electron completely from the ground state: the <b>first ionisation energy</b>.' }
+  ] },
+  ie1: { title: 'Reading the first ionisation energy graph', frames: [
+    { svg: ie1SVG({ ring: [[1, '#E5383B'], [9, '#E5383B'], [17, '#E5383B'], [2, '#2F6FED'], [10, '#2F6FED'], [18, '#2F6FED']], notes: [[300, 30, 'red: noble gases (peaks)   blue: alkali metals (troughs)', 'middle']] }),
+      cap: 'A repeating (periodic) pattern: highest values at the noble gases, a large drop to the alkali metals, then a general rise. This repeating pattern is evidence for <b>main energy levels</b>.' },
+    { svg: ie1SVG({ segs: [[2, 9, 'var(--chlorine)']], notes: [[300, 30, 'Li → Ne: overall increase across period 2', 'middle']] }),
+      cap: '<b>Across a period</b> the nuclear charge increases while electrons go into the same main energy level with similar shielding. The outer electron is attracted more strongly (and the atom is smaller), so more energy is needed.' },
+    { svg: ie1SVG({ segs: [[3, 4, 'var(--oxygen)'], [11, 12, 'var(--oxygen)']], ring: [[4, '#E5383B'], [12, '#E5383B']], notes: [[300, 30, 'dips at Be → B and Mg → Al', 'middle']] }),
+      cap: '<b>Be → B</b> (and Mg → Al): boron’s outer electron is in the <b>2p sub-level</b>, which is higher in energy than 2s and partly shielded by the 2s electrons, so it is easier to remove. Evidence for <b>sub-levels</b>.' },
+    { svg: ie1SVG({ segs: [[6, 7, 'var(--hl)'], [14, 15, 'var(--hl)']], ring: [[7, '#7B3FE4'], [15, '#7B3FE4']], notes: [[300, 30, 'dips at N → O and P → S', 'middle']] }),
+      cap: '<b>N → O</b> (and P → S): oxygen’s electron is removed from a 2p orbital that holds a <b>pair</b> of electrons. Repulsion between the paired electrons makes it easier to remove. Nitrogen’s three 2p electrons are unpaired (Hund’s rule).' },
+    { svg: ie1SVG({ segs: [[1, 2, 'var(--nitrogen)'], [9, 10, 'var(--nitrogen)'], [17, 18, 'var(--nitrogen)']], notes: [[300, 30, 'big drops: He → Li, Ne → Na, Ar → K', 'middle']] }),
+      cap: 'The big drops happen when a <b>new main energy level</b> starts: the outer electron is further from the nucleus and more shielded. Going <b>down a group</b> (He → Ne → Ar, Li → Na → K) the values fall for the same reason.' }
+  ] },
+  succ: { title: 'Successive ionisation energies of aluminium', frames: [
+    { svg: succSVG([]), cap: 'All 13 ionisation energies of aluminium on a <b>log scale</b>. The values range from 578 to over 222 000 kJ mol⁻¹, so a log scale is needed to fit them on one graph. Every value is bigger than the one before.' },
+    { svg: succSVG([[0, 2, 'var(--oxygen)', 'n = 3: 3 electrons', 70, 114]]), cap: 'The first three are low: these are the 3s² 3p¹ electrons in the <b>third main energy level</b>, furthest from the nucleus and most shielded. (IE₁ is a little lower than the trend because it is the 3p electron.)' },
+    { svg: succSVG([[0, 2, 'var(--oxygen)', 'n = 3: 3 electrons', 70, 114], [3, 10, 'var(--nitrogen)', 'n = 2: 8 electrons', 210, 160]]), cap: 'A <b>big jump</b> from IE₃ to IE₄: the next electron comes from the <b>second main energy level</b>, closer to the nucleus. The eight 2s² 2p⁶ electrons then rise gradually, because each is removed from an increasingly positive ion.' },
+    { svg: succSVG([[0, 2, 'var(--oxygen)', 'n = 3: 3 electrons', 70, 114], [3, 10, 'var(--nitrogen)', 'n = 2: 8 electrons', 210, 160], [11, 12, 'var(--hl)', 'n = 1: 2 electrons', 530, 46, 'end']]), cap: 'Another big jump for the two 1s electrons, held very tightly close to the nucleus. Electron arrangement <b>2, 8, 3</b>. Three electrons before the first big jump means three outer electrons: <b>group 13</b>.' }
+  ] }
+};
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'ms', code: 'S1.2.3', level: 'HL', color: 'var(--nitrogen)', title: 'Mass spectra and relative atomic mass', blurb: 'Reading m/z and relative abundance, identifying isotopes, and calculating Aᵣ.',
+  quick: `<ul>
+<li>A <b>mass spectrometer</b> separates positive ions by their <b>mass-to-charge ratio, m/z</b>. You do not need to recall how it works.</li>
+<li><b>x-axis: m/z.</b> The ions are assumed to have a <b>1+</b> charge, so m/z = the mass of the ion = the mass number of the isotope.</li>
+<li><b>y-axis: relative abundance.</b> Either a percentage, or peak heights measured against each other.</li>
+<li>For an element, each peak is one <b>isotope</b>: atoms of the same element (same number of protons) with different numbers of neutrons. Isotopes have the same chemical properties but different masses.</li>
+<li>If the abundances are <b>not percentages</b>, convert them: % = peak height ÷ total of all heights × 100. Copper: 11.1 ÷ (11.1 + 4.9) × 100 = 69.4 % ⁶³Cu and 4.9 ÷ 16.0 × 100 = 30.6 % ⁶⁵Cu.</li>
+<li><b>Aᵣ = Σ(isotope mass × % abundance) ÷ 100</b>, the same method as SL Structure 1.2. Copper: (63 × 69.4 + 65 × 30.6) ÷ 100 = 63.6.</li>
+<li>Shortcut: Aᵣ = Σ(m/z × height) ÷ Σ(heights). You don’t need to make percentages first.</li>
+<li><b>Diatomic elements</b> also give molecular-ion peaks. Chlorine: Cl⁺ peaks at m/z 35 and 37 in a 3 : 1 ratio, and Cl₂⁺ peaks at 70, 72 and 74 in a 9 : 6 : 1 ratio.</li>
+<li>For a <b>compound</b>, the molecule breaks into fragments; the fragmentation pattern helps work out its structure. (In the new curriculum this sits with organic spectroscopy, S3.2.)</li></ul>`,
+  visual: `<div data-mech="ms"></div><div class="figure">${clSVG}<figcaption>Chlorine (your notes’ third exercise). The peaks at 35 and 37 are ³⁵Cl⁺ and ³⁷Cl⁺. The peaks at 70, 72 and 74 are ³⁵Cl–³⁵Cl⁺, ³⁵Cl–³⁷Cl⁺ and ³⁷Cl–³⁷Cl⁺. Probabilities: ¾ × ¾ = 9/16, 2 × ¾ × ¼ = 6/16, ¼ × ¼ = 1/16.</figcaption></div>
+<div class="tablewrap"><table><tr><th>Spectrum (your notes)</th><th>Data read from the graph</th><th>Working</th><th>Aᵣ</th></tr>
+<tr><td>Copper</td><td>63: 11.1, 65: 4.9 (heights)</td><td>(63 × 11.1 + 65 × 4.9) ÷ 16.0</td><td>63.61</td></tr>
+<tr><td>Boron</td><td>10: 23, 11: 100 (heights)</td><td>(10 × 23 + 11 × 100) ÷ 123</td><td>10.81</td></tr>
+<tr><td>Zirconium</td><td>90: 51.5 %, 91: 11.2 %, 92: 17.1 %, 94: 17.4 %, 96: 2.8 %</td><td>Σ(m/z × %) ÷ 100 = 9131.8 ÷ 100</td><td>91.32</td></tr></table></div>`,
+  simple: `A mass spectrum is a headcount of the different “weights” of atom in a sample. Copper atoms come in two sizes, 63 and 65. If you lined up 100 copper atoms, about 69 would be the light ones and 31 the heavy ones, so the average copper atom weighs a bit more than 63, but nowhere near 64. That average is the relative atomic mass. It’s just like your course grade: an assessment worth more of the total pulls your average towards its score.`,
+  hooks: ['Aᵣ is a <b>weighted average</b>: the tallest peak pulls the answer towards it.', 'm/z with a 1+ ion: <b>z = 1, so m/z = m</b>.', 'Chlorine: “<b>3 : 1 for the atoms, 9 : 6 : 1 for the pairs</b>.”', 'Sanity check: Aᵣ must lie <b>between</b> the lightest and heaviest isotope.', 'Joke: why did the isotope go to the mass spectrometer? To find out how much it really <b>weighed in</b> on the average.'],
+  traps: ['When the y-axis shows heights, divide by the <b>total of the heights</b>, not by 100.', 'Aᵣ has <b>no units</b> (it is relative to 1/12 of a carbon-12 atom).', 'Give Aᵣ to two decimal places unless told otherwise, and don’t round in the middle of the working.', 'For chlorine, use only the atom peaks (35 and 37) to calculate Aᵣ; the 70, 72, 74 peaks are Cl₂⁺ molecules.', 'Isotopes differ in neutrons, not protons or electrons, so their chemistry is the same.'],
+  practice: [['Boron’s spectrum shows m/z 10 (height 23) and m/z 11 (height 100). Calculate Aᵣ.', '(10 × 23 + 11 × 100) ÷ (23 + 100) = 1330 ÷ 123 = 10.81.'], ['Zirconium: 90 (51.5 %), 91 (11.2 %), 92 (17.1 %), 94 (17.4 %), 96 (2.8 %). Calculate Aᵣ.', '(90 × 51.5 + 91 × 11.2 + 92 × 17.1 + 94 × 17.4 + 96 × 2.8) ÷ 100 = 9131.8 ÷ 100 = 91.32.'], ['Element X has isotopes of mass 10 and 11 and Aᵣ = 10.8. Calculate the percentage of the lighter isotope.', 'Let x = % of mass 10: 10x + 11(100 − x) = 1080, so 1100 − x = 1080 and x = 20 %.'], ['Explain the three peaks at m/z 70, 72 and 74 in the mass spectrum of chlorine.', 'They are Cl₂⁺ ions: ³⁵Cl³⁵Cl⁺ (70), ³⁵Cl³⁷Cl⁺ (72) and ³⁷Cl³⁷Cl⁺ (74), in a 9 : 6 : 1 ratio because ³⁵Cl : ³⁷Cl is 3 : 1.']],
+  summary: 'Each peak is an isotope; with 1+ ions, m/z is its mass. Convert heights to % by dividing by the total, then Aᵣ = Σ(mass × %) ÷ 100. Chlorine gives atom peaks (3 : 1) and Cl₂⁺ peaks (9 : 6 : 1).' },
+
+{ id: 'spec', code: 'S1.3.6', level: 'HL (SL recap)', color: 'var(--oxygen)', title: 'Emission spectra and the convergence limit', blurb: 'Line spectra of hydrogen, the Lyman, Balmer and Paschen series, convergence and ionisation.',
+  quick: `<ul>
+<li>Electrons in atoms can only have certain fixed energies: the energy levels are <b>quantized</b>.</li>
+<li>When an atom absorbs energy, an electron is promoted to a higher level (an <b>excited state</b>). When it falls back to a lower level it emits a <b>photon</b> whose energy equals the gap between the levels: ΔE = hf.</li>
+<li>Only certain gaps exist, so only certain frequencies are emitted: an emission spectrum is a set of <b>discrete lines</b>, not a continuous spectrum.</li>
+<li>Different transitions show up in different parts of the electromagnetic spectrum. Falls to <b>n = 1: Lyman series, UV</b>. Falls to <b>n = 2: Balmer series, visible</b>. Falls to <b>n = 3: Paschen series, IR</b>.</li>
+<li>Energy levels get <b>closer together</b> further from the nucleus, so the lines in each series get closer together and <b>converge at higher frequency</b> (shorter wavelength).</li>
+<li>The <b>limit of convergence</b> corresponds to a transition from n = ∞. For the Lyman series it has the same energy as n = 1 → n = ∞: removing the electron completely from the ground state, which is <b>ionisation</b>.</li>
+<li><b>First ionisation energy</b>: the energy needed to remove one mole of electrons from one mole of gaseous atoms in their ground state. X(g) → X⁺(g) + e⁻. Your notes define it per atom (turning the atom into a 1+ ion); in kJ mol⁻¹ it is per mole.</li>
+<li>Ionisation energies are always <b>positive</b> (endothermic): energy is needed to pull the electron away from the nucleus.</li></ul>`,
+  visual: `<div data-mech="emit"></div><div class="tablewrap"><table><tr><th>Energy level electrons return to</th><th>Part of the spectrum</th><th>Name of series</th></tr>
+<tr><td>n = 1</td><td>Ultraviolet (UV)</td><td>Lyman</td></tr><tr><td>n = 2</td><td>Visible</td><td>Balmer</td></tr><tr><td>n = 3</td><td>Infrared (IR)</td><td>Paschen</td></tr></table></div>
+<p>Want to explore every transition with its energy and wavelength? Open the <a href="#lab">Spectrum lab</a>.</p>`,
+  simple: `Think of the energy levels as the rungs of a ladder that get closer together the higher you climb. An electron can stand on a rung but never between rungs. When it jumps down, it throws off a parcel of light whose colour depends on how far it fell: big falls make ultraviolet, middling ones make visible colours, small ones make infrared. Because the rungs bunch up at the top, the lines bunch up too. Climb right off the top of the ladder and the electron has escaped: that’s ionisation.`,
+  hooks: ['Series and regions, Kiwi style: “<b>L</b>ittle <b>B</b>lue <b>P</b>enguins <b>U</b>sually <b>V</b>isit <b>I</b>slands”: Lyman, Balmer, Paschen → UV, Visible, IR.', '<b>L</b>yman <b>l</b>ands on <b>1</b>. Count on from there: Balmer 2, Paschen 3.', 'Lines crowd together where the energy is <b>high</b>: convergence is at high frequency, short wavelength.', 'The <b>Lyman limit = IE₁</b>, because n = 1 is the ground state.', 'Joke: why is an excited electron never excited for long? It always <b>falls back down to earth</b> in the end.'],
+  traps: ['Emission lines come from electrons <b>falling</b>; promotion to a higher level absorbs energy.', 'Convergence is at <b>high</b> frequency and <b>short</b> wavelength, not the other way round.', 'Only the <b>Lyman</b> convergence limit gives the first ionisation energy; the Balmer limit is the energy to remove an electron that is already in n = 2.', 'Lines converge because the <b>energy levels</b> converge.', 'Say “photon” and link it to ΔE = hf: examiners want the energy gap linked to frequency.'],
+  practice: [['Explain why the emission spectrum of hydrogen is a line spectrum.', 'Electrons can only occupy fixed (quantized) energy levels; a falling electron emits a photon with energy equal to a particular gap (ΔE = hf), so only certain frequencies appear.'], ['Which series is in the visible region, and which level do the electrons fall to?', 'The Balmer series; electrons fall to n = 2.'], ['Explain why the lines converge at higher frequency.', 'The energy levels get closer together as n increases (further from the nucleus), so the energy differences between neighbouring transitions get smaller.'], ['Which transition corresponds to the first ionisation energy of hydrogen?', 'n = 1 → n = ∞ (the same energy as the convergence limit of the Lyman series).']],
+  summary: 'Quantized energy levels give discrete lines. Falls to n = 1, 2, 3 give the Lyman (UV), Balmer (visible) and Paschen (IR) series. Lines converge at high frequency; the Lyman convergence limit equals the first ionisation energy.' },
+
+{ id: 'calc', code: 'S1.3.6', level: 'HL', color: 'var(--sulfur)', title: 'Calculating energy from spectral data', blurb: 'ΔE = hf and c = fλ; photon energies and the first ionisation energy from the convergence limit.',
+  quick: `<ul>
+<li>Two equations from the data booklet: <b>ΔE = hf</b> and <b>c = fλ</b>. Put them together: <b>ΔE = hc ÷ λ</b>.</li>
+<li><b>h</b> (Planck constant) = 6.63 × 10⁻³⁴ J s; <b>c</b> (speed of light) = 3.00 × 10⁸ m s⁻¹; <b>Nᴀ</b> = 6.02 × 10²³ mol⁻¹. (Your notes quote 6.626 × 10⁻³⁴ and 2.99 × 10⁸: use whatever is in your data booklet. The answers only differ in the third or fourth significant figure.)</li>
+<li><b>f</b> = frequency in s⁻¹ (Hz). <b>λ</b> = wavelength, which must be in <b>metres</b>: 100 nm = 100 × 10⁻⁹ m.</li>
+<li>ΔE = hf gives the energy of <b>one photon</b>, which comes from <b>one atom</b>, in joules.</li>
+<li>To get <b>kJ mol⁻¹</b>: multiply by Nᴀ (J per mole), then divide by 1000.</li>
+<li><b>First ionisation energy from the convergence limit:</b> (1) convert λ to m; (2) E = hc ÷ λ for one atom; (3) × Nᴀ; (4) ÷ 1000. If the frequency of the limit is given, use E = hf directly.</li>
+<li>The shorter the wavelength (the higher the frequency), the greater the energy.</li></ul>`,
+  visual: `<div class="steps"><span class="cmpd">λ in nm</span><span class="ar">× 10⁻⁹</span><span class="cmpd">λ in m</span><span class="ar">E = hc ÷ λ</span><span class="cmpd">J per atom</span><span class="ar">× Nᴀ</span><span class="cmpd">J mol⁻¹</span><span class="ar">÷ 1000</span><span class="cmpd got">kJ mol⁻¹</span></div>
+<div class="tablewrap"><table><tr><th>Example (your notes)</th><th>Working</th><th>Answer</th></tr>
+<tr><td>1. Energy of a photon of red light, λ = 650.0 nm (4 s.f.)</td><td>E = (6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ (650.0 × 10⁻⁹)</td><td>3.060 × 10⁻¹⁹ J</td></tr>
+<tr><td>2. IE₁ of hydrogen; shortest Lyman line (the convergence limit) = 91.16 nm</td><td>E = (6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ (91.16 × 10⁻⁹) = 2.182 × 10⁻¹⁸ J per atom<br>× 6.02 × 10²³ = 1.313 × 10⁶ J mol⁻¹; ÷ 1000</td><td>1313 kJ mol⁻¹ (data booklet: 1312)</td></tr>
+<tr><td>Convergence limit given as a frequency, f = 3.29 × 10¹⁵ s⁻¹</td><td>E = 6.63 × 10⁻³⁴ × 3.29 × 10¹⁵ = 2.18 × 10⁻¹⁸ J; × Nᴀ ÷ 1000</td><td>1.31 × 10³ kJ mol⁻¹</td></tr></table></div>
+<p style="font-size:.95rem;color:var(--muted)">With your notes’ constants (6.626 × 10⁻³⁴ and 2.99 × 10⁸), example 1 gives 3.048 × 10⁻¹⁹ J. Both are fine if you show the constants you used.</p>`,
+  simple: `Light comes in tiny parcels called photons. Each parcel carries an amount of energy set by its frequency: blue and ultraviolet parcels carry more than red or infrared ones. The formula hc ÷ λ tells you what one parcel carries, and one parcel comes from one atom. Chemists like to talk per mole, so you multiply by Avogadro’s number to get the energy for a mole of atoms, and divide by 1000 to turn joules into kilojoules.`,
+  hooks: ['“<b>nm to m: times ten to the minus nine</b>.” Say it before every calculation.', '<b>One photon, one atom: joules. Times Nᴀ, divide by 1000: kJ mol⁻¹.</b>', 'λ is on the <b>bottom</b> of hc ÷ λ: short wavelength, big energy.', 'Check your size: one photon is about 10⁻¹⁹ to 10⁻¹⁸ J; a mole is hundreds to thousands of kJ.', 'Joke: a photon checks into a hotel. “Any luggage?” “No thanks, I’m travelling <b>light</b>.”'],
+  traps: ['Forgetting to convert nm to m gives an answer 10⁹ times too small.', 'Forgetting × Nᴀ leaves the energy per atom, not per mole.', 'Forgetting ÷ 1000 gives J mol⁻¹, not kJ mol⁻¹.', 'Use the <b>convergence limit</b> (the shortest-wavelength line) of the Lyman series for IE₁, not the first line.', 'Watch significant figures: 650.0 nm has 4.'],
+  practice: [['Calculate the energy of one photon of wavelength 486 nm.', 'E = (6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ (486 × 10⁻⁹) = 4.09 × 10⁻¹⁹ J.'], ['Calculate the frequency of light of wavelength 656.3 nm.', 'f = c ÷ λ = 3.00 × 10⁸ ÷ (656.3 × 10⁻⁹) = 4.57 × 10¹⁴ s⁻¹.'], ['The convergence limit in the emission spectrum of sodium is at 242 nm. Calculate IE₁ of sodium in kJ mol⁻¹.', 'E = (6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ (242 × 10⁻⁹) = 8.22 × 10⁻¹⁹ J; × 6.02 × 10²³ = 4.95 × 10⁵ J mol⁻¹ = 495 kJ mol⁻¹.'], ['A photon has energy 4.09 × 10⁻¹⁹ J. Calculate its wavelength in nm.', 'λ = hc ÷ E = (6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ 4.09 × 10⁻¹⁹ = 4.86 × 10⁻⁷ m = 486 nm.']],
+  summary: 'ΔE = hf and c = fλ, so ΔE = hc ÷ λ with λ in metres. That is the energy for one atom in J; × Nᴀ ÷ 1000 gives kJ mol⁻¹. The Lyman convergence limit gives IE₁.' },
+
+{ id: 'ie1', code: 'S1.3.5', level: 'HL', color: 'var(--chlorine)', title: 'First ionisation energy: trends and discontinuities', blurb: 'Why IE₁ rises across a period, falls down a group, and dips at Be → B and N → O.',
+  quick: `<ul>
+<li>IE₁ depends on how strongly the nucleus attracts the outer electron: the <b>nuclear charge</b>, the <b>distance</b> of the electron from the nucleus (its energy level), <b>shielding</b> by inner electrons, and <b>repulsion</b> from another electron in the same orbital.</li>
+<li><b>Across a period: general increase.</b> Nuclear charge increases; electrons are added to the same main energy level with similar shielding; the atom gets smaller. The outer electron is held more strongly.</li>
+<li><b>Down a group: decrease.</b> The outer electron is in a higher main energy level, further from the nucleus and more shielded. This outweighs the increase in nuclear charge.</li>
+<li><b>Big drop from a noble gas to the next alkali metal</b> (He → Li, Ne → Na, Ar → K): the electron is in a new main energy level, further away. The peaks and troughs also get lower down the table. Evidence for <b>main energy levels</b>.</li>
+<li><b>Be → B (and Mg → Al): decrease.</b> B’s outer electron is in the 2p sub-level, which is higher in energy than 2s (and shielded by the 2s electrons), so less energy is needed. Evidence for <b>sub-levels</b>: the lower sub-level is full after 2 electrons.</li>
+<li><b>N → O (and P → S): decrease.</b> The electron removed from O is in a 2p orbital that already holds another electron. Repulsion between the paired electrons makes it easier to remove. In N, each 2p electron is alone in its orbital (Hund’s rule).</li>
+<li>So period 2 is not a smooth rise: it breaks into groups of <b>2, 3 and 3</b> (2s, then 2p unpaired, then 2p paired). The six elements B to Ne show the p sub-level holds 6 electrons.</li></ul>`,
+  visual: `<div data-mech="ie1"></div><div class="figure"><b>Orbital diagrams: where the electron is removed from (highlighted)</b>
+${orb('Be', [['1s', [['↑↓']]], ['2s', [['↑↓', 1]]], ['2p', [[''], [''], ['']]]], '899 kJ mol⁻¹')}
+${orb('B', [['1s', [['↑↓']]], ['2s', [['↑↓']]], ['2p', [['↑', 1], [''], ['']]]], '800: 2p is higher in energy than 2s')}
+${orb('N', [['1s', [['↑↓']]], ['2s', [['↑↓']]], ['2p', [['↑', 1], ['↑'], ['↑']]]], '1402: all 2p electrons unpaired')}
+${orb('O', [['1s', [['↑↓']]], ['2s', [['↑↓']]], ['2p', [['↑↓', 1], ['↑'], ['↑']]]], '1314: paired electrons repel')}</div>
+<div class="tablewrap"><table><tr><th>Observation</th><th>Evidence for</th></tr>
+<tr><td>Repeating pattern: noble gases highest, big drop to alkali metals</td><td>Main energy levels</td></tr><tr><td>Overall increase across a period</td><td>Electrons added to the same main level as nuclear charge increases</td></tr>
+<tr><td>Decrease Be → B, Mg → Al</td><td>Sub-levels (s then p)</td></tr><tr><td>Decrease N → O, P → S</td><td>Orbitals and Hund’s rule (pairing causes repulsion)</td></tr></table></div>`,
+  simple: `Removing an electron is a tug-of-war between the nucleus and you. Across a period the nucleus gets stronger (more protons) while the electron stays roughly the same distance away, so it gets harder. Down a group the electron sits on a rope much further out, with lots of inner electrons getting in the way, so it gets easier. The two dips are special cases: boron’s electron is on a slightly higher step (2p), and oxygen’s electron is sharing a room with another electron that keeps shoving it.`,
+  hooks: ['Peaks and troughs: “<b>Noble at the top, alkali at the bottom</b>.”', 'The dips come straight <b>after groups 2 and 15</b>.', 'Be → B: “<b>B moves to a new sub-level</b>.” N → O: “<b>O has an odd one paired</b>.”', 'Period 2 rhythm: <b>2, 3, 3</b>.', 'Joke: why is oxygen’s outer electron so easy to remove? It’s sick of sharing a room. <b>Paired electrons repel.</b>'],
+  traps: ['For Be → B say <b>sub-level (2p higher in energy than 2s)</b>; for N → O say <b>paired electrons repel</b>. Don’t swap the explanations.', 'Avoid “half-full sub-levels are extra stable” on its own: explain with electron–electron repulsion.', 'Down a group, the nuclear charge <b>increases</b>; say that distance and shielding outweigh it.', 'IE₁ is per mole of <b>gaseous</b> atoms: include (g) in any equation.', 'The general increase across a period is not because of extra shielding: the electrons are in the same main level.'],
+  practice: [['Explain why the first ionisation energy of magnesium is higher than that of aluminium.', 'Al’s outer electron is in the 3p sub-level, which is higher in energy (further from the nucleus and shielded by 3s electrons) than Mg’s 3s electron, so less energy is needed to remove it.'], ['Explain why the first ionisation energy of sulfur is lower than that of phosphorus.', 'S’s electron is removed from a 3p orbital containing two electrons; repulsion between the paired electrons makes it easier to remove. P’s 3p electrons are all unpaired.'], ['Explain why the first ionisation energy of sodium is much lower than that of neon.', 'Na’s outer electron is in a new main energy level (n = 3), further from the nucleus and more shielded by inner electrons.'], ['Explain the decrease in IE₁ down group 1.', 'The outer electron is in a higher main energy level, further from the nucleus and more shielded; this outweighs the increase in nuclear charge.']],
+  summary: 'IE₁ rises across a period (more nuclear charge, same main level) and falls down a group (further, more shielded). Big drops show main levels; Be → B shows sub-levels; N → O shows pairing repulsion (Hund’s rule).' },
+
+{ id: 'sie', code: 'S1.3.7', level: 'HL', color: 'var(--hl)', title: 'Successive ionisation energies', blurb: 'Equations for IE₂, IE₃…, log graphs, big jumps and deducing the group.',
+  quick: `<ul>
+<li><b>Successive ionisation energies</b> are the energies needed to remove the second, third… electrons, one mole at a time, from gaseous ions. IE₂: X⁺(g) → X²⁺(g) + e⁻. IE₃: X²⁺(g) → X³⁺(g) + e⁻.</li>
+<li>They <b>always increase</b>: each electron is removed from an increasingly <b>positive ion</b>. There is less electron–electron repulsion, and the same nuclear charge is acting on fewer electrons, so they are held more tightly.</li>
+<li>A <b>big jump</b> happens when the next electron comes from a <b>lower main energy level</b>, closer to the nucleus and less shielded.</li>
+<li><b>Deducing the group:</b> count the electrons removed before the first big jump. That is the number of outer (valence) electrons. Groups 1 and 2: the group number. p-block: add 10 (3 electrons → group 13).</li>
+<li>Graphs use a <b>log scale</b> (log₁₀ IE) because the values range from hundreds to hundreds of thousands of kJ mol⁻¹.</li>
+<li>Aluminium: 3 low values (3s² 3p¹), a big jump, 8 values rising gradually (2s² 2p⁶), another big jump, 2 very high values (1s²). Arrangement 2, 8, 3: group 13.</li>
+<li>Potassium (your notes’ table): big jumps after the 1st, 9th and 17th electrons, so 1, 8, 8, 2 electrons in the levels from the outside in: 2, 8, 8, 1, group 1.</li>
+<li>Smaller jumps inside a main level can show <b>sub-levels</b>: for B, IE₁ (2p electron) is noticeably lower than IE₂ and IE₃ (2s electrons).</li></ul>`,
+  visual: `<div data-mech="succ"></div><div data-ie></div>`,
+  simple: `Think of peeling an onion from the outside. Each layer is harder to peel than the last, because the onion that’s left grips more tightly. Every so often you reach a completely new layer much closer to the centre, and suddenly it’s far harder: that’s a big jump. Count how many electrons came off before the first big jump and you know how many were in the outer layer, which tells you the group.`,
+  hooks: ['<b>Count before the cliff</b>: electrons before the first big jump = outer electrons.', 'p-block: <b>group = 10 + that number</b> (3 → 13, 5 → 15).', 'The ion gets more positive, the grip gets tighter: <b>always uphill</b>.', 'Log scale because the numbers go from <b>hundreds to hundreds of thousands</b>.', 'Joke: after losing eighteen electrons, potassium was feeling <b>extremely positive</b>.'],
+  traps: ['Equations start from the <b>ion</b>: IE₂ is X⁺(g) → X²⁺(g) + e⁻, not X(g) → X²⁺(g) + 2e⁻.', 'Always include <b>(g)</b> state symbols.', 'Three electrons before the jump is <b>group 13</b>, not group 3.', 'Inside one main level the values still rise; the rise is just gradual.', 'On a log graph a jump that looks small may still be a factor of 4 or more: read the axis.'],
+  practice: [['Write equations for the first four ionisation energies of aluminium.', 'Al(g) → Al⁺(g) + e⁻; Al⁺(g) → Al²⁺(g) + e⁻; Al²⁺(g) → Al³⁺(g) + e⁻; Al³⁺(g) → Al⁴⁺(g) + e⁻.'], ['Successive IEs (kJ mol⁻¹): 737, 1450, 7731, 10545. Deduce the group.', 'Big jump between IE₂ and IE₃: 2 outer electrons, group 2 (it is magnesium).'], ['Successive IEs: 1402, 2855, 4576, 7473, 9442, 53250. Deduce the group.', 'Big jump after the 5th electron: 5 outer electrons, group 15 (nitrogen).'], ['Explain why IE₂ of sodium is much greater than IE₁.', 'The second electron is removed from the second main energy level (2p), closer to the nucleus and less shielded, and from a positive ion.']],
+  summary: 'Successive IEs always rise (more positive ion, less repulsion). A big jump means the next electron is in a lower main level. Electrons before the first big jump = outer electrons → group (add 10 for the p-block).' }
+];
+
+/* Understandings and skills from your Topic 12 notes and the IB guide (first assessment 2025) */
+const T20 = [
+  ['S1.2.3', 'Interpret mass spectra in terms of the identity and relative abundance of isotopes.', 'ms'],
+  ['S1.2.3', 'Convert a mass spectrum (heights or percentages) into the relative atomic mass of an element.', 'ms'],
+  ['S1.2.3', 'Explain the atom peaks and molecule peaks in the mass spectrum of chlorine.', 'ms'],
+  ['S1.3.1', 'Explain how electron transitions between quantized energy levels produce an emission line spectrum.', 'spec'],
+  ['S1.3.2', 'Name the Lyman, Balmer and Paschen series and the region of the spectrum each appears in.', 'spec'],
+  ['S1.3.6', 'Explain why lines converge, and that the limit of convergence corresponds to ionisation.', 'spec'],
+  ['S1.3.6', 'Solve problems using ΔE = hf and c = fλ.', 'calc'],
+  ['S1.3.6', 'Calculate the first ionisation energy from the wavelength or frequency of the convergence limit.', 'calc'],
+  ['S1.3.5', 'Explain the general increase in first ionisation energy across a period and the decrease down a group.', 'ie1'],
+  ['S1.3.5', 'Explain the discontinuities in first ionisation energy at Be → B and N → O (Mg → Al and P → S).', 'ie1'],
+  ['S1.3.5', 'Use first ionisation energies as evidence for main energy levels, sub-levels and Hund’s rule.', 'ie1'],
+  ['S1.3.7', 'Write equations for successive ionisation energies with state symbols.', 'sie'],
+  ['S1.3.7', 'Explain why successive ionisation energies increase and where the large jumps occur.', 'sie'],
+  ['S1.3.7', 'Deduce the group of an element from its successive ionisation energy data.', 'sie']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['ms', 'What does m/z stand for?', 'Mass-to-charge ratio of the ion.'],
+ ['ms', 'Why does m/z equal the mass of the isotope?', 'The ions are assumed to have a 1+ charge, so z = 1.'],
+ ['ms', 'Define isotopes.', 'Atoms of the same element (same number of protons) with different numbers of neutrons.'],
+ ['ms', 'Why do isotopes have the same chemical properties?', 'They have the same number of electrons and the same electron configuration.'],
+ ['ms', 'How do you convert peak heights to percentages?', 'Divide each height by the total of all the heights and multiply by 100.'],
+ ['ms', 'Formula for Aᵣ from percentages?', 'Aᵣ = Σ(isotope mass × % abundance) ÷ 100.'],
+ ['ms', 'Aᵣ of copper from heights 11.1 (m/z 63) and 4.9 (m/z 65)?', '(63 × 11.1 + 65 × 4.9) ÷ 16.0 = 63.6.'],
+ ['ms', 'What causes the peaks at 35 and 37 for chlorine, and in what ratio?', '³⁵Cl⁺ and ³⁷Cl⁺ ions, in a 3 : 1 ratio.'],
+ ['ms', 'What causes the peaks at 70, 72 and 74 for chlorine?', 'Cl₂⁺ ions: ³⁵Cl³⁵Cl⁺, ³⁵Cl³⁷Cl⁺ and ³⁷Cl³⁷Cl⁺, in a 9 : 6 : 1 ratio.'],
+ ['ms', 'What does a fragmentation pattern tell you?', 'The fragments formed when a compound breaks up help determine its structure.'],
+ ['spec', 'Why is an emission spectrum made of lines?', 'Energy levels are quantized, so only photons with certain energies (frequencies) are emitted.'],
+ ['spec', 'How is a photon emitted?', 'An excited electron falls to a lower energy level and emits a photon with energy equal to the gap, ΔE = hf.'],
+ ['spec', 'Lyman series: level and region?', 'Electrons fall to n = 1; ultraviolet.'],
+ ['spec', 'Balmer series: level and region?', 'Electrons fall to n = 2; visible.'],
+ ['spec', 'Paschen series: level and region?', 'Electrons fall to n = 3; infrared.'],
+ ['spec', 'Why do the lines converge?', 'The energy levels get closer together as n increases (further from the nucleus).'],
+ ['spec', 'Where do the lines converge?', 'At high frequency (short wavelength, high energy).'],
+ ['spec', 'What does the limit of convergence correspond to?', 'A transition involving n = ∞. For the Lyman series it equals the first ionisation energy.'],
+ ['spec', 'Define first ionisation energy.', 'The energy needed to remove one mole of electrons from one mole of gaseous atoms in the ground state: X(g) → X⁺(g) + e⁻.'],
+ ['spec', 'Why are ionisation energies positive?', 'Energy must be supplied to overcome the attraction of the nucleus: the process is endothermic.'],
+ ['calc', 'Equation linking energy and frequency?', 'ΔE = hf.'],
+ ['calc', 'Equation linking speed of light, frequency and wavelength?', 'c = fλ.'],
+ ['calc', 'Energy of a photon from its wavelength?', 'E = hc ÷ λ, with λ in metres.'],
+ ['calc', 'Value of the Planck constant?', '6.63 × 10⁻³⁴ J s.'],
+ ['calc', 'Value of the speed of light?', '3.00 × 10⁸ m s⁻¹.'],
+ ['calc', 'Convert 91.16 nm to metres.', '9.116 × 10⁻⁸ m.'],
+ ['calc', 'How do you convert J per atom to kJ mol⁻¹?', 'Multiply by Nᴀ (6.02 × 10²³) and divide by 1000.'],
+ ['calc', 'IE₁ of hydrogen from the Lyman limit at 91.16 nm?', '2.18 × 10⁻¹⁸ J per atom → 1313 kJ mol⁻¹ (data booklet 1312).'],
+ ['calc', 'Energy of a 650.0 nm photon?', '3.060 × 10⁻¹⁹ J.'],
+ ['ie1', 'Four factors that affect ionisation energy?', 'Nuclear charge, distance from the nucleus (energy level), shielding by inner electrons, repulsion from a paired electron.'],
+ ['ie1', 'Trend in IE₁ across a period, and why?', 'General increase: nuclear charge increases, electrons in the same main level, similar shielding.'],
+ ['ie1', 'Trend in IE₁ down a group, and why?', 'Decrease: the outer electron is further from the nucleus and more shielded, outweighing the extra nuclear charge.'],
+ ['ie1', 'Why is IE₁ of B lower than Be?', 'B’s outer electron is in 2p, higher in energy than 2s (and shielded by 2s), so it is easier to remove.'],
+ ['ie1', 'Why is IE₁ of O lower than N?', 'O’s electron is removed from a paired 2p orbital; repulsion between the paired electrons makes it easier to remove.'],
+ ['ie1', 'What is the big drop from Ne to Na evidence for?', 'Main energy levels: Na’s outer electron is in a new, higher main level.'],
+ ['ie1', 'What is the dip from Be to B evidence for?', 'Sub-levels (s and p).'],
+ ['ie1', 'What is the dip from N to O evidence for?', 'Orbitals and Hund’s rule: electrons occupy orbitals singly before pairing.'],
+ ['ie1', 'Which element in periods 1 to 3 has the highest IE₁?', 'Helium (2372 kJ mol⁻¹).'],
+ ['ie1', 'Which elements are at the peaks and troughs of the IE₁ graph?', 'Peaks: noble gases. Troughs: alkali metals.'],
+ ['sie', 'Equation for the second ionisation energy of X?', 'X⁺(g) → X²⁺(g) + e⁻.'],
+ ['sie', 'Why do successive ionisation energies increase?', 'Each electron is removed from a more positive ion, with less electron repulsion, so it is held more tightly.'],
+ ['sie', 'What does a big jump in successive IEs show?', 'The next electron is in a lower main energy level, closer to the nucleus and less shielded.'],
+ ['sie', 'How do you deduce the group from successive IEs?', 'Count the electrons removed before the first big jump (add 10 for the p-block).'],
+ ['sie', 'Why are successive IEs plotted on a log scale?', 'The values range over several orders of magnitude.'],
+ ['sie', 'Jump between IE₃ and IE₄: which group?', 'Group 13.'],
+ ['sie', 'Jump between IE₆ and IE₇: which group?', 'Group 16.'],
+ ['sie', 'Pattern of jumps for potassium?', 'After the 1st, 9th and 17th electrons: 2, 8, 8, 1.'],
+ ['sie', 'Electron arrangement shown by the successive IEs of aluminium?', '2, 8, 3 (3 low, 8 middle, 2 very high).']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'Why was the electron so calm? It knew how to <b>stay grounded</b>.',
+ 'A photon checks into a hotel. “Any luggage?” “No thanks, I’m travelling <b>light</b>.”',
+ 'Never trust an atom. They make up everything.',
+ 'What did the excited electron say on the way down? “That was a real <b>quantum leap</b>… backwards.”',
+ 'Why did the isotope feel left out? Everyone said it was only <b>relatively</b> important.',
+ 'Oxygen and nitrogen walk into a bar. Oxygen leaves first: its electron was easier to get rid of.',
+ 'Why don’t electrons ever get lost? They always know their <b>level</b>.',
+ 'Potassium lost eighteen electrons and stayed <b>positive</b> the whole time.',
+ 'I asked the Balmer series to show some colour. It said, “Sure, but only the <b>visible</b> stuff.”',
+ 'Why was the ultraviolet line so popular? It had serious <b>energy</b>.',
+ 'Two isotopes meet. “Have you put on weight?” “Just a couple of <b>neutrons</b>.”',
+ 'Why did the electron get kicked out of the atom? It reached its <b>limit of convergence</b>.',
+ 'Helium’s ionisation energy is so high it refuses to give anything away. Noble, but <b>not generous</b>.',
+ 'My chemistry jokes are like the Lyman series: they all <b>converge</b> on the same punchline eventually.'
+];
+
+/* ===================== Paper 1A style quiz ===================== */
+const QUIZ = [
+ { t: 'ms', q: 'A mass spectrum of copper shows peaks at m/z 63 (height 11.1) and m/z 65 (height 4.9). What is the percentage abundance of ⁶³Cu?', o: ['69.4 %', '11.1 %', '44.2 %', '30.6 %'], a: 0, e: '11.1 ÷ (11.1 + 4.9) × 100 = 69.4 %.' },
+ { t: 'ms', q: 'Boron is 20 % ¹⁰B and 80 % ¹¹B. What is its relative atomic mass?', o: ['10.8', '10.2', '10.5', '11.0'], a: 0, e: '(10 × 20 + 11 × 80) ÷ 100 = 10.8.' },
+ { t: 'ms', q: 'Why does the m/z value of each peak equal the mass of the isotope?', o: ['The ions are assumed to have a 1+ charge', 'All the ions have the same mass', 'The ions have no charge', 'The detector counts neutrons'], a: 0, e: 'With z = 1, m/z = m.' },
+ { t: 'ms', q: 'How many peaks are produced by Cl₂⁺ ions in the mass spectrum of chlorine?', o: ['Three', 'Two', 'Four', 'One'], a: 0, e: '³⁵Cl³⁵Cl⁺ (70), ³⁵Cl³⁷Cl⁺ (72) and ³⁷Cl³⁷Cl⁺ (74).' },
+ { t: 'ms', q: 'Gallium has isotopes of mass 69 and 71 and Aᵣ = 69.8. What is the percentage abundance of the mass-69 isotope?', o: ['60 %', '40 %', '50 %', '80 %'], a: 0, e: '69x + 71(100 − x) = 6980 → 2x = 120 → x = 60 %.' },
+ { t: 'spec', q: 'Which series of lines in the emission spectrum of hydrogen is in the visible region?', o: ['Balmer', 'Lyman', 'Paschen', 'All three'], a: 0, e: 'Balmer: electrons falling to n = 2.' },
+ { t: 'spec', q: 'Lines in the Lyman series are produced by electrons falling to which energy level?', o: ['n = 1', 'n = 2', 'n = 3', 'n = ∞'], a: 0, e: 'Lyman lands on 1; these are the most energetic lines (UV).' },
+ { t: 'spec', q: 'Why do the lines in an emission spectrum converge at high frequency?', o: ['The energy levels get closer together further from the nucleus', 'Electrons move more slowly at high energy', 'The nucleus absorbs high-frequency light', 'High-frequency photons travel faster'], a: 0, e: 'Smaller gaps between neighbouring levels mean smaller differences between neighbouring lines.' },
+ { t: 'spec', q: 'What does the convergence limit of the Lyman series correspond to?', o: ['The first ionisation energy of hydrogen', 'The n = 2 → n = 1 transition', 'The second ionisation energy of hydrogen', 'The energy of a visible photon'], a: 0, e: 'n = ∞ ↔ n = 1 is the energy to remove the electron from the ground state.' },
+ { t: 'spec', q: 'Which statement about the emission spectrum of hydrogen is correct?', o: ['It is a line spectrum because energy levels are quantized', 'It is continuous because electrons can have any energy', 'Its lines are produced when electrons move to higher levels', 'Its lines are evenly spaced'], a: 0, e: 'Only fixed energy gaps exist, so only certain frequencies appear.' },
+ { t: 'calc', q: 'Which expression gives the energy of one photon of wavelength λ?', o: ['hc ÷ λ', 'hλ ÷ c', 'cλ ÷ h', 'h ÷ cλ'], a: 0, e: 'E = hf and f = c ÷ λ.' },
+ { t: 'calc', q: 'What is 250 nm in metres?', o: ['2.50 × 10⁻⁷ m', '2.50 × 10⁻⁹ m', '2.50 × 10⁻¹¹ m', '2.50 × 10⁻⁵ m'], a: 0, e: '250 × 10⁻⁹ m = 2.50 × 10⁻⁷ m.' },
+ { t: 'calc', q: 'One photon has an energy of 3.0 × 10⁻¹⁹ J. What is the energy of one mole of these photons?', o: ['1.8 × 10² kJ mol⁻¹', '1.8 × 10⁵ kJ mol⁻¹', '5.0 × 10⁻⁴³ kJ mol⁻¹', '3.0 × 10⁻²² kJ mol⁻¹'], a: 0, e: '3.0 × 10⁻¹⁹ × 6.0 × 10²³ = 1.8 × 10⁵ J mol⁻¹ = 1.8 × 10² kJ mol⁻¹.' },
+ { t: 'calc', q: 'Photon A has twice the wavelength of photon B. Which is correct?', o: ['A has half the energy of B', 'A has twice the energy of B', 'A has twice the frequency of B', 'A and B have the same energy'], a: 0, e: 'E = hc ÷ λ: doubling λ halves E.' },
+ { t: 'calc', q: 'What is the frequency of light of wavelength 6.00 × 10⁻⁷ m? (c = 3.00 × 10⁸ m s⁻¹)', o: ['5.00 × 10¹⁴ s⁻¹', '2.00 × 10⁻¹⁵ s⁻¹', '1.80 × 10² s⁻¹', '5.00 × 10⁻¹⁴ s⁻¹'], a: 0, e: 'f = c ÷ λ = 3.00 × 10⁸ ÷ 6.00 × 10⁻⁷.' },
+ { t: 'ie1', q: 'Which element has the highest first ionisation energy?', o: ['Ne', 'F', 'Na', 'N'], a: 0, e: 'Noble gases are at the peaks: Ne 2080 kJ mol⁻¹.' },
+ { t: 'ie1', q: 'Why is the first ionisation energy of boron lower than that of beryllium?', o: ['Boron’s outer electron is in the 2p sub-level, higher in energy than 2s', 'Boron has a smaller nuclear charge', 'Boron’s electron is removed from a paired orbital', 'Boron’s outer electron is in the third main energy level'], a: 0, e: 'Evidence for sub-levels.' },
+ { t: 'ie1', q: 'Why is the first ionisation energy of oxygen lower than that of nitrogen?', o: ['The electron removed from O is paired and experiences extra repulsion', 'O has a smaller nuclear charge', 'O’s outer electron is in a higher main energy level', 'N has a full 2p sub-level'], a: 0, e: 'Electron–electron repulsion in the paired 2p orbital.' },
+ { t: 'ie1', q: 'What causes the decrease in first ionisation energy down group 1?', o: ['The outer electron is further from the nucleus and more shielded', 'The nuclear charge decreases', 'The outer electron is in a lower energy level', 'There are fewer protons'], a: 0, e: 'Distance and shielding outweigh the increase in nuclear charge.' },
+ { t: 'ie1', q: 'For which pair is IE₁ of the second element lower than IE₁ of the first?', o: ['Mg → Al', 'C → N', 'Na → Mg', 'Cl → Ar'], a: 0, e: 'Al’s electron is in 3p, so it is easier to remove than Mg’s 3s electron.' },
+ { t: 'sie', q: 'Which equation represents the second ionisation energy of magnesium?', o: ['Mg⁺(g) → Mg²⁺(g) + e⁻', 'Mg(g) → Mg²⁺(g) + 2e⁻', 'Mg(s) → Mg⁺(s) + e⁻', 'Mg⁺(aq) → Mg²⁺(aq) + e⁻'], a: 0, e: 'Start from the 1+ gaseous ion and remove one electron.' },
+ { t: 'sie', q: 'Successive ionisation energies (kJ mol⁻¹): 738, 1451, 7733, 10541, 13630. Which group is the element in?', o: ['Group 2', 'Group 1', 'Group 3', 'Group 13'], a: 0, e: 'The big jump is after the 2nd electron.' },
+ { t: 'sie', q: 'Successive ionisation energies: 1012, 1907, 2914, 4964, 6274, 21267. Which group?', o: ['Group 15', 'Group 5', 'Group 16', 'Group 14'], a: 0, e: 'Five electrons before the big jump: 10 + 5 = 15 (phosphorus).' },
+ { t: 'sie', q: 'Why are successive ionisation energies usually plotted on a log scale?', o: ['The values range over several orders of magnitude', 'Ionisation energies are negative', 'To hide the big jumps', 'IE is proportional to the log of the nuclear charge'], a: 0, e: 'From hundreds to hundreds of thousands of kJ mol⁻¹.' }
+];
+
+/* ===================== Paper 2 structured questions ===================== */
+const EXAM = [
+ { title: 'Mass spectrum of zirconium', stem: 'The mass spectrum of zirconium (from your notes) has peaks at m/z 90 (51.5 %), 91 (11.2 %), 92 (17.1 %), 94 (17.4 %) and 96 (2.8 %).',
+   parts: [
+    { q: 'Define the term isotopes.', m: 1, ms: ['Atoms of the same element / same number of protons with different numbers of neutrons'] },
+    { q: 'Explain why the m/z values are equal to the masses of the isotopes.', m: 1, ms: ['The ions have a 1+ charge (z = 1)'] },
+    { q: 'Calculate the relative atomic mass of zirconium to two decimal places.', m: 2, ms: ['(90 × 51.5 + 91 × 11.2 + 92 × 17.1 + 94 × 17.4 + 96 × 2.8) ÷ 100', '= 91.32'] },
+    { q: 'State why the isotopes of zirconium have the same chemical properties.', m: 1, ms: ['Same number of electrons / same electron configuration'] }
+   ] },
+ { title: 'Mass spectrum of chlorine', stem: 'The mass spectrum of chlorine gas shows peaks at m/z 35, 37, 70, 72 and 74. The heights of the peaks at 35 and 37 are in the ratio 3 : 1.',
+   parts: [
+    { q: 'Identify the species responsible for the peaks at m/z 35 and 37.', m: 1, ms: ['³⁵Cl⁺ and ³⁷Cl⁺'] },
+    { q: 'Calculate the relative atomic mass of chlorine.', m: 2, ms: ['³⁵Cl = 75 % and ³⁷Cl = 25 %', '(35 × 75 + 37 × 25) ÷ 100 = 35.5'] },
+    { q: 'Identify the species responsible for the peaks at m/z 70, 72 and 74.', m: 2, ms: ['³⁵Cl³⁵Cl⁺ (70) and ³⁷Cl³⁷Cl⁺ (74)', '³⁵Cl³⁷Cl⁺ (72)'] },
+    { q: 'Explain why the heights of the peaks at 70, 72 and 74 are in the ratio 9 : 6 : 1.', m: 2, ms: ['Probability of ³⁵Cl–³⁵Cl = ¾ × ¾ = 9/16 and ³⁷Cl–³⁷Cl = ¼ × ¼ = 1/16', '³⁵Cl–³⁷Cl can form two ways: 2 × ¾ × ¼ = 6/16'] }
+   ] },
+ { title: 'The emission spectrum of hydrogen', stem: 'The emission spectrum of hydrogen consists of several series of lines. The shortest-wavelength line in the Lyman series (its convergence limit) is at 91.16 nm.',
+   parts: [
+    { q: 'Explain how the lines in an emission spectrum are produced.', m: 2, ms: ['Electrons fall from higher to lower energy levels', 'Emitting photons with energy equal to the difference between the levels (ΔE = hf); levels are quantized so only certain frequencies'] },
+    { q: 'Explain why the lines converge at higher frequency.', m: 1, ms: ['The energy levels get closer together as n increases / further from the nucleus'] },
+    { q: 'State the series that appears in the visible region and the energy level the electrons fall to.', m: 1, ms: ['Balmer series; n = 2'] },
+    { q: 'Calculate the first ionisation energy of hydrogen in kJ mol⁻¹.', m: 3, ms: ['E = hc ÷ λ = (6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ (91.16 × 10⁻⁹)', '= 2.18 × 10⁻¹⁸ J (per atom)', '× 6.02 × 10²³ ÷ 1000 = 1.31 × 10³ kJ mol⁻¹ (1313)'] },
+    { q: 'Explain why the convergence limit of the Lyman series, rather than the Balmer series, is used.', m: 1, ms: ['Lyman transitions involve n = 1, the ground state; ionisation removes the electron from the ground state (n = 1 → ∞)'] }
+   ] },
+ { title: 'First ionisation energies across period 3', stem: 'First ionisation energies (kJ mol⁻¹): Na 496, Mg 737, Al 578, Si 787, P 1012, S 1000, Cl 1251, Ar 1521. K is 419.',
+   parts: [
+    { q: 'Explain the general increase in first ionisation energy from Na to Ar.', m: 2, ms: ['Nuclear charge increases', 'Electrons added to the same main energy level / similar shielding, so outer electron attracted more strongly'] },
+    { q: 'Explain why the first ionisation energy of Al is lower than that of Mg.', m: 2, ms: ['Al’s outer electron is in a 3p sub-level, Mg’s in 3s', '3p is higher in energy / further from the nucleus / shielded by 3s electrons, so easier to remove'] },
+    { q: 'Explain why the first ionisation energy of S is lower than that of P.', m: 2, ms: ['S’s electron is removed from a 3p orbital containing a pair of electrons', 'Repulsion between paired electrons makes it easier to remove'] },
+    { q: 'Explain why the first ionisation energy of K is lower than that of Na.', m: 2, ms: ['K’s outer electron is in a higher main energy level (n = 4) / further from the nucleus', 'More shielding by inner electrons, outweighing the greater nuclear charge'] }
+   ] },
+ { title: 'Successive ionisation energies', stem: 'The successive ionisation energies of potassium (your notes) show large increases between the 1st and 2nd, the 9th and 10th, and the 17th and 18th ionisation energies.',
+   parts: [
+    { q: 'Write an equation, with state symbols, for the second ionisation energy of potassium.', m: 1, ms: ['K⁺(g) → K²⁺(g) + e⁻'] },
+    { q: 'Explain why successive ionisation energies increase.', m: 1, ms: ['Each electron is removed from an increasingly positive ion / less repulsion, so held more strongly'] },
+    { q: 'Explain the large increase between the 1st and 2nd ionisation energies.', m: 2, ms: ['The 2nd electron is removed from a lower main energy level (n = 3)', 'Closer to the nucleus / less shielded'] },
+    { q: 'Deduce the electron arrangement of potassium from these data.', m: 1, ms: ['2, 8, 8, 1'] },
+    { q: 'Element X has successive ionisation energies of 578, 1817, 2745, 11577 and 14842 kJ mol⁻¹. Deduce its group, explaining your answer.', m: 2, ms: ['Large jump between the 3rd and 4th ionisation energies, so 3 outer electrons', 'Group 13'] }
+   ] }
+];
+
+/* ===================== games data ===================== */
+const PAIRS = [['ΔE = hf', 'Photon energy'], ['c = fλ', 'Wave equation'], ['6.63 × 10⁻³⁴ J s', 'Planck constant'], ['3.00 × 10⁸ m s⁻¹', 'Speed of light'], ['Lyman', 'Falls to n = 1 (UV)'], ['Balmer', 'Falls to n = 2 (visible)'], ['Paschen', 'Falls to n = 3 (IR)'], ['Convergence limit', 'Transition to or from n = ∞'], ['m/z', 'Mass ÷ charge'], ['X(g) → X⁺(g) + e⁻', 'First ionisation'], ['X²⁺(g) → X³⁺(g) + e⁻', 'Third ionisation'], ['× Nᴀ ÷ 1000', 'J per atom → kJ mol⁻¹'], ['Be → B dip', 'Evidence for sub-levels'], ['N → O dip', 'Paired electrons repel'], ['nm × 10⁻⁹', 'Wavelength in metres']];
+
+const SERIES = [
+ ['n = 3 → n = 2', ['Balmer, visible', 'Lyman, UV', 'Paschen, IR', 'Absorption, not emission'], 'Ends on n = 2: Balmer. This is the red line at 656 nm.'],
+ ['n = 2 → n = 1', ['Lyman, UV', 'Balmer, visible', 'Paschen, IR', 'Balmer, UV'], 'Ends on n = 1: Lyman (UV).'],
+ ['n = 5 → n = 3', ['Paschen, IR', 'Balmer, visible', 'Lyman, UV', 'Paschen, UV'], 'Ends on n = 3: Paschen (IR).'],
+ ['n = 6 → n = 2', ['Balmer, visible (violet)', 'Lyman, UV', 'Paschen, IR', 'Balmer, infrared'], 'The highest-energy visible Balmer line shown in most diagrams.'],
+ ['n = ∞ → n = 1', ['Lyman convergence limit (equals IE₁)', 'Balmer convergence limit', 'First Paschen line', 'Not a possible transition'], 'Same energy as removing the electron from the ground state.'],
+ ['n = 4 → n = 1', ['Lyman, UV', 'Balmer, visible', 'Paschen, IR', 'Absorption, not emission'], 'Any fall to n = 1 is Lyman.'],
+ ['n = 4 → n = 2', ['Balmer, visible (blue-green)', 'Lyman, UV', 'Paschen, IR', 'Balmer, UV'], 'The 486 nm line.'],
+ ['n = 1 → n = 3', ['Absorption: the electron is promoted', 'Lyman emission', 'Balmer emission', 'Paschen emission'], 'Moving up absorbs energy; emission is falling down.'],
+ ['Which gives the higher-frequency line: n = 3 → 2 or n = 4 → 2?', ['n = 4 → 2', 'n = 3 → 2', 'They are the same', 'Neither emits light'], 'A bigger fall releases more energy, so higher frequency.'],
+ ['Which transition releases the most energy?', ['n = ∞ → 1', 'n = 2 → 1', 'n = 3 → 2', 'n = 6 → 3'], 'The Lyman limit is the biggest fall.'],
+ ['Which line has the longest wavelength?', ['n = 4 → 3', 'n = 3 → 2', 'n = 2 → 1', 'n = 5 → 1'], 'Smallest energy gap, so lowest frequency and longest wavelength (IR).'],
+ ['The first ionisation energy of hydrogen corresponds to…', ['n = 1 → n = ∞', 'n = 2 → n = ∞', 'n = ∞ → n = 2', 'n = 1 → n = 2'], 'Removing the electron from the ground state.']
+].map(([q, o, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e }));
+
+const HIGHER = [
+ ['Be', 'B', 'B’s electron is in the higher-energy 2p sub-level.'], ['N', 'O', 'O’s electron is paired, so repulsion makes it easier to remove.'], ['Mg', 'Al', 'Al’s electron is in 3p.'], ['P', 'S', 'S’s electron is paired in 3p.'],
+ ['Mg', 'Na', 'Across a period: greater nuclear charge, same main level.'], ['Li', 'Na', 'Down a group: Na’s electron is further out and more shielded.'], ['Ne', 'Na', 'Na’s outer electron is in a new main energy level.'], ['He', 'Ne', 'Down group 18: Ne’s electron is in n = 2.'],
+ ['N', 'C', 'Across period 2: greater nuclear charge.'], ['Ne', 'F', 'Across period 2: greater nuclear charge.'], ['Na', 'K', 'Down group 1: K’s electron is in n = 4.'], ['Ar', 'Cl', 'Across period 3.'], ['F', 'O', 'Across period 2: greater nuclear charge.'], ['P', 'Si', 'Across period 3: greater nuclear charge.']
+].map(([hi, lo, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">Higher first ionisation energy?</p>`, o: [hi, lo], a: 0, e: `${hi} is higher. ${e}` }));
+
+const GROUPQ = [
+ ['Li', [520, 7297, 11810], 1], ['Be', [899, 1757, 14845, 21000], 2], ['B', [800, 2426, 3659, 25020, 32820], 13], ['C', [1086, 2352, 4619, 6221, 37820, 47260], 14],
+ ['N', [1402, 2855, 4576, 7473, 9442, 53250, 64340], 15], ['O', [1314, 3388, 5296, 7467, 10987, 13320, 71320, 84070], 16], ['F', [1680, 3375, 6045, 8408, 11020, 15160, 17860, 92010], 17],
+ ['Na', [496, 4563, 6913, 9541, 13350], 1], ['Mg', [737, 1450, 7731, 10545, 13627], 2], ['Al', [578, 1817, 2745, 11577, 14842], 13], ['Si', [787, 1577, 3232, 4356, 16091], 14],
+ ['P', [1012, 1907, 2914, 4964, 6274, 21267], 15], ['S', [1000, 2252, 3357, 4556, 7004, 8496, 27107], 16], ['Cl', [1251, 2298, 3822, 5159, 6542, 9362, 11018, 33604], 17], ['Ca', [590, 1145, 4912, 6491, 8153], 2], ['K', [419, 3052, 4420, 5877, 7975], 1]
+].map(([el, ies, g]) => {
+  const n = g > 10 ? g - 10 : g, groups = [1, 2, 13, 14, 15, 16, 17];
+  const opts = [g].concat(shuffleArr(groups.filter(x => x !== g)).slice(0, 3));
+  return { q: `<p style="margin:0 0 6px">Successive ionisation energies of element X / kJ mol⁻¹:</p><div class="ielist">${ies.map((v, i) => `<span><i>IE${'₁₂₃₄₅₆₇₈₉'[i]}</i>${v}</span>`).join('')}</div>Which group is X in?`, o: opts.map(x => 'Group ' + x), a: 0, e: `The first big jump comes after electron ${n}, so X has ${n} outer electron${n > 1 ? 's' : ''}: group ${g}. (X is ${el}.)` };
+});
+function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const ISO = [
+ ['A mass spectrum of an element has four peaks. What does this tell you?', ['It has four isotopes', 'It has four protons', 'Its Aᵣ is 4', 'It forms 4+ ions'], 'For an element, each peak is one isotope.'],
+ ['Peaks at m/z 24 (79 %), 25 (10 %) and 26 (11 %). Which isotope is most abundant?', ['Mass 24', 'Mass 25', 'Mass 26', 'They are equal'], 'The tallest peak: 79 %. (This is magnesium, Aᵣ 24.3.)'],
+ ['Peaks at 24 (79 %), 25 (10 %), 26 (11 %). Aᵣ is closest to…', ['24.3', '25.0', '24.0', '25.7'], '(24 × 79 + 25 × 10 + 26 × 11) ÷ 100 = 24.32.'],
+ ['Heights of 3 (m/z 35) and 1 (m/z 37). What is Aᵣ?', ['35.5', '36.0', '35.0', '36.5'], '(35 × 3 + 37 × 1) ÷ 4 = 35.5.'],
+ ['What is responsible for the peak at m/z 72 in the spectrum of chlorine?', ['³⁵Cl³⁷Cl⁺', '³⁵Cl₂⁺', '³⁷Cl₂⁺', '⁷²Cl⁺'], '35 + 37 = 72.'],
+ ['Why is the 72 peak for Cl₂ taller than the 74 peak?', ['There are two ways to make ³⁵Cl–³⁷Cl, and ³⁵Cl is more common', '³⁷Cl is more common', '74 is too heavy to detect', 'The 74 ion has a 2+ charge'], '6/16 compared with 1/16.'],
+ ['Heights of 23 (m/z 10) and 100 (m/z 11). What % is ¹⁰B?', ['18.7 %', '23.0 %', '81.3 %', '10.0 %'], '23 ÷ 123 × 100 = 18.7 %.'],
+ ['An element’s Aᵣ is 63.6 and it has isotopes 63 and 65. Which is more abundant?', ['⁶³Cu', '⁶⁵Cu', 'They are equal', 'Can’t tell'], 'Aᵣ is closer to 63.'],
+ ['Bromine has Aᵣ 79.9 and isotopes 79 and 81. Roughly what is the ratio?', ['About 1 : 1', 'About 3 : 1', 'About 9 : 1', 'About 1 : 3'], '79.9 is roughly halfway between 79 and 81.'],
+ ['What is on the x-axis of a mass spectrum?', ['m/z, the mass-to-charge ratio', 'Relative abundance', 'Frequency', 'Atomic number'], 'The y-axis is relative abundance.'],
+ ['Which part of an atom differs between isotopes?', ['The number of neutrons', 'The number of protons', 'The number of electrons', 'The electron configuration'], 'Same element means same protons.'],
+ ['An element has Aᵣ 6.94 with isotopes of mass 6 and 7. Which statement is correct?', ['⁷Li is far more abundant', '⁶Li is far more abundant', 'They are equally abundant', 'There must be a third isotope'], '6.94 is very close to 7.']
+].map(([q, o, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e }));
+
+const SPEED = [
+ ['500 nm in metres?', ['5.00 × 10⁻⁷ m', '5.00 × 10⁻⁹ m', '5.00 × 10⁻¹¹ m', '500 m']], ['Region of the Balmer series?', ['Visible', 'UV', 'IR', 'X-ray']],
+ ['Region of the Lyman series?', ['UV', 'Visible', 'IR', 'Radio']], ['Paschen electrons fall to…', ['n = 3', 'n = 1', 'n = 2', 'n = ∞']],
+ ['Higher frequency light has a … wavelength.', ['shorter', 'longer', 'the same', 'zero']], ['m/z of ³⁷Cl⁺?', ['37', '35', '18.5', '74']],
+ ['m/z of ³⁵Cl³⁷Cl⁺?', ['72', '70', '74', '36']], ['Aᵣ: 50 % mass 10, 50 % mass 12?', ['11', '10', '12', '22']],
+ ['Aᵣ: 75 % ³⁵Cl, 25 % ³⁷Cl?', ['35.5', '36.0', '35.0', '36.5']], ['Heights 3 and 1: % of the first?', ['75 %', '33 %', '25 %', '67 %']],
+ ['Big jump between IE₂ and IE₃: group?', ['2', '3', '1', '13']], ['Big jump between IE₅ and IE₆: group?', ['15', '5', '16', '14']],
+ ['Big jump between IE₁ and IE₂: group?', ['1', '2', '18', '17']], ['Higher IE₁: Be or B?', ['Be', 'B', 'Equal', 'Can’t tell']],
+ ['Higher IE₁: N or O?', ['N', 'O', 'Equal', 'Can’t tell']], ['Higher IE₁: Li or Na?', ['Li', 'Na', 'Equal', 'Can’t tell']],
+ ['Sign of every ionisation energy?', ['Positive', 'Negative', 'Zero', 'Either']], ['J per atom → kJ mol⁻¹: multiply by…', ['Nᴀ ÷ 1000', '1000 ÷ Nᴀ', 'Nᴀ × 1000', 'h × c']],
+ ['f doubles. Photon energy…', ['doubles', 'halves', 'stays the same', 'quadruples']], ['λ doubles. Photon energy…', ['halves', 'doubles', 'stays the same', 'quadruples']]
+].map(([q, o]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e: `Answer: ${o[0]}.` }));
+
+/* calculation escape rooms */
+const SYNTH = [
+ { start: 'Cu peaks: 63 (11.1), 65 (4.9)', target: 'Aᵣ of copper', steps: [
+   { product: '⁶³Cu = 69.4 %', o: ['11.1 ÷ (11.1 + 4.9) × 100', '11.1 ÷ 100', '11.1 × 63 ÷ 100', '4.9 ÷ 11.1 × 100'], a: 0, e: 'Divide by the total of the heights.' },
+   { product: '⁶⁵Cu = 30.6 %', o: ['100 − 69.4', '4.9 ÷ 100', '69.4 ÷ 2', '65 ÷ 4.9'], a: 0, e: 'The percentages add up to 100.' },
+   { product: 'Aᵣ = 63.6', o: ['(63 × 69.4 + 65 × 30.6) ÷ 100', '(63 + 65) ÷ 2', '(69.4 + 30.6) ÷ 2', '63 × 69.4 + 65 × 30.6'], a: 0, e: 'Weighted average.' } ] },
+ { start: 'Lyman convergence limit: 91.16 nm', target: 'IE₁ of hydrogen in kJ mol⁻¹', steps: [
+   { product: 'λ = 9.116 × 10⁻⁸ m', o: ['91.16 × 10⁻⁹', '91.16 × 10⁹', '91.16 × 10⁻³', '91.16 ÷ 10⁻⁹'], a: 0, e: 'nm × 10⁻⁹ = m.' },
+   { product: 'E = 2.182 × 10⁻¹⁸ J per atom', o: ['hc ÷ λ', 'h ÷ (cλ)', 'hλ ÷ c', 'cλ ÷ h'], a: 0, e: '(6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ 9.116 × 10⁻⁸.' },
+   { product: '1.313 × 10⁶ J mol⁻¹', o: ['× 6.02 × 10²³', '÷ 6.02 × 10²³', '× 1000', '÷ 1000'], a: 0, e: 'Per atom to per mole.' },
+   { product: '1313 kJ mol⁻¹', o: ['÷ 1000', '× 1000', '÷ 6.02 × 10²³', '× 10⁻⁹'], a: 0, e: 'J to kJ. Data booklet value: 1312.' } ] },
+ { start: 'Convergence limit frequency: 3.29 × 10¹⁵ s⁻¹', target: 'IE₁ in kJ mol⁻¹', steps: [
+   { product: 'E = 2.18 × 10⁻¹⁸ J', o: ['E = hf', 'E = h ÷ f', 'E = hc ÷ f', 'E = f ÷ h'], a: 0, e: '6.63 × 10⁻³⁴ × 3.29 × 10¹⁵.' },
+   { product: '1.31 × 10³ kJ mol⁻¹', o: ['× Nᴀ ÷ 1000', '× Nᴀ × 1000', '÷ Nᴀ', '× 1000'], a: 0, e: '2.18 × 10⁻¹⁸ × 6.02 × 10²³ ÷ 1000.' } ] },
+ { start: 'Red light, λ = 650.0 nm', target: 'energy of one photon', steps: [
+   { product: 'λ = 6.500 × 10⁻⁷ m', o: ['650.0 × 10⁻⁹', '650.0 × 10⁻⁶', '650.0 × 10⁹', '650.0 ÷ 1000'], a: 0, e: 'nm → m.' },
+   { product: 'f = 4.615 × 10¹⁴ s⁻¹', o: ['c ÷ λ', 'λ ÷ c', 'c × λ', 'h ÷ λ'], a: 0, e: 'c = fλ rearranged.' },
+   { product: 'E = 3.060 × 10⁻¹⁹ J', o: ['h × f', 'h ÷ f', 'f ÷ h', 'h × λ'], a: 0, e: 'ΔE = hf.' } ] },
+ { start: 'Sodium convergence limit: 242 nm', target: 'IE₁ of sodium', steps: [
+   { product: 'E = 8.22 × 10⁻¹⁹ J', o: ['(6.63 × 10⁻³⁴ × 3.00 × 10⁸) ÷ (242 × 10⁻⁹)', '(6.63 × 10⁻³⁴ × 242 × 10⁻⁹) ÷ 3.00 × 10⁸', '6.63 × 10⁻³⁴ × 242', '3.00 × 10⁸ ÷ 242 × 10⁻⁹'], a: 0, e: 'E = hc ÷ λ with λ in m.' },
+   { product: '495 kJ mol⁻¹', o: ['8.22 × 10⁻¹⁹ × 6.02 × 10²³ ÷ 1000', '8.22 × 10⁻¹⁹ ÷ 6.02 × 10²³', '8.22 × 10⁻¹⁹ × 1000', '8.22 × 10⁻¹⁹ × 6.02 × 10²³ × 1000'], a: 0, e: 'Per mole, then kJ.' } ] },
+ { start: 'Element X: isotopes 10 and 11, Aᵣ = 10.8', target: '% of the lighter isotope', steps: [
+   { product: '10x + 11(100 − x) = 1080', o: ['Weighted average with x = % of mass 10', '10 + 11 = 21', 'x = 10.8 ÷ 11', '10x = 10.8'], a: 0, e: 'Set up the weighted average.' },
+   { product: '1100 − x = 1080', o: ['Expand the brackets', 'Divide by 100', 'Add 10.8', 'Square both sides'], a: 0, e: '10x + 1100 − 11x.' },
+   { product: 'x = 20 %', o: ['1100 − 1080', '1080 ÷ 11', '10.8 × 2', '1100 ÷ 1080'], a: 0, e: 'So ¹⁰X is 20 % and ¹¹X is 80 % (boron).' } ] },
+ { start: 'IEs: 578, 1817, 2745, 11577, 14842', target: 'the group of the element', steps: [
+   { product: 'Big jump between IE₃ and IE₄', o: ['Compare each IE with the next one', 'Find the largest number', 'Add them all up', 'Look only at IE₁'], a: 0, e: '2745 → 11577 is roughly a fourfold increase.' },
+   { product: '3 outer electrons', o: ['Count the electrons before the jump', 'Count all the values given', 'Count the values after the jump', 'Divide IE₄ by IE₃'], a: 0, e: 'The first three come from the outer level.' },
+   { product: 'Group 13', o: ['p-block: 10 + 3', 'Group 3', 'Group 4', 'Group 1'], a: 0, e: 'This is aluminium: 2, 8, 3.' } ] },
+ { start: 'Zr: 90 (51.5 %), 91 (11.2 %), 92 (17.1 %), 94 (17.4 %), 96 (2.8 %)', target: 'Aᵣ of zirconium', steps: [
+   { product: 'Σ(m/z × %) = 9131.8', o: ['Multiply each m/z by its % and add', 'Add the m/z values', 'Add the percentages', 'Multiply all the m/z values'], a: 0, e: '4635 + 1019.2 + 1573.2 + 1635.6 + 268.8.' },
+   { product: 'Aᵣ = 91.32', o: ['÷ 100', '÷ 5', '÷ 463', '× 100'], a: 0, e: 'The percentages total 100.' } ] }
+];
+
+/* ===================== successive IE explorer data (your notes' table + Al and K) ===================== */
+const IED = {
+  Li: [[520, 7297, 11810], [2, 1], 1], Be: [[899, 1757, 14845, 21000], [2, 2], 2], B: [[800, 2426, 3659, 25020, 32820], [2, 3], 13],
+  C: [[1086, 2352, 4619, 6221, 37820, 47260], [2, 4], 14], N: [[1402, 2855, 4576, 7473, 9442, 53250, 64340], [2, 5], 15],
+  O: [[1314, 3388, 5296, 7467, 10987, 13320, 71320, 84070], [2, 6], 16], F: [[1680, 3375, 6045, 8408, 11020, 15160, 17860, 92010], [2, 7], 17],
+  Na: [[496, 4563, 6913, 9541, 13350, 16600, 20113, 25666], [2, 8, 1], 1], Mg: [[737, 1450, 7731, 10545, 13627, 17995, 21700, 25662], [2, 8, 2], 2],
+  Al: [AL, [2, 8, 3], 13], K: [[418.8, 3052, 4420, 5877, 7975, 9590, 11343, 14944, 16963.7, 48610, 54490, 60730, 68950, 75900, 83080, 93400, 99710, 444880, 476063], [2, 8, 8, 1], 1]
+};
+const SHELLCOL = ['var(--hl)', 'var(--nitrogen)', 'var(--oxygen)', 'var(--sulfur)'];
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ql_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('ql_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicById = id => TOPICS.find(t => t.id === id);
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+function sci(x, sf) {
+  sf = sf || 3; if (!isFinite(x) || x === 0) return '–';
+  let e = Math.floor(Math.log10(Math.abs(x))), m = (x / Math.pow(10, e)).toPrecision(sf);
+  if (Math.abs(parseFloat(m)) >= 10) { e++; m = (x / Math.pow(10, e)).toPrecision(sf); }
+  return e === 0 ? m : `${m} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
+}
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'lab', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, lab: renderLab, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Niels says: a little revision every day keeps you out of the excited state the night before the exam.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>Paper 2 marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>checklist statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge hl">${t.level}</span>
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">HL atomic structure checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">The check sheet and understandings from your Topic 12 notes, matched to the IB guide. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(fmt(c[1]), { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(fmt(c[2]))))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Quantum Leap · HL Atomic Structure revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${fmt(t.title)}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(fmt(t.summary)))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'ms', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge hl">${t.code} · ${t.level}</span></div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-HL-Atomic-Structure-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+  $$('[data-ie]', p).forEach(mountIE);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3600);
+  };
+  draw();
+}
+
+/* ---------- successive IE explorer ---------- */
+function mountIE(el) {
+  let cur = 'K';
+  el.className = 'mech';
+  const draw = () => {
+    const [ies, cfg, grp] = IED[cur];
+    const shellOf = []; for (let s = cfg.length - 1; s >= 0; s--) for (let k = 0; k < cfg[s]; k++) shellOf.push(s);
+    const n = ies.length, step = Math.min(44, 450 / n), bw = step * 0.66, X = i => 78 + i * step + step / 2, Y = v => 222 - (Math.log10(v) - 2) * 46;
+    let b = L(64, 222, 540, 222) + L(64, 222, 64, 30);
+    [2, 3, 4, 5, 6].forEach(v => { b += L(58, 222 - (v - 2) * 46, 64, 222 - (v - 2) * 46) + T(54, 226 - (v - 2) * 46, v.toFixed(1), 'tiny', 'end'); });
+    b += `<text x="16" y="126" class="tiny" transform="rotate(-90 16 126)" text-anchor="middle">log (IE / kJ mol⁻¹)</text>`;
+    ies.forEach((v, i) => {
+      const y = Y(v);
+      b += `<rect x="${X(i) - bw / 2}" y="${y}" width="${bw}" height="${222 - y}" rx="2" style="fill:${SHELLCOL[shellOf[i]]}"><title>IE${i + 1} = ${v} kJ mol⁻¹</title></rect>` + T(X(i), 238, i + 1, 'tiny', 'middle');
+      if (i > 0 && shellOf[i] !== shellOf[i - 1]) b += `<path d="M${X(i) - step / 2},40 V218" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4"/>` + T(X(i) - step / 2 + 4, 44, 'big jump', 'tiny');
+    });
+    const lv = cfg.length;
+    b += T(300, 258, 'number of electrons removed', 'tiny', 'middle');
+    const outer = cfg[lv - 1], full = cfg.reduce((a, c) => a + c, 0);
+    $('.stage', el).innerHTML = SV(560, 266, b, `Successive ionisation energies of ${cur}`);
+    $('.cap', el).innerHTML = `<b>${cur}</b>: ${outer} electron${outer > 1 ? 's' : ''} before the first big jump, so ${outer} outer electron${outer > 1 ? 's' : ''}: <b>group ${grp}</b>. Electron arrangement ${cfg.join(', ')}.` +
+      (n < full ? ` <span style="color:var(--muted)">(Your notes’ table lists the first ${n} of ${full} values.)</span>` : '') +
+      `<div class="legend" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:.88rem">${cfg.map((c, s) => `<span><span class="swatch" style="background:${SHELLCOL[s]}"></span>n = ${s + 1}</span>`).reverse().join('')}</div>`;
+    $$('.chip', el).forEach(c => c.setAttribute('aria-pressed', c.dataset.el === cur));
+  };
+  el.innerHTML = `<div class="mhead"><h4>Successive ionisation energy explorer</h4></div><div style="padding:10px 14px 0"><p style="margin:0 0 8px;font-size:.95rem">Pick an element. Bars are coloured by main energy level; hover a bar for its value.</p><div class="ie-el">${Object.keys(IED).map(k => `<button class="chip" data-el="${k}">${k}</button>`).join('')}</div></div><div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  $$('.chip', el).forEach(c => c.addEventListener('click', () => { cur = c.dataset.el; draw(); }));
+  draw();
+}
+
+/* ---------- spectrum lab ---------- */
+function renderLab() {
+  const W = 760, H = 560, E = n => n === 'inf' ? 0 : -1312 / (n * n), Y = n => 46 + (-E(n) / 1312) * 456;
+  const SERIESINFO = { 1: ['Lyman', 'ultraviolet', '#B48CFF'], 2: ['Balmer', 'visible', null], 3: ['Paschen', 'infrared', '#E08660'] };
+  const TRS = [];
+  [[1, [2, 3, 4, 5, 6, 'inf'], 160], [2, [3, 4, 5, 6, 'inf'], 400], [3, [4, 5, 6, 'inf'], 590]].forEach(([nf, list, x0]) => list.forEach((ni, k) => TRS.push({ ni, nf, x: x0 + k * 32 })));
+  const lam = (ni, nf) => { const dE = 1312 * (1 / (nf * nf) - (ni === 'inf' ? 0 : 1 / (ni * ni))); const ej = dE * 1000 / HC.NA; return { dE, ej, f: ej / HC.h, nm: HC.h * HC.c / ej * 1e9 }; };
+  const visCol = nm => nm < 380 ? '#B48CFF' : nm < 440 ? '#7B3FE4' : nm < 470 ? '#2F6FED' : nm < 500 ? '#19A7CE' : nm < 570 ? '#169C5B' : nm < 590 ? '#F2B705' : nm < 620 ? '#F28C28' : nm <= 750 ? '#E5383B' : '#E08660';
+  const colOf = tr => tr.nf === 2 ? visCol(lam(tr.ni, 2).nm) : SERIESINFO[tr.nf][2];
+  const region = nm => nm < 10 ? 'X-ray' : nm < 400 ? 'ultraviolet' : nm <= 700 ? 'visible' : nm < 1e6 ? 'infrared' : 'microwave or radio';
+  let b = '';
+  [1, 2, 3, 4, 5, 6, 'inf'].forEach(n => {
+    b += `<line class="lvl${n === 'inf' ? ' inf' : ''}" x1="110" y1="${Y(n)}" x2="${W - 20}" y2="${Y(n)}"/>`;
+  });
+  [[1, 'n = 1'], [2, 'n = 2'], [3, 'n = 3'], [4, 'n = 4']].forEach(([n, s]) => { b += `<text x="100" y="${Y(n) + 5}" text-anchor="end">${s}</text>`; });
+  b += `<text x="100" y="${Y('inf') - 2}" text-anchor="end">n = ∞</text>`;
+  [[1, '−1312'], [2, '−328'], [3, '−146']].forEach(([n, s]) => { b += `<text x="${W - 22}" y="${Y(n) + 17}" text-anchor="end" class="tiny">${s} kJ mol⁻¹</text>`; });
+  b += `<text x="${W - 22}" y="${Y('inf') - 6}" text-anchor="end" class="tiny">0 (electron removed)</text>`;
+  TRS.forEach((tr, i) => {
+    const y1 = Y(tr.ni) + 2, y2 = Y(tr.nf) - 7, c = colOf(tr), lim = tr.ni === 'inf';
+    b += `<g class="tr${lim ? ' lim' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="Transition ${tr.ni === 'inf' ? '∞' : tr.ni} to ${tr.nf}"><path class="hit" d="M${tr.x},${y1} V${y2 + 7}"/><path class="v" d="M${tr.x},${y1} V${y2}" style="stroke:${c}"/><path d="M${tr.x - 6},${y2 - 2} L${tr.x},${y2 + 8} L${tr.x + 6},${y2 - 2} Z" style="fill:${c}"/></g>`;
+  });
+  b += `<text x="240" y="${Y(1) + 26}" text-anchor="middle" style="font-weight:700">Lyman series (UV): falls to n = 1</text>`;
+  b += `<text x="464" y="${Y(2) + 24}" text-anchor="middle" style="font-weight:700">Balmer (visible): to n = 2</text>`;
+  b += `<text x="638" y="${Y(3) + 44}" text-anchor="middle" style="font-weight:700">Paschen (IR): to n = 3</text>`;
+  b += `<text x="${W / 2}" y="${H - 8}" text-anchor="middle" class="tiny">Energy levels to scale (Eₙ = −1312 ÷ n² kJ mol⁻¹). Dashed arrows: series limits from n = ∞.</text>`;
+  $('#labSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hydrogen energy level diagram">${b}</svg>`;
+  $('#labChips').innerHTML = TRS.map((tr, i) => `<button class="chip" data-i="${i}">${tr.ni === 'inf' ? '∞' : tr.ni} → ${tr.nf}</button>`).join('');
+  const info = $('#labInfo');
+  const strip = (nf, sel) => {
+    const pos = ni => sPos(nf, ni), w = 288, h = 64;
+    let s = `<svg class="strip" viewBox="0 0 ${w} ${h}" role="img" aria-label="Lines of the series on a frequency scale">`;
+    for (let ni = nf + 1; ni <= 14; ni++) { const x = 6 + pos(ni) * (w - 12), on = ni === sel, c = nf === 2 ? visCol(lam(ni, 2).nm) : SERIESINFO[nf][2]; s += `<line x1="${x}" y1="${on ? 6 : 12}" x2="${x}" y2="${on ? 46 : 40}" style="stroke:${c};stroke-width:${on ? 4 : 2};opacity:${on ? 1 : .8}"/>`; }
+    const xl = 6 + pos('inf') * (w - 12); s += `<line x1="${xl}" y1="6" x2="${xl}" y2="46" style="stroke:#fff;stroke-width:${sel === 'inf' ? 3 : 1.5};stroke-dasharray:3 3"/>`;
+    s += `<text x="6" y="60" style="fill:#A3B1C7;font-size:10px">lower frequency</text><text x="${w - 6}" y="60" text-anchor="end" style="fill:#A3B1C7;font-size:10px">converges → limit</text></svg>`;
+    return s;
+  };
+  const sel = i => {
+    const tr = TRS[i], r = lam(tr.ni, tr.nf), si = SERIESINFO[tr.nf], lim = tr.ni === 'inf';
+    $$('#labSvg .tr').forEach(g => g.classList.toggle('sel', +g.dataset.i === i));
+    $$('#labChips .chip').forEach(c => c.setAttribute('aria-pressed', +c.dataset.i === i));
+    const nm = r.nm, col = colOf(tr);
+    info.innerHTML = `<span class="badge hl">${si[0]} series</span><h3 style="margin-top:8px">n = ${lim ? '∞' : tr.ni} → n = ${tr.nf}</h3>
+      <dl><dt>Region</dt><dd><span class="swatch" style="background:${col}"></span>${region(nm)}</dd>
+      <dt>ΔE per mole</dt><dd>${r.dE.toFixed(1)} kJ mol⁻¹</dd><dt>E per photon</dt><dd>${sci(r.ej)} J</dd>
+      <dt>Frequency</dt><dd>${sci(r.f)} s⁻¹</dd><dt>Wavelength</dt><dd>${nm.toFixed(1)} nm</dd></dl>
+      ${strip(tr.nf, tr.ni)}
+      <p style="font-size:.95rem;margin-top:8px">${lim ? (tr.nf === 1 ? '<b>This is the convergence limit of the Lyman series.</b> It has the same energy as removing the electron from the ground state (n = 1 → ∞): the first ionisation energy of hydrogen, 1312 kJ mol⁻¹.' : `The convergence limit of the ${si[0]} series: the energy to remove an electron that is already in n = ${tr.nf}. It is <b>not</b> the first ionisation energy.`) : `A fall from n = ${tr.ni} to n = ${tr.nf}. The photon carries away exactly the energy gap between the two levels.`}</p>
+      <p style="font-size:.85rem;color:var(--muted);margin:0">Worked from ΔE = 1312(1/n<sub>f</sub>² − 1/n<sub>i</sub>²) kJ mol⁻¹, then E = ΔE ÷ Nᴀ and λ = hc ÷ E.</p>`;
+  };
+  $$('#labSvg .tr').forEach(g => { const f = () => sel(+g.dataset.i); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  $$('#labChips .chip').forEach(c => c.addEventListener('click', () => sel(+c.dataset.i)));
+  info.innerHTML = `<h3>How to use the lab</h3><p>Every arrow is an electron falling to a lower level and emitting a photon. Select one to see its series, region, energy and wavelength.</p><p>Notice how the levels crowd together near n = ∞. That is why the lines in each series converge.</p><p>Challenge: before you click, predict the region and whether the energy will be bigger or smaller than the last one.</p>`;
+
+  /* photon calculator */
+  $('#calcPanel').innerHTML = `<h3>Photon calculator</h3><p class="lead">Type a wavelength or a frequency. The working follows the same steps you would write in an exam, with the data booklet constants.</p>
+    <div class="calcgrid"><div><label for="cLam">Wavelength / nm</label><input id="cLam" type="number" step="any" min="0" value="91.16"></div>
+    <div><label for="cF">or frequency / s⁻¹ (e.g. 3.29e15)</label><input id="cF" type="text" inputmode="decimal" placeholder="3.29e15"></div>
+    <div class="calcout" id="cOut" aria-live="polite"></div></div>`;
+  const out = $('#cOut');
+  const show = (nm, from) => {
+    if (!(nm > 0)) { out.innerHTML = '<p>Enter a positive number.</p>'; return; }
+    const m = nm * 1e-9, f = HC.c / m, ej = HC.h * f, kj = ej * HC.NA / 1000;
+    out.innerHTML = `${from === 'f' ? `<p>λ = c ÷ f = <b>${sci(m, 4)} m</b> (${nm.toPrecision(4)} nm)</p>` : `<p>λ = ${nm} × 10⁻⁹ = <b>${sci(m, 4)} m</b></p><p>f = c ÷ λ = <b>${sci(f, 4)} s⁻¹</b></p>`}
+      <p>E = hf = <b>${sci(ej, 4)} J</b> per photon (one atom)</p><p>× Nᴀ ÷ 1000 = <b>${kj >= 1 ? kj.toPrecision(4) : sci(kj, 4)} kJ mol⁻¹</b></p>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:6px">Region: ${region(nm)}${nm >= 380 && nm <= 750 ? ` <span class="swatch" style="background:${visCol(nm)}"></span>` : ''}</p>`;
+  };
+  $('#cLam').addEventListener('input', e => { $('#cF').value = ''; show(parseFloat(e.target.value), 'l'); });
+  $('#cF').addEventListener('input', e => { const f = parseFloat(String(e.target.value).replace(/\s/g, '').replace(/×10\^?/, 'e')); if (f > 0) { const nm = HC.c / f * 1e9; $('#cLam').value = ''; show(nm, 'f'); } else out.innerHTML = '<p>Enter a frequency such as 3.29e15.</p>'; });
+  show(91.16, 'l');
+  sel(5);
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Ka pai!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = body => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Constant Craving', desc: 'Memory match: pair each equation, constant or series with its meaning.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'series', name: 'Series Spotter', desc: 'Name the series and region for each electron transition.', icon: ICON('<rect x="3" y="14" width="38" height="16" rx="3" fill="#17233B"/><path d="M10,14 V30 M22,14 V30 M28,14 V30 M31,14 V30 M33,14 V30" stroke="#E5383B" stroke-width="2.5"/>'), run: () => roundGame({ key: 'series', title: 'Series Spotter', intro: 'Where does the electron land? n = 1 Lyman (UV), n = 2 Balmer (visible), n = 3 Paschen (IR).', items: SERIES }) },
+ { id: 'higher', name: 'Higher or Lower?', desc: 'Pick the element with the higher first ionisation energy.', icon: ICON('<path d="M6,34 L14,22 L20,26 L28,10 L38,18" fill="none" stroke="#169C5B" stroke-width="3.5"/><circle cx="28" cy="10" r="3.5" fill="#E5383B"/>'), run: () => roundGame({ key: 'higher', title: 'Higher or Lower?', intro: 'Across a period: up. Down a group: down. Watch for the dips after groups 2 and 15.', items: HIGHER }) },
+ { id: 'group', name: 'Group Detective', desc: 'Find the big jump in successive ionisation energies and name the group.', icon: ICON('<circle cx="18" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26,26 L38,38" stroke="currentColor" stroke-width="4"/><path d="M12,22 V16 M18,22 V12 M24,22 V8" stroke="#7B3FE4" stroke-width="3"/>'), run: () => roundGame({ key: 'group', title: 'Group Detective', intro: 'Count the electrons before the first big jump. p-block: add 10.', items: GROUPQ }) },
+ { id: 'iso', name: 'Spectrum Reader', desc: 'Read mass spectra: isotopes, abundances, Aᵣ and chlorine’s peaks.', icon: ICON('<path d="M6,38 H40 M6,38 V6" stroke="currentColor" stroke-width="3"/><rect x="14" y="12" width="5" height="26" fill="#2F6FED"/><rect x="26" y="26" width="5" height="12" fill="#2F6FED"/>'), run: () => roundGame({ key: 'iso', title: 'Spectrum Reader', intro: 'Each peak is an isotope; m/z is its mass; Aᵣ is the weighted average.', items: ISO }) },
+ { id: 'speed', name: 'Photon Sprint', desc: '60 seconds of quick-fire facts and mental maths.', icon: ICON('<circle cx="22" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V14 M22,24 L29,28" stroke="#E5383B" stroke-width="3"/><path d="M18,5 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'speed', title: 'Photon Sprint', intro: 'Quick-fire questions. You have 60 seconds: go!', items: SPEED, timed: 60 }) },
+ { id: 'synth', name: 'Calculation Escape Room', desc: 'Pick the right step of working to unlock each door.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Ka pai!', 'Quantum leap!', 'Spot on: no uncertainty there.', 'You’re in an excited state now!', 'Ionisation-level brilliance!', 'Tino pai!'];
+const groans = ['Not quite.', 'Back down to the ground state.', 'Close: check where the electron lands.', 'Count the electrons before the jump again.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  const mix = it => { if (it.keep) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  let items = shuffle(cfg.items).map(mix), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items).map(mix)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Constant Craving</h3><p class="lead">Turn over two cards at a time. Match each equation, constant or series with its meaning in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">⚛</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Like electrons in an orbital, these cards are happiest in pairs.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">⚛</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.product : '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Calculation Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Get from <b>${room.start}</b> to <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> choose the working that gives <b>${st.product}</b>.</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right step of working opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That working wouldn’t give the value you need. Try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for Paper 1A.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point. Use h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, Nᴀ = 6.02 × 10²³ mol⁻¹.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your Paper 2 answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+</script>
+</body>
+</html>

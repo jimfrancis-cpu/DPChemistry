@@ -1,8 +1,9 @@
 # DPChemistry
 
-[Revision hub](index.html): a landing page linking all ten sites.
+[Revision hub](index.html): a landing page linking all eleven sites.
 
 - [Mole Patrol: Stoichiometric Relationships Revision](stoichiometry/)
+- [Quantum Leap: HL Atomic Structure Revision](hl-atomic/)
 - [Chain Reaction: SL Organic Chemistry Revision](sl-organic/)
 - [Carbon Club: HL Organic Chemistry Revision](carbon-club/)
 - [Glue Crew: SL Bonding Revision](sl-bonding/)
